@@ -6,6 +6,11 @@ on:
     # Alle 30 Min. ≈ 1.440 Min./Monat. Bei einem öffentlichen Repo ist */10 gratis.
     - cron: '*/30 * * * *'
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'Testnachricht schicken und Login in die Artikelverwaltung prüfen'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -19,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Zustand aus Branch "state" holen
         run: |
@@ -40,6 +45,7 @@ jobs:
           CAC_USER: ${{ secrets.CAC_USER }}
           CAC_PASSWORD: ${{ secrets.CAC_PASSWORD }}
           STATE_DIR: ${{ github.workspace }}/state-dir
+          TEST_MODE: ${{ inputs.test }}
         run: node check.js
 
       - name: Zustand speichern

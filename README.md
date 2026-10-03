@@ -34,6 +34,12 @@ GitHub prüft die Seite automatisch, die Nachricht kommt über die kostenlose Ap
 4. **Actions → Volontärs-Check → Run workflow** einmal von Hand starten.
    Am Handy kommt „Volontärs-Alarm läuft“ samt „Artikelverwaltung: Login ok …“ (oder der Fehler, falls nicht). Ab dann meldet es jeden neuen Volontärs-Artikel ohne Honorar/Sachpreis.
 
+**Test:** Beim Starten von Hand ist „Testnachricht schicken …“ angehakt. Dann kommt sofort eine Nachricht „Test vom
+Volontärs-Alarm“ mit dem Login-Ergebnis und dem Typ (Honorar/Sachpreis/keiner) des neuesten Volontärs-Artikels.
+Kommt nichts: Themenname in App und Secret vergleichen (Groß-/Kleinschreibung!) oder `https://ntfy.sh/<thema>` im
+Browser öffnen – dort stehen die Nachrichten der letzten 12 Stunden. Meldet der Lauf „Tageslimit erreicht“: kostenloses
+Konto auf ntfy.sh anlegen, unter Account → Access tokens einen Token erzeugen und als Secret `NTFY_TOKEN` eintragen.
+
 Danach läuft es alle 30 Minuten von selbst (GitHub startet geplante Läufe manchmal ein paar Minuten später).
 
 - **Zugriff auf die Artikelverwaltung** (`lib/admin.js`): meldet sich an, ruft die Artikelliste ab – genau die Abfrage,
