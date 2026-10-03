@@ -11,7 +11,9 @@ Kein Server-Zugriff auf die Seite nötig. Alles kommt aus öffentlichen Seiten:
 | Volontär*in? | Rang beim Autor auf der Artikelseite („Volontärin · Schule“) |
 | Honorar/Sachpreis? | Kampagnen-Tag des Artikels, z. B. `#burgenland-tourismus`, `#50-jahre-scs`, `#beobachtungen-kw-39` |
 
-**Wichtig:** Ob ein Artikel Honorar oder Sachpreis bekommt, steht öffentlich nirgends direkt. Die App erkennt es nur
+**Honorar/Sachpreis** steht öffentlich nirgends. Mit Zugangsdaten zur Artikelverwaltung (`/artikel`) fragt die App
+deshalb für jeden neuen Volontärs-Artikel den **Spezial-Typ** ab (Honorar / Sachpreis / Thema) – nur lesend, siehe unten.
+Ohne Zugangsdaten, oder wenn ein Artikel dort nicht gefunden wird, entscheidet die Tag-Sperrliste: Die App erkennt es dann
 über die Tags, die ihr für die Aufgaben vergebt. Neue Aktion = neuer Tag → einmal in der App unter **Filter** eintragen
 (oder in „Alle neuen“ auf den Tag tippen). Muster mit `*` gehen auch: `beobachtungen*` erwischt jede Woche.
 
@@ -28,11 +30,17 @@ GitHub prüft die Seite automatisch, die Nachricht kommt über die kostenlose Ap
    Nimm einen langen, nicht erratbaren Namen, z. B. `cac-volontaer-8f3k29xq` – wer den Namen kennt, kann mitlesen.
 2. Im GitHub-Repo: **Settings → Secrets and variables → Actions → New repository secret**
    Name `NTFY_TOPIC`, Wert = derselbe Themenname.
-3. **Actions → Volontärs-Check → Run workflow** einmal von Hand starten.
-   Am Handy kommt „Volontärs-Alarm läuft“. Ab dann meldet es jeden neuen Volontärs-Artikel ohne Honorar/Sachpreis.
+3. Für die Typ-Prüfung zwei weitere Secrets anlegen: `CAC_USER` (E-Mail des Logins) und `CAC_PASSWORD`.
+4. **Actions → Volontärs-Check → Run workflow** einmal von Hand starten.
+   Am Handy kommt „Volontärs-Alarm läuft“ samt „Artikelverwaltung: Login ok …“ (oder der Fehler, falls nicht). Ab dann meldet es jeden neuen Volontärs-Artikel ohne Honorar/Sachpreis.
 
 Danach läuft es alle 30 Minuten von selbst (GitHub startet geplante Läufe manchmal ein paar Minuten später).
 
+- **Zugriff auf die Artikelverwaltung** (`lib/admin.js`): meldet sich an, ruft die Artikelliste ab – genau die Abfrage,
+  die die Seite `/artikel` beim Filtern selbst macht – und meldet sich wieder ab. Sonst wird nichts geklickt, gesendet
+  oder geändert. Höchstens **ein** Login-Versuch pro Lauf (keine Sperre durch Wiederholungen). Zugangsdaten stehen nur
+  verschlüsselt in den GitHub-Secrets und erscheinen nie im Log. Klappt die Prüfung nicht, kommt höchstens einmal am Tag
+  eine Warnung aufs Handy, und bis dahin gilt die Tag-Sperrliste.
 - **Sperrliste ändern:** `blocked-tags.txt` direkt auf GitHub bearbeiten (geht auch am Handy). Wirkt ab dem nächsten Lauf.
 - **Warum wurde etwas (nicht) gemeldet?** Im Branch `state` steht in `check-state.json` unter `articles` jeder neue Artikel
   mit Begründung, außerdem im Log jedes Actions-Laufs.
@@ -98,6 +106,7 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 - `check.js` + `.github/workflows/check.yml` – Variante A (Einmal-Prüfung, ntfy)
 - `server.js` – Variante B: Abfrage, Filter, Push, kleine API
 - `lib/ntfy.js` – Versand über ntfy
+- `lib/admin.js` – Typ-Abfrage in der Artikelverwaltung (nur Variante A)
 - `lib/scraper.js` – liest Sitemap und Artikelseiten; Schnelltest: `node lib/scraper.js <artikel-url>`
 - `public/` – die Web-App (PWA) mit Service Worker
 - `data/` – Zustand von Variante B (wird automatisch angelegt)

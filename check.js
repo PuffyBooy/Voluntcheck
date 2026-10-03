@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const scraper = require('./lib/scraper');
 const ntfy = require('./lib/ntfy');
+const admin = require('./lib/admin');
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const STATE_FILE = path.join(STATE_DIR, 'check-state.json');
@@ -30,6 +31,7 @@ function save(state) {
   const out = `{
 "initialized": ${JSON.stringify(state.initialized)},
 "failures": ${JSON.stringify(state.failures)},
+"adminWarnedAt": ${JSON.stringify(state.adminWarnedAt || 0)},
 "articles": ${lines(state.articles)},
 "seenIds": ${lines(state.seenIds)},
 "seenUrls": ${lines(state.seenUrls)}
@@ -38,8 +40,27 @@ function save(state) {
   fs.writeFileSync(STATE_FILE, out);
 }
 
+/** Entscheidung mit Typ aus der Artikelverwaltung; Tag-Sperrliste nur, wenn der Typ nicht feststellbar ist. */
+async function decide(a, blocked, session, problems) {
+  if (!scraper.isVolontaer(a)) return scraper.evaluate(a, blocked);
+  if (session.enabled) {
+    try {
+      const type = await session.specialType(a.title);
+      if (type) return { notify: false, reason: `${admin.TYPES[type]} (Artikelverwaltung)` };
+      if (type === '') return { notify: true, reason: 'Volontär*in, kein Honorar/Sachpreis (Artikelverwaltung)' };
+      problems.push(`Typ für „${a.title}“ nicht gefunden`);
+    } catch (e) {
+      problems.push(e.message);
+    }
+  }
+  const ev = scraper.evaluate(a, blocked);
+  return session.enabled && ev.notify ? { ...ev, reason: ev.reason + ' – Typ nicht geprüft' } : ev;
+}
+
 async function main() {
   const state = load();
+  const session = admin.createSession();
+  const problems = [];
   const blocked = scraper.loadBlockedFile(BLOCKED_FILE);
   const seenUrls = new Set(state.seenUrls);
   const seenIds = new Set(state.seenIds);
@@ -51,11 +72,21 @@ async function main() {
     // Erster Lauf: alles Bestehende gilt als bekannt, damit keine Benachrichtigungsflut kommt.
     for (const u of urls.keys()) seenUrls.add(u);
     state.initialized = true;
+    let adminInfo = 'Artikelverwaltung: nicht eingerichtet (nur Tag-Sperrliste).';
+    if (session.enabled) {
+      try {
+        await session.login();
+        adminInfo = 'Artikelverwaltung: Login ok, Typ Honorar/Sachpreis wird geprüft.';
+      } catch (e) {
+        adminInfo = 'Artikelverwaltung: ' + e.message;
+      }
+    }
+    console.log(adminInfo);
     console.log(`Erster Lauf: ${urls.size} bestehende Artikel als bekannt markiert.`);
     if (ntfy.enabled())
       await ntfy.send({
         title: 'Volontärs-Alarm läuft',
-        message: `${urls.size} bestehende Artikel als bekannt markiert. Ab jetzt kommen nur neue Volontärs-Artikel ohne Honorar/Sachpreis.`,
+        message: `${urls.size} bestehende Artikel als bekannt markiert. Ab jetzt kommen nur neue Volontärs-Artikel ohne Honorar/Sachpreis.\n${adminInfo}`,
         click: scraper.BASE,
         tags: ['white_check_mark'],
         priority: 3,
@@ -70,7 +101,7 @@ async function main() {
         delete state.failures[u];
         if (a.newsId && seenIds.has(a.newsId)) continue; // gleicher Artikel unter neuer Adresse
         if (a.newsId) seenIds.add(a.newsId);
-        const ev = scraper.evaluate(a, blocked);
+        const ev = await decide(a, blocked, session, problems);
         console.log(`${ev.notify ? '🔔' : '  '} ${a.title} – ${a.author} (${a.role}) – ${ev.reason} – #${a.tags.join(' #')}`);
         if (ev.notify && ntfy.enabled()) {
           await ntfy.send({
@@ -102,6 +133,24 @@ async function main() {
         }
       }
       await new Promise((r) => setTimeout(r, 400)); // Seite nicht belasten
+    }
+  }
+
+  await session.logout();
+
+  // Probleme mit der Artikelverwaltung höchstens einmal pro Tag melden.
+  if (problems.length) {
+    console.warn('Artikelverwaltung:', [...new Set(problems)].join(' | '));
+    if (ntfy.enabled() && Date.now() - (state.adminWarnedAt || 0) > 24 * 3600 * 1000) {
+      state.adminWarnedAt = Date.now();
+      await ntfy
+        .send({
+          title: 'Volontärs-Alarm: Typ-Prüfung klappt nicht',
+          message: [...new Set(problems)].slice(0, 3).join('\n') + '\nBis das behoben ist, gilt nur die Tag-Sperrliste.',
+          tags: ['warning'],
+          priority: 3,
+        })
+        .catch(() => {});
     }
   }
 
