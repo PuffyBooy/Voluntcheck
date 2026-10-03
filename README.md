@@ -40,7 +40,8 @@ Kommt nichts: Themenname in App und Secret vergleichen (Groß-/Kleinschreibung!)
 Browser öffnen – dort stehen die Nachrichten der letzten 12 Stunden. Meldet der Lauf „Tageslimit erreicht“: kostenloses
 Konto auf ntfy.sh anlegen, unter Account → Access tokens einen Token erzeugen und als Secret `NTFY_TOKEN` eintragen.
 
-Danach läuft es alle 30 Minuten von selbst (GitHub startet geplante Läufe manchmal ein paar Minuten später).
+Danach läuft es von selbst: **alle 20 Minuten zwischen 7 und 24 Uhr**, nachts Pause. Was in der Nacht erscheint, kommt
+um 7 Uhr gesammelt. GitHub startet geplante Läufe manchmal ein paar Minuten später.
 
 - **Zugriff auf die Artikelverwaltung** (`lib/admin.js`): meldet sich an, ruft die Artikelliste ab – genau die Abfrage,
   die die Seite `/artikel` beim Filtern selbst macht – und meldet sich wieder ab. Sonst wird nichts geklickt, gesendet
@@ -50,9 +51,21 @@ Danach läuft es alle 30 Minuten von selbst (GitHub startet geplante Läufe manc
 - **Sperrliste ändern:** `blocked-tags.txt` direkt auf GitHub bearbeiten (geht auch am Handy). Wirkt ab dem nächsten Lauf.
 - **Warum wurde etwas (nicht) gemeldet?** Im Branch `state` steht in `check-state.json` unter `articles` jeder neue Artikel
   mit Begründung, außerdem im Log jedes Actions-Laufs.
-- **Kosten:** Das Repo ist privat → 2.000 Gratis-Minuten/Monat; jeder Lauf zählt als 1 Minute, alle 30 Min. ≈ 1.440 Min.
-  Öfter prüfen: in `.github/workflows/check.yml` den `cron` ändern – `*/10` nur, wenn das Repo öffentlich ist
-  (öffentliche Repos sind gratis), sonst reicht das Kontingent nicht.
+- **Kosten:** Das Repo ist privat → 2.000 Gratis-Minuten/Monat; jeder Lauf zählt als 1 Minute, ca. 54 Läufe/Tag ≈ 1.620 Min.
+  Öfter prüfen (`*/10` in `.github/workflows/check.yml`) nur, wenn das Repo öffentlich ist (öffentliche Repos sind gratis).
+- **Nachrichten:** Titel „Volontärs-Alarm: 3 neue Artikel (1/3)“ mit 🚨, campus-Logo, Artikelbild und Knopf „Artikel öffnen“.
+
+### Am Mac
+
+ntfy hat eine Web-App, die sich wie ein Programm verhält:
+
+1. In **Safari** `https://ntfy.sh/app` öffnen.
+2. Links **Thema abonnieren** → denselben Themennamen wie am Handy eingeben.
+3. Oben in den Einstellungen (Zahnrad) **Benachrichtigungen erlauben** und im Mac-Dialog zustimmen.
+4. Menü **Ablage → Zum Dock hinzufügen** (macOS Sonoma oder neuer). Ab jetzt ist „ntfy“ eine eigene App im Dock
+   und meldet neue Artikel auch, wenn das Fenster zu ist.
+
+Mit Chrome geht es auch: Seite öffnen, abonnieren, dann ⋮ → **Streamen, speichern und teilen → Seite als App installieren**.
 - Lokal ausprobieren: `NTFY_TOPIC=dein-thema node check.js` (ohne `npm install`).
 
 ## Variante B: Eigener Server mit Web-App

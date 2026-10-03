@@ -57,6 +57,21 @@ async function decide(a, blocked, session, problems) {
   return session.enabled && ev.notify ? { ...ev, reason: ev.reason + ' – Typ nicht geprüft' } : ev;
 }
 
+/** Treffer-Nachricht: gut erkennbar, mit Anzahl der neuen Artikel dieses Laufs. */
+function hitMessage(a, i, n) {
+  const count = n === 1 ? '1 neuer Artikel' : `${n} neue Artikel (${i + 1}/${n})`;
+  const by = [a.author || 'Volontär*in', a.role, a.ressort].filter(Boolean).join(' · ');
+  return {
+    title: `Volontärs-Alarm: ${count}`,
+    message: `„${a.title}“\n${by}` + (a.tags.length ? `\n#${a.tags.join(' #')}` : ''),
+    click: a.url,
+    tags: ['rotating_light'],
+    priority: 4,
+    attach: a.image || undefined,
+    actions: [{ action: 'view', label: 'Artikel öffnen', url: a.url, clear: true }],
+  };
+}
+
 async function main() {
   const state = load();
   const session = admin.createSession();
@@ -94,6 +109,7 @@ async function main() {
   } else {
     const fresh = [...urls.keys()].filter((u) => !seenUrls.has(u));
     console.log(`${fresh.length} neue Adresse(n)`);
+    const hits = [];
     for (const u of fresh) {
       try {
         const a = await scraper.fetchArticle(u);
@@ -103,14 +119,7 @@ async function main() {
         if (a.newsId) seenIds.add(a.newsId);
         const ev = await decide(a, blocked, session, problems);
         console.log(`${ev.notify ? '🔔' : '  '} ${a.title} – ${a.author} (${a.role}) – ${ev.reason} – #${a.tags.join(' #')}`);
-        if (ev.notify && ntfy.enabled()) {
-          await ntfy.send({
-            title: `Neu von ${a.author || 'Volontär*in'}${a.role ? ' (' + a.role + ')' : ''}`,
-            message: a.title + (a.ressort ? `\n${a.ressort}` : '') + (a.tags.length ? `\n#${a.tags.join(' #')}` : ''),
-            click: a.url,
-            tags: ['newspaper'],
-          });
-        }
+        if (ev.notify) hits.push(a);
         state.articles.unshift({
           foundAt: new Date().toISOString(),
           notify: ev.notify,
@@ -133,6 +142,9 @@ async function main() {
         }
       }
       await new Promise((r) => setTimeout(r, 400)); // Seite nicht belasten
+    }
+    if (ntfy.enabled()) {
+      for (let i = 0; i < hits.length; i++) await ntfy.send(hitMessage(hits[i], i, hits.length));
     }
   }
 
