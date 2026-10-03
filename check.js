@@ -157,6 +157,48 @@ async function main() {
   state.seenUrls = [...seenUrls];
   state.seenIds = [...seenIds];
   save(state);
+
+  if (process.env.TEST_MODE === 'true') await selfTest(urls, blocked);
+}
+
+/** Testlauf (Knopf in GitHub Actions): Testnachricht + Login + Typ des neuesten Volontärs-Artikels. */
+async function selfTest(urls, blocked) {
+  const lines = [];
+  const topicProblem = ntfy.checkTopic();
+  console.log(`ntfy: ${topicProblem || `Thema gesetzt (${ntfy.topicLength()} Zeichen)`}`);
+
+  const session = admin.createSession();
+  let latest = null;
+  const recent = [...urls.entries()].sort((a, b) => (b[1] || '').localeCompare(a[1] || '')).slice(0, 15);
+  for (const [u] of recent) {
+    const a = await scraper.fetchArticle(u).catch(() => null);
+    if (a && scraper.isVolontaer(a)) {
+      latest = a;
+      break;
+    }
+  }
+  if (!session.enabled) {
+    lines.push('Artikelverwaltung: CAC_USER / CAC_PASSWORD fehlen');
+  } else {
+    try {
+      await session.login();
+      lines.push('Artikelverwaltung: Login ok');
+      if (latest) {
+        const type = await session.specialType(latest.title);
+        const label = type ? admin.TYPES[type] : type === '' ? 'kein Honorar/Sachpreis' : 'in der Verwaltung NICHT gefunden';
+        lines.push(`Neuester Volontärs-Artikel: „${latest.title}“ (${latest.author}) → ${label}`);
+      }
+    } catch (e) {
+      lines.push('Artikelverwaltung: ' + e.message);
+    }
+    await session.logout();
+  }
+  if (latest && !session.enabled) lines.push(`Neuester Volontärs-Artikel: „${latest.title}“ → ${scraper.evaluate(latest, blocked).reason}`);
+  for (const l of lines) console.log(l);
+
+  if (topicProblem) throw new Error(topicProblem);
+  await ntfy.send({ title: 'Test vom Volontärs-Alarm', message: lines.join('\n'), click: latest ? latest.url : scraper.BASE, tags: ['test_tube'], priority: 4 });
+  console.log('Testnachricht an ntfy verschickt.');
 }
 
 main().catch((e) => {
