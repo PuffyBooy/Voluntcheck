@@ -1,0 +1,15 @@
+{
+  "name": "cac-volontaer-alarm",
+  "version": "1.0.0",
+  "description": "Push-Benachrichtigung bei neuen Volontärs-Artikeln auf campus a college (ohne Honorar/Sachpreis)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test-parse": "node lib/scraper.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}

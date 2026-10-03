@@ -1,0 +1,108 @@
+# Volontärs-Alarm · campus a college
+
+Web-App fürs Handy: Du bekommst eine Push-Benachrichtigung, sobald auf campus-a-college.at ein neuer Artikel
+von einer **Volontärin oder einem Volontär** erscheint, der **kein Honorar- oder Sachpreisartikel** ist.
+
+Kein Server-Zugriff auf die Seite nötig. Alles kommt aus öffentlichen Seiten:
+
+| Was | Woher |
+|---|---|
+| Neue Artikel | News-Sitemap `https://www.campus-a-college.at/?type=1533906435` (alle 10 Min.) |
+| Volontär*in? | Rang beim Autor auf der Artikelseite („Volontärin · Schule“) |
+| Honorar/Sachpreis? | Kampagnen-Tag des Artikels, z. B. `#burgenland-tourismus`, `#50-jahre-scs`, `#beobachtungen-kw-39` |
+
+**Wichtig:** Ob ein Artikel Honorar oder Sachpreis bekommt, steht öffentlich nirgends direkt. Die App erkennt es nur
+über die Tags, die ihr für die Aufgaben vergebt. Neue Aktion = neuer Tag → einmal in der App unter **Filter** eintragen
+(oder in „Alle neuen“ auf den Tag tippen). Muster mit `*` gehen auch: `beobachtungen*` erwischt jede Woche.
+
+Die Sperrliste steht in **`blocked-tags.txt`** (ein Tag pro Zeile). Voreingestellt: `burgenland-tourismus`, `50-jahre-scs`,
+`kooperation*`, `sachpreis*`, `honorar*`, `beobachtungen*`, `playstation*`, `nintendo*`.
+
+Es gibt zwei Betriebsarten. **Variante A braucht keinen Server** und ist die einfachste.
+
+## Variante A: GitHub Actions + ntfy-App (ohne Server)
+
+GitHub prüft die Seite automatisch, die Nachricht kommt über die kostenlose App **ntfy**.
+
+1. **ntfy-App installieren** (Android: Play Store/F-Droid, iPhone: App Store) → **+** → ein Thema abonnieren.
+   Nimm einen langen, nicht erratbaren Namen, z. B. `cac-volontaer-8f3k29xq` – wer den Namen kennt, kann mitlesen.
+2. Im GitHub-Repo: **Settings → Secrets and variables → Actions → New repository secret**
+   Name `NTFY_TOPIC`, Wert = derselbe Themenname.
+3. **Actions → Volontärs-Check → Run workflow** einmal von Hand starten.
+   Am Handy kommt „Volontärs-Alarm läuft“. Ab dann meldet es jeden neuen Volontärs-Artikel ohne Honorar/Sachpreis.
+
+Danach läuft es alle 30 Minuten von selbst (GitHub startet geplante Läufe manchmal ein paar Minuten später).
+
+- **Sperrliste ändern:** `blocked-tags.txt` direkt auf GitHub bearbeiten (geht auch am Handy). Wirkt ab dem nächsten Lauf.
+- **Warum wurde etwas (nicht) gemeldet?** Im Branch `state` steht in `check-state.json` unter `articles` jeder neue Artikel
+  mit Begründung, außerdem im Log jedes Actions-Laufs.
+- **Kosten:** Das Repo ist privat → 2.000 Gratis-Minuten/Monat; jeder Lauf zählt als 1 Minute, alle 30 Min. ≈ 1.440 Min.
+  Öfter prüfen: in `.github/workflows/check.yml` den `cron` ändern – `*/10` nur, wenn das Repo öffentlich ist
+  (öffentliche Repos sind gratis), sonst reicht das Kontingent nicht.
+- Lokal ausprobieren: `NTFY_TOPIC=dein-thema node check.js` (ohne `npm install`).
+
+## Variante B: Eigener Server mit Web-App
+
+Mit Weboberfläche (Treffer-Liste, Tags per Antippen sperren) und Web-Push direkt im Browser.
+Setzt du zusätzlich `NTFY_TOPIC`, kommt jede Meldung auch über die ntfy-App.
+
+### Starten (lokal zum Ausprobieren)
+
+```bash
+npm install
+APP_PASSWORD=meinpasswort npm start
+# → http://localhost:3000
+```
+
+Beim ersten Start werden alle ~4.000 bestehenden Artikel als „bekannt“ markiert (keine Benachrichtigungsflut).
+Ab dann meldet die App nur noch wirklich neue.
+
+### Hosten
+
+Die App braucht einen Rechner, der **dauerhaft läuft** (sonst wird nicht geprüft) und **HTTPS** (sonst gehen keine Push-Nachrichten).
+
+**Mit Docker (eigener Server/VPS):**
+```bash
+docker build -t cac-alarm .
+docker run -d --name cac-alarm --restart unless-stopped \
+  -e APP_PASSWORD=meinpasswort -e VAPID_SUBJECT=mailto:du@example.com \
+  -v cac-data:/data -p 3000:3000 cac-alarm
+```
+Davor einen Reverse-Proxy mit HTTPS, am einfachsten Caddy:
+```
+alarm.deine-domain.at {
+    reverse_proxy localhost:3000
+}
+```
+
+**Plattformen wie Render, Railway oder Fly.io:** gehen auch. Achte darauf, dass
+- der Dienst nicht „einschläft“ (Gratis-Pläne pausieren oft nach Inaktivität → dann keine Abfragen),
+- `data/` auf einem dauerhaften Speicher (Volume/Disk) liegt, oder du zumindest `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY`
+  als Umgebungsvariablen setzt (`npx web-push generate-vapid-keys`). Sonst musst du nach jedem Neustart die
+  Benachrichtigungen am Handy neu aktivieren.
+
+### Aufs Handy
+
+- **Android (Chrome):** Seite öffnen, Passwort eingeben, **Aktivieren** tippen. Optional: Menü → „Zum Startbildschirm hinzufügen“.
+- **iPhone (ab iOS 16.4):** Seite in Safari öffnen → **Teilen** → **Zum Home-Bildschirm**. Dann die App **vom Home-Bildschirm** öffnen,
+  Passwort eingeben, **Aktivieren**. (Direkt in Safari erlaubt Apple keine Web-Push.)
+- Mit **Test** prüfst du, ob alles ankommt.
+
+### Einstellungen (Umgebungsvariablen)
+
+Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
+
+## Dateien
+
+- `blocked-tags.txt` – Sperrliste (Honorar-/Sachpreis-Tags)
+- `check.js` + `.github/workflows/check.yml` – Variante A (Einmal-Prüfung, ntfy)
+- `server.js` – Variante B: Abfrage, Filter, Push, kleine API
+- `lib/ntfy.js` – Versand über ntfy
+- `lib/scraper.js` – liest Sitemap und Artikelseiten; Schnelltest: `node lib/scraper.js <artikel-url>`
+- `public/` – die Web-App (PWA) mit Service Worker
+- `data/` – Zustand von Variante B (wird automatisch angelegt)
+
+## Wenn die Seite umgebaut wird
+
+Die Erkennung hängt am HTML von campus-a-college.at. Ändert sich das Layout, zeigt die App oben einen Fehler oder
+bei Artikeln „Rang nicht erkennbar“. Dann in `lib/scraper.js` die Muster in `parseArticle` anpassen.

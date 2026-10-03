@@ -1,0 +1,13 @@
+# Tags von Honorar- und Sachpreis-Aufgaben – Artikel mit diesen Tags lösen KEINE Benachrichtigung aus.
+# Ein Tag pro Zeile, so wie er in der Adresse steht (campus-a-college.at/tags/tag/<tag>).
+# * ist Platzhalter: "beobachtungen*" erwischt beobachtungen-kw-39, beobachtungen-kw-40, ...
+# Zeilen mit # werden ignoriert.
+
+burgenland-tourismus
+50-jahre-scs
+kooperation*
+sachpreis*
+honorar*
+beobachtungen*
+playstation*
+nintendo*
