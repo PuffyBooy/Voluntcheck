@@ -41,7 +41,11 @@ Browser öffnen – dort stehen die Nachrichten der letzten 12 Stunden. Meldet d
 Konto auf ntfy.sh anlegen, unter Account → Access tokens einen Token erzeugen und als Secret `NTFY_TOKEN` eintragen.
 
 Danach läuft es von selbst: **alle 20 Minuten zwischen 7 und 24 Uhr**, nachts Pause. Was in der Nacht erscheint, kommt
-um 7 Uhr gesammelt. GitHub startet geplante Läufe manchmal ein paar Minuten später.
+um 7 Uhr gesammelt.
+
+**Wichtig:** GitHub garantiert geplante Läufe nicht – bei diesem Repo kamen sie praktisch gar nicht. Deshalb startet
+**cron-job.org** die Prüfung (siehe „Pünktlich starten mit cron-job.org“ unten). Der GitHub-Zeitplan bleibt als Reserve;
+doppelte Läufe schaden nicht, jeder Artikel wird nur einmal gemeldet.
 
 - **Zugriff auf die Artikelverwaltung** (`lib/admin.js`): meldet sich an, ruft die Artikelliste ab – genau die Abfrage,
   die die Seite `/artikel` beim Filtern selbst macht – und meldet sich wieder ab. Sonst wird nichts geklickt, gesendet
@@ -54,6 +58,39 @@ um 7 Uhr gesammelt. GitHub startet geplante Läufe manchmal ein paar Minuten sp�
 - **Kosten:** Das Repo ist privat → 2.000 Gratis-Minuten/Monat; jeder Lauf zählt als 1 Minute, ca. 54 Läufe/Tag ≈ 1.620 Min.
   Öfter prüfen (`*/10` in `.github/workflows/check.yml`) nur, wenn das Repo öffentlich ist (öffentliche Repos sind gratis).
 - **Nachrichten:** Titel „Volontärs-Alarm: 3 neue Artikel (1/3)“ mit 🚨, campus-Logo, Artikelbild und Knopf „Artikel öffnen“.
+
+### Pünktlich starten mit cron-job.org
+
+cron-job.org drückt per Internet-Aufruf den „Run workflow“-Knopf – alle 20 Minuten, pünktlich.
+
+1. **GitHub-Token:** github.com → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
+   Generate new token.
+   - Repository access: **Only select repositories** → `Voluntcheck` (erst danach erscheinen die Rechte).
+   - Permissions: **Add permissions** → **Actions** anhaken → im Menü daneben **Read and write** wählen.
+     (Metadata: Read-only kommt automatisch dazu.)
+   - Das Token kann nur Läufe in diesem Repo starten, sonst nichts.
+2. **cron-job.org** (kostenloses Konto) → Cronjobs → **Create cronjob**:
+   - Reiter **COMMON**
+     - URL: `https://api.github.com/repos/PuffyBooy/Voluntcheck/actions/workflows/check.yml/dispatches`
+     - Zeitplan „Custom“: Minuten `0, 20, 40`, Stunden `7`–`23`, alle Tage
+   - Reiter **ADVANCED**
+     - Headers (+ ADD):
+       | Key | Value |
+       |---|---|
+       | `Authorization` | `Bearer <Token>` |
+       | `Accept` | `application/vnd.github+json` |
+       | `Content-Type` | `application/json` |
+     - Request method: **POST**
+     - Request body: `{"ref":"main","inputs":{"test":"false"}}` – das `"test":"false"` ist wichtig, sonst kommt alle
+       20 Minuten eine Testnachricht.
+     - Time zone: **Europe/Vienna**
+3. Speichern → **Test run**. Antwort **204** = alles gut; unter Actions erscheint ein neuer Lauf.
+
+**Wenn es nicht mehr geht:** cron-job.org zeigt dann eine andere Antwort statt 204 und schickt meist eine E-Mail.
+- **401** – Token abgelaufen oder falsch: neues Token wie oben anlegen und im Header `Authorization` ersetzen.
+- **403** – Token hat nicht „Actions: Read and write“ für `Voluntcheck`.
+- **404** – URL vertippt, oder das Token hat keinen Zugriff auf das Repo.
+- **422** – Request body fehlerhaft, oder der Workflow ist in GitHub deaktiviert (Actions → Volontärs-Check → Enable).
 
 ### Am Mac
 
