@@ -3,6 +3,9 @@
 "failures": {},
 "adminWarnedAt": 0,
 "articles": [
+  {"foundAt":"2026-10-04T10:21:00.737Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"Wie wir im Jahr 2046 Urlaub machen","author":"Sarah Schmidt","role":"Volontärin","tags":["kooperation-dertourat"],"url":"https://www.campus-a-college.at/news/detail/wie-wir-im-jahr-2046-urlaub-machen"},
+  {"foundAt":"2026-10-04T10:20:59.593Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"Wie viel kostet Sport für Jugendliche wirklich?","author":"Mihajlo Zivkovic","role":"Volontär","tags":["sport","fussball","topstories","uniqa"],"url":"https://www.campus-a-college.at/news/detail/wie-viel-kostet-sport-fuer-jugendliche-wirklich"},
+  {"foundAt":"2026-10-04T10:20:58.315Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"Mein Lebenselixier: Wie Sport meine Identität bestimmt","author":"Artjom Eichler","role":"Volontär","tags":["uniqa"],"url":"https://www.campus-a-college.at/news/detail/mein-lebenselixier-wie-sport-meine-identitaet-bestimmt"},
   {"foundAt":"2026-10-04T10:01:27.944Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"Warum gute Gespräche selten geradeaus verlaufen","author":"Rüya Uzsoy","role":"Volontärin","tags":["beobachtungen-kw-40"],"url":"https://www.campus-a-college.at/news/detail/warum-gute-gespraeche-selten-geradeaus-verlaufen"},
   {"foundAt":"2026-10-04T10:01:26.484Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Der leere Becher und die Erlaubnis zur Existenz","author":"Tobias Urban","role":"Redakteur","tags":["beobachtungen-kw-40"],"url":"https://www.campus-a-college.at/news/detail/der-leere-becher-und-die-erlaubnis-zur-existenz"},
   {"foundAt":"2026-10-04T10:01:25.599Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"„Protein Maxing“ und „Fiber Maxing“: Zwei TikTok-Trends im Check","author":"Lorenz Angerer","role":"Volontär","tags":["uniqa"],"url":"https://www.campus-a-college.at/news/detail/protein-maxing-und-fiber-maxing-zwei-tiktok-trends-im-check"},
@@ -13,9 +16,12 @@
 "seenIds": [
   "16205",
   "16240",
+  "16245",
   "16302",
   "16303",
+  "16315",
   "16326",
+  "16328",
   "16329"
 ],
 "seenUrls": [
@@ -2189,6 +2195,7 @@
   "https://www.campus-a-college.at/news/detail/mein-leben-als-roma",
   "https://www.campus-a-college.at/news/detail/mein-leben-als-superheld-in-latzhose",
   "https://www.campus-a-college.at/news/detail/mein-leben-mit-diabetes-und-warum-ich-trotzdem-schokolade-esse",
+  "https://www.campus-a-college.at/news/detail/mein-lebenselixier-wie-sport-meine-identitaet-bestimmt",
   "https://www.campus-a-college.at/news/detail/mein-lernort-ein-platz-fuer-ruhe-und-fokus",
   "https://www.campus-a-college.at/news/detail/mein-lieblings-porsche-der-porsche-911-eine-legende-auf-vier-raedern",
   "https://www.campus-a-college.at/news/detail/mein-lieblingshobby-im-sommer-schwimmen-im-see",
@@ -3940,6 +3947,7 @@
   "https://www.campus-a-college.at/news/detail/wie-unterrichten-lehrerinnen-am-produktivsten",
   "https://www.campus-a-college.at/news/detail/wie-verbringen-bulgarische-teenager-ihre-zeit-am-strand-meine-lieblingsstrandspiele",
   "https://www.campus-a-college.at/news/detail/wie-viel-braucht-es-bis-ein-mensch-austickt-eine-frau-ersticht-zwei-menschen-am-times-square",
+  "https://www.campus-a-college.at/news/detail/wie-viel-kostet-sport-fuer-jugendliche-wirklich",
   "https://www.campus-a-college.at/news/detail/wie-viel-provision-kontrolleure-fuer-schwarzfahrer-bekommen",
   "https://www.campus-a-college.at/news/detail/wie-viel-verdient-eigentlich-george-clooney-mit-nespresso",
   "https://www.campus-a-college.at/news/detail/wie-viel-verdient-eigentlich-mr-beast",
@@ -3952,6 +3960,7 @@
   "https://www.campus-a-college.at/news/detail/wie-werde-ich-elektriker",
   "https://www.campus-a-college.at/news/detail/wie-wir-den-sommer-ueberleben",
   "https://www.campus-a-college.at/news/detail/wie-wir-feuerwehrleute-bei-der-arbeit-blockiert-werden",
+  "https://www.campus-a-college.at/news/detail/wie-wir-im-jahr-2046-urlaub-machen",
   "https://www.campus-a-college.at/news/detail/wie-wird-man-zum-taeter-und-was-fuehlt-ein-taeter",
   "https://www.campus-a-college.at/news/detail/wien-vor-grossem-oeffi-sommer-stammstrecke-u3-u4-und-badner-bahn-zeitweise-gesperrt",
   "https://www.campus-a-college.at/news/detail/wiener-fiakerkutscher-es-ist-muehsam-staendig-als-tierquaeler-beschimpft-zu-werden",
