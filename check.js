@@ -12,6 +12,7 @@ const admin = require('./lib/admin');
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const STATE_FILE = path.join(STATE_DIR, 'check-state.json');
+const IGNORED_FILE = process.env.IGNORED_FILE || path.join(__dirname, 'ignored-authors.txt');
 const MAX_LOG = 200;
 const MAX_SEEN = 3000;
 const ROLE_TTL = 14 * 24 * 3600 * 1000; // Rang aus dem Profil 14 Tage merken
@@ -73,8 +74,24 @@ async function roleOf(r, state) {
   return role;
 }
 
+/** Name als sortierte Wortmenge: „Chu Michelle“ = „Michelle Chu“. */
+const nameKey = (n) => String(n || '').toLowerCase().normalize('NFC').split(/[\s,]+/).filter(Boolean).sort().join(' ');
+
+/** Ausgeschlossene Autor*innen aus ignored-authors.txt. */
+function loadIgnored() {
+  try {
+    return new Set(
+      fs.readFileSync(IGNORED_FILE, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map(nameKey)
+    );
+  } catch {
+    return new Set();
+  }
+}
+const IGNORED = loadIgnored();
+
 /** Entscheidung für eine ausstehende Zeile. */
 async function decide(r, state) {
+  if (IGNORED.has(nameKey(r.author))) return { notify: false, reason: 'ausgeschlossen (ignored-authors.txt)', role: r.listRole || '' };
   const type = r.reliable ? admin.typeOf(r.typ) : null;
   if (type) return { notify: false, reason: admin.TYPES[type] };
   const role = await roleOf(r, state);
