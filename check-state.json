@@ -3,10 +3,14 @@
 "failures": {},
 "adminWarnedAt": 0,
 "articles": [
+  {"foundAt":"2026-10-04T09:40:55.682Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"Nichts zu tun und plötzlich wird's schwierig","author":"Sofie Schäfer","role":"Volontärin","tags":["gesellschaft","handy","uniqa"],"url":"https://www.campus-a-college.at/news/detail/nichts-zu-tun-und-ploetzlich-wirds-schwierig"},
+  {"foundAt":"2026-10-04T09:40:54.567Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"Schlafwagen statt Sonnenliege. So geht Urlaub entspannter.","author":"Kristian Filipov","role":"Volontär","tags":["kooperation-dertourat"],"url":"https://www.campus-a-college.at/news/detail/schlafwagen-statt-sonnenliege-so-geht-urlaub-entspannter"},
   {"foundAt":"2026-10-04T09:20:58.393Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"7 Tage, 7 Sportarten: Wie vielseitig kann Bewegung sein?","author":"Leo Remschnigg","role":"Volontär","tags":["best-of-campus-a-college","uniqa"],"url":"https://www.campus-a-college.at/news/detail/7-tage-7-sportarten-wie-vielseitig-kann-bewegung-sein"}
 ],
 "seenIds": [
-  "16326"
+  "16240",
+  "16326",
+  "16329"
 ],
 "seenUrls": [
   "https://www.campus-a-college.at/news/detail/%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94-hallo-auf-koreanisch",
@@ -2472,6 +2476,7 @@
   "https://www.campus-a-college.at/news/detail/nicht-talent-zaehlt-auch-die-entscheidung-wer-wir-sein-wollen-warum-ich-harry-potter-liebe",
   "https://www.campus-a-college.at/news/detail/nicht-weniger-sondern-besser-arbeiten-die-falschen-klischees-von-der-gen-z",
   "https://www.campus-a-college.at/news/detail/nichts-als-stress-in-der-schule-haette-ich-mehr-mitspracherecht-waere-das-anders",
+  "https://www.campus-a-college.at/news/detail/nichts-zu-tun-und-ploetzlich-wirds-schwierig",
   "https://www.campus-a-college.at/news/detail/nichtstun-ist-manchmal-das-produktivste-ferdinand-zeigt-es-vor",
   "https://www.campus-a-college.at/news/detail/nie-allein-und-doch-einsam-geht-uns-die-stille-im-alltag-verloren",
   "https://www.campus-a-college.at/news/detail/nie-krank-sein-klingt-perfekt-ist-es-aber-nicht",
@@ -2700,6 +2705,7 @@
   "https://www.campus-a-college.at/news/detail/schillernder-oesterreichischer-investor-verklagt-deutsche-post",
   "https://www.campus-a-college.at/news/detail/schlaf-als-superkraft-warum-erholung-unser-neues-training-wird",
   "https://www.campus-a-college.at/news/detail/schlaflose-naechte-was-hat-unsere-haut-damit-zu-tun",
+  "https://www.campus-a-college.at/news/detail/schlafwagen-statt-sonnenliege-so-geht-urlaub-entspannter",
   "https://www.campus-a-college.at/news/detail/schlimmer-als-gedacht-hitzewelle-brachte-europa-an-seine-grenzen",
   "https://www.campus-a-college.at/news/detail/schloss-hartheim-vergessen-toetet-ein-zweites-mal",
   "https://www.campus-a-college.at/news/detail/schluss-mit-automaten-ein-jausenstand-fuer-unsere-schule",
