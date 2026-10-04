@@ -3,12 +3,18 @@
 "failures": {},
 "adminWarnedAt": 0,
 "articles": [
+  {"foundAt":"2026-10-04T10:01:27.944Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"Warum gute Gespräche selten geradeaus verlaufen","author":"Rüya Uzsoy","role":"Volontärin","tags":["beobachtungen-kw-40"],"url":"https://www.campus-a-college.at/news/detail/warum-gute-gespraeche-selten-geradeaus-verlaufen"},
+  {"foundAt":"2026-10-04T10:01:26.484Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Der leere Becher und die Erlaubnis zur Existenz","author":"Tobias Urban","role":"Redakteur","tags":["beobachtungen-kw-40"],"url":"https://www.campus-a-college.at/news/detail/der-leere-becher-und-die-erlaubnis-zur-existenz"},
+  {"foundAt":"2026-10-04T10:01:25.599Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"„Protein Maxing“ und „Fiber Maxing“: Zwei TikTok-Trends im Check","author":"Lorenz Angerer","role":"Volontär","tags":["uniqa"],"url":"https://www.campus-a-college.at/news/detail/protein-maxing-und-fiber-maxing-zwei-tiktok-trends-im-check"},
   {"foundAt":"2026-10-04T09:40:55.682Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"Nichts zu tun und plötzlich wird's schwierig","author":"Sofie Schäfer","role":"Volontärin","tags":["gesellschaft","handy","uniqa"],"url":"https://www.campus-a-college.at/news/detail/nichts-zu-tun-und-ploetzlich-wirds-schwierig"},
   {"foundAt":"2026-10-04T09:40:54.567Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"Schlafwagen statt Sonnenliege. So geht Urlaub entspannter.","author":"Kristian Filipov","role":"Volontär","tags":["kooperation-dertourat"],"url":"https://www.campus-a-college.at/news/detail/schlafwagen-statt-sonnenliege-so-geht-urlaub-entspannter"},
   {"foundAt":"2026-10-04T09:20:58.393Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"7 Tage, 7 Sportarten: Wie vielseitig kann Bewegung sein?","author":"Leo Remschnigg","role":"Volontär","tags":["best-of-campus-a-college","uniqa"],"url":"https://www.campus-a-college.at/news/detail/7-tage-7-sportarten-wie-vielseitig-kann-bewegung-sein"}
 ],
 "seenIds": [
+  "16205",
   "16240",
+  "16302",
+  "16303",
   "16326",
   "16329"
 ],
@@ -568,6 +574,7 @@
   "https://www.campus-a-college.at/news/detail/der-krieg-der-europa-erschuettert",
   "https://www.campus-a-college.at/news/detail/der-kuerzeste-krieg-der-welt-38-minuten-bis-zur-kapitulation-2",
   "https://www.campus-a-college.at/news/detail/der-kurze-blick-auf-das-leid-macht-uns-social-media-blind-fuer-echte-probleme",
+  "https://www.campus-a-college.at/news/detail/der-leere-becher-und-die-erlaubnis-zur-existenz",
   "https://www.campus-a-college.at/news/detail/der-letzte-funke",
   "https://www.campus-a-college.at/news/detail/der-letzte-sprung-ins-wasser",
   "https://www.campus-a-college.at/news/detail/der-letzte-zug-nach-hietzing",
@@ -2614,6 +2621,7 @@
   "https://www.campus-a-college.at/news/detail/project-panama-oder-moderne-buecherverbrennung",
   "https://www.campus-a-college.at/news/detail/projekte-statt-nur-schularbeiten-so-soll-schule-sein",
   "https://www.campus-a-college.at/news/detail/projektwoche-in-portugal",
+  "https://www.campus-a-college.at/news/detail/protein-maxing-und-fiber-maxing-zwei-tiktok-trends-im-check",
   "https://www.campus-a-college.at/news/detail/proteine-ueberall-brauchen-wir-diesen-hype-wirklich",
   "https://www.campus-a-college.at/news/detail/proteinfasten-im-check-gesunder-trend-oder-gefaehrliche-falle",
   "https://www.campus-a-college.at/news/detail/proteinpulver-wird-zum-luxusgut-warum-whey-ploetzlich-deutlich-teurer-wird",
@@ -3350,6 +3358,7 @@
   "https://www.campus-a-college.at/news/detail/warum-geografie-wichtig-ist",
   "https://www.campus-a-college.at/news/detail/warum-gibt-es-den-feminismus-ueberhaupt-braucht-doch-eh-keiner-oder",
   "https://www.campus-a-college.at/news/detail/warum-gilt-japanisch-als-so-schwere-sprache",
+  "https://www.campus-a-college.at/news/detail/warum-gute-gespraeche-selten-geradeaus-verlaufen",
   "https://www.campus-a-college.at/news/detail/warum-habe-ich-den-ball-nur-gekauft-eigentlich-wollte-ich-ihn-gar-nicht",
   "https://www.campus-a-college.at/news/detail/warum-haben-wir-lieber-stress-als-ein-gefuehl-des-nichtstuns",
   "https://www.campus-a-college.at/news/detail/warum-hay-day-das-perfekte-anti-stress-mittel-fuer-den-schulalltag-ist",
