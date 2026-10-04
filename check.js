@@ -47,8 +47,12 @@ function save(state) {
   fs.writeFileSync(STATE_FILE, out);
 }
 
-/** Stabile Kennung einer Zeile: Artikel-uid aus den Links, sonst Titel + Autor. */
-const rowId = (r) => r.uid || 't:' + crypto.createHash('sha1').update(`${r.title}|${r.author}`).digest('hex').slice(0, 16);
+/** Stabile Kennung einer Zeile: Artikel-uid aus den Links, sonst Titel (ohne Version) + Autor. */
+const hash = (x) => 't:' + crypto.createHash('sha1').update(x).digest('hex').slice(0, 16);
+const rowId = (r) => r.uid || hash(`${r.title}|${r.author}`);
+/** Kennung im alten Format (Titel mit Datum/Version, Name mit Rang) – damit Bekanntes nicht neu gemeldet wird. */
+const legacyId = (r) => hash(`${r.titleCell}|${r.author}${r.listRole ? ' ' + r.listRole : ''}`);
+const isSeen = (seen, r) => seen.has(rowId(r)) || seen.has(legacyId(r));
 
 /** Link zum Bearbeiten/Ansehen in der Artikelverwaltung, sonst die Liste. */
 const rowLink = (r) => {
@@ -58,6 +62,7 @@ const rowLink = (r) => {
 
 /** Rang der Autorin/des Autors über das öffentliche Profil (mit Zwischenspeicher). */
 async function roleOf(r, state) {
+  if (r.listRole) return r.listRole;
   const key = r.profile || 'name:' + r.author;
   const cached = state.roles[key];
   if (cached && Date.now() - cached.at < ROLE_TTL) return cached.role;
@@ -87,7 +92,7 @@ function hitMessage(r, i, n) {
   const link = rowLink(r);
   return {
     title: `Volontärs-Alarm: ${count}`,
-    message: `„${r.title}“\n${by}\nStatus: ${r.status || 'Ausstehend'}`,
+    message: `„${r.title}“\n${by}\n${r.status || 'Ausstehend'}${r.submitted ? ' · eingereicht ' + r.submitted : ''}${r.version > 1 ? ' · Version ' + r.version : ''}`,
     click: link,
     tags: ['rotating_light'],
     priority: 4,
@@ -149,7 +154,7 @@ async function main() {
       });
     state.pendingInitialized = true;
   } else {
-    const fresh = rows.filter((r) => !seen.has(rowId(r)));
+    const fresh = rows.filter((r) => !isSeen(seen, r));
     console.log(`${fresh.length} neue(r) ausstehende(r) Text(e)`);
     const hits = [];
     for (const r of fresh) {
