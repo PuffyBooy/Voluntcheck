@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-04T22:40:46.580Z","notify":false,"reason":"Honorar","title":"Strand, Stadt oder Berg: Drei Vorstellungen vom perfekten Urlaub","author":"Zivkovic Mihajlo","role":"","typ":"welcher urlaubstyp bin ich honorar 16386 special type","id":"t:a2d09d0ea8a5d5ad"},
   {"foundAt":"2026-10-04T22:20:53.582Z","notify":false,"reason":"Honorar","title":"Wenn die Note plötzlich zum Druck wird","author":"Maurer Theodor","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16394 special type","id":"t:b998cd68529274b4"},
   {"foundAt":"2026-10-04T22:20:53.577Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Google, was hab ich?","author":"Teodosievski Maksim","role":"Volontär","typ":"","id":"t:6a77279dbed00848"},
   {"foundAt":"2026-10-04T21:20:51.170Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Fluch und Segen auf zwei Rädern: Wie E-Scooter den Wiener Stadtverkehr spalten","author":"Lu Leon","role":"Volontär","typ":"","id":"t:45d42aa00348b7d6"},
@@ -46,6 +47,7 @@
   "t:b9f40dbd08832c35",
   "t:45d42aa00348b7d6",
   "t:6a77279dbed00848",
-  "t:b998cd68529274b4"
+  "t:b998cd68529274b4",
+  "t:a2d09d0ea8a5d5ad"
 ]
 }
