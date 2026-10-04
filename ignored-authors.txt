@@ -1,0 +1,5 @@
+# Autor*innen, deren ausstehende Texte KEINE Benachrichtigung auslösen.
+# Ein Name pro Zeile. Reihenfolge von Vor- und Nachname ist egal, Groß-/Kleinschreibung auch.
+# Zeilen mit # werden ignoriert.
+
+Chu Michelle

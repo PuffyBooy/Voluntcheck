@@ -50,6 +50,8 @@ doppelte Läufe schaden nicht, jeder Text wird nur einmal gemeldet.
   oder geändert. Höchstens **ein** Login-Versuch pro Lauf (keine Sperre durch Wiederholungen). Zugangsdaten stehen nur
   verschlüsselt in den GitHub-Secrets und erscheinen nie im Log. Klappt die Prüfung nicht, kommt höchstens einmal am Tag
   eine Warnung aufs Handy.
+- **Personen ausschließen:** Namen in `ignored-authors.txt` eintragen (direkt auf GitHub, geht auch am Handy) – deren
+  Texte lösen keine Nachricht aus. Reihenfolge von Vor-/Nachname egal. Wirkt ab dem nächsten Lauf.
 - **Rang:** wird über das öffentliche Profil nachgeschlagen (Link in der Spalte Autor) und 14 Tage gemerkt.
 - **Warum wurde etwas (nicht) gemeldet?** Im Branch `state` steht in `check-state.json` unter `articles` jeder neue Text
   mit Begründung, außerdem im Log jedes Actions-Laufs.
@@ -157,6 +159,7 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 
 ## Dateien
 
+- `ignored-authors.txt` – Personen, die keine Nachricht auslösen
 - `blocked-tags.txt` – Sperrliste (Honorar-/Sachpreis-Tags)
 - `check.js` + `.github/workflows/check.yml` – Variante A (ausstehende Texte prüfen, ntfy)
 - `server.js` – Variante B: Abfrage, Filter, Push, kleine API
