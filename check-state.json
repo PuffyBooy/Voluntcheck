@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-04T21:01:20.346Z","notify":false,"reason":"Honorar","title":"Wo der Horizont plötzlich weit wird","author":"Peter Philipp","role":"","typ":"dein lieblingsort im burgenland honorar 16389 special type","id":"t:c9a3bd0f9f14f2d7"},
   {"foundAt":"2026-10-04T20:20:51.371Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Amerika zahlt immer mehr fürs Schuldenmachen","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:ea3da16b5c9a5749"},
   {"foundAt":"2026-10-04T20:01:29.049Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"„Ein Tornado mit Höhen und Tiefen“ – Der steinige Weg eines Sturm-Talents","author":"Anwari Jahed","role":"Volontär","typ":"","id":"t:e4ab0ef703107448"},
   {"foundAt":"2026-10-04T19:01:24.055Z","notify":false,"reason":"Honorar","title":"Alleine Richtung Norden","author":"Stanisavljevic Stefan","role":"","typ":"euer urlaub in 20 jahren honorar 15856 special type","id":"t:92b4865d84282ce3"},
@@ -36,6 +37,7 @@
   "t:e74efaf9d7728446",
   "t:92b4865d84282ce3",
   "t:e4ab0ef703107448",
-  "t:ea3da16b5c9a5749"
+  "t:ea3da16b5c9a5749",
+  "t:c9a3bd0f9f14f2d7"
 ]
 }
