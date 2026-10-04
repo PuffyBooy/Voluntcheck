@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-04T19:01:24.055Z","notify":false,"reason":"Honorar","title":"Alleine Richtung Norden","author":"Stanisavljevic Stefan","role":"","typ":"euer urlaub in 20 jahren honorar 15856 special type","id":"t:92b4865d84282ce3"},
   {"foundAt":"2026-10-04T18:40:48.296Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Frankreichs Verfassungsrat kippt Social-Media-Verbot für unter 15-Jährige.","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:e74efaf9d7728446"},
   {"foundAt":"2026-10-04T18:01:23.606Z","notify":false,"reason":"Honorar","title":"Wie wir 2046 Urlaub neu erfinden","author":"Uzsoy Rüya","role":"","typ":"euer urlaub in 20 jahren honorar 16371 special type","id":"t:8ae769da0a5e54ad"},
   {"foundAt":"2026-10-04T18:01:23.606Z","notify":false,"reason":"Honorar","title":"Schulzeit, Freizeit und ich – Was tut mir wirklich gut?","author":"Kreuzer Maya","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16375 special type","id":"t:55760b649b957b94"},
@@ -30,6 +31,7 @@
   "t:9b170711b5a7594e",
   "t:55760b649b957b94",
   "t:8ae769da0a5e54ad",
-  "t:e74efaf9d7728446"
+  "t:e74efaf9d7728446",
+  "t:92b4865d84282ce3"
 ]
 }
