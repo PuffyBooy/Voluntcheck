@@ -3,10 +3,10 @@
 "failures": {},
 "adminWarnedAt": 0,
 "articles": [
-
+  {"foundAt":"2026-10-04T09:20:58.393Z","notify":false,"reason":"Honorar (Artikelverwaltung)","title":"7 Tage, 7 Sportarten: Wie vielseitig kann Bewegung sein?","author":"Leo Remschnigg","role":"Volontär","tags":["best-of-campus-a-college","uniqa"],"url":"https://www.campus-a-college.at/news/detail/7-tage-7-sportarten-wie-vielseitig-kann-bewegung-sein"}
 ],
 "seenIds": [
-
+  "16326"
 ],
 "seenUrls": [
   "https://www.campus-a-college.at/news/detail/%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94-hallo-auf-koreanisch",
@@ -92,6 +92,7 @@
   "https://www.campus-a-college.at/news/detail/695-euro-fuer-einen-stuhl-in-unserer-klasse-aber-keine-klimaanlage-was-soll-das",
   "https://www.campus-a-college.at/news/detail/7-bis-8-uhr-meiden-dann-muessen-viele-von-uns-in-die-schule",
   "https://www.campus-a-college.at/news/detail/7-schueler-typen-die-in-jeder-klasse-existieren",
+  "https://www.campus-a-college.at/news/detail/7-tage-7-sportarten-wie-vielseitig-kann-bewegung-sein",
   "https://www.campus-a-college.at/news/detail/70-71-72-73-sekunden-die-leben-veraendern",
   "https://www.campus-a-college.at/news/detail/7000-sprachen-gibt-es-auf-der-welt-warum-so-viele",
   "https://www.campus-a-college.at/news/detail/72-stunden-ohne-kompromiss",
