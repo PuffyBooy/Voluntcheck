@@ -1,30 +1,26 @@
 # Volontärs-Alarm · campus a college
 
-Web-App fürs Handy: Du bekommst eine Push-Benachrichtigung, sobald auf campus-a-college.at ein neuer Artikel
-von einer **Volontärin oder einem Volontär** erscheint, der **kein Honorar- oder Sachpreisartikel** ist.
-
-Kein Server-Zugriff auf die Seite nötig. Alles kommt aus öffentlichen Seiten:
+Benachrichtigung aufs Handy, sobald in der Artikelverwaltung von campus a college ein neuer **ausstehender**
+(eingereichter, noch nicht veröffentlichter) Text einer **Volontärin oder eines Volontärs** liegt, der **kein Honorar-
+oder Sachpreistext** ist.
 
 | Was | Woher |
 |---|---|
-| Neue Artikel | News-Sitemap `https://www.campus-a-college.at/?type=1533906435` (alle 10 Min.) |
-| Volontär*in? | Rang beim Autor auf der Artikelseite („Volontärin · Schule“) |
-| Honorar/Sachpreis? | Kampagnen-Tag des Artikels, z. B. `#burgenland-tourismus`, `#50-jahre-scs`, `#beobachtungen-kw-39` |
+| Ausstehende Texte | Artikelverwaltung `/artikel`, Status „Ausstehend“ (Login nötig, nur lesend) |
+| Honorar/Sachpreis? | Spalte **Typ** der Artikelliste |
+| Volontär*in? | Rang auf dem öffentlichen Profil der Autorin/des Autors („Volontär*in · 17 Jahre · Schule“) |
 
-**Honorar/Sachpreis** steht öffentlich nirgends. Mit Zugangsdaten zur Artikelverwaltung (`/artikel`) fragt die App
-deshalb für jeden neuen Volontärs-Artikel den **Spezial-Typ** ab (Honorar / Sachpreis / Thema) – nur lesend, siehe unten.
-Ohne Zugangsdaten, oder wenn ein Artikel dort nicht gefunden wird, entscheidet die Tag-Sperrliste: Die App erkennt es dann
-über die Tags, die ihr für die Aufgaben vergebt. Neue Aktion = neuer Tag → einmal in der App unter **Filter** eintragen
-(oder in „Alle neuen“ auf den Tag tippen). Muster mit `*` gehen auch: `beobachtungen*` erwischt jede Woche.
+Beim ersten Lauf (und bei jedem Test) kommt eine Zusammenfassung aller gerade ausstehenden Treffer, danach eine Nachricht
+pro neuem Text. Ist der Rang oder der Typ nicht feststellbar, wird trotzdem gemeldet – mit Hinweis „Rang unbekannt“ bzw.
+„Typ unklar“ –, damit nichts verloren geht.
 
-Die Sperrliste steht in **`blocked-tags.txt`** (ein Tag pro Zeile). Voreingestellt: `burgenland-tourismus`, `50-jahre-scs`,
-`kooperation*`, `sachpreis*`, `honorar*`, `beobachtungen*`, `playstation*`, `nintendo*`.
+Variante B (eigener Server, unten) arbeitet noch mit veröffentlichten Artikeln und der Tag-Sperrliste `blocked-tags.txt`.
 
 Es gibt zwei Betriebsarten. **Variante A braucht keinen Server** und ist die einfachste.
 
 ## Variante A: GitHub Actions + ntfy-App (ohne Server)
 
-GitHub prüft die Seite automatisch, die Nachricht kommt über die kostenlose App **ntfy**.
+GitHub prüft die Artikelverwaltung automatisch, die Nachricht kommt über die kostenlose App **ntfy**.
 
 1. **ntfy-App installieren** (Android: Play Store/F-Droid, iPhone: App Store) → **+** → ein Thema abonnieren.
    Nimm einen langen, nicht erratbaren Namen, z. B. `cac-volontaer-8f3k29xq` – wer den Namen kennt, kann mitlesen.
@@ -32,32 +28,35 @@ GitHub prüft die Seite automatisch, die Nachricht kommt über die kostenlose Ap
    Name `NTFY_TOPIC`, Wert = derselbe Themenname.
 3. Für die Typ-Prüfung zwei weitere Secrets anlegen: `CAC_USER` (E-Mail des Logins) und `CAC_PASSWORD`.
 4. **Actions → Volontärs-Check → Run workflow** einmal von Hand starten.
-   Am Handy kommt „Volontärs-Alarm läuft“ samt „Artikelverwaltung: Login ok …“ (oder der Fehler, falls nicht). Ab dann meldet es jeden neuen Volontärs-Artikel ohne Honorar/Sachpreis.
+   Am Handy kommt „Volontärs-Alarm läuft“ mit allen gerade ausstehenden Treffern (oder der Fehler, falls nicht).
+   Ab dann meldet es jeden neuen ausstehenden Volontärs-Text ohne Honorar/Sachpreis.
 
 **Test:** Beim Starten von Hand ist „Testnachricht schicken …“ angehakt. Dann kommt sofort eine Nachricht „Test vom
-Volontärs-Alarm“ mit dem Login-Ergebnis und dem Typ (Honorar/Sachpreis/keiner) des neuesten Volontärs-Artikels.
+Volontärs-Alarm“: Login-Ergebnis, Zahl der ausstehenden Texte und alle aktuellen Treffer. Im Log des Laufs stehen
+außerdem alle ausstehenden Texte mit Rang und Typ und drei Beispielzeilen der Liste (zur Kontrolle der Spalten).
 Kommt nichts: Themenname in App und Secret vergleichen (Groß-/Kleinschreibung!) oder `https://ntfy.sh/<thema>` im
 Browser öffnen – dort stehen die Nachrichten der letzten 12 Stunden. Meldet der Lauf „Tageslimit erreicht“: kostenloses
 Konto auf ntfy.sh anlegen, unter Account → Access tokens einen Token erzeugen und als Secret `NTFY_TOKEN` eintragen.
 
-Danach läuft es von selbst: **alle 20 Minuten zwischen 7 und 24 Uhr**, nachts Pause. Was in der Nacht erscheint, kommt
+Danach läuft es von selbst: **alle 20 Minuten zwischen 7 und 24 Uhr**, nachts Pause. Was in der Nacht eingereicht wird, kommt
 um 7 Uhr gesammelt.
 
 **Wichtig:** GitHub garantiert geplante Läufe nicht – bei diesem Repo kamen sie praktisch gar nicht. Deshalb startet
 **cron-job.org** die Prüfung (siehe „Pünktlich starten mit cron-job.org“ unten). Der GitHub-Zeitplan bleibt als Reserve;
-doppelte Läufe schaden nicht, jeder Artikel wird nur einmal gemeldet.
+doppelte Läufe schaden nicht, jeder Text wird nur einmal gemeldet.
 
 - **Zugriff auf die Artikelverwaltung** (`lib/admin.js`): meldet sich an, ruft die Artikelliste ab – genau die Abfrage,
   die die Seite `/artikel` beim Filtern selbst macht – und meldet sich wieder ab. Sonst wird nichts geklickt, gesendet
   oder geändert. Höchstens **ein** Login-Versuch pro Lauf (keine Sperre durch Wiederholungen). Zugangsdaten stehen nur
   verschlüsselt in den GitHub-Secrets und erscheinen nie im Log. Klappt die Prüfung nicht, kommt höchstens einmal am Tag
-  eine Warnung aufs Handy, und bis dahin gilt die Tag-Sperrliste.
-- **Sperrliste ändern:** `blocked-tags.txt` direkt auf GitHub bearbeiten (geht auch am Handy). Wirkt ab dem nächsten Lauf.
-- **Warum wurde etwas (nicht) gemeldet?** Im Branch `state` steht in `check-state.json` unter `articles` jeder neue Artikel
+  eine Warnung aufs Handy.
+- **Rang:** wird über das öffentliche Profil nachgeschlagen (Link in der Spalte Autor) und 14 Tage gemerkt.
+- **Warum wurde etwas (nicht) gemeldet?** Im Branch `state` steht in `check-state.json` unter `articles` jeder neue Text
   mit Begründung, außerdem im Log jedes Actions-Laufs.
 - **Kosten:** Das Repo ist privat → 2.000 Gratis-Minuten/Monat; jeder Lauf zählt als 1 Minute, ca. 54 Läufe/Tag ≈ 1.620 Min.
   Öfter prüfen (`*/10` in `.github/workflows/check.yml`) nur, wenn das Repo öffentlich ist (öffentliche Repos sind gratis).
-- **Nachrichten:** Titel „Volontärs-Alarm: 3 neue Artikel (1/3)“ mit 🚨, campus-Logo, Artikelbild und Knopf „Artikel öffnen“.
+- **Nachrichten:** Titel „Volontärs-Alarm: 3 neue Texte (1/3)“ mit 🚨 und campus-Logo; darunter Titel, Name · Rang ·
+  Ressort · Schule und ein Knopf „In der Verwaltung öffnen“.
 
 ### Pünktlich starten mit cron-job.org
 
@@ -159,10 +158,10 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 ## Dateien
 
 - `blocked-tags.txt` – Sperrliste (Honorar-/Sachpreis-Tags)
-- `check.js` + `.github/workflows/check.yml` – Variante A (Einmal-Prüfung, ntfy)
+- `check.js` + `.github/workflows/check.yml` – Variante A (ausstehende Texte prüfen, ntfy)
 - `server.js` – Variante B: Abfrage, Filter, Push, kleine API
 - `lib/ntfy.js` – Versand über ntfy
-- `lib/admin.js` – Typ-Abfrage in der Artikelverwaltung (nur Variante A)
+- `lib/admin.js` – Artikelverwaltung lesen: Login, Liste der ausstehenden Texte, Typ-Spalte (nur Variante A)
 - `lib/scraper.js` – liest Sitemap und Artikelseiten; Schnelltest: `node lib/scraper.js <artikel-url>`
 - `public/` – die Web-App (PWA) mit Service Worker
 - `data/` – Zustand von Variante B (wird automatisch angelegt)
