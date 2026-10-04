@@ -32,6 +32,7 @@ function save(state) {
 "initialized": ${JSON.stringify(state.initialized)},
 "failures": ${JSON.stringify(state.failures)},
 "adminWarnedAt": ${JSON.stringify(state.adminWarnedAt || 0)},
+"recheckedTypV2": ${JSON.stringify(!!state.recheckedTypV2)},
 "articles": ${lines(state.articles)},
 "seenIds": ${lines(state.seenIds)},
 "seenUrls": ${lines(state.seenUrls)}
@@ -143,6 +144,26 @@ async function main() {
       }
       await new Promise((r) => setTimeout(r, 400)); // Seite nicht belasten
     }
+    // Einmalig: Artikel der letzten 48 Std. neu prüfen, die die alte Typ-Abfrage (Filter) fälschlich als
+    // Honorar/Sachpreis aussortiert hat. Ab Version 2 wird die Spalte „Typ“ direkt gelesen.
+    if (!state.recheckedTypV2 && session.enabled) {
+      const since = Date.now() - 48 * 3600 * 1000;
+      for (const e of state.articles) {
+        if (e.notify || !/\(Artikelverwaltung\)$/.test(e.reason || '') || new Date(e.foundAt) < since) continue;
+        try {
+          const type = await session.specialType(e.title);
+          if (type === null) problems.push(`Typ für „${e.title}“ nicht feststellbar`);
+          if (type !== '') continue;
+          e.notify = true;
+          e.reason = 'Volontär*in, kein Honorar/Sachpreis (Artikelverwaltung, nachgeprüft)';
+          console.log(`🔔 nachgeprüft: ${e.title} – ${e.author}`);
+          hits.push({ ...e, tags: e.tags || [] });
+        } catch (err) {
+          problems.push(err.message);
+        }
+      }
+      if (!problems.length) state.recheckedTypV2 = true;
+    }
     if (ntfy.enabled()) {
       for (let i = 0; i < hits.length; i++) await ntfy.send(hitMessage(hits[i], i, hits.length));
     }
@@ -180,32 +201,38 @@ async function selfTest(urls, blocked) {
   console.log(`ntfy: ${topicProblem || `Thema gesetzt (${ntfy.topicLength()} Zeichen)`}`);
 
   const session = admin.createSession();
-  let latest = null;
-  const recent = [...urls.entries()].sort((a, b) => (b[1] || '').localeCompare(a[1] || '')).slice(0, 15);
+  const vols = [];
+  const recent = [...urls.entries()].sort((a, b) => (b[1] || '').localeCompare(a[1] || '')).slice(0, 25);
   for (const [u] of recent) {
     const a = await scraper.fetchArticle(u).catch(() => null);
-    if (a && scraper.isVolontaer(a)) {
-      latest = a;
-      break;
-    }
+    if (a && scraper.isVolontaer(a)) vols.push(a);
+    if (vols.length >= 5) break;
   }
+  const latest = vols[0] || null;
   if (!session.enabled) {
     lines.push('Artikelverwaltung: CAC_USER / CAC_PASSWORD fehlen');
+    for (const a of vols) lines.push(`„${a.title}“ → ${scraper.evaluate(a, blocked).reason}`);
   } else {
     try {
       await session.login();
       lines.push('Artikelverwaltung: Login ok');
-      if (latest) {
-        const type = await session.specialType(latest.title);
-        const label = type ? admin.TYPES[type] : type === '' ? 'kein Honorar/Sachpreis' : 'in der Verwaltung NICHT gefunden';
-        lines.push(`Neuester Volontärs-Artikel: „${latest.title}“ (${latest.author}) → ${label}`);
+      lines.push('Letzte Volontärs-Artikel (Spalte „Typ“):');
+      for (const a of vols) {
+        const row = await session.findRow(a.title);
+        if (!row) {
+          lines.push(`• „${a.title}“ → NICHT gefunden`);
+          continue;
+        }
+        const type = await session.specialType(a.title);
+        const label = type === null ? 'Typ-Spalte nicht erkennbar' : type ? admin.TYPES[type] : 'kein Honorar/Sachpreis';
+        lines.push(`• „${a.title}“ → ${label} (Typ: „${row.typ || 'leer'}“)`);
+        console.log('  Zeile:', row.cells.join(' | '));
       }
     } catch (e) {
       lines.push('Artikelverwaltung: ' + e.message);
     }
     await session.logout();
   }
-  if (latest && !session.enabled) lines.push(`Neuester Volontärs-Artikel: „${latest.title}“ → ${scraper.evaluate(latest, blocked).reason}`);
   for (const l of lines) console.log(l);
 
   if (topicProblem) throw new Error(topicProblem);
