@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-05T15:20:54.397Z","notify":false,"reason":"Honorar","title":"Warum mich der Wilde Westen nicht loslässt","author":"Pell Elias","role":"","typ":"euer lieblingsurlaub honorar 15890 special type","id":"t:1d332c5ae9953601"},
   {"foundAt":"2026-10-05T15:01:23.810Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Der Staat hat einen Handyvertrag, der ausläuft, und der neue kostet viermal so viel","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:c6a21cbedd2fb6e5"},
   {"foundAt":"2026-10-05T14:40:51.371Z","notify":false,"reason":"Honorar","title":"Mein perfekter Urlaub: Mit dem Wohnwagen durch Skandinavien","author":"Heregger Nevio","role":"","typ":"welcher urlaubstyp bin ich honorar 16436 special type","id":"t:87790b4550cdafe9"},
   {"foundAt":"2026-10-05T14:40:51.365Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Die Matura - zwischen Angst und Erleichterung","author":"Leuthner Yvonne","role":"Volontärin","typ":"","id":"t:61a8af71a0ccd0a8"},
@@ -70,6 +71,7 @@
   "t:aaa776dc981ac914",
   "t:61a8af71a0ccd0a8",
   "t:87790b4550cdafe9",
-  "t:c6a21cbedd2fb6e5"
+  "t:c6a21cbedd2fb6e5",
+  "t:1d332c5ae9953601"
 ]
 }
