@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-05T20:26:11.844Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Zu jung für Proteinpulver?","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:de251ded78b63822"},
   {"foundAt":"2026-10-05T20:06:38.972Z","notify":false,"reason":"Honorar","title":"Urlaub für Tiktok?","author":"Berezovskaya Polina","role":"","typ":"urlaub für tiktok honorar 16477 special type","id":"t:f3af5b709ef4be9d"},
   {"foundAt":"2026-10-05T19:21:13.271Z","notify":false,"reason":"Honorar","title":"Wie Social Media unseren Urlaub regiert","author":"Geck Christian","role":"","typ":"urlaub für tiktok honorar 16411 special type","id":"t:d40edd21953b1bc0"},
   {"foundAt":"2026-10-05T19:01:27.673Z","notify":false,"reason":"Honorar","title":"Sport ohne Sport-Budget: Was wir gratis nutzen können","author":"Stanisavljevic Stefan","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16473 special type","id":"t:5eee9b9f08dc4d6c"},
@@ -92,6 +93,7 @@
   "t:16b6dd853befcde2",
   "t:5eee9b9f08dc4d6c",
   "t:d40edd21953b1bc0",
-  "t:f3af5b709ef4be9d"
+  "t:f3af5b709ef4be9d",
+  "t:de251ded78b63822"
 ]
 }
