@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-06T14:40:55.312Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Gesund essen – gut fühlen","author":"Zechner-Serschön Emelie","role":"Volontärin","typ":"","id":"t:138872ce89e8cd96"},
   {"foundAt":"2026-10-06T14:20:56.651Z","notify":false,"reason":"Honorar","title":"Ein kleines Hallo","author":"Tiamiou Claire","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16549 special type","id":"t:9aab787f27758f34"},
   {"foundAt":"2026-10-06T14:20:56.648Z","notify":false,"reason":"Honorar","title":"Jüdisch, muslimisch, christlich: Wie Jugendliche in Wien miteinander ins Gespräch kommen.","author":"Filipov Kristian","role":"","typ":"antisemitismus unter jugendlichen welche projekte bringen jüdische muslimische christliche und andere jugendliche miteinander ins gespräch honorar 16469 special type","id":"t:825e0626f2cb26ab"},
   {"foundAt":"2026-10-06T14:01:26.455Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Von Tanzvideos zu Brainrot","author":"Peeva Mila","role":"Volontärin","typ":"","id":"t:ef8f1fb264aac2db"},
@@ -130,6 +131,7 @@
   "t:13e0b281a8d9a305",
   "t:ef8f1fb264aac2db",
   "t:825e0626f2cb26ab",
-  "t:9aab787f27758f34"
+  "t:9aab787f27758f34",
+  "t:138872ce89e8cd96"
 ]
 }
