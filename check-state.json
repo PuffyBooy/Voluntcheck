@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-06T10:01:28.183Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Der billigste Therapeut der Welt: immer mehr Menschen nutzen ChatGPT als Therapeut","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:da78f13e3f74bd39"},
   {"foundAt":"2026-10-06T09:20:52.428Z","notify":false,"reason":"Honorar","title":"Entscheidet Social Media, wohin wir reisen?: Urlaub für TikTok?","author":"Teodosievski Maksim","role":"","typ":"urlaub für tiktok honorar 16479 special type","id":"t:20c47e4a3531c186"},
   {"foundAt":"2026-10-06T09:01:25.778Z","notify":false,"reason":"Sachpreis","title":"Sind Influencer*innen die neuen Ernährungsberater*innen?","author":"Rock Alexander","role":"","typ":"brezina buch sind influencer innen die neuen ernährungsberater innen sachpreis 16506 special type","id":"t:75323682c16c86d7"},
   {"foundAt":"2026-10-06T09:01:25.774Z","notify":false,"reason":"Honorar","title":"Wie viel Bewegung steckt in meinem Leben?","author":"Pavlov Mathilda","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16105 special type","id":"t:d76d38fc2e86682b"},
@@ -108,6 +109,7 @@
   "t:4970789ed7782559",
   "t:d76d38fc2e86682b",
   "t:75323682c16c86d7",
-  "t:20c47e4a3531c186"
+  "t:20c47e4a3531c186",
+  "t:da78f13e3f74bd39"
 ]
 }
