@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-06T11:41:00.796Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Wenn der Chatbot zuhört: Kann KI bei Sorgen helfen?","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:746416dfb0e586a3"},
   {"foundAt":"2026-10-06T10:40:53.164Z","notify":false,"reason":"Honorar","title":"Was du heute lernen kannst, verschiebe nicht auf morgen.","author":"Ogris Nicholas","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16501 special type","id":"t:637652a5dc1633f8"},
   {"foundAt":"2026-10-06T10:20:57.188Z","notify":false,"reason":"Honorar","title":"Was hilft nach dem Unterricht wirklich?","author":"Uzsoy Rüya","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16514 special type","id":"t:e394c0df74599530"},
   {"foundAt":"2026-10-06T10:01:28.183Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Der billigste Therapeut der Welt: immer mehr Menschen nutzen ChatGPT als Therapeut","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:da78f13e3f74bd39"},
@@ -114,6 +115,7 @@
   "t:20c47e4a3531c186",
   "t:da78f13e3f74bd39",
   "t:e394c0df74599530",
-  "t:637652a5dc1633f8"
+  "t:637652a5dc1633f8",
+  "t:746416dfb0e586a3"
 ]
 }
