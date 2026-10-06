@@ -3,6 +3,8 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-06T17:41:03.826Z","notify":false,"reason":"Honorar","title":"Wie viel Bewegung steckt in meinem Leben?","author":"Vamberger Maximilian","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16589 special type","id":"t:3135e51437b1f106"},
+  {"foundAt":"2026-10-06T17:41:03.757Z","notify":false,"reason":"Sachpreis","title":"Führerschein oder Öffis: Was brauchen Jugendliche in Zukunft?","author":"Zivkovic Mihajlo","role":"","typ":"15 euro uber gutschein führerschein brauchen wir den in zukunft eigentlich noch sachpreis 16468 special type","id":"t:4ef9263d4f4f8c89"},
   {"foundAt":"2026-10-06T16:20:57.266Z","notify":false,"reason":"Honorar","title":"5 Tage ohne Handy ins Bett - was passiert?","author":"Pascali Sophie","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16195 special type","id":"t:238a1bb78c2d439c"},
   {"foundAt":"2026-10-06T16:20:57.261Z","notify":false,"reason":"Honorar","title":"Stress, Stress und noch mehr Stress- Wie entkommt man diesem endlosen Kreislauf?","author":"Schmid Maximilian","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16580 special type","id":"t:71c4693ae7210391"},
   {"foundAt":"2026-10-06T15:40:54.675Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Rekord-El-Niño: Warum Kaffee und Schokolade 2027 teurer werden könnten","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:67dc2eac492aa5d6"},
@@ -142,6 +144,8 @@
   "t:464764eb222d836b",
   "t:67dc2eac492aa5d6",
   "t:71c4693ae7210391",
-  "t:238a1bb78c2d439c"
+  "t:238a1bb78c2d439c",
+  "t:4ef9263d4f4f8c89",
+  "t:3135e51437b1f106"
 ]
 }
