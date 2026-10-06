@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-06T06:20:55.154Z","notify":false,"reason":"Honorar","title":"Das hochalpine Gelände – wo mein Traumurlaub beginnt","author":"Eichler Artjom","role":"","typ":"welcher urlaubstyp bin ich honorar 16335 special type","id":"t:cf8b20ca301670fc"},
   {"foundAt":"2026-10-06T05:20:50.060Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Was, wenn „Gut“ nicht gut bedeutet? – Unsere Schule schaut hin","author":"Fantur Annalena","role":"Volontärin","typ":"","id":"t:09b926f581299397"},
   {"foundAt":"2026-10-05T20:26:11.844Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Zu jung für Proteinpulver?","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:de251ded78b63822"},
   {"foundAt":"2026-10-05T20:06:38.972Z","notify":false,"reason":"Honorar","title":"Urlaub für Tiktok?","author":"Berezovskaya Polina","role":"","typ":"urlaub für tiktok honorar 16477 special type","id":"t:f3af5b709ef4be9d"},
@@ -96,6 +97,7 @@
   "t:d40edd21953b1bc0",
   "t:f3af5b709ef4be9d",
   "t:de251ded78b63822",
-  "t:09b926f581299397"
+  "t:09b926f581299397",
+  "t:cf8b20ca301670fc"
 ]
 }
