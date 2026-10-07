@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-07T10:20:54.745Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Bundesliga-Update vor dem 5. Spieltag","author":"Gruber Lea","role":"Volontärin","typ":"","id":"t:017ce0e81cf87cde"},
   {"foundAt":"2026-10-07T10:01:24.282Z","notify":false,"reason":"Honorar","title":"Vom Strandurlaub bis zum Belvedere","author":"Teodosievski Vilim","role":"","typ":"der perfekte urlaub eurer verwandten honorar 16634 special type","id":"t:cdcf3378e8b500eb"},
   {"foundAt":"2026-10-07T09:20:55.039Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Wie teuer ist es eigentlich, Fußball zu spielen?","author":"Teodosievski Maksim","role":"Volontär","typ":"","id":"t:ac49de5a0b4c4c7c"},
   {"foundAt":"2026-10-07T09:20:55.034Z","notify":false,"reason":"Sachpreis","title":"Das Ende des eigenen Autos: Ist Carsharing die Zukunft?","author":"Vamberger Maximilian","role":"","typ":"15 euro uber gutschein das ende des eigenen autos ist carsharing die zukunft sachpreis 16586 special type","id":"t:7ae4b9fbe2918f8a"},
@@ -170,6 +171,7 @@
   "t:924ab0b77c111102",
   "t:7ae4b9fbe2918f8a",
   "t:ac49de5a0b4c4c7c",
-  "t:cdcf3378e8b500eb"
+  "t:cdcf3378e8b500eb",
+  "t:017ce0e81cf87cde"
 ]
 }
