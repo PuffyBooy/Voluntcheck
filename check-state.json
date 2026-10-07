@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-07T14:40:51.748Z","notify":false,"reason":"Honorar","title":"Von Segenssprüchen bis Gaza-Vorwürfen: Was unter jüdischen TikToks steht","author":"Filipov Kristian","role":"","typ":"antisemitismus unter jugendlichen welche projekte bringen jüdische muslimische christliche und andere jugendliche miteinander ins gespräch honorar 16682 special type","id":"t:d51da44b180938c2"},
   {"foundAt":"2026-10-07T13:20:58.848Z","notify":false,"reason":"Honorar","title":"Wie gesund ist mein Alltag wirklich?","author":"Marktl Jakob","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16670 special type","id":"t:e51c49997cdbeab1"},
   {"foundAt":"2026-10-07T12:20:53.488Z","notify":false,"reason":"Honorar","title":"Bunt. Süß. Gefährlich.","author":"Michlmayr David","role":"","typ":"vapes nikotinbeutel und co wie gefährlich ist nikotin wirklich honorar 16646 special type","id":"t:60f9fa774b7db2e3"},
   {"foundAt":"2026-10-07T11:40:54.406Z","notify":false,"reason":"Honorar","title":"Apes, Nikotinbeutel und Co.: Wie gefährlich ist Nikotin wirklich?","author":"Ibra Alejna","role":"","typ":"vapes nikotinbeutel und co wie gefährlich ist nikotin wirklich honorar 16654 special type","id":"t:90a537a917001aa5"},
@@ -186,6 +187,7 @@
   "t:725d7c51b323ec7d",
   "t:90a537a917001aa5",
   "t:60f9fa774b7db2e3",
-  "t:e51c49997cdbeab1"
+  "t:e51c49997cdbeab1",
+  "t:d51da44b180938c2"
 ]
 }
