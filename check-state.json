@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-07T20:40:52.316Z","notify":false,"reason":"Honorar","title":"Fünf Stunden Schlaf zwischen Schule und Fußball","author":"Teodosievski Vilim","role":"","typ":"was dein schlaf über deine gesundheit verrät honorar 16727 special type","id":"t:5b9dc7fbbc7e6629"},
   {"foundAt":"2026-10-07T20:01:27.575Z","notify":false,"reason":"Honorar","title":"Was nach dem Unterricht wirklich hilft","author":"Uzsoy Rüya","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16726 special type","id":"t:409a445b6c672c4a"},
   {"foundAt":"2026-10-07T20:01:27.575Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Babler geht. Und jetzt? Ist die SPÖ überhaupt noch zu retten?","author":"Brandstötter Wendelin","role":"Volontär","typ":"","id":"t:6299256ecb9ed00e"},
   {"foundAt":"2026-10-07T20:01:27.570Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Dieses Ja gilt für eine Person","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:bc79786a4bc496dd"},
@@ -212,6 +213,7 @@
   "t:b6fd40b04e4d5e3d",
   "t:bc79786a4bc496dd",
   "t:6299256ecb9ed00e",
-  "t:409a445b6c672c4a"
+  "t:409a445b6c672c4a",
+  "t:5b9dc7fbbc7e6629"
 ]
 }
