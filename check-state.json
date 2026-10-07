@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-07T10:40:52.813Z","notify":false,"reason":"Honorar","title":"Früher Club, heute Ruhe: Wie drei Generationen Urlaub machen","author":"Vamberger Maximilian","role":"","typ":"der perfekte urlaub eurer verwandten honorar 16635 special type","id":"t:917d198f48b1bfbb"},
   {"foundAt":"2026-10-07T10:20:54.745Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Bundesliga-Update vor dem 5. Spieltag","author":"Gruber Lea","role":"Volontärin","typ":"","id":"t:017ce0e81cf87cde"},
   {"foundAt":"2026-10-07T10:01:24.282Z","notify":false,"reason":"Honorar","title":"Vom Strandurlaub bis zum Belvedere","author":"Teodosievski Vilim","role":"","typ":"der perfekte urlaub eurer verwandten honorar 16634 special type","id":"t:cdcf3378e8b500eb"},
   {"foundAt":"2026-10-07T09:20:55.039Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Wie teuer ist es eigentlich, Fußball zu spielen?","author":"Teodosievski Maksim","role":"Volontär","typ":"","id":"t:ac49de5a0b4c4c7c"},
@@ -172,6 +173,7 @@
   "t:7ae4b9fbe2918f8a",
   "t:ac49de5a0b4c4c7c",
   "t:cdcf3378e8b500eb",
-  "t:017ce0e81cf87cde"
+  "t:017ce0e81cf87cde",
+  "t:917d198f48b1bfbb"
 ]
 }
