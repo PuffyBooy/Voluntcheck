@@ -3,6 +3,9 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-07T20:01:27.575Z","notify":false,"reason":"Honorar","title":"Was nach dem Unterricht wirklich hilft","author":"Uzsoy Rüya","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16726 special type","id":"t:409a445b6c672c4a"},
+  {"foundAt":"2026-10-07T20:01:27.575Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Babler geht. Und jetzt? Ist die SPÖ überhaupt noch zu retten?","author":"Brandstötter Wendelin","role":"Volontär","typ":"","id":"t:6299256ecb9ed00e"},
+  {"foundAt":"2026-10-07T20:01:27.570Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Dieses Ja gilt für eine Person","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:bc79786a4bc496dd"},
   {"foundAt":"2026-10-07T19:21:06.192Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"900 Menschen wollen einen Tierheimhund – aber wer bleibt, wenn der Alltag beginnt?","author":"Lu Leon","role":"Volontär","typ":"was bedeutet es wirklich ein haustier aus dem tierheim zu adoptieren thema 16716 special type","id":"t:b6fd40b04e4d5e3d"},
   {"foundAt":"2026-10-07T19:01:25.454Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schluss mit PFAS? Warum wir weiter Gift auf der Haut tragen","author":"Geck Christian","role":"Volontär","typ":"","id":"t:4cfc077e9f9f5544"},
   {"foundAt":"2026-10-07T19:01:25.453Z","notify":false,"reason":"Honorar","title":"23:03 Uhr – Und mein Kopf schaltet einfach nicht ab","author":"Grujic Elena","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16721 special type","id":"t:2ae7989aaff4c64c"},
@@ -206,6 +209,9 @@
   "t:e8c2cbdf29a2e559",
   "t:2ae7989aaff4c64c",
   "t:4cfc077e9f9f5544",
-  "t:b6fd40b04e4d5e3d"
+  "t:b6fd40b04e4d5e3d",
+  "t:bc79786a4bc496dd",
+  "t:6299256ecb9ed00e",
+  "t:409a445b6c672c4a"
 ]
 }
