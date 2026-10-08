@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-08T14:20:47.005Z","notify":false,"reason":"Honorar","title":"Mein perfekter Sommerurlaub in Südfrankreich","author":"Suppan Amelie","role":"","typ":"urlaub für tiktok honorar 16849 special type","id":"t:6b0ba97145d0e0f3"},
   {"foundAt":"2026-10-08T14:01:14.926Z","notify":false,"reason":"Honorar","title":"Einsam trotz Chatverlauf: Warum so viele junge Menschen sich allein fühlen","author":"Vamberger Maximilian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16835 special type","id":"t:7ab17d497bba8f37"},
   {"foundAt":"2026-10-08T14:01:14.919Z","notify":false,"reason":"Honorar","title":"Was ich mir aufschreibe, wenn eigentlich Mathe läuft","author":"Geck Christian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16833 special type","id":"t:54f10cc1445695ec"},
   {"foundAt":"2026-10-08T13:40:40.892Z","notify":false,"reason":"Honorar","title":"Zwischen Noten und Nervenzusammenbruch","author":"Rauchberger Tessa","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16766 special type","id":"t:3303b3ac4bb65e24"},
@@ -260,6 +261,7 @@
   "t:faa29c70859b963d",
   "t:3303b3ac4bb65e24",
   "t:54f10cc1445695ec",
-  "t:7ab17d497bba8f37"
+  "t:7ab17d497bba8f37",
+  "t:6b0ba97145d0e0f3"
 ]
 }
