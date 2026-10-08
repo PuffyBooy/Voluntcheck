@@ -3,6 +3,8 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-08T21:01:08.829Z","notify":false,"reason":"Honorar","title":"Ist Sport eine Frage des Geldes?","author":"Fahrngruber Marleen","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16951 special type","id":"t:c14a11a43e45a019"},
+  {"foundAt":"2026-10-08T21:01:08.823Z","notify":false,"reason":"Honorar","title":"Wenn Instagram und TikTok mit in den Urlaub fahren","author":"Suppan Amelie","role":"","typ":"urlaub für tiktok honorar 16947 special type","id":"t:e1e91ef4e127b1d1"},
   {"foundAt":"2026-10-08T20:40:41.573Z","notify":false,"reason":"Honorar","title":"Ein kleines „Hallo“ kann viel bedeuten","author":"Anwari Hejna","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16948 special type","id":"t:9a4246cd1258e257"},
   {"foundAt":"2026-10-08T20:40:41.568Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Von Grünalgen zum ferngesteuerten Gehirn: der Medizinnobelpreis 2026","author":"Pichler Lena","role":"Volontärin","typ":"","id":"t:b9eb463ae9489ae6"},
   {"foundAt":"2026-10-08T20:01:09.687Z","notify":false,"reason":"Sachpreis","title":"Influencer*innen als neue Ernährungsberater*innen: Manchmal bringen sie auch was","author":"Rock Alexander","role":"","typ":"brezina buch sind influencer innen die neuen ernährungsberater innen sachpreis 16943 special type","id":"t:d1f6141260f0d786"},
@@ -308,6 +310,8 @@
   "t:9a67dbad6108f79a",
   "t:d1f6141260f0d786",
   "t:b9eb463ae9489ae6",
-  "t:9a4246cd1258e257"
+  "t:9a4246cd1258e257",
+  "t:e1e91ef4e127b1d1",
+  "t:c14a11a43e45a019"
 ]
 }
