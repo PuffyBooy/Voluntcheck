@@ -3,6 +3,8 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-08T13:40:40.892Z","notify":false,"reason":"Honorar","title":"Zwischen Noten und Nervenzusammenbruch","author":"Rauchberger Tessa","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16766 special type","id":"t:3303b3ac4bb65e24"},
+  {"foundAt":"2026-10-08T13:40:40.884Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Vivienne Westwood – Als Mode zur politischen Botschaft wurde","author":"Tiamiou Claire","role":"Volontärin","typ":"","id":"t:faa29c70859b963d"},
   {"foundAt":"2026-10-08T13:01:15.408Z","notify":false,"reason":"Honorar","title":"Gute Noten, aber zu welchem Preis?","author":"Zhalilakhunova Raihona","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16798 special type","id":"t:5af9ba29163f5f09"},
   {"foundAt":"2026-10-08T13:01:15.408Z","notify":false,"reason":"Honorar","title":"Gleicher Snack, doppelter Preis: Warum ist unser Schulbuffet so teuer?","author":"Zivkovic Mihajlo","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16811 special type","id":"t:7633f3c1f00c9ac1"},
   {"foundAt":"2026-10-08T13:01:15.404Z","notify":false,"reason":"Honorar","title":"Sport nach der Schule: Wie gut ist das für unseren Körper?","author":"Zillinger Simon","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16792 special type","id":"t:f22659e936198456"},
@@ -252,6 +254,8 @@
   "t:8d062fc058907df6",
   "t:f22659e936198456",
   "t:7633f3c1f00c9ac1",
-  "t:5af9ba29163f5f09"
+  "t:5af9ba29163f5f09",
+  "t:faa29c70859b963d",
+  "t:3303b3ac4bb65e24"
 ]
 }
