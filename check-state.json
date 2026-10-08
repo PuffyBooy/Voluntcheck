@@ -3,6 +3,9 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-08T15:40:48.995Z","notify":false,"reason":"Honorar","title":"Warum wir sogar Maschinen Gefühle geben","author":"Potisk Vanessa","role":"","typ":"wie ki unser denken und fühlen beeinflusst honorar 16879 special type","id":"t:5ddf1521b7cf690b"},
+  {"foundAt":"2026-10-08T15:40:48.995Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Vivienne Westwood – Als Mode zur politischen Botschaft wurde und wie diese Entwicklung durch Andere weitergeführt wird","author":"Tiamiou Claire","role":"Volontärin","typ":"","id":"t:cddcc3d4e0e6638f"},
+  {"foundAt":"2026-10-08T15:40:48.920Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Zwei Dosen Gift, kein Tod: Was der Fall Pike für mich zeigt","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:8c1b04c38821044a"},
   {"foundAt":"2026-10-08T14:40:45.343Z","notify":false,"reason":"Honorar","title":"Wieso wir immer weniger telefonieren","author":"Tiamiou Claire","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16841 special type","id":"t:aa8c5e70f625f359"},
   {"foundAt":"2026-10-08T14:20:47.005Z","notify":false,"reason":"Honorar","title":"Mein perfekter Sommerurlaub in Südfrankreich","author":"Suppan Amelie","role":"","typ":"urlaub für tiktok honorar 16849 special type","id":"t:6b0ba97145d0e0f3"},
   {"foundAt":"2026-10-08T14:01:14.926Z","notify":false,"reason":"Honorar","title":"Einsam trotz Chatverlauf: Warum so viele junge Menschen sich allein fühlen","author":"Vamberger Maximilian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16835 special type","id":"t:7ab17d497bba8f37"},
@@ -264,6 +267,9 @@
   "t:54f10cc1445695ec",
   "t:7ab17d497bba8f37",
   "t:6b0ba97145d0e0f3",
-  "t:aa8c5e70f625f359"
+  "t:aa8c5e70f625f359",
+  "t:8c1b04c38821044a",
+  "t:cddcc3d4e0e6638f",
+  "t:5ddf1521b7cf690b"
 ]
 }
