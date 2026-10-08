@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-08T08:20:49.290Z","notify":false,"reason":"Honorar","title":"So will ich Tokio in 20 Jahren erleben","author":"Tekden Sümeyye Nil","role":"","typ":"euer urlaub in 20 jahren honorar 16789 special type","id":"t:c39d28b3b2231ced"},
   {"foundAt":"2026-10-08T07:40:50.506Z","notify":false,"reason":"Honorar","title":"Wenn Sport am Geld scheitert!","author":"Fassl Tina","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16761 special type","id":"t:73874503484cfcbf"},
   {"foundAt":"2026-10-08T07:40:50.506Z","notify":false,"reason":"Honorar","title":"Wenn Sport am Geld scheitert","author":"Fahrngruber Marleen","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16769 special type","id":"t:592abab1739cb27b"},
   {"foundAt":"2026-10-08T07:40:50.499Z","notify":false,"reason":"Honorar","title":"Schule oder Sport? Warum ich beides nicht perfekt machen kann","author":"Brandstetter Gabriel","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16773 special type","id":"t:c0dd1234787db6f0"},
@@ -220,6 +221,7 @@
   "t:5b9dc7fbbc7e6629",
   "t:c0dd1234787db6f0",
   "t:592abab1739cb27b",
-  "t:73874503484cfcbf"
+  "t:73874503484cfcbf",
+  "t:c39d28b3b2231ced"
 ]
 }
