@@ -3,6 +3,10 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-08T16:01:23.689Z","notify":false,"reason":"Honorar","title":"Alle wollen nach Hause, aber niemand geht","author":"Prinz Simon","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16877 special type","id":"t:a0cd4f8653a63a84"},
+  {"foundAt":"2026-10-08T16:01:23.689Z","notify":false,"reason":"Honorar","title":"Warum ich lieber schreibe als telefoniere","author":"Tiamiou Claire","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16884 special type","id":"t:aedaf545f04ccdee"},
+  {"foundAt":"2026-10-08T16:01:23.689Z","notify":false,"reason":"Honorar","title":"Drei Sekunden vor dem Lehrerzimmer","author":"Geck Christian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16888 special type","id":"t:2df15aadfbb4ea36"},
+  {"foundAt":"2026-10-08T16:01:23.616Z","notify":false,"reason":"Honorar","title":": Was bei Bienen- und Wespenstichen wirklich hilft","author":"Grujic Elena","role":"","typ":"was bei bienen und wespenstichen wirklich hilft honorar 16822 special type","id":"t:aa8a5e1df5c78ce3"},
   {"foundAt":"2026-10-08T15:40:48.995Z","notify":false,"reason":"Honorar","title":"Warum wir sogar Maschinen Gefühle geben","author":"Potisk Vanessa","role":"","typ":"wie ki unser denken und fühlen beeinflusst honorar 16879 special type","id":"t:5ddf1521b7cf690b"},
   {"foundAt":"2026-10-08T15:40:48.995Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Vivienne Westwood – Als Mode zur politischen Botschaft wurde und wie diese Entwicklung durch Andere weitergeführt wird","author":"Tiamiou Claire","role":"Volontärin","typ":"","id":"t:cddcc3d4e0e6638f"},
   {"foundAt":"2026-10-08T15:40:48.920Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Zwei Dosen Gift, kein Tod: Was der Fall Pike für mich zeigt","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:8c1b04c38821044a"},
@@ -270,6 +274,10 @@
   "t:aa8c5e70f625f359",
   "t:8c1b04c38821044a",
   "t:cddcc3d4e0e6638f",
-  "t:5ddf1521b7cf690b"
+  "t:5ddf1521b7cf690b",
+  "t:aa8a5e1df5c78ce3",
+  "t:2df15aadfbb4ea36",
+  "t:aedaf545f04ccdee",
+  "t:a0cd4f8653a63a84"
 ]
 }
