@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-09T19:01:10.242Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Das Kopftuchverbot ist da, und der Streit darüber geht weiter","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:e78cfad62c81b750"},
   {"foundAt":"2026-10-09T18:12:47.635Z","notify":false,"reason":"Honorar","title":"46% der Jugendlichen in Deutschland leiden unter Schlafproblemen-Was tun?","author":"Monz Annika","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16535 special type","id":"t:6a6dd7da72db6768"},
   {"foundAt":"2026-10-09T17:20:40.772Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Das Kopftuchverbot ist da und der Streit darüber geht weiter","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:a79b1bb80d87fb88"},
   {"foundAt":"2026-10-09T16:01:15.437Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ein zerbrochenes Reagenzglas und 200 Menschen in Quarantäne","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:4390929bf20a0a61"},
@@ -342,6 +343,7 @@
   "t:9c6e1b74fb2f1bf7",
   "t:4390929bf20a0a61",
   "t:a79b1bb80d87fb88",
-  "t:6a6dd7da72db6768"
+  "t:6a6dd7da72db6768",
+  "t:e78cfad62c81b750"
 ]
 }
