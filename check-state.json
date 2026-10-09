@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-09T20:01:09.166Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Über Tausend Jahre Geschichte: Die Rückkehr von Zar Samuil nach Bulgarien","author":"Atanassova Kristin","role":"Volontärin","typ":"","id":"t:5026af1f33458bcf"},
   {"foundAt":"2026-10-09T19:40:40.454Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Das Kopftuchverbot ist da, und der Streit darüber geht weiter.","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:cafe44c1022325ab"},
   {"foundAt":"2026-10-09T19:01:10.242Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Das Kopftuchverbot ist da, und der Streit darüber geht weiter","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:e78cfad62c81b750"},
   {"foundAt":"2026-10-09T18:12:47.635Z","notify":false,"reason":"Honorar","title":"46% der Jugendlichen in Deutschland leiden unter Schlafproblemen-Was tun?","author":"Monz Annika","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16535 special type","id":"t:6a6dd7da72db6768"},
@@ -346,6 +347,7 @@
   "t:a79b1bb80d87fb88",
   "t:6a6dd7da72db6768",
   "t:e78cfad62c81b750",
-  "t:cafe44c1022325ab"
+  "t:cafe44c1022325ab",
+  "t:5026af1f33458bcf"
 ]
 }
