@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-09T11:20:44.246Z","notify":false,"reason":"Honorar","title":"Drei Freunde, drei Wege: Was ist der perfekte Urlaub?","author":"Bezakova Ema","role":"","typ":"welcher urlaubstyp bin ich honorar 15997 special type","id":"t:7a8b1eae6d0dc066"},
   {"foundAt":"2026-10-09T10:20:42.509Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Bürokratie darf kein Nachteil für die Kleinen sein","author":"Pell Elias","role":"Redakteur","typ":"","id":"t:590f849bc2811edb"},
   {"foundAt":"2026-10-09T10:01:17.375Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schulstreik gegen Kopftuchverbot: Die Unterdrückungsfrage der sich Schüler stellen","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:00b639ee90fb6a53"},
   {"foundAt":"2026-10-09T06:20:39.792Z","notify":false,"reason":"Honorar","title":"Gesund durch den Alltag – reicht Protein allein?","author":"Köckeis Sebastian","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16776 special type","id":"t:b992e7865e89cf0d"},
@@ -322,6 +323,7 @@
   "t:3fd49633bc7ac799",
   "t:b992e7865e89cf0d",
   "t:00b639ee90fb6a53",
-  "t:590f849bc2811edb"
+  "t:590f849bc2811edb",
+  "t:7a8b1eae6d0dc066"
 ]
 }
