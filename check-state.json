@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-09T17:20:40.772Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Das Kopftuchverbot ist da und der Streit darüber geht weiter","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:a79b1bb80d87fb88"},
   {"foundAt":"2026-10-09T16:01:15.437Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ein zerbrochenes Reagenzglas und 200 Menschen in Quarantäne","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:4390929bf20a0a61"},
   {"foundAt":"2026-10-09T16:01:15.427Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Soll die Schule um 9:00 Uhr beginnen?","author":"Hwong Jasmin","role":"Volontärin","typ":"","id":"t:9c6e1b74fb2f1bf7"},
   {"foundAt":"2026-10-09T14:20:43.454Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Lohnt sich die Matura überhaupt noch?","author":"Milojkovic Maria","role":"Volontärin","typ":"","id":"t:be2f41f0f1ad3f39"},
@@ -338,6 +339,7 @@
   "t:10be28ee299aefce",
   "t:be2f41f0f1ad3f39",
   "t:9c6e1b74fb2f1bf7",
-  "t:4390929bf20a0a61"
+  "t:4390929bf20a0a61",
+  "t:a79b1bb80d87fb88"
 ]
 }
