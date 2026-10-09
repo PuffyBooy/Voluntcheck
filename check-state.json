@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-09T13:40:40.862Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Kannst du die Realität von KI unterscheiden? – Ich oft tatsächlich nicht.","author":"Lee Laura","role":"Volontärin","typ":"","id":"t:6dee30a48bdfc4df"},
   {"foundAt":"2026-10-09T13:01:13.237Z","notify":false,"reason":"Honorar","title":"Gummibärchen für Champions: Warum Sportler anders essen","author":"Dürr Michael","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16770 special type","id":"t:0bfab03c58f420d3"},
   {"foundAt":"2026-10-09T13:01:13.232Z","notify":false,"reason":"Honorar","title":"Die Kunst des Beschützens: Wie lernen Kinder, Krisen zu meistern?","author":"Callo Kristina","role":"","typ":"stark durch krisen was kinder resilient macht honorar 17004 special type","id":"t:0378d13acabb6cd2"},
   {"foundAt":"2026-10-09T11:20:44.246Z","notify":false,"reason":"Honorar","title":"Drei Freunde, drei Wege: Was ist der perfekte Urlaub?","author":"Bezakova Ema","role":"","typ":"welcher urlaubstyp bin ich honorar 15997 special type","id":"t:7a8b1eae6d0dc066"},
@@ -328,6 +329,7 @@
   "t:590f849bc2811edb",
   "t:7a8b1eae6d0dc066",
   "t:0378d13acabb6cd2",
-  "t:0bfab03c58f420d3"
+  "t:0bfab03c58f420d3",
+  "t:6dee30a48bdfc4df"
 ]
 }
