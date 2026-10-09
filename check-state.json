@@ -3,6 +3,8 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-09T14:20:43.454Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Lohnt sich die Matura überhaupt noch?","author":"Milojkovic Maria","role":"Volontärin","typ":"","id":"t:be2f41f0f1ad3f39"},
+  {"foundAt":"2026-10-09T14:20:43.155Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok: Wie Social Media meine Reiseträume beeinflusst","author":"Nalbandian Arsen","role":"","typ":"urlaub für tiktok honorar 17009 special type","id":"t:10be28ee299aefce"},
   {"foundAt":"2026-10-09T13:40:40.862Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Kannst du die Realität von KI unterscheiden? – Ich oft tatsächlich nicht.","author":"Lee Laura","role":"Volontärin","typ":"","id":"t:6dee30a48bdfc4df"},
   {"foundAt":"2026-10-09T13:01:13.237Z","notify":false,"reason":"Honorar","title":"Gummibärchen für Champions: Warum Sportler anders essen","author":"Dürr Michael","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16770 special type","id":"t:0bfab03c58f420d3"},
   {"foundAt":"2026-10-09T13:01:13.232Z","notify":false,"reason":"Honorar","title":"Die Kunst des Beschützens: Wie lernen Kinder, Krisen zu meistern?","author":"Callo Kristina","role":"","typ":"stark durch krisen was kinder resilient macht honorar 17004 special type","id":"t:0378d13acabb6cd2"},
@@ -330,6 +332,8 @@
   "t:7a8b1eae6d0dc066",
   "t:0378d13acabb6cd2",
   "t:0bfab03c58f420d3",
-  "t:6dee30a48bdfc4df"
+  "t:6dee30a48bdfc4df",
+  "t:10be28ee299aefce",
+  "t:be2f41f0f1ad3f39"
 ]
 }
