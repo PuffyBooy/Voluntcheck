@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-10T10:20:39.874Z","notify":false,"reason":"Sachpreis","title":"Weniger Autos, mehr Freiheit? – Ist Carsharing unsere Zukunft?","author":"varcar adin","role":"","typ":"15 euro uber gutschein das ende des eigenen autos ist carsharing die zukunft sachpreis 17085 special type","id":"t:35efb8f9acecfd61"},
   {"foundAt":"2026-10-10T10:01:12.530Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"20 Jahre alt, Vizeweltmeister im Fliesenlegen","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:2d307e29ee43a053"},
   {"foundAt":"2026-10-10T08:40:40.305Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schulstreik gegen Kopftuchverbot: Die Unterdrückungsfrage, der sich Schüler stellen","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:d5c41a617b3a34b2"},
   {"foundAt":"2026-10-10T06:20:41.161Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schuluniform: Eine Einschränkung oder eine Erleichterung?","author":"Hwong Jasmin","role":"Volontärin","typ":"","id":"t:40a1ce4f218c5f67"},
@@ -356,6 +357,7 @@
   "t:7f75aa8ca32dafee",
   "t:40a1ce4f218c5f67",
   "t:d5c41a617b3a34b2",
-  "t:2d307e29ee43a053"
+  "t:2d307e29ee43a053",
+  "t:35efb8f9acecfd61"
 ]
 }
