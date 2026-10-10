@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-10T13:20:44.213Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Wahre Freundschaft ist unbezahlbar.","author":"Sahingöz Nehir","role":"Volontärin","typ":"","id":"t:54fbb69d93f43d3b"},
   {"foundAt":"2026-10-10T13:01:12.093Z","notify":false,"reason":"Honorar","title":"„Eh nur Kopfweh“? Was hinter Migräne steckt","author":"Al Mashhadani Daniah","role":"","typ":"was wirklich gegen migräne hilft honorar 16697 special type","id":"t:34977f5f447afbde"},
   {"foundAt":"2026-10-10T13:01:12.088Z","notify":false,"reason":"Honorar","title":"Was dein Schlaf über deine Gesundheit verrät","author":"Kalteis Lisa","role":"","typ":"was dein schlaf über deine gesundheit verrät honorar 16797 special type","id":"t:6c21063377e02b5e"},
   {"foundAt":"2026-10-10T11:20:38.834Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Machen Influencer Jugendliche unglücklich?","author":"Brückl Sophie","role":"Volontärin","typ":"","id":"t:c6815ca7e1785bd3"},
@@ -368,6 +369,7 @@
   "t:2d3014d655212254",
   "t:c6815ca7e1785bd3",
   "t:6c21063377e02b5e",
-  "t:34977f5f447afbde"
+  "t:34977f5f447afbde",
+  "t:54fbb69d93f43d3b"
 ]
 }
