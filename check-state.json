@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-10T08:40:40.305Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schulstreik gegen Kopftuchverbot: Die Unterdrückungsfrage, der sich Schüler stellen","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:d5c41a617b3a34b2"},
   {"foundAt":"2026-10-10T06:20:41.161Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schuluniform: Eine Einschränkung oder eine Erleichterung?","author":"Hwong Jasmin","role":"Volontärin","typ":"","id":"t:40a1ce4f218c5f67"},
   {"foundAt":"2026-10-10T06:20:41.089Z","notify":false,"reason":"Honorar","title":"Ein Sommer mit meinem Großvater","author":"Hwong Jasmin","role":"","typ":"der perfekte urlaub eurer verwandten honorar 17040 special type","id":"t:7f75aa8ca32dafee"},
   {"foundAt":"2026-10-09T20:01:09.166Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Über Tausend Jahre Geschichte: Die Rückkehr von Zar Samuil nach Bulgarien","author":"Atanassova Kristin","role":"Volontärin","typ":"","id":"t:5026af1f33458bcf"},
@@ -352,6 +353,7 @@
   "t:cafe44c1022325ab",
   "t:5026af1f33458bcf",
   "t:7f75aa8ca32dafee",
-  "t:40a1ce4f218c5f67"
+  "t:40a1ce4f218c5f67",
+  "t:d5c41a617b3a34b2"
 ]
 }
