@@ -3,6 +3,8 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-11T19:01:10.635Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ein Jahr Pause oder gleich an die Uni?","author":"Rock Alexander","role":"Volontär","typ":"ein jahr pause oder gleich an die uni thema 17201 special type","id":"t:bbbf84329b16794c"},
+  {"foundAt":"2026-10-11T19:01:10.629Z","notify":false,"reason":"Honorar","title":"Wenn TikTok den Urlaub plant","author":"Rock Alexander","role":"","typ":"urlaub für tiktok honorar 17198 special type","id":"t:91d379de6429bff8"},
   {"foundAt":"2026-10-11T16:20:39.523Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Hundefotografie und Schwierigkeiten mit dem Licht","author":"Gianfrate Francesca","role":"Volontärin","typ":"","id":"t:005556f862030199"},
   {"foundAt":"2026-10-11T13:20:39.926Z","notify":false,"reason":"Honorar","title":"Warum hören viele Jugendliche mit dem Vereinssport auf?","author":"Böjtös David","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 17172 special type","id":"t:a0bab1dd41350e0b"},
   {"foundAt":"2026-10-11T13:01:08.051Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Yaki ist groß genug","author":"Schall Nicolas","role":"Volontär","typ":"","id":"t:365241d66566425f"},
@@ -200,9 +202,7 @@
   {"foundAt":"2026-10-04T20:20:51.371Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Amerika zahlt immer mehr fürs Schuldenmachen","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:ea3da16b5c9a5749"},
   {"foundAt":"2026-10-04T20:01:29.049Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"„Ein Tornado mit Höhen und Tiefen“ – Der steinige Weg eines Sturm-Talents","author":"Anwari Jahed","role":"Volontär","typ":"","id":"t:e4ab0ef703107448"},
   {"foundAt":"2026-10-04T19:01:24.055Z","notify":false,"reason":"Honorar","title":"Alleine Richtung Norden","author":"Stanisavljevic Stefan","role":"","typ":"euer urlaub in 20 jahren honorar 15856 special type","id":"t:92b4865d84282ce3"},
-  {"foundAt":"2026-10-04T18:40:48.296Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Frankreichs Verfassungsrat kippt Social-Media-Verbot für unter 15-Jährige.","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:e74efaf9d7728446"},
-  {"foundAt":"2026-10-04T18:01:23.606Z","notify":false,"reason":"Honorar","title":"Wie wir 2046 Urlaub neu erfinden","author":"Uzsoy Rüya","role":"","typ":"euer urlaub in 20 jahren honorar 16371 special type","id":"t:8ae769da0a5e54ad"},
-  {"foundAt":"2026-10-04T18:01:23.606Z","notify":false,"reason":"Honorar","title":"Schulzeit, Freizeit und ich – Was tut mir wirklich gut?","author":"Kreuzer Maya","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16375 special type","id":"t:55760b649b957b94"}
+  {"foundAt":"2026-10-04T18:40:48.296Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Frankreichs Verfassungsrat kippt Social-Media-Verbot für unter 15-Jährige.","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:e74efaf9d7728446"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -417,6 +417,8 @@
   "t:9d071326b4ad016d",
   "t:365241d66566425f",
   "t:a0bab1dd41350e0b",
-  "t:005556f862030199"
+  "t:005556f862030199",
+  "t:91d379de6429bff8",
+  "t:bbbf84329b16794c"
 ]
 }
