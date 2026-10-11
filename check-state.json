@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-11T07:01:07.416Z","notify":false,"reason":"Honorar","title":"Vielleicht sollte ich weniger nachdenken","author":"Kara Elif","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16897 special type","id":"t:cb4ddfb67377e837"},
   {"foundAt":"2026-10-10T20:20:38.356Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Wenn Pop-Musik wehtut: Die schmerzhafte Wahrheit hinter Taylor Swifts neuem Rekord-Hit","author":"Schuh Michelle","role":"Volontärin","typ":"","id":"t:331c1a96bf1f9829"},
   {"foundAt":"2026-10-10T19:20:39.511Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"„Warum wir beim Scrollen die Zeit vergessen“ passt besser zum überwiegenden Inhalt.","author":"Glantschnig Marina","role":"Volontärin","typ":"doomscrolling und wie handyscrollen uns unsere freie zeit stiehlt thema 17142 special type","id":"t:dbcb5d2d7640eb83"},
   {"foundAt":"2026-10-10T19:01:11.209Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Seit der ersten Klasse unzertrennlich: Warum Elena meine allerbeste Freundin ist","author":"Sahingöz Nehir","role":"Volontärin","typ":"","id":"t:032099074b001aec"},
@@ -394,6 +395,7 @@
   "t:0ba04676dbef74d6",
   "t:032099074b001aec",
   "t:dbcb5d2d7640eb83",
-  "t:331c1a96bf1f9829"
+  "t:331c1a96bf1f9829",
+  "t:cb4ddfb67377e837"
 ]
 }
