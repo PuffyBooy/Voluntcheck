@@ -3,6 +3,8 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-12T16:01:20.306Z","notify":false,"reason":"Honorar","title":"Gefangen im Feed","author":"Rester Katharina","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16799 special type","id":"t:2d017efac8856643"},
+  {"foundAt":"2026-10-12T16:01:20.251Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Der Ukraine Krieg ist in den Hintergrund geraten?","author":"hausner Luis","role":"Volontär","typ":"","id":"t:f7fc7023d057da20"},
   {"foundAt":"2026-10-12T15:20:42.701Z","notify":false,"reason":"Honorar","title":"Jeder achte Meter","author":"Hoebe Alexander","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17275 special type","id":"t:95f46fc76fcb604d"},
   {"foundAt":"2026-10-12T15:20:42.701Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Kennt ihr Lehrerschmidt? Er erklärt Mathe auf YouTube","author":"Radlinger Otto","role":"Volontär","typ":"mathematik lernen mit youtube thema 17277 special type","id":"t:a1b9f0df58070713"},
   {"foundAt":"2026-10-12T15:20:42.697Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ich gehe immer vom Schlechten aus, dann bin ich positiv überrascht","author":"Ohlwerter Amelie","role":"Volontärin","typ":"","id":"t:a3c1848ee0038aa6"},
@@ -200,9 +202,7 @@
   {"foundAt":"2026-10-05T19:01:27.673Z","notify":false,"reason":"Honorar","title":"Sport ohne Sport-Budget: Was wir gratis nutzen können","author":"Stanisavljevic Stefan","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16473 special type","id":"t:5eee9b9f08dc4d6c"},
   {"foundAt":"2026-10-05T18:01:24.931Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Recht, Medizin und Wirtschaft – ist das alles, was es gibt?","author":"Eichler Artjom","role":"Volontär","typ":"","id":"t:16b6dd853befcde2"},
   {"foundAt":"2026-10-05T17:01:23.434Z","notify":false,"reason":"Sachpreis","title":"Führerschein mit 17: Brauchen wir in Zukunft noch ein eigenes Auto?","author":"Lu Leon","role":"","typ":"15 euro uber gutschein das ende des eigenen autos ist carsharing die zukunft sachpreis 16444 special type","id":"t:282408731e1d6dbc"},
-  {"foundAt":"2026-10-05T17:01:23.429Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Mathematik lernen mit YouTube: Warum ich Lehrerschmidt empfehle","author":"Radlinger Otto","role":"Volontär","typ":"mathematik lernen mit youtube thema 16464 special type","id":"t:ce0b6a0af1223382"},
-  {"foundAt":"2026-10-05T16:40:49.372Z","notify":false,"reason":"Honorar","title":"Ein Wort statt eines Satzes","author":"Filipov Kristian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16383 special type","id":"t:4526a787ef46d5ed"},
-  {"foundAt":"2026-10-05T15:40:54.343Z","notify":false,"reason":"Honorar","title":"Schule, Fußball, Schlaf: Wann bleibt eigentlich Zeit für mich?","author":"Teodosievski Vilim","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16452 special type","id":"t:8568c9abfc27703f"}
+  {"foundAt":"2026-10-05T17:01:23.429Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Mathematik lernen mit YouTube: Warum ich Lehrerschmidt empfehle","author":"Radlinger Otto","role":"Volontär","typ":"mathematik lernen mit youtube thema 16464 special type","id":"t:ce0b6a0af1223382"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -442,6 +442,8 @@
   "t:827d90cb001a0f9a",
   "t:a3c1848ee0038aa6",
   "t:a1b9f0df58070713",
-  "t:95f46fc76fcb604d"
+  "t:95f46fc76fcb604d",
+  "t:f7fc7023d057da20",
+  "t:2d017efac8856643"
 ]
 }
