@@ -3,6 +3,11 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-12T10:01:13.811Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Warum Tickets in Stadien für Schüler*innen gratis sein sollten","author":"Undercover Max","role":"Volontär","typ":"","id":"t:f2447b9879684435"},
+  {"foundAt":"2026-10-12T10:01:13.811Z","notify":false,"reason":"Honorar","title":"Wie gesund ist mein Alltag als Schüler:in wirklich?","author":"Profoß Mia","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16786 special type","id":"t:0ef0bf89e72bfbf7"},
+  {"foundAt":"2026-10-12T10:01:13.811Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Insel im Kreuzfeuer: Wie der Streit um Sazan und Zvërnec ganz Albanien ins Wanken bringt","author":"Ibra Alejna","role":"Volontärin","typ":"","id":"t:49d5b2803b7f2314"},
+  {"foundAt":"2026-10-12T10:01:13.811Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Insel im Kreuzfeuer: Wie der Streit um Sazan und Zvërnec ganz Albanien ins Wanken bringt","author":"Ibra Alejna","role":"Volontärin","typ":"","id":"t:49d5b2803b7f2314"},
+  {"foundAt":"2026-10-12T10:01:13.807Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Handy weg, Pinsel her: Craft Café eröffnet in der Jakoministraße","author":"Ellmer Helene","role":"Volontärin","typ":"","id":"t:9d51c2096bd800e8"},
   {"foundAt":"2026-10-12T09:40:41.895Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok? Wie Social Media unsere Reiseträume steuert","author":"Ibra Alejna","role":"","typ":"urlaub für tiktok honorar 17226 special type","id":"t:9f87944d71916872"},
   {"foundAt":"2026-10-12T09:01:15.561Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ein erfolgreicher Mensch, der in der Schule Schwierigkeiten hatte","author":"Marko Emma","role":"Volontär","typ":"ein erfolgreicher mensch der in der schule durchgefallen ist thema 17222 special type","id":"t:b77a84729ca0295a"},
   {"foundAt":"2026-10-12T08:20:43.493Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Interessiert, aber enttäuscht: Warum viele Junge mit der Demokratie hadern","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:15fee087b3e2071e"},
@@ -197,12 +202,7 @@
   {"foundAt":"2026-10-05T10:01:21.481Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok?","author":"Berezovskaya Polina","role":"","typ":"urlaub für tiktok honorar 16417 special type","id":"t:542d55e5cf5b1145"},
   {"foundAt":"2026-10-05T09:01:29.891Z","notify":false,"reason":"Honorar","title":"Das Boot, das nicht ablegte","author":"Hoebe Alexander","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16412 special type","id":"t:2edf16895e774444"},
   {"foundAt":"2026-10-05T08:40:50.901Z","notify":false,"reason":"Honorar","title":"Schule, Fußball, Schlaf: Wann bleibt eigentlich Zeit für uns?: Schulstress und Freizeit: Was tut mir wirklich gut?","author":"Teodosievski Vilim","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16410 special type","id":"t:843eec57f91bc8f7"},
-  {"foundAt":"2026-10-05T07:20:59.759Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Trump sagt, der Krieg sei bald vorbei. Aber glaubt ihm das noch wer?","author":"Wiesflecker Manuel","role":"Volontär","typ":"","id":"t:e888b55eeaed33c3"},
-  {"foundAt":"2026-10-05T07:01:22.400Z","notify":false,"reason":"Honorar","title":"Mein Traumurlaub im Jahr 2046","author":"Tillian-Köck Leon","role":"","typ":"euer urlaub in 20 jahren honorar 16399 special type","id":"t:6b45abc06fb05dd5"},
-  {"foundAt":"2026-10-05T05:20:47.743Z","notify":false,"reason":"Honorar","title":"Die Kunst des Nicht-Verschüttens","author":"Schmidt Sarah","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16373 special type","id":"t:d397bad64ab9fbf3"},
-  {"foundAt":"2026-10-04T22:40:46.580Z","notify":false,"reason":"Honorar","title":"Strand, Stadt oder Berg: Drei Vorstellungen vom perfekten Urlaub","author":"Zivkovic Mihajlo","role":"","typ":"welcher urlaubstyp bin ich honorar 16386 special type","id":"t:a2d09d0ea8a5d5ad"},
-  {"foundAt":"2026-10-04T22:20:53.582Z","notify":false,"reason":"Honorar","title":"Wenn die Note plötzlich zum Druck wird","author":"Maurer Theodor","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16394 special type","id":"t:b998cd68529274b4"},
-  {"foundAt":"2026-10-04T22:20:53.577Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Google, was hab ich?","author":"Teodosievski Maksim","role":"Volontär","typ":"","id":"t:6a77279dbed00848"}
+  {"foundAt":"2026-10-05T07:20:59.759Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Trump sagt, der Krieg sei bald vorbei. Aber glaubt ihm das noch wer?","author":"Wiesflecker Manuel","role":"Volontär","typ":"","id":"t:e888b55eeaed33c3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -426,6 +426,10 @@
   "t:c6cb7b13f07d0a32",
   "t:15fee087b3e2071e",
   "t:b77a84729ca0295a",
-  "t:9f87944d71916872"
+  "t:9f87944d71916872",
+  "t:9d51c2096bd800e8",
+  "t:49d5b2803b7f2314",
+  "t:0ef0bf89e72bfbf7",
+  "t:f2447b9879684435"
 ]
 }
