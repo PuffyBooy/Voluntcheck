@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-12T09:40:41.895Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok? Wie Social Media unsere Reiseträume steuert","author":"Ibra Alejna","role":"","typ":"urlaub für tiktok honorar 17226 special type","id":"t:9f87944d71916872"},
   {"foundAt":"2026-10-12T09:01:15.561Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ein erfolgreicher Mensch, der in der Schule Schwierigkeiten hatte","author":"Marko Emma","role":"Volontär","typ":"ein erfolgreicher mensch der in der schule durchgefallen ist thema 17222 special type","id":"t:b77a84729ca0295a"},
   {"foundAt":"2026-10-12T08:20:43.493Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Interessiert, aber enttäuscht: Warum viele Junge mit der Demokratie hadern","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:15fee087b3e2071e"},
   {"foundAt":"2026-10-12T08:20:43.428Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Digital Detox im Zeitalter der KI: Wie viel Bildschirmzeit tut unserer Psyche gut?","author":"Callo Kristina","role":"Volontärin","typ":"","id":"t:c6cb7b13f07d0a32"},
@@ -201,8 +202,7 @@
   {"foundAt":"2026-10-05T05:20:47.743Z","notify":false,"reason":"Honorar","title":"Die Kunst des Nicht-Verschüttens","author":"Schmidt Sarah","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16373 special type","id":"t:d397bad64ab9fbf3"},
   {"foundAt":"2026-10-04T22:40:46.580Z","notify":false,"reason":"Honorar","title":"Strand, Stadt oder Berg: Drei Vorstellungen vom perfekten Urlaub","author":"Zivkovic Mihajlo","role":"","typ":"welcher urlaubstyp bin ich honorar 16386 special type","id":"t:a2d09d0ea8a5d5ad"},
   {"foundAt":"2026-10-04T22:20:53.582Z","notify":false,"reason":"Honorar","title":"Wenn die Note plötzlich zum Druck wird","author":"Maurer Theodor","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16394 special type","id":"t:b998cd68529274b4"},
-  {"foundAt":"2026-10-04T22:20:53.577Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Google, was hab ich?","author":"Teodosievski Maksim","role":"Volontär","typ":"","id":"t:6a77279dbed00848"},
-  {"foundAt":"2026-10-04T21:20:51.170Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Fluch und Segen auf zwei Rädern: Wie E-Scooter den Wiener Stadtverkehr spalten","author":"Lu Leon","role":"Volontär","typ":"","id":"t:45d42aa00348b7d6"}
+  {"foundAt":"2026-10-04T22:20:53.577Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Google, was hab ich?","author":"Teodosievski Maksim","role":"Volontär","typ":"","id":"t:6a77279dbed00848"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -425,6 +425,7 @@
   "t:116094b8398e6a7c",
   "t:c6cb7b13f07d0a32",
   "t:15fee087b3e2071e",
-  "t:b77a84729ca0295a"
+  "t:b77a84729ca0295a",
+  "t:9f87944d71916872"
 ]
 }
