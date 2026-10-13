@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-13T19:20:44.466Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"#Booktok - Kein Buch mehr ohne Romance","author":"Burtscher Tanja","role":"Volontärin","typ":"","id":"t:b4fc1d67140900a7"},
   {"foundAt":"2026-10-13T19:01:14.452Z","notify":false,"reason":"Honorar","title":"Samstagvormittag an der Straßenbahnhaltestelle.","author":"Vamberger Maximilian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17413 special type","id":"t:13195103ab4ca5f2"},
   {"foundAt":"2026-10-13T18:40:46.550Z","notify":false,"reason":"Honorar","title":"Benoten Lehrer wirklich unfair? Oder ist das nur eine Einbildung .","author":"Suppan Elena","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17411 special type","id":"t:62d3e40d7bcb73c9"},
   {"foundAt":"2026-10-13T18:01:14.628Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Rund jede:r achte Befragte: Wenn Schüler:innen depressiv sind und wo es Hilfe gibt","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:55e44cab2908b420"},
@@ -201,8 +202,7 @@
   {"foundAt":"2026-10-06T15:40:54.675Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Rekord-El-Niño: Warum Kaffee und Schokolade 2027 teurer werden könnten","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:67dc2eac492aa5d6"},
   {"foundAt":"2026-10-06T15:01:27.351Z","notify":false,"reason":"Honorar","title":"Muskelaufbau auf dem Teller – wie gesund ist mein Alltag wirklich?","author":"Hoell Leon","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16556 special type","id":"t:464764eb222d836b"},
   {"foundAt":"2026-10-06T15:01:27.346Z","notify":false,"reason":"Honorar","title":"Boxen trotz dreier Knieoperationen – mein Weg zurück zur Bewegung","author":"Thaler Nic","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16557 special type","id":"t:732f71592665a86a"},
-  {"foundAt":"2026-10-06T14:40:55.312Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Gesund essen – gut fühlen","author":"Zechner-Serschön Emelie","role":"Volontärin","typ":"","id":"t:138872ce89e8cd96"},
-  {"foundAt":"2026-10-06T14:20:56.651Z","notify":false,"reason":"Honorar","title":"Ein kleines Hallo","author":"Tiamiou Claire","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16549 special type","id":"t:9aab787f27758f34"}
+  {"foundAt":"2026-10-06T14:40:55.312Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Gesund essen – gut fühlen","author":"Zechner-Serschön Emelie","role":"Volontärin","typ":"","id":"t:138872ce89e8cd96"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -468,6 +468,7 @@
   "t:758d2f586691438a",
   "t:55e44cab2908b420",
   "t:62d3e40d7bcb73c9",
-  "t:13195103ab4ca5f2"
+  "t:13195103ab4ca5f2",
+  "t:b4fc1d67140900a7"
 ]
 }
