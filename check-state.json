@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-13T18:40:46.550Z","notify":false,"reason":"Honorar","title":"Benoten Lehrer wirklich unfair? Oder ist das nur eine Einbildung .","author":"Suppan Elena","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17411 special type","id":"t:62d3e40d7bcb73c9"},
   {"foundAt":"2026-10-13T18:01:14.628Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Rund jede:r achte Befragte: Wenn Schüler:innen depressiv sind und wo es Hilfe gibt","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:55e44cab2908b420"},
   {"foundAt":"2026-10-13T15:20:44.630Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Rund jede:r Achte: Wenn Schüler:innen depressiv sind und wo es Hilfe gibt","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:758d2f586691438a"},
   {"foundAt":"2026-10-13T13:40:44.792Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok?","author":"Blacha Nicole","role":"","typ":"urlaub für tiktok honorar 17338 special type","id":"t:cc3746c06dacced2"},
@@ -201,8 +202,7 @@
   {"foundAt":"2026-10-06T15:01:27.346Z","notify":false,"reason":"Honorar","title":"Boxen trotz dreier Knieoperationen – mein Weg zurück zur Bewegung","author":"Thaler Nic","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16557 special type","id":"t:732f71592665a86a"},
   {"foundAt":"2026-10-06T14:40:55.312Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Gesund essen – gut fühlen","author":"Zechner-Serschön Emelie","role":"Volontärin","typ":"","id":"t:138872ce89e8cd96"},
   {"foundAt":"2026-10-06T14:20:56.651Z","notify":false,"reason":"Honorar","title":"Ein kleines Hallo","author":"Tiamiou Claire","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16549 special type","id":"t:9aab787f27758f34"},
-  {"foundAt":"2026-10-06T14:20:56.648Z","notify":false,"reason":"Honorar","title":"Jüdisch, muslimisch, christlich: Wie Jugendliche in Wien miteinander ins Gespräch kommen.","author":"Filipov Kristian","role":"","typ":"antisemitismus unter jugendlichen welche projekte bringen jüdische muslimische christliche und andere jugendliche miteinander ins gespräch honorar 16469 special type","id":"t:825e0626f2cb26ab"},
-  {"foundAt":"2026-10-06T14:01:26.455Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Von Tanzvideos zu Brainrot","author":"Peeva Mila","role":"Volontärin","typ":"","id":"t:ef8f1fb264aac2db"}
+  {"foundAt":"2026-10-06T14:20:56.648Z","notify":false,"reason":"Honorar","title":"Jüdisch, muslimisch, christlich: Wie Jugendliche in Wien miteinander ins Gespräch kommen.","author":"Filipov Kristian","role":"","typ":"antisemitismus unter jugendlichen welche projekte bringen jüdische muslimische christliche und andere jugendliche miteinander ins gespräch honorar 16469 special type","id":"t:825e0626f2cb26ab"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -466,6 +466,7 @@
   "t:ffbcd9f63b869ffb",
   "t:cc3746c06dacced2",
   "t:758d2f586691438a",
-  "t:55e44cab2908b420"
+  "t:55e44cab2908b420",
+  "t:62d3e40d7bcb73c9"
 ]
 }
