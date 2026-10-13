@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-13T18:01:14.628Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Rund jede:r achte Befragte: Wenn Schüler:innen depressiv sind und wo es Hilfe gibt","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:55e44cab2908b420"},
   {"foundAt":"2026-10-13T15:20:44.630Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Rund jede:r Achte: Wenn Schüler:innen depressiv sind und wo es Hilfe gibt","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:758d2f586691438a"},
   {"foundAt":"2026-10-13T13:40:44.792Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok?","author":"Blacha Nicole","role":"","typ":"urlaub für tiktok honorar 17338 special type","id":"t:cc3746c06dacced2"},
   {"foundAt":"2026-10-13T13:01:14.978Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Stadioncheck First Vienna FC: “Drei Tore für Döbling.”","author":"Chirkovski Alexander","role":"Volontär","typ":"","id":"t:ffbcd9f63b869ffb"},
@@ -201,8 +202,7 @@
   {"foundAt":"2026-10-06T14:40:55.312Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Gesund essen – gut fühlen","author":"Zechner-Serschön Emelie","role":"Volontärin","typ":"","id":"t:138872ce89e8cd96"},
   {"foundAt":"2026-10-06T14:20:56.651Z","notify":false,"reason":"Honorar","title":"Ein kleines Hallo","author":"Tiamiou Claire","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16549 special type","id":"t:9aab787f27758f34"},
   {"foundAt":"2026-10-06T14:20:56.648Z","notify":false,"reason":"Honorar","title":"Jüdisch, muslimisch, christlich: Wie Jugendliche in Wien miteinander ins Gespräch kommen.","author":"Filipov Kristian","role":"","typ":"antisemitismus unter jugendlichen welche projekte bringen jüdische muslimische christliche und andere jugendliche miteinander ins gespräch honorar 16469 special type","id":"t:825e0626f2cb26ab"},
-  {"foundAt":"2026-10-06T14:01:26.455Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Von Tanzvideos zu Brainrot","author":"Peeva Mila","role":"Volontärin","typ":"","id":"t:ef8f1fb264aac2db"},
-  {"foundAt":"2026-10-06T14:01:26.449Z","notify":false,"reason":"Honorar","title":"Schulstress und Freizeit: Was tut mir wirklich gut?","author":"Mayer Laura","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16541 special type","id":"t:13e0b281a8d9a305"}
+  {"foundAt":"2026-10-06T14:01:26.455Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Von Tanzvideos zu Brainrot","author":"Peeva Mila","role":"Volontärin","typ":"","id":"t:ef8f1fb264aac2db"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -465,6 +465,7 @@
   "t:a9c615c1bcc00b7b",
   "t:ffbcd9f63b869ffb",
   "t:cc3746c06dacced2",
-  "t:758d2f586691438a"
+  "t:758d2f586691438a",
+  "t:55e44cab2908b420"
 ]
 }
