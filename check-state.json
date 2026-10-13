@@ -3,6 +3,8 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-13T06:20:42.525Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Nachrichten aus dem Feed: Fast jede:r zweite Junge informiert sich über Social Media","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:d7cf7d1373afae5d"},
+  {"foundAt":"2026-10-13T06:20:42.518Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Handyverbot in der Schule: Lernen wir ohne Smartphone wirklich besser?","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:4de6d29996d038ec"},
   {"foundAt":"2026-10-12T21:20:41.605Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Gibt es eine gesunde Bildschirmzeit? Was Studien über Social Media und unsere Psyche zeigen","author":"Callo Kristina","role":"Volontärin","typ":"","id":"t:4c8a3b97eb852c29"},
   {"foundAt":"2026-10-12T21:01:15.781Z","notify":false,"reason":"Honorar","title":"Meer, Berge und Familienzeit – unser perfekter Urlaub","author":"Schall Nicolas","role":"","typ":"der perfekte urlaub eurer verwandten honorar 17330 special type","id":"t:dc83c58eeab07bde"},
   {"foundAt":"2026-10-12T20:20:44.404Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"The seven deadly sins","author":"Karkucak Ensar","role":"Volontär","typ":"","id":"t:5681081ce2aaf6d0"},
@@ -200,9 +202,7 @@
   {"foundAt":"2026-10-06T09:01:25.778Z","notify":false,"reason":"Sachpreis","title":"Sind Influencer*innen die neuen Ernährungsberater*innen?","author":"Rock Alexander","role":"","typ":"brezina buch sind influencer innen die neuen ernährungsberater innen sachpreis 16506 special type","id":"t:75323682c16c86d7"},
   {"foundAt":"2026-10-06T09:01:25.774Z","notify":false,"reason":"Honorar","title":"Wie viel Bewegung steckt in meinem Leben?","author":"Pavlov Mathilda","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16105 special type","id":"t:d76d38fc2e86682b"},
   {"foundAt":"2026-10-06T08:40:48.692Z","notify":false,"reason":"Honorar","title":"Nach dem Training ein Shake: Brauche ich das eigentlich?","author":"Rubenser Diego","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16185 special type","id":"t:4970789ed7782559"},
-  {"foundAt":"2026-10-06T08:20:49.355Z","notify":false,"reason":"Honorar","title":"Gesund leben – aber bitte leistbar","author":"Köck Livia","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16505 special type","id":"t:8d90895720f02478"},
-  {"foundAt":"2026-10-06T06:20:55.154Z","notify":false,"reason":"Honorar","title":"Das hochalpine Gelände – wo mein Traumurlaub beginnt","author":"Eichler Artjom","role":"","typ":"welcher urlaubstyp bin ich honorar 16335 special type","id":"t:cf8b20ca301670fc"},
-  {"foundAt":"2026-10-06T05:20:50.060Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Was, wenn „Gut“ nicht gut bedeutet? – Unsere Schule schaut hin","author":"Fantur Annalena","role":"Volontärin","typ":"","id":"t:09b926f581299397"}
+  {"foundAt":"2026-10-06T08:20:49.355Z","notify":false,"reason":"Honorar","title":"Gesund leben – aber bitte leistbar","author":"Köck Livia","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16505 special type","id":"t:8d90895720f02478"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -451,6 +451,8 @@
   "t:b239eb80e46f4c06",
   "t:5681081ce2aaf6d0",
   "t:dc83c58eeab07bde",
-  "t:4c8a3b97eb852c29"
+  "t:4c8a3b97eb852c29",
+  "t:4de6d29996d038ec",
+  "t:d7cf7d1373afae5d"
 ]
 }
