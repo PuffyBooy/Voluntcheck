@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-13T12:40:48.416Z","notify":false,"reason":"Honorar","title":"Wenn Bewegung plötzlich Spaß macht","author":"Fehr Lena","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16542 special type","id":"t:a9c615c1bcc00b7b"},
   {"foundAt":"2026-10-13T12:20:46.021Z","notify":false,"reason":"Honorar","title":"Wie viel Freizeit bleibt mir neben Schule, Hausaufgaben und Hobbys?","author":"Handle Matilda","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16540 special type","id":"t:0e53b9668ed21972"},
   {"foundAt":"2026-10-13T11:20:45.205Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Mehr als 6.500 Festnahmen: Frankreichs Schüler:innen gehen auf die Barrikaden","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:f3de0374a7cc4bf8"},
   {"foundAt":"2026-10-13T10:01:14.907Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok: Wie Videos Reiseziele berühmt machen und überfüllen","author":"Hossain Nihad","role":"","typ":"urlaub für tiktok honorar 17354 special type","id":"t:228b65a6594658fa"},
@@ -201,8 +202,7 @@
   {"foundAt":"2026-10-06T14:01:26.449Z","notify":false,"reason":"Honorar","title":"Schulstress und Freizeit: Was tut mir wirklich gut?","author":"Mayer Laura","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16541 special type","id":"t:13e0b281a8d9a305"},
   {"foundAt":"2026-10-06T12:20:57.635Z","notify":false,"reason":"Honorar","title":"Was du heute lernen kannst, verschiebe auf morgen","author":"Ogris Nicholas","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16537 special type","id":"t:7376278840b96cfc"},
   {"foundAt":"2026-10-06T12:01:31.146Z","notify":false,"reason":"Honorar","title":"Der Blick auf den Nachbarteller","author":"Lu Leon","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16466 special type","id":"t:e2e66e598ce6461e"},
-  {"foundAt":"2026-10-06T12:01:31.140Z","notify":false,"reason":"Honorar","title":"Heilmittel oder Hype? Was TikTok uns über Gesundheit erzählt","author":"Biasi-Bosin Liv-Grete","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16260 special type","id":"t:db7d3001fbb3acad"},
-  {"foundAt":"2026-10-06T11:41:00.796Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Wenn der Chatbot zuhört: Kann KI bei Sorgen helfen?","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:746416dfb0e586a3"}
+  {"foundAt":"2026-10-06T12:01:31.140Z","notify":false,"reason":"Honorar","title":"Heilmittel oder Hype? Was TikTok uns über Gesundheit erzählt","author":"Biasi-Bosin Liv-Grete","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16260 special type","id":"t:db7d3001fbb3acad"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -461,6 +461,7 @@
   "t:c89a2a50ca6779eb",
   "t:228b65a6594658fa",
   "t:f3de0374a7cc4bf8",
-  "t:0e53b9668ed21972"
+  "t:0e53b9668ed21972",
+  "t:a9c615c1bcc00b7b"
 ]
 }
