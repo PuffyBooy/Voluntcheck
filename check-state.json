@@ -3,6 +3,9 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-13T08:40:44.753Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Sind Noten wirklich gerecht? Warum ich sie trotzdem brauche","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:c89a2a50ca6779eb"},
+  {"foundAt":"2026-10-13T08:40:44.753Z","notify":false,"reason":"Honorar","title":"Warum habe ich gezögert?","author":"Suppan Amelie","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17368 special type","id":"t:ef460484791c0fd2"},
+  {"foundAt":"2026-10-13T08:40:44.702Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"816 Gratis-Pässe für Österreich: Mit 18 kostenlos durch Europa","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:6f8fde6f1b8906b9"},
   {"foundAt":"2026-10-13T07:20:43.329Z","notify":false,"reason":"Honorar","title":"Warum schaut niemand hin?","author":"Suppan Amelie","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17341 special type","id":"t:2f1b30f066a45ff9"},
   {"foundAt":"2026-10-13T07:01:12.371Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Neben der Schule arbeiten: Eigenes Geld oder zu viel Stress?","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:c5b94b445abdc246"},
   {"foundAt":"2026-10-13T06:20:42.525Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Nachrichten aus dem Feed: Fast jede:r zweite Junge informiert sich über Social Media","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:d7cf7d1373afae5d"},
@@ -199,10 +202,7 @@
   {"foundAt":"2026-10-06T11:41:00.796Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Wenn der Chatbot zuhört: Kann KI bei Sorgen helfen?","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:746416dfb0e586a3"},
   {"foundAt":"2026-10-06T10:40:53.164Z","notify":false,"reason":"Honorar","title":"Was du heute lernen kannst, verschiebe nicht auf morgen.","author":"Ogris Nicholas","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16501 special type","id":"t:637652a5dc1633f8"},
   {"foundAt":"2026-10-06T10:20:57.188Z","notify":false,"reason":"Honorar","title":"Was hilft nach dem Unterricht wirklich?","author":"Uzsoy Rüya","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16514 special type","id":"t:e394c0df74599530"},
-  {"foundAt":"2026-10-06T10:01:28.183Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Der billigste Therapeut der Welt: immer mehr Menschen nutzen ChatGPT als Therapeut","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:da78f13e3f74bd39"},
-  {"foundAt":"2026-10-06T09:20:52.428Z","notify":false,"reason":"Honorar","title":"Entscheidet Social Media, wohin wir reisen?: Urlaub für TikTok?","author":"Teodosievski Maksim","role":"","typ":"urlaub für tiktok honorar 16479 special type","id":"t:20c47e4a3531c186"},
-  {"foundAt":"2026-10-06T09:01:25.778Z","notify":false,"reason":"Sachpreis","title":"Sind Influencer*innen die neuen Ernährungsberater*innen?","author":"Rock Alexander","role":"","typ":"brezina buch sind influencer innen die neuen ernährungsberater innen sachpreis 16506 special type","id":"t:75323682c16c86d7"},
-  {"foundAt":"2026-10-06T09:01:25.774Z","notify":false,"reason":"Honorar","title":"Wie viel Bewegung steckt in meinem Leben?","author":"Pavlov Mathilda","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16105 special type","id":"t:d76d38fc2e86682b"}
+  {"foundAt":"2026-10-06T10:01:28.183Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Der billigste Therapeut der Welt: immer mehr Menschen nutzen ChatGPT als Therapeut","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:da78f13e3f74bd39"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -455,6 +455,9 @@
   "t:4de6d29996d038ec",
   "t:d7cf7d1373afae5d",
   "t:c5b94b445abdc246",
-  "t:2f1b30f066a45ff9"
+  "t:2f1b30f066a45ff9",
+  "t:6f8fde6f1b8906b9",
+  "t:ef460484791c0fd2",
+  "t:c89a2a50ca6779eb"
 ]
 }
