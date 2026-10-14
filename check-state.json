@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-14T12:40:42.915Z","notify":false,"reason":"Honorar","title":"Das Phänomen des zweiten Kontakts","author":"Urban Tobias","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17477 special type","id":"t:179ea719191cffc0"},
   {"foundAt":"2026-10-14T12:20:44.158Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"32 Cent pro Liter: Deutschland bekommt eine Zuckersteuer, und wir?","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:0bebce5af40b50da"},
   {"foundAt":"2026-10-14T11:01:15.697Z","notify":false,"reason":"Honorar","title":"Wie viel Bewegung steckt in meinem Alltag?","author":"Peter Philipp","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 17473 special type","id":"t:816ac96b214a7504"},
   {"foundAt":"2026-10-14T10:40:42.672Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Immer beschäftigt – aber wann lebt man eigentlich?","author":"Suppan Amelie","role":"Volontärin","typ":"","id":"t:d5dcfbcdba73fed4"},
@@ -201,8 +202,7 @@
   {"foundAt":"2026-10-06T20:20:59.216Z","notify":false,"reason":"Honorar","title":"Mein Urlaub in 20 Jahren","author":"Tekden Sümeyye Nil","role":"","typ":"euer urlaub in 20 jahren honorar 16590 special type","id":"t:430b011004ca292a"},
   {"foundAt":"2026-10-06T20:01:27.647Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Referate in den Zeiten der KI: Lernen wir dabei noch irgendwas?","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:d3da4273688c2cba"},
   {"foundAt":"2026-10-06T19:40:50.167Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Während wir uns über ‚zu viel Feminismus‘ beschweren, kämpfen andere Frauen um ihre Grundrechte.","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:560cea9a9feae262"},
-  {"foundAt":"2026-10-06T19:40:50.163Z","notify":false,"reason":"Honorar","title":"Zwischen Ruinen, Brunnen und Espresso","author":"Peeva Mila","role":"","typ":"welcher urlaubstyp bin ich honorar 16424 special type","id":"t:52e7b54e1a06db45"},
-  {"foundAt":"2026-10-06T19:01:26.859Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Eine Folge pro Woche, aber nicht für alle","author":"Peeva Mila","role":"Volontärin","typ":"","id":"t:d7cf4c6f53a87366"}
+  {"foundAt":"2026-10-06T19:40:50.163Z","notify":false,"reason":"Honorar","title":"Zwischen Ruinen, Brunnen und Espresso","author":"Peeva Mila","role":"","typ":"welcher urlaubstyp bin ich honorar 16424 special type","id":"t:52e7b54e1a06db45"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -478,6 +478,7 @@
   "t:472b085c6fdf0e0f",
   "t:d5dcfbcdba73fed4",
   "t:816ac96b214a7504",
-  "t:0bebce5af40b50da"
+  "t:0bebce5af40b50da",
+  "t:179ea719191cffc0"
 ]
 }
