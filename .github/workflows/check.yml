@@ -1,16 +1,12 @@
 name: Volontärs-Check
 
 on:
-  schedule:
-    # Alle 20 Min. zwischen 7 und 24 Uhr Wiener Zeit, nachts Pause.
-    # Die Zeiten sind UTC (05–22 Uhr) und decken Sommer- und Winterzeit ab; der Schritt "Nachtpause"
-    # überspringt die Läufe, die in Wien zwischen 0 und 7 Uhr liegen.
-    # Privates Repo: 2.000 Gratis-Minuten/Monat, jeder Lauf zählt als 1 Minute → ca. 54 Läufe/Tag ≈ 1.620 Min./Monat.
-    - cron: '*/20 5-22 * * *'
+  # Gestartet von cron-job.org alle 10 Minuten (siehe README). Kein GitHub-Zeitplan mehr: der lief unzuverlässig
+  # und kostet Minuten. GitHub Pro (Education): 3.000 Min./Monat; 8–22 Uhr alle 10 Min. ≈ 84 Läufe/Tag ≈ 2.520 Min.
   workflow_dispatch:
     inputs:
       test:
-        description: 'Testnachricht schicken und Login in die Artikelverwaltung prüfen'
+        description: 'Test: Login prüfen und anzeigen, was geclaimt würde (claimt nichts)'
         type: boolean
         default: true
 
@@ -26,12 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Nachtpause (0–7 Uhr in Wien)
+      - name: Zeitfenster (8–22 Uhr in Wien)
         id: pause
         run: |
           h=$(TZ=Europe/Vienna date +%-H)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$h" -lt 7 ]; then
-            echo "Nachtpause: in Wien ist es $(TZ=Europe/Vienna date +%H:%M) – Lauf übersprungen."
+          if [ "${{ inputs.test }}" != "true" ] && { [ "$h" -lt 8 ] || [ "$h" -ge 22 ]; }; then
+            echo "Außerhalb 8–22 Uhr: in Wien ist es $(TZ=Europe/Vienna date +%H:%M) – Lauf übersprungen."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -60,6 +56,8 @@ jobs:
           CAC_PASSWORD: ${{ secrets.CAC_PASSWORD }}
           STATE_DIR: ${{ github.workspace }}/state-dir
           TEST_MODE: ${{ inputs.test }}
+          # Repo-Variable AUTO_CLAIM=false schaltet das Claimen ab (dann nur Benachrichtigungen wie früher)
+          AUTO_CLAIM: ${{ vars.AUTO_CLAIM }}
         run: node check.js
 
       - name: Zustand speichern

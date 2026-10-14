@@ -1,18 +1,25 @@
 # Volontärs-Alarm · campus a college
 
-Benachrichtigung aufs Handy, sobald in der Artikelverwaltung von campus a college ein neuer **ausstehender**
-(eingereichter, noch nicht veröffentlichter) Text einer **Volontärin oder eines Volontärs** liegt, der **kein Honorar-
-oder Sachpreistext** ist.
+**Auto-Claim:** Sobald in der Artikelverwaltung ein neuer **ausstehender** Text einer **Volontärin oder eines
+Volontärs** liegt (**Version 1–3**, Typ egal – auch Honorar/Sachpreis), ruft die App die Bearbeiten-Seite auf. Damit ist
+der Text **eine Stunde für dich reserviert**. Danach kommt eine Nachricht aufs Handy:
+„✅ Geclaimt: <Titel>“ – oder „⚠️ Nicht geclaimt: <Titel>“ mit Grund (z. B. jemand anders bearbeitet ihn gerade).
 
 | Was | Woher |
 |---|---|
-| Ausstehende Texte | Artikelverwaltung `/artikel`, Status „Ausstehend“ (Login nötig, nur lesend) |
-| Honorar/Sachpreis? | Spalte **Typ** der Artikelliste |
-| Volontär*in? | Rang auf dem öffentlichen Profil der Autorin/des Autors („Volontär*in · 17 Jahre · Schule“) |
+| Ausstehende Texte | Artikelverwaltung `/artikel`, Status „Ausstehend“ (Login nötig) |
+| Volontär*in? | Rang in der Spalte Autor (sonst öffentliches Profil) |
+| Version | Titel-Spalte („… \| Version 2“) – ab Version 4 wird nicht geclaimt |
+| Typ | Spalte Typ – wird nur angezeigt, nicht gefiltert |
 
-Beim ersten Lauf (und bei jedem Test) kommt eine Zusammenfassung aller gerade ausstehenden Treffer, danach eine Nachricht
-pro neuem Text. Ist der Rang oder der Typ nicht feststellbar, wird trotzdem gemeldet – mit Hinweis „Rang unbekannt“ bzw.
-„Typ unklar“ –, damit nichts verloren geht.
+Nicht geclaimt werden: Redakteur*innen, Version 4+, Personen in `ignored-authors.txt`, unbekannter Rang.
+Höchstens 5 Claims pro Lauf. Jede Version eines Texts wird höchstens einmal geclaimt.
+
+**Beim Einschalten** werden die gerade wartenden Texte **nicht** geclaimt (die könnte schon jemand bearbeiten) – du
+bekommst nur eine Liste. Ab dann wird jeder neue passende Text geclaimt.
+
+**Ausschalten:** GitHub → Settings → Secrets and variables → Actions → Reiter **Variables** → `AUTO_CLAIM` = `false`.
+Dann kommen wieder nur Benachrichtigungen (Volontär*innen ohne Honorar/Sachpreis), ohne Claimen. Variable löschen = wieder an.
 
 Variante B (eigener Server, unten) arbeitet noch mit veröffentlichten Artikeln und der Tag-Sperrliste `blocked-tags.txt`.
 
@@ -31,19 +38,18 @@ GitHub prüft die Artikelverwaltung automatisch, die Nachricht kommt über die k
    Am Handy kommt „Volontärs-Alarm läuft“ mit allen gerade ausstehenden Treffern (oder der Fehler, falls nicht).
    Ab dann meldet es jeden neuen ausstehenden Volontärs-Text ohne Honorar/Sachpreis.
 
-**Test:** Beim Starten von Hand ist „Testnachricht schicken …“ angehakt. Dann kommt sofort eine Nachricht „Test vom
-Volontärs-Alarm“: Login-Ergebnis, Zahl der ausstehenden Texte und alle aktuellen Treffer. Im Log des Laufs stehen
+**Test:** Beim Starten von Hand ist „Test …“ angehakt. Dann kommt sofort eine Nachricht „Test: Auto-Claim“: Login-Ergebnis,
+Zahl der ausstehenden Texte und welche geclaimt würden – **im Test wird nichts geclaimt**. Im Log des Laufs stehen
 außerdem alle ausstehenden Texte mit Rang und Typ und drei Beispielzeilen der Liste (zur Kontrolle der Spalten).
 Kommt nichts: Themenname in App und Secret vergleichen (Groß-/Kleinschreibung!) oder `https://ntfy.sh/<thema>` im
 Browser öffnen – dort stehen die Nachrichten der letzten 12 Stunden. Meldet der Lauf „Tageslimit erreicht“: kostenloses
 Konto auf ntfy.sh anlegen, unter Account → Access tokens einen Token erzeugen und als Secret `NTFY_TOKEN` eintragen.
 
-Danach läuft es von selbst: **alle 20 Minuten zwischen 7 und 24 Uhr**, nachts Pause. Was in der Nacht eingereicht wird, kommt
-um 7 Uhr gesammelt.
+Danach läuft es von selbst: **alle 10 Minuten zwischen 8 und 22 Uhr** (gestartet von cron-job.org, siehe unten).
+Außerhalb dieser Zeit beendet sich jeder Lauf sofort. Was abends/nachts eingereicht wird, wird ab 8 Uhr geclaimt.
 
 **Wichtig:** GitHub garantiert geplante Läufe nicht – bei diesem Repo kamen sie praktisch gar nicht. Deshalb startet
-**cron-job.org** die Prüfung (siehe „Pünktlich starten mit cron-job.org“ unten). Der GitHub-Zeitplan bleibt als Reserve;
-doppelte Läufe schaden nicht, jeder Text wird nur einmal gemeldet.
+ausschließlich **cron-job.org** die Prüfung (siehe „Pünktlich starten mit cron-job.org“ unten).
 
 - **Zugriff auf die Artikelverwaltung** (`lib/admin.js`): meldet sich an, ruft die Artikelliste ab – genau die Abfrage,
   die die Seite `/artikel` beim Filtern selbst macht – und meldet sich wieder ab. Sonst wird nichts geklickt, gesendet
@@ -55,8 +61,8 @@ doppelte Läufe schaden nicht, jeder Text wird nur einmal gemeldet.
 - **Rang:** wird über das öffentliche Profil nachgeschlagen (Link in der Spalte Autor) und 14 Tage gemerkt.
 - **Warum wurde etwas (nicht) gemeldet?** Im Branch `state` steht in `check-state.json` unter `articles` jeder neue Text
   mit Begründung, außerdem im Log jedes Actions-Laufs.
-- **Kosten:** Das Repo ist privat → 2.000 Gratis-Minuten/Monat; jeder Lauf zählt als 1 Minute, ca. 54 Läufe/Tag ≈ 1.620 Min.
-  Öfter prüfen (`*/10` in `.github/workflows/check.yml`) nur, wenn das Repo öffentlich ist (öffentliche Repos sind gratis).
+- **Kosten:** GitHub Pro (über GitHub Education) → 3.000 Minuten/Monat für private Repos; jeder Lauf zählt als 1 Minute.
+  8–22 Uhr alle 10 Min. = 84 Läufe/Tag ≈ 2.520 Min./Monat. Öfter (z. B. alle 5 Min.) reicht das Kontingent nicht.
 - **Nachrichten:** Titel „Volontärs-Alarm: 3 neue Texte (1/3)“ mit 🚨 und campus-Logo; darunter Titel, Name · Rang ·
   Ressort · Schule und ein Knopf „In der Verwaltung öffnen“.
 
@@ -73,7 +79,7 @@ cron-job.org drückt per Internet-Aufruf den „Run workflow“-Knopf – alle 2
 2. **cron-job.org** (kostenloses Konto) → Cronjobs → **Create cronjob**:
    - Reiter **COMMON**
      - URL: `https://api.github.com/repos/PuffyBooy/Voluntcheck/actions/workflows/check.yml/dispatches`
-     - Zeitplan „Custom“: Minuten `0, 20, 40`, Stunden `7`–`23`, alle Tage
+     - Zeitplan „Custom“: Minuten `0, 10, 20, 30, 40, 50`, Stunden `8`–`21`, alle Tage
    - Reiter **ADVANCED**
      - Headers (+ ADD):
        | Key | Value |
