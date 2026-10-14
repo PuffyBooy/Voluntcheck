@@ -3,6 +3,8 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-14T13:01:16.485Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"30 Prozent, sonst fünf: Was die Matura-Reform für uns bedeutet","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:b7135c3f0cdf19ef"},
+  {"foundAt":"2026-10-14T13:01:16.480Z","notify":false,"reason":"Honorar","title":"Vergesslich oder krank? Wenn Oma dieselbe Geschichte noch einmal erzählt","author":"Biasi-Bosin Liv-Grete","role":"","typ":"vergesslich oder krank demenz und alzheimer verstehen honorar 17484 special type","id":"t:f79038f72ae4e90f"},
   {"foundAt":"2026-10-14T12:40:42.915Z","notify":false,"reason":"Honorar","title":"Das Phänomen des zweiten Kontakts","author":"Urban Tobias","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17477 special type","id":"t:179ea719191cffc0"},
   {"foundAt":"2026-10-14T12:20:44.158Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"32 Cent pro Liter: Deutschland bekommt eine Zuckersteuer, und wir?","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:0bebce5af40b50da"},
   {"foundAt":"2026-10-14T11:01:15.697Z","notify":false,"reason":"Honorar","title":"Wie viel Bewegung steckt in meinem Alltag?","author":"Peter Philipp","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 17473 special type","id":"t:816ac96b214a7504"},
@@ -200,9 +202,7 @@
   {"foundAt":"2026-10-06T21:20:56.146Z","notify":false,"reason":"Honorar","title":"Mein Körper sagt Stress, ich sage: Eigentlich nicht.","author":"Al Mashhadani Daniah","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16231 special type","id":"t:d6347882e9af4581"},
   {"foundAt":"2026-10-06T21:01:23.444Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Bei uns zu viel Feminismus, anderswo zu wenig Rechte","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:5e1b7f2ce13e64ff"},
   {"foundAt":"2026-10-06T20:20:59.216Z","notify":false,"reason":"Honorar","title":"Mein Urlaub in 20 Jahren","author":"Tekden Sümeyye Nil","role":"","typ":"euer urlaub in 20 jahren honorar 16590 special type","id":"t:430b011004ca292a"},
-  {"foundAt":"2026-10-06T20:01:27.647Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Referate in den Zeiten der KI: Lernen wir dabei noch irgendwas?","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:d3da4273688c2cba"},
-  {"foundAt":"2026-10-06T19:40:50.167Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Während wir uns über ‚zu viel Feminismus‘ beschweren, kämpfen andere Frauen um ihre Grundrechte.","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:560cea9a9feae262"},
-  {"foundAt":"2026-10-06T19:40:50.163Z","notify":false,"reason":"Honorar","title":"Zwischen Ruinen, Brunnen und Espresso","author":"Peeva Mila","role":"","typ":"welcher urlaubstyp bin ich honorar 16424 special type","id":"t:52e7b54e1a06db45"}
+  {"foundAt":"2026-10-06T20:01:27.647Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Referate in den Zeiten der KI: Lernen wir dabei noch irgendwas?","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:d3da4273688c2cba"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -479,6 +479,8 @@
   "t:d5dcfbcdba73fed4",
   "t:816ac96b214a7504",
   "t:0bebce5af40b50da",
-  "t:179ea719191cffc0"
+  "t:179ea719191cffc0",
+  "t:f79038f72ae4e90f",
+  "t:b7135c3f0cdf19ef"
 ]
 }
