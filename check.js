@@ -1,5 +1,6 @@
 // Einmal-Prüfung für GitHub Actions: ausstehende (noch nicht veröffentlichte) Texte in der Artikelverwaltung
-// suchen, Volontär*innen ohne Honorar/Sachpreis per ntfy melden, Zustand speichern.
+// suchen. Auto-Claim (Standard): Texte von Volontär*innen bis Version 3 claimen (= Bearbeiten-Seite aufrufen, reserviert
+// den Text eine Stunde) und jeden Claim per ntfy melden. Mit AUTO_CLAIM=false nur melden wie früher.
 // Läuft ohne npm install.   CAC_USER=… CAC_PASSWORD=… NTFY_TOPIC=… node check.js
 'use strict';
 
@@ -16,6 +17,10 @@ const IGNORED_FILE = process.env.IGNORED_FILE || path.join(__dirname, 'ignored-a
 const MAX_LOG = 200;
 const MAX_SEEN = 3000;
 const ROLE_TTL = 14 * 24 * 3600 * 1000; // Rang aus dem Profil 14 Tage merken
+const AUTO_CLAIM = process.env.AUTO_CLAIM !== 'false';
+const MAX_VERSION = +(process.env.MAX_VERSION || 3); // Version 1–3 claimen, ab 4 nicht
+const MAX_CLAIMS = 5; // Sicherheitsgrenze pro Lauf
+const CLAIM_MINUTES = 60;
 
 function load() {
   let s = {};
@@ -28,6 +33,8 @@ function load() {
     roles: s.roles || {},
     articles: s.pendingInitialized ? s.articles || [] : [],
     adminWarnedAt: s.adminWarnedAt || 0,
+    claimInitialized: !!s.claimInitialized,
+    claimed: s.claimed || [],
   };
 }
 
@@ -35,14 +42,17 @@ function save(state) {
   fs.mkdirSync(STATE_DIR, { recursive: true });
   state.articles = state.articles.slice(0, MAX_LOG);
   state.pendingSeen = state.pendingSeen.slice(-MAX_SEEN);
+  state.claimed = state.claimed.slice(-MAX_SEEN);
   // Eine Zeile pro Eintrag -> kleine Git-Diffs im state-Branch
   const lines = (arr) => '[\n' + arr.map((x) => '  ' + JSON.stringify(x)).join(',\n') + '\n]';
   const out = `{
 "pendingInitialized": ${JSON.stringify(state.pendingInitialized)},
 "adminWarnedAt": ${JSON.stringify(state.adminWarnedAt)},
+"claimInitialized": ${JSON.stringify(state.claimInitialized)},
 "roles": ${JSON.stringify(state.roles, null, 0)},
 "articles": ${lines(state.articles)},
-"pendingSeen": ${lines(state.pendingSeen)}
+"pendingSeen": ${lines(state.pendingSeen)},
+"claimed": ${lines(state.claimed)}
 }
 `;
   fs.writeFileSync(STATE_FILE, out);
@@ -54,6 +64,10 @@ const rowId = (r) => r.uid || hash(`${r.title}|${r.author}`);
 /** Kennung im alten Format (Titel mit Datum/Version, Name mit Rang) – damit Bekanntes nicht neu gemeldet wird. */
 const legacyId = (r) => hash(`${r.titleCell}|${r.author}${r.listRole ? ' ' + r.listRole : ''}`);
 const isSeen = (seen, r) => seen.has(rowId(r)) || seen.has(legacyId(r));
+
+/** Kennung für Claims: dieselbe Arbeit, aber jede eingereichte Version zählt extra. */
+const claimKey = (r) => `${rowId(r)}#v${r.version || 0}`;
+const editHref = (r) => r.hrefs.find((x) => /^\/artikel\/edit\//.test(x)) || '';
 
 /** Link zum Bearbeiten/Ansehen in der Artikelverwaltung, sonst die Liste. */
 const rowLink = (r) => {
@@ -102,6 +116,48 @@ async function decide(r, state) {
   return { notify: true, reason: 'Volontär*in, kein Honorar/Sachpreis' + (notes.length ? ` (${notes.join(', ')})` : ''), role };
 }
 
+/** Soll dieser Text geclaimt werden? Volontär*in, Version ≤ MAX_VERSION, nicht ausgeschlossen. Typ egal. */
+async function claimDecision(r, state) {
+  if (IGNORED.has(nameKey(r.author))) return { claim: false, reason: 'ausgeschlossen (ignored-authors.txt)' };
+  if (r.version > MAX_VERSION) return { claim: false, reason: `Version ${r.version} (> ${MAX_VERSION})` };
+  const role = await roleOf(r, state);
+  if (!role) return { claim: false, reason: 'Rang unbekannt', role };
+  if (!/^volont[äa]r/i.test(role)) return { claim: false, reason: `${role}, kein*e Volontär*in`, role };
+  if (!editHref(r)) return { claim: false, reason: 'kein Bearbeiten-Link', role };
+  return { claim: true, reason: 'Volontär*in, Version ' + (r.version || '?'), role };
+}
+
+const typLabel = (r) => ({ fee: 'Honorar', prize: 'Sachpreis' })[admin.typeOf(r.typ)] || 'Thema/kein Typ';
+const hhmm = (d) => d.toLocaleTimeString('de-AT', { timeZone: 'Europe/Vienna', hour: '2-digit', minute: '2-digit' });
+
+/** Nachricht nach einem Claim-Versuch. */
+function claimMessage(r, res, i, n) {
+  const link = new URL(editHref(r), scraper.BASE).href;
+  const count = n > 1 ? ` (${i + 1}/${n})` : '';
+  const by = [r.author, r.role, r.ressort].filter(Boolean).join(' · ');
+  const info = `${typLabel(r)} · Version ${r.version || '?'}${r.submitted ? ' · eingereicht ' + r.submitted : ''}`;
+  if (res.ok)
+    return {
+      title: `✅ Geclaimt${count}: ${r.title}`.slice(0, 200),
+      message: `${by}\n${info}\nFür dich reserviert bis ca. ${hhmm(new Date(Date.now() + CLAIM_MINUTES * 60000))}` + (res.notice ? `\nSeite: ${res.notice}` : ''),
+      click: link,
+      tags: ['lock'],
+      priority: 4,
+      actions: [{ action: 'view', label: 'Bearbeiten öffnen', url: link, clear: true }],
+    };
+  return {
+    title: `⚠️ Nicht geclaimt${count}: ${r.title}`.slice(0, 200),
+    message:
+      `${by}\n${info}\n` +
+      (res.error || res.lockedByOther || (res.isLogin ? 'Login abgelaufen' : !res.hasForm ? 'Bearbeiten-Seite nicht erkannt' : `HTTP ${res.status}`)) +
+      (res.notice ? `\nSeite: ${res.notice}` : ''),
+    click: link,
+    tags: ['warning'],
+    priority: 4,
+    actions: [{ action: 'view', label: 'Selbst öffnen', url: link, clear: true }],
+  };
+}
+
 /** Treffer-Nachricht: gut erkennbar, mit Anzahl der neuen Texte dieses Laufs. */
 function hitMessage(r, i, n) {
   const count = n === 1 ? '1 neuer Text' : `${n} neue Texte (${i + 1}/${n})`;
@@ -139,8 +195,82 @@ async function main() {
 
   const seen = new Set(state.pendingSeen);
   const isTest = process.env.TEST_MODE === 'true';
+  let claimedNow = 0;
 
-  if (!state.pendingInitialized || isTest) {
+  if (AUTO_CLAIM) {
+    const claimed = new Set(state.claimed);
+    const due = [];
+    const skipped = [];
+    for (const r of rows) {
+      const d = await claimDecision(r, state);
+      r.role = d.role || r.listRole || '';
+      const key = claimKey(r);
+      const done = claimed.has(key);
+      console.log(`${d.claim ? (done ? '✔' : '→') : ' '} ${r.title} – ${r.author} (${r.role || '?'}) – v${r.version} – ${typLabel(r)} – ${d.reason}${done ? ' – schon erledigt' : ''}`);
+      if (d.claim && !done) due.push(r);
+      else if (!d.claim && !isSeen(seen, r)) skipped.push({ r, reason: d.reason });
+      seen.add(rowId(r));
+    }
+
+    if (isTest || !state.claimInitialized) {
+      // Test oder erster Lauf mit Auto-Claim: NICHTS claimen, nur auflisten. Beim ersten Lauf gelten die gerade
+      // wartenden Texte als erledigt (könnten schon von jemandem bearbeitet werden) – geclaimt werden nur neue.
+      if (!isTest) for (const r of due) claimed.add(claimKey(r));
+      const list = due.slice(0, 8).map((r) => `• „${r.title}“ – ${r.author} (v${r.version}, ${typLabel(r)})`);
+      if (due.length > 8) list.push(`… und ${due.length - 8} weitere`);
+      if (ntfy.enabled())
+        await ntfy.send({
+          title: isTest ? 'Test: Auto-Claim (nichts geclaimt)' : 'Auto-Claim ist aktiv',
+          message:
+            `Login ok · ${rows.length} ausstehende Texte, ${due.length} passen (Volontär*in, bis Version ${MAX_VERSION})` +
+            (list.length ? ':\n' + list.join('\n') : '.') +
+            (isTest
+              ? '\nIm Test wird nichts geclaimt.'
+              : '\nDiese wurden NICHT geclaimt (könnten schon bearbeitet werden). Ab jetzt wird jeder neue passende Text automatisch geclaimt.') +
+            (problems.length ? '\n⚠️ ' + problems.join('\n⚠️ ') : ''),
+          click: scraper.BASE + '/artikel',
+          tags: [isTest ? 'test_tube' : 'white_check_mark'],
+          priority: 3,
+        });
+      if (isTest) {
+        console.log('Beispielzeilen (zur Kontrolle der Spalten):');
+        for (const r of rows.slice(0, 3)) console.log('  ', JSON.stringify({ cells: r.cells, hrefs: r.hrefs }));
+      }
+      if (!isTest) state.claimInitialized = true;
+      state.pendingInitialized = true;
+    } else {
+      const batch = due.slice(0, MAX_CLAIMS);
+      if (due.length > batch.length) problems.push(`${due.length} Texte zum Claimen – nur ${MAX_CLAIMS} pro Lauf, Rest beim nächsten Lauf`);
+      for (let i = 0; i < batch.length; i++) {
+        const r = batch[i];
+        let res;
+        try {
+          res = await session.claim(editHref(r));
+        } catch (e) {
+          res = { ok: false, error: e.message };
+        }
+        claimed.add(claimKey(r)); // nicht wiederholen, auch wenn es nicht geklappt hat
+        if (res.ok) claimedNow++;
+        console.log(`${res.ok ? '✅ geclaimt' : '⚠️ nicht geclaimt'}: ${r.title} – ${JSON.stringify({ status: res.status, path: res.finalPath, title: res.title, notice: res.notice, locked: res.lockedByOther, form: res.hasForm, error: res.error })}`);
+        state.articles.unshift({
+          foundAt: new Date().toISOString(),
+          claimed: !!res.ok,
+          reason: res.ok ? 'geclaimt' : res.error || res.lockedByOther || 'Claim fehlgeschlagen',
+          title: r.title,
+          author: r.author,
+          role: r.role,
+          version: r.version,
+          typ: typLabel(r),
+          id: claimKey(r),
+        });
+        if (ntfy.enabled()) await ntfy.send(claimMessage(r, res, i, batch.length));
+        await new Promise((res2) => setTimeout(res2, 500));
+      }
+      for (const { r, reason } of skipped)
+        state.articles.unshift({ foundAt: new Date().toISOString(), claimed: false, reason, title: r.title, author: r.author, role: r.role, version: r.version, typ: typLabel(r), id: claimKey(r) });
+    }
+    state.claimed = [...claimed];
+  } else if (!state.pendingInitialized || isTest) {
     // Erster Lauf (oder Test): alles Ausstehende auswerten, aber nur eine Zusammenfassung schicken.
     const matches = [];
     for (const r of rows) {
@@ -200,7 +330,8 @@ async function main() {
     }
   }
 
-  await session.logout();
+  // Nach einem Claim nicht abmelden – sonst gibt die Seite die Reservierung womöglich wieder frei.
+  if (!claimedNow) await session.logout();
   if (problems.length) await warn(state, problems);
   state.pendingSeen = [...seen];
   save(state);
