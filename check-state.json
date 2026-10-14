@@ -3,6 +3,7 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-14T15:14:03.436Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Diebstahl in einem Shoppingcenter? Nicht gut.","author":"Khalaf Yosef","role":"Volontär","typ":"","id":"t:5cb8dc111235095a"},
   {"foundAt":"2026-10-14T15:01:18.029Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"32 Cent pro Liter: Deutschland plant eine Zuckersteuer, und wir?","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:3daca5ddbf5f10ee"},
   {"foundAt":"2026-10-14T14:01:17.268Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Warum habe ich Angst vor Präsentation, obwohl ich extrovertiert bin?","author":"Milojkovic Maria","role":"Volontärin","typ":"","id":"t:21b896e5be1b4511"},
   {"foundAt":"2026-10-14T14:01:17.262Z","notify":false,"reason":"Honorar","title":"Panik schieben oder Sofortmaßnahmen to go? Dein Guide für den nächsten Wespensommer!","author":"Mairhofer Melanie","role":"","typ":"was bei bienen und wespenstichen wirklich hilft honorar 17429 special type","id":"t:a8c93eec4b354950"},
@@ -201,8 +202,7 @@
   {"foundAt":"2026-10-07T10:01:24.282Z","notify":false,"reason":"Honorar","title":"Vom Strandurlaub bis zum Belvedere","author":"Teodosievski Vilim","role":"","typ":"der perfekte urlaub eurer verwandten honorar 16634 special type","id":"t:cdcf3378e8b500eb"},
   {"foundAt":"2026-10-07T09:20:55.039Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Wie teuer ist es eigentlich, Fußball zu spielen?","author":"Teodosievski Maksim","role":"Volontär","typ":"","id":"t:ac49de5a0b4c4c7c"},
   {"foundAt":"2026-10-07T09:20:55.034Z","notify":false,"reason":"Sachpreis","title":"Das Ende des eigenen Autos: Ist Carsharing die Zukunft?","author":"Vamberger Maximilian","role":"","typ":"15 euro uber gutschein das ende des eigenen autos ist carsharing die zukunft sachpreis 16586 special type","id":"t:7ae4b9fbe2918f8a"},
-  {"foundAt":"2026-10-06T21:20:56.150Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Warum immer mehr Jugendliche auf KI setzen, um vom Smartphone loszukommen","author":"Callo Kristina","role":"Volontärin","typ":"","id":"t:924ab0b77c111102"},
-  {"foundAt":"2026-10-06T21:20:56.146Z","notify":false,"reason":"Honorar","title":"Mein Körper sagt Stress, ich sage: Eigentlich nicht.","author":"Al Mashhadani Daniah","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16231 special type","id":"t:d6347882e9af4581"}
+  {"foundAt":"2026-10-06T21:20:56.150Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Warum immer mehr Jugendliche auf KI setzen, um vom Smartphone loszukommen","author":"Callo Kristina","role":"Volontärin","typ":"","id":"t:924ab0b77c111102"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -484,6 +484,7 @@
   "t:b7135c3f0cdf19ef",
   "t:a8c93eec4b354950",
   "t:21b896e5be1b4511",
-  "t:3daca5ddbf5f10ee"
+  "t:3daca5ddbf5f10ee",
+  "t:5cb8dc111235095a"
 ]
 }
