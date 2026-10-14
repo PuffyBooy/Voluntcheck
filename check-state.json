@@ -3,6 +3,8 @@
 "adminWarnedAt": 0,
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-14T14:01:17.268Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Warum habe ich Angst vor Präsentation, obwohl ich extrovertiert bin?","author":"Milojkovic Maria","role":"Volontärin","typ":"","id":"t:21b896e5be1b4511"},
+  {"foundAt":"2026-10-14T14:01:17.262Z","notify":false,"reason":"Honorar","title":"Panik schieben oder Sofortmaßnahmen to go? Dein Guide für den nächsten Wespensommer!","author":"Mairhofer Melanie","role":"","typ":"was bei bienen und wespenstichen wirklich hilft honorar 17429 special type","id":"t:a8c93eec4b354950"},
   {"foundAt":"2026-10-14T13:01:16.485Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"30 Prozent, sonst fünf: Was die Matura-Reform für uns bedeutet","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:b7135c3f0cdf19ef"},
   {"foundAt":"2026-10-14T13:01:16.480Z","notify":false,"reason":"Honorar","title":"Vergesslich oder krank? Wenn Oma dieselbe Geschichte noch einmal erzählt","author":"Biasi-Bosin Liv-Grete","role":"","typ":"vergesslich oder krank demenz und alzheimer verstehen honorar 17484 special type","id":"t:f79038f72ae4e90f"},
   {"foundAt":"2026-10-14T12:40:42.915Z","notify":false,"reason":"Honorar","title":"Das Phänomen des zweiten Kontakts","author":"Urban Tobias","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17477 special type","id":"t:179ea719191cffc0"},
@@ -200,9 +202,7 @@
   {"foundAt":"2026-10-07T09:20:55.034Z","notify":false,"reason":"Sachpreis","title":"Das Ende des eigenen Autos: Ist Carsharing die Zukunft?","author":"Vamberger Maximilian","role":"","typ":"15 euro uber gutschein das ende des eigenen autos ist carsharing die zukunft sachpreis 16586 special type","id":"t:7ae4b9fbe2918f8a"},
   {"foundAt":"2026-10-06T21:20:56.150Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Warum immer mehr Jugendliche auf KI setzen, um vom Smartphone loszukommen","author":"Callo Kristina","role":"Volontärin","typ":"","id":"t:924ab0b77c111102"},
   {"foundAt":"2026-10-06T21:20:56.146Z","notify":false,"reason":"Honorar","title":"Mein Körper sagt Stress, ich sage: Eigentlich nicht.","author":"Al Mashhadani Daniah","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16231 special type","id":"t:d6347882e9af4581"},
-  {"foundAt":"2026-10-06T21:01:23.444Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Bei uns zu viel Feminismus, anderswo zu wenig Rechte","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:5e1b7f2ce13e64ff"},
-  {"foundAt":"2026-10-06T20:20:59.216Z","notify":false,"reason":"Honorar","title":"Mein Urlaub in 20 Jahren","author":"Tekden Sümeyye Nil","role":"","typ":"euer urlaub in 20 jahren honorar 16590 special type","id":"t:430b011004ca292a"},
-  {"foundAt":"2026-10-06T20:01:27.647Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Referate in den Zeiten der KI: Lernen wir dabei noch irgendwas?","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:d3da4273688c2cba"}
+  {"foundAt":"2026-10-06T21:01:23.444Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Bei uns zu viel Feminismus, anderswo zu wenig Rechte","author":"Berezovskaya Polina","role":"Volontärin","typ":"","id":"t:5e1b7f2ce13e64ff"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -481,6 +481,8 @@
   "t:0bebce5af40b50da",
   "t:179ea719191cffc0",
   "t:f79038f72ae4e90f",
-  "t:b7135c3f0cdf19ef"
+  "t:b7135c3f0cdf19ef",
+  "t:a8c93eec4b354950",
+  "t:21b896e5be1b4511"
 ]
 }
