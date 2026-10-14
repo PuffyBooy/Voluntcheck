@@ -19,7 +19,8 @@ const MAX_SEEN = 3000;
 const ROLE_TTL = 14 * 24 * 3600 * 1000; // Rang aus dem Profil 14 Tage merken
 const AUTO_CLAIM = process.env.AUTO_CLAIM !== 'false';
 const MAX_VERSION = +(process.env.MAX_VERSION || 3); // Version 1–3 claimen, ab 4 nicht
-const MAX_CLAIMS = 5; // Sicherheitsgrenze pro Lauf
+const MAX_ACTIVE = +(process.env.MAX_ACTIVE || 3); // höchstens so viele Texte gleichzeitig reserviert
+const DELAY_MAX_MIN = +(process.env.CLAIM_DELAY_MAX || 20); // zufällige Wartezeit 0–20 Min. vor dem Claim
 const CLAIM_MINUTES = 60;
 
 function load() {
@@ -35,6 +36,8 @@ function load() {
     adminWarnedAt: s.adminWarnedAt || 0,
     claimInitialized: !!s.claimInitialized,
     claimed: s.claimed || [],
+    active: s.active || [], // [{ key, rowId, at }] – laufende Reservierungen
+    queue: s.queue || {}, // { key: { after, waitNotified } } – gewürfelte Wartezeit pro Text
   };
 }
 
@@ -49,6 +52,8 @@ function save(state) {
 "pendingInitialized": ${JSON.stringify(state.pendingInitialized)},
 "adminWarnedAt": ${JSON.stringify(state.adminWarnedAt)},
 "claimInitialized": ${JSON.stringify(state.claimInitialized)},
+"active": ${JSON.stringify(state.active)},
+"queue": ${JSON.stringify(state.queue)},
 "roles": ${JSON.stringify(state.roles, null, 0)},
 "articles": ${lines(state.articles)},
 "pendingSeen": ${lines(state.pendingSeen)},
@@ -239,8 +244,42 @@ async function main() {
       if (!isTest) state.claimInitialized = true;
       state.pendingInitialized = true;
     } else {
-      const batch = due.slice(0, MAX_CLAIMS);
-      if (due.length > batch.length) problems.push(`${due.length} Texte zum Claimen – nur ${MAX_CLAIMS} pro Lauf, Rest beim nächsten Lauf`);
+      const now = Date.now();
+      const pendingIds = new Set(rows.map(rowId));
+      // Punkt 6: Reservierung zählt nur, solange sie läuft (1 Std.) und der Text noch ausstehend ist.
+      state.active = state.active.filter((a) => now - a.at < CLAIM_MINUTES * 60000 && pendingIds.has(a.rowId));
+      // Punkt 1: pro Text einmal eine zufällige Wartezeit würfeln und merken.
+      const dueKeys = new Set(due.map(claimKey));
+      for (const k of Object.keys(state.queue)) if (!dueKeys.has(k)) delete state.queue[k];
+      for (const r of due) {
+        const k = claimKey(r);
+        if (!state.queue[k]) state.queue[k] = { after: now + Math.floor(Math.random() * (DELAY_MAX_MIN + 1)) * 60000 };
+      }
+      const ready = due.filter((r) => state.queue[claimKey(r)].after <= now);
+      const waiting = due.length - ready.length;
+      if (waiting) console.log(`${waiting} Text(e) warten noch auf ihre zufällige Wartezeit`);
+      // Punkt 5: zufällige Reihenfolge statt immer der neueste zuerst.
+      for (let i = ready.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ready[i], ready[j]] = [ready[j], ready[i]];
+      }
+      const slots = Math.max(0, MAX_ACTIVE - state.active.length);
+      const batch = ready.slice(0, slots);
+      console.log(`Aktive Reservierungen: ${state.active.length}/${MAX_ACTIVE} · bereit: ${ready.length} · jetzt: ${batch.length}`);
+      // Texte, die bereit wären, aber kein Platz frei ist: einmal Bescheid geben.
+      for (const r of ready.slice(slots)) {
+        const q = state.queue[claimKey(r)];
+        if (q.waitNotified) continue;
+        q.waitNotified = true;
+        if (ntfy.enabled())
+          await ntfy.send({
+            title: `⏳ Wartet: ${r.title}`.slice(0, 200),
+            message: `${[r.author, r.role, r.ressort].filter(Boolean).join(' · ')}\n${typLabel(r)} · Version ${r.version || '?'}\nSchon ${MAX_ACTIVE} Texte reserviert – wird geclaimt, sobald ein Platz frei ist (falls noch ausstehend).`,
+            click: new URL(editHref(r), scraper.BASE).href,
+            tags: ['hourglass'],
+            priority: 3,
+          });
+      }
       for (let i = 0; i < batch.length; i++) {
         const r = batch[i];
         let res;
@@ -250,7 +289,11 @@ async function main() {
           res = { ok: false, error: e.message };
         }
         claimed.add(claimKey(r)); // nicht wiederholen, auch wenn es nicht geklappt hat
-        if (res.ok) claimedNow++;
+        delete state.queue[claimKey(r)];
+        if (res.ok) {
+          claimedNow++;
+          state.active.push({ key: claimKey(r), rowId: rowId(r), at: Date.now() });
+        }
         console.log(`${res.ok ? '✅ geclaimt' : '⚠️ nicht geclaimt'}: ${r.title} – ${JSON.stringify({ status: res.status, path: res.finalPath, title: res.title, notice: res.notice, locked: res.lockedByOther, form: res.hasForm, error: res.error })}`);
         state.articles.unshift({
           foundAt: new Date().toISOString(),

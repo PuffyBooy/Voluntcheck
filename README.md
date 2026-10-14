@@ -13,7 +13,14 @@ der Text **eine Stunde für dich reserviert**. Danach kommt eine Nachricht aufs 
 | Typ | Spalte Typ – wird nur angezeigt, nicht gefiltert |
 
 Nicht geclaimt werden: Redakteur*innen, Version 4+, Personen in `ignored-authors.txt`, unbekannter Rang.
-Höchstens 5 Claims pro Lauf. Jede Version eines Texts wird höchstens einmal geclaimt.
+Jede Version eines Texts wird höchstens einmal geclaimt.
+
+- **Höchstens 3 gleichzeitig reserviert.** Ein Platz wird frei, wenn die Stunde um ist oder der Text nicht mehr
+  „Ausstehend“ ist. Passende Texte ohne freien Platz melden sich einmal mit „⏳ Wartet“ und werden geclaimt, sobald ein
+  Platz frei wird (falls sie dann noch ausstehen).
+- **Zufällige Wartezeit:** Pro neuem Text wird einmal eine Wartezeit von 0–20 Minuten gewürfelt; geclaimt wird im ersten
+  Lauf danach.
+- **Zufällige Reihenfolge**, wenn mehrere Texte gleichzeitig dran sind.
 
 **Beim Einschalten** werden die gerade wartenden Texte **nicht** geclaimt (die könnte schon jemand bearbeiten) – du
 bekommst nur eine Liste. Ab dann wird jeder neue passende Text geclaimt.
