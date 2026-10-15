@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [{"key":"t:8d9e29d7fdc5caee#v1","rowId":"t:8d9e29d7fdc5caee","at":1792069286300},{"key":"t:16c01b77eeba99cb#v3","rowId":"t:16c01b77eeba99cb","at":1792069848081}],
+"active": [{"key":"t:c9b0961a98c384a9#v1","rowId":"t:c9b0961a98c384a9","at":1792070514260},{"key":"t:cbd96cb50851b1be#v1","rowId":"t:cbd96cb50851b1be","at":1792070547944}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-15T13:22:27.944Z","claimed":true,"reason":"geclaimt","title":"Valves unfertiges Spiel überholt den eigenen Klassiker","author":"Sobielarski Chris Martin","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:cbd96cb50851b1be#v1"},
+  {"foundAt":"2026-10-15T13:21:54.260Z","claimed":true,"reason":"geclaimt","title":"Vom Sportplatz aufs Sofa: Der erschreckende Wandel der österreichischen Jugend","author":"Kappel Julian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:c9b0961a98c384a9#v1"},
   {"foundAt":"2026-10-15T13:10:48.881Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Ein Verbot macht das Internet nicht automatisch sicher","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:95a62fed30289c84#v1"},
   {"foundAt":"2026-10-15T13:10:48.081Z","claimed":true,"reason":"geclaimt","title":"Armenisch zu Hause, österreichisch im Alltag: Verliert meine Generation ihre Wurzeln?","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:16c01b77eeba99cb#v3"},
   {"foundAt":"2026-10-15T13:01:26.301Z","claimed":true,"reason":"geclaimt","title":"Eine schlechte Note macht nicht dumm","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8d9e29d7fdc5caee#v1"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-08T09:01:31.977Z","notify":false,"reason":"Honorar","title":"Wie weit kann man gehen mit \"Proteinmaxxing\"","author":"Kramer Anton","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16768 special type","id":"t:1cd207234113754a"},
   {"foundAt":"2026-10-08T09:01:31.977Z","notify":false,"reason":"Honorar","title":"Warum schlafen Jugendliche so wenig? – Wenn das Handy deinen Schlaf raubt","author":"Weber Elias","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16774 special type","id":"t:0bfa6a408aa20249"},
   {"foundAt":"2026-10-08T09:01:31.977Z","notify":false,"reason":"Honorar","title":"Der Preis der Medaille: Was junge Sportler für ihren Traum aufgeben","author":"Rosner Samuel","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16778 special type","id":"t:b89dee69194cae57"},
-  {"foundAt":"2026-10-08T09:01:31.972Z","notify":false,"reason":"Honorar","title":"Zwischen Schule und Fußballplatz – so viel Bewegung steckt in meinem Alltag","author":"wirnsberger finn","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16788 special type","id":"t:e2e589d70653f85f"},
-  {"foundAt":"2026-10-08T08:20:49.290Z","notify":false,"reason":"Honorar","title":"So will ich Tokio in 20 Jahren erleben","author":"Tekden Sümeyye Nil","role":"","typ":"euer urlaub in 20 jahren honorar 16789 special type","id":"t:c39d28b3b2231ced"},
-  {"foundAt":"2026-10-08T07:40:50.506Z","notify":false,"reason":"Honorar","title":"Wenn Sport am Geld scheitert!","author":"Fassl Tina","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16761 special type","id":"t:73874503484cfcbf"}
+  {"foundAt":"2026-10-08T09:01:31.972Z","notify":false,"reason":"Honorar","title":"Zwischen Schule und Fußballplatz – so viel Bewegung steckt in meinem Alltag","author":"wirnsberger finn","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16788 special type","id":"t:e2e589d70653f85f"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -511,7 +511,9 @@
   "t:42861dcfc15cb985",
   "t:0917ded40a76c467",
   "t:8d9e29d7fdc5caee",
-  "t:95a62fed30289c84"
+  "t:95a62fed30289c84",
+  "t:c9b0961a98c384a9",
+  "t:cbd96cb50851b1be"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -530,6 +532,8 @@
   "t:42861dcfc15cb985#v1",
   "t:0917ded40a76c467#v3",
   "t:8d9e29d7fdc5caee#v1",
-  "t:16c01b77eeba99cb#v3"
+  "t:16c01b77eeba99cb#v3",
+  "t:c9b0961a98c384a9#v1",
+  "t:cbd96cb50851b1be#v1"
 ]
 }
