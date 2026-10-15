@@ -23,6 +23,21 @@ Jede Version eines Texts wird höchstens einmal geclaimt.
   `0` = aus, es wird sofort geclaimt.
 - **Zufällige Reihenfolge**, wenn mehrere Texte gleichzeitig dran sind.
 
+### ⚡ Turbo (auf Knopfdruck)
+
+Für eine kurze Zeit (Standard 10 Min., max. 20) prüft der Bot **alle 30 Sekunden** und claimt **sofort jeden** passenden
+Text – **ohne 3er-Limit** (höchstens 10 pro Turbo). Regeln sonst wie immer (Volontär*in, bis Version 3, Ausschlussliste).
+Du bekommst „⚡ Turbo an“ und am Ende „⚡ Turbo aus – N geclaimt“. Läuft auch außerhalb von 8–22 Uhr.
+Kostet so viele GitHub-Minuten, wie er läuft (10 Min. Turbo ≈ 10 Minuten vom Kontingent).
+
+Starten – eine der drei Möglichkeiten:
+- **GitHub-App am Handy:** Repo → Actions → Volontärs-Check → Run workflow → **Turbo** anhaken (Test egal) → Run.
+- **cron-job.org:** zweiten Cronjob anlegen, gleich wie der normale (URL, Headers, POST), aber Zeitplan deaktiviert und
+  Body `{"ref":"main","inputs":{"test":"false","turbo":"true","turbo_minuten":"10"}}`. Turbo starten = bei diesem Job
+  **Test run** drücken.
+- **Kurzbefehl am iPhone/Mac** („Inhalt von URL abrufen“, Methode POST, dieselbe URL, Headers und derselbe Body wie oben) –
+  dann reicht ein Tipp auf dem Home-Bildschirm.
+
 **Beim Einschalten** werden die gerade wartenden Texte **nicht** geclaimt (die könnte schon jemand bearbeiten) – du
 bekommst nur eine Liste. Ab dann wird jeder neue passende Text geclaimt.
 
