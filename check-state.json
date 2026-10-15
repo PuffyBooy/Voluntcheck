@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [{"key":"t:cbd96cb50851b1be#v3","rowId":"t:cbd96cb50851b1be","at":1792072438212},{"key":"t:1a0f98b2c1bc1690#v1","rowId":"t:1a0f98b2c1bc1690","at":1792072504560}],
+"active": [{"key":"t:1a0f98b2c1bc1690#v1","rowId":"t:1a0f98b2c1bc1690","at":1792072504560}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
