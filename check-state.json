@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-15T17:10:46.474Z","notify":false,"reason":"Version 5 (> 3)","title":"Zwischen Algorithmus und Emotion: Was KI verändert","author":"Kallarakkal Navitha","role":"Volontärin","typ":"wie ki unser denken und fühlen beeinflusst honorar 17655 special type","id":"t:d8d29f264359b72f"},
   {"foundAt":"2026-10-15T16:20:47.748Z","notify":true,"reason":"Volontär*in, Version 1","title":"Kleine Beobachtungen im Alltag","author":"Uzsoy Rüya","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17644 special type","id":"t:1b585215bc779c6d"},
   {"foundAt":"2026-10-15T16:01:17.094Z","notify":false,"reason":"Honorar","title":"Ihr Lachen habe ich gehört, ihre Stimmen kaum","author":"Rubenser Diego","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17640 special type","id":"t:7604d52baa1ce83b"},
   {"foundAt":"2026-10-15T14:10:50.998Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Drei Abgaben in vier Monaten: Wie das Billig-Paket teurer wird","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:675ff80c475b9287#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-08T13:01:15.408Z","notify":false,"reason":"Honorar","title":"Gute Noten, aber zu welchem Preis?","author":"Zhalilakhunova Raihona","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16798 special type","id":"t:5af9ba29163f5f09"},
   {"foundAt":"2026-10-08T13:01:15.408Z","notify":false,"reason":"Honorar","title":"Gleicher Snack, doppelter Preis: Warum ist unser Schulbuffet so teuer?","author":"Zivkovic Mihajlo","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16811 special type","id":"t:7633f3c1f00c9ac1"},
   {"foundAt":"2026-10-08T13:01:15.404Z","notify":false,"reason":"Honorar","title":"Sport nach der Schule: Wie gut ist das für unseren Körper?","author":"Zillinger Simon","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16792 special type","id":"t:f22659e936198456"},
-  {"foundAt":"2026-10-08T12:20:43.507Z","notify":false,"reason":"Honorar","title":"Kann man es sich als Jugendlicher leisten, Sport zu treiben?","author":"Meidl Timo","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16743 special type","id":"t:8d062fc058907df6"},
-  {"foundAt":"2026-10-08T12:20:43.502Z","notify":false,"reason":"Honorar","title":"Boxen trotz dreier Knieoperationen: mein Weg zurück","author":"Thaler Nic","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16827 special type","id":"t:131f33f7e8578240"}
+  {"foundAt":"2026-10-08T12:20:43.507Z","notify":false,"reason":"Honorar","title":"Kann man es sich als Jugendlicher leisten, Sport zu treiben?","author":"Meidl Timo","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16743 special type","id":"t:8d062fc058907df6"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -521,7 +521,8 @@
   "t:ef9c3128dfb097a1",
   "t:675ff80c475b9287",
   "t:7604d52baa1ce83b",
-  "t:1b585215bc779c6d"
+  "t:1b585215bc779c6d",
+  "t:d8d29f264359b72f"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
