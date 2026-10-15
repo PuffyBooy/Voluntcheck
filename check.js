@@ -126,14 +126,11 @@ const IGNORED = loadIgnored();
 /** Entscheidung für eine ausstehende Zeile. */
 async function decide(r, state) {
   if (IGNORED.has(nameKey(r.author))) return { notify: false, reason: 'ausgeschlossen (ignored-authors.txt)', role: r.listRole || '' };
-  const type = r.reliable ? admin.typeOf(r.typ) : null;
-  if (type) return { notify: false, reason: admin.TYPES[type] };
+  // Gleiche Regeln wie beim Claimen (Typ egal, Version ≤ MAX_VERSION) – nur ohne Claim.
+  if (r.version > MAX_VERSION) return { notify: false, reason: `Version ${r.version} (> ${MAX_VERSION})`, role: r.listRole || '' };
   const role = await roleOf(r, state);
   if (role && !/^volont[äa]r/i.test(role)) return { notify: false, reason: `${role}, kein*e Volontär*in`, role };
-  const notes = [];
-  if (!role) notes.push('Rang unbekannt');
-  if (type === null) notes.push('Typ unklar');
-  return { notify: true, reason: 'Volontär*in, kein Honorar/Sachpreis' + (notes.length ? ` (${notes.join(', ')})` : ''), role };
+  return { notify: true, reason: 'Volontär*in, Version ' + (r.version || '?') + (role ? '' : ' (Rang unbekannt)'), role };
 }
 
 /** Soll dieser Text geclaimt werden? Volontär*in, Version ≤ MAX_VERSION, nicht ausgeschlossen. Typ egal. */
@@ -181,7 +178,7 @@ function claimMessage(r, res, i, n) {
 /** Treffer-Nachricht: gut erkennbar, mit Anzahl der neuen Texte dieses Laufs. */
 function hitMessage(r, i, n) {
   const count = n === 1 ? '1 neuer Text' : `${n} neue Texte (${i + 1}/${n})`;
-  const by = [r.author || 'Volontär*in', r.role, r.ressort, r.school].filter(Boolean).join(' · ');
+  const by = [r.author || 'Volontär*in', r.role, typLabel(r), r.ressort, r.school].filter(Boolean).join(' · ');
   const link = rowLink(r);
   return {
     title: `Volontärs-Alarm: ${count}`,
@@ -350,7 +347,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
       await ntfy.send({
         title: head,
         message:
-          `Login ok · ${rows.length} ausstehende Texte, davon ${matches.length} von Volontär*innen ohne Honorar/Sachpreis` +
+          `Login ok · ${rows.length} ausstehende Texte, davon ${matches.length} passend (Volontär*in, Version ≤ ${MAX_VERSION})` +
           (list.length ? ':\n' + list.join('\n') : '.') +
           (state.pendingInitialized ? '' : '\nAb jetzt kommt eine Nachricht für jeden neuen davon.') +
           (problems.length ? '\n⚠️ ' + problems.join('\n⚠️ ') : ''),
