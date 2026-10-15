@@ -9,6 +9,14 @@ on:
         description: 'Test: Login prüfen und anzeigen, was geclaimt würde (claimt nichts)'
         type: boolean
         default: true
+      turbo:
+        description: 'Turbo: alle 30 s prüfen und sofort claimen (ohne 3er-Limit) – Test wird dann ignoriert'
+        type: boolean
+        default: false
+      turbo_minuten:
+        description: 'Turbo-Dauer in Minuten (max. 20)'
+        type: string
+        default: '10'
 
 permissions:
   contents: write
@@ -20,13 +28,13 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Zeitfenster (8–22 Uhr in Wien)
         id: pause
         run: |
           h=$(TZ=Europe/Vienna date +%-H)
-          if [ "${{ inputs.test }}" != "true" ] && { [ "$h" -lt 8 ] || [ "$h" -ge 22 ]; }; then
+          if [ "${{ inputs.test }}" != "true" ] && [ "${{ inputs.turbo }}" != "true" ] && { [ "$h" -lt 8 ] || [ "$h" -ge 22 ]; }; then
             echo "Außerhalb 8–22 Uhr: in Wien ist es $(TZ=Europe/Vienna date +%H:%M) – Lauf übersprungen."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
@@ -55,7 +63,8 @@ jobs:
           CAC_USER: ${{ secrets.CAC_USER }}
           CAC_PASSWORD: ${{ secrets.CAC_PASSWORD }}
           STATE_DIR: ${{ github.workspace }}/state-dir
-          TEST_MODE: ${{ inputs.test }}
+          TEST_MODE: ${{ inputs.turbo != true && inputs.test }}
+          TURBO_MINUTES: ${{ inputs.turbo == true && inputs.turbo_minuten || '' }}
           # Repo-Variable AUTO_CLAIM=false schaltet das Claimen ab (dann nur Benachrichtigungen wie früher)
           AUTO_CLAIM: ${{ vars.AUTO_CLAIM }}
           # Zufällige Wartezeit vor dem Claim in Minuten (leer/0 = aus, z. B. 20 = 0–20 Min.)

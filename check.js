@@ -20,6 +20,12 @@ const ROLE_TTL = 14 * 24 * 3600 * 1000; // Rang aus dem Profil 14 Tage merken
 const AUTO_CLAIM = process.env.AUTO_CLAIM !== 'false';
 const MAX_VERSION = +(process.env.MAX_VERSION || 3); // Version 1–3 claimen, ab 4 nicht
 const MAX_ACTIVE = +(process.env.MAX_ACTIVE || 3); // höchstens so viele Texte gleichzeitig reserviert
+// Turbo: auf Knopfdruck X Minuten lang alle 30 s prüfen und sofort claimen, ohne 3er-Limit (max. TURBO_MAX_CLAIMS).
+const TURBO_MIN = Math.min(20, Math.max(0, +(process.env.TURBO_MINUTES || 0)));
+const TURBO_EVERY_S = 30;
+const TURBO_MAX_CLAIMS = 10;
+let turboActive = false;
+let turboLeft = TURBO_MAX_CLAIMS; // verbleibende Claims in diesem Turbo-Durchgang
 // Zufällige Wartezeit vor dem Claim (Minuten). Derzeit AUS (0). Einschalten: Repo-Variable CLAIM_DELAY_MAX, z. B. 20.
 const DELAY_MAX_MIN = Math.max(0, +(process.env.CLAIM_DELAY_MAX || 0));
 const CLAIM_MINUTES = 60;
@@ -179,9 +185,8 @@ function hitMessage(r, i, n) {
   };
 }
 
-async function main() {
+async function main(session = admin.createSession(), { keepSession = false } = {}) {
   const state = load();
-  const session = admin.createSession();
   if (!session.enabled) throw new Error('CAC_USER / CAC_PASSWORD fehlen – ohne Login sind ausstehende Texte nicht sichtbar');
   if (!ntfy.enabled()) console.log('Hinweis: NTFY_TOPIC fehlt – es wird nur protokolliert, nichts verschickt.');
   if (process.env.TEST_MODE === 'true' && ntfy.checkTopic()) throw new Error(ntfy.checkTopic());
@@ -266,7 +271,7 @@ async function main() {
         const j = Math.floor(Math.random() * (i + 1));
         [ready[i], ready[j]] = [ready[j], ready[i]];
       }
-      const slots = Math.max(0, MAX_ACTIVE - state.active.length);
+      const slots = turboActive ? turboLeft : Math.max(0, MAX_ACTIVE - state.active.length);
       const batch = ready.slice(0, slots);
       console.log(`Aktive Reservierungen: ${state.active.length}/${MAX_ACTIVE} · bereit: ${ready.length} · jetzt: ${batch.length}`);
       // Texte, die bereit wären, aber kein Platz frei ist: einmal Bescheid geben.
@@ -377,10 +382,48 @@ async function main() {
   }
 
   // Nach einem Claim nicht abmelden – sonst gibt die Seite die Reservierung womöglich wieder frei.
-  if (!claimedNow) await session.logout();
+  if (!claimedNow && !keepSession) await session.logout();
   if (problems.length) await warn(state, problems);
   state.pendingSeen = [...seen];
   save(state);
+  return claimedNow;
+}
+
+/** Turbo: eine Sitzung, alle 30 s prüfen, sofort claimen – bis die Zeit um ist oder TURBO_MAX_CLAIMS erreicht sind. */
+async function turbo() {
+  turboActive = true;
+  const session = admin.createSession();
+  const end = Date.now() + TURBO_MIN * 60000;
+  let total = 0;
+  let rounds = 0;
+  if (ntfy.enabled())
+    await ntfy.send({
+      title: `⚡ Turbo an – ${TURBO_MIN} Min.`,
+      message: `Prüft alle ${TURBO_EVERY_S} Sekunden und claimt sofort, ohne 3er-Limit (höchstens ${TURBO_MAX_CLAIMS}).`,
+      tags: ['zap'],
+      priority: 3,
+    });
+  while (Date.now() < end && total < TURBO_MAX_CLAIMS) {
+    rounds++;
+    try {
+      const n = await main(session, { keepSession: true });
+      total += n;
+      turboLeft -= n;
+    } catch (e) {
+      console.error(`Turbo-Runde ${rounds} fehlgeschlagen:`, e.message);
+    }
+    const wait = Math.min(TURBO_EVERY_S * 1000, end - Date.now());
+    if (wait > 0 && total < TURBO_MAX_CLAIMS) await new Promise((r) => setTimeout(r, wait));
+  }
+  if (!total) await session.logout();
+  console.log(`Turbo beendet: ${rounds} Runden, ${total} geclaimt.`);
+  if (ntfy.enabled())
+    await ntfy.send({
+      title: `⚡ Turbo aus – ${total} geclaimt`,
+      message: `${rounds} Prüfungen in ${TURBO_MIN} Min.` + (total >= TURBO_MAX_CLAIMS ? ` Obergrenze von ${TURBO_MAX_CLAIMS} erreicht.` : ''),
+      tags: ['zap'],
+      priority: 3,
+    });
 }
 
 /** Probleme höchstens einmal pro Tag aufs Handy melden. */
@@ -399,7 +442,7 @@ async function warn(state, problems) {
     .catch(() => {});
 }
 
-main().catch((e) => {
+(TURBO_MIN && AUTO_CLAIM && process.env.TEST_MODE !== 'true' ? turbo() : main()).catch((e) => {
   console.error('Prüfung fehlgeschlagen:', e.message);
   process.exit(1);
 });
