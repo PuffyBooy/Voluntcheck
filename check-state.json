@@ -2,10 +2,13 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [{"key":"t:cbd96cb50851b1be#v1","rowId":"t:cbd96cb50851b1be","at":1792070547944},{"key":"t:d091c76a6303b1b3#v1","rowId":"t:d091c76a6303b1b3","at":1792071649896}],
+"active": [{"key":"t:cbd96cb50851b1be#v3","rowId":"t:cbd96cb50851b1be","at":1792072438212},{"key":"t:1a0f98b2c1bc1690#v1","rowId":"t:1a0f98b2c1bc1690","at":1792072504560}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-15T13:55:04.560Z","claimed":true,"reason":"geclaimt","title":"Stand 2020, Stand heute: Wie weit E-Autos gekommen sind","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:1a0f98b2c1bc1690#v1"},
+  {"foundAt":"2026-10-15T13:53:58.213Z","claimed":true,"reason":"geclaimt","title":"Valves unfertiges Spiel überholt den eigenen Klassiker","author":"Sobielarski Chris Martin","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:cbd96cb50851b1be#v3"},
+  {"foundAt":"2026-10-15T13:47:12.157Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Papst Leo XIV. hat Lungenkrebs: Wie geht es mit seinem Pontifikat weiter?","author":"Kappel Julian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:dfd32619a5b05402#v1"},
   {"foundAt":"2026-10-15T13:40:50.664Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Proteinshake und Gegenwind: Warum ich bei More beide Seiten sehe","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:46a3479392690cc9#v1"},
   {"foundAt":"2026-10-15T13:40:49.896Z","claimed":true,"reason":"geclaimt","title":"Ukrainische Angriffe auf Yandex: Was der Einbruch beim Bot-Verkehr tatsächlich misst","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:d091c76a6303b1b3#v1"},
   {"foundAt":"2026-10-15T13:22:27.944Z","claimed":true,"reason":"geclaimt","title":"Valves unfertiges Spiel überholt den eigenen Klassiker","author":"Sobielarski Chris Martin","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:cbd96cb50851b1be#v1"},
@@ -202,10 +205,7 @@
   {"foundAt":"2026-10-08T09:40:44.748Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"900 Menschen wollen einem Tierheimhund helfen – aber wer bleibt, wenn der Alltag beginnt?","author":"Lu Leon","role":"Volontär","typ":"was bedeutet es wirklich ein haustier aus dem tierheim zu adoptieren thema 16808 special type","id":"t:94a6ec500feab5e2"},
   {"foundAt":"2026-10-08T09:40:44.743Z","notify":false,"reason":"Honorar","title":"Zu viel Stress, zu wenig Erholung: Was Schüler wirklich brauchen","author":"Matolic Noah","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16790 special type","id":"t:2042fe054f2dc210"},
   {"foundAt":"2026-10-08T09:21:11.598Z","notify":false,"reason":"Honorar","title":"Ein Tag ohne Social Media: Geht eh leicht – oder?","author":"Brinzan Alexandru","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16772 special type","id":"t:05028d85f38f836b"},
-  {"foundAt":"2026-10-08T09:21:11.598Z","notify":false,"reason":"Honorar","title":"Warum hören Jugendliche mit dem Vereinssport auf? Was steckt wirklich dahinter?","author":"Breuer Tim","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16764 special type","id":"t:b6ee4b6b688e9d6f"},
-  {"foundAt":"2026-10-08T09:21:11.593Z","notify":false,"reason":"Honorar","title":"Schluss mit Energy, das Problem ist der fehlende Schlaf!","author":"Ulke Nikolas","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16771 special type","id":"t:290744ba5d3585a1"},
-  {"foundAt":"2026-10-08T09:01:31.977Z","notify":false,"reason":"Honorar","title":"Wie weit kann man gehen mit \"Proteinmaxxing\"","author":"Kramer Anton","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16768 special type","id":"t:1cd207234113754a"},
-  {"foundAt":"2026-10-08T09:01:31.977Z","notify":false,"reason":"Honorar","title":"Warum schlafen Jugendliche so wenig? – Wenn das Handy deinen Schlaf raubt","author":"Weber Elias","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16774 special type","id":"t:0bfa6a408aa20249"}
+  {"foundAt":"2026-10-08T09:21:11.598Z","notify":false,"reason":"Honorar","title":"Warum hören Jugendliche mit dem Vereinssport auf? Was steckt wirklich dahinter?","author":"Breuer Tim","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16764 special type","id":"t:b6ee4b6b688e9d6f"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -515,7 +515,9 @@
   "t:c9b0961a98c384a9",
   "t:cbd96cb50851b1be",
   "t:d091c76a6303b1b3",
-  "t:46a3479392690cc9"
+  "t:46a3479392690cc9",
+  "t:dfd32619a5b05402",
+  "t:1a0f98b2c1bc1690"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -537,6 +539,8 @@
   "t:16c01b77eeba99cb#v3",
   "t:c9b0961a98c384a9#v1",
   "t:cbd96cb50851b1be#v1",
-  "t:d091c76a6303b1b3#v1"
+  "t:d091c76a6303b1b3#v1",
+  "t:cbd96cb50851b1be#v3",
+  "t:1a0f98b2c1bc1690#v1"
 ]
 }
