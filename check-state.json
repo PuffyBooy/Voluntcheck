@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [{"key":"t:16c01b77eeba99cb#v1","rowId":"t:16c01b77eeba99cb","at":1792066244784},{"key":"t:12580d2d84d8b092#v3","rowId":"t:12580d2d84d8b092","at":1792068047192},{"key":"t:42861dcfc15cb985#v1","rowId":"t:42861dcfc15cb985","at":1792068052252}],
+"active": [{"key":"t:16c01b77eeba99cb#v1","rowId":"t:16c01b77eeba99cb","at":1792066244784},{"key":"t:42861dcfc15cb985#v1","rowId":"t:42861dcfc15cb985","at":1792068052252},{"key":"t:0917ded40a76c467#v3","rowId":"t:0917ded40a76c467","at":1792068650301}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-15T12:50:50.301Z","claimed":true,"reason":"geclaimt","title":"Der Mann, der dir das Obst verbieten will","author":"Sobielarski Chris Martin","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:0917ded40a76c467#v3"},
   {"foundAt":"2026-10-15T12:40:52.252Z","claimed":true,"reason":"geclaimt","title":"Drei Wochen ohne Handy: Warum Alex wieder scrollt und Philip nicht","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:42861dcfc15cb985#v1"},
   {"foundAt":"2026-10-15T12:40:47.192Z","claimed":true,"reason":"geclaimt","title":"Der Mann, der dir das Obst verbieten will","author":"Martin Chris","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:12580d2d84d8b092#v3"},
   {"foundAt":"2026-10-15T12:10:44.785Z","claimed":true,"reason":"geclaimt","title":"Armenisch zu Hause, österreichisch im Alltag: Verliert meine Generation ihre Wurzeln?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:16c01b77eeba99cb#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-08T07:40:50.506Z","notify":false,"reason":"Honorar","title":"Wenn Sport am Geld scheitert!","author":"Fassl Tina","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16761 special type","id":"t:73874503484cfcbf"},
   {"foundAt":"2026-10-08T07:40:50.506Z","notify":false,"reason":"Honorar","title":"Wenn Sport am Geld scheitert","author":"Fahrngruber Marleen","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16769 special type","id":"t:592abab1739cb27b"},
   {"foundAt":"2026-10-08T07:40:50.499Z","notify":false,"reason":"Honorar","title":"Schule oder Sport? Warum ich beides nicht perfekt machen kann","author":"Brandstetter Gabriel","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16773 special type","id":"t:c0dd1234787db6f0"},
-  {"foundAt":"2026-10-07T20:40:52.316Z","notify":false,"reason":"Honorar","title":"Fünf Stunden Schlaf zwischen Schule und Fußball","author":"Teodosievski Vilim","role":"","typ":"was dein schlaf über deine gesundheit verrät honorar 16727 special type","id":"t:5b9dc7fbbc7e6629"},
-  {"foundAt":"2026-10-07T20:01:27.575Z","notify":false,"reason":"Honorar","title":"Was nach dem Unterricht wirklich hilft","author":"Uzsoy Rüya","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16726 special type","id":"t:409a445b6c672c4a"}
+  {"foundAt":"2026-10-07T20:40:52.316Z","notify":false,"reason":"Honorar","title":"Fünf Stunden Schlaf zwischen Schule und Fußball","author":"Teodosievski Vilim","role":"","typ":"was dein schlaf über deine gesundheit verrät honorar 16727 special type","id":"t:5b9dc7fbbc7e6629"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -508,7 +508,8 @@
   "t:abcc293a957229e2",
   "t:7e78654dae8c97d1",
   "t:16c01b77eeba99cb",
-  "t:42861dcfc15cb985"
+  "t:42861dcfc15cb985",
+  "t:0917ded40a76c467"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -524,6 +525,7 @@
   "t:7e78654dae8c97d1#v1",
   "t:16c01b77eeba99cb#v1",
   "t:12580d2d84d8b092#v3",
-  "t:42861dcfc15cb985#v1"
+  "t:42861dcfc15cb985#v1",
+  "t:0917ded40a76c467#v3"
 ]
 }
