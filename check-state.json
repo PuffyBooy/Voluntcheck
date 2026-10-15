@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:7151bc21ce0cdb18#v1","rowId":"t:7151bc21ce0cdb18","at":1792047042625},{"key":"t:71ab04ad17c76c40#v1","rowId":"t:71ab04ad17c76c40","at":1792047044501}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-15T06:50:44.501Z","claimed":true,"reason":"geclaimt","title":"This is what women in sports look like- Sydney Sweeney vs. Frauenwelt","author":"Winterheller Johanna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:71ab04ad17c76c40#v1"},
+  {"foundAt":"2026-10-15T06:50:42.625Z","claimed":true,"reason":"geclaimt","title":"Aus den Augen aus dem Sinn: Die Gefahren des kontaktlosen Zahlens.","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:7151bc21ce0cdb18#v1"},
   {"foundAt":"2026-10-15T06:10:46.489Z","claimed":true,"reason":"geclaimt","title":"Griechenland: So schön wie auf TikTok?","author":"Miftari Semra","role":"Volontärin","version":3,"typ":"Honorar","id":"t:1050237f1d0fbf02#v3"},
   {"foundAt":"2026-10-15T06:01:19.502Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wieso wurde der Amokläufer Elliot Rodger in der Incel-Szene verherrlicht?","author":"Hasan Ela","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8efe0d356ecbed1f#v1"},
   {"foundAt":"2026-10-15T06:01:19.502Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Der Mann, der dir das Obst verbieten will","author":"Martin Chris","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:12580d2d84d8b092#v1"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-07T16:40:53.315Z","notify":false,"reason":"Honorar","title":"Wenn das Scrollen vorbei ist – Wann schalten wir wirklich ab?","author":"Grujic Elena","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16694 special type","id":"t:954b97bf3ff61dbb"},
   {"foundAt":"2026-10-07T16:22:49.397Z","notify":false,"reason":"Honorar","title":"Unser seltsames Verhalten im Alltag","author":"Pascali Sophie","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16684 special type","id":"t:b4eaa87e3ace230c"},
   {"foundAt":"2026-10-07T15:21:15.677Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Teuerster Immobilienkauf der Wiener Geschichte? ÖBB kaufen Wien Mitte","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:81393b42f7659e38"},
-  {"foundAt":"2026-10-07T14:40:51.748Z","notify":false,"reason":"Honorar","title":"Von Segenssprüchen bis Gaza-Vorwürfen: Was unter jüdischen TikToks steht","author":"Filipov Kristian","role":"","typ":"antisemitismus unter jugendlichen welche projekte bringen jüdische muslimische christliche und andere jugendliche miteinander ins gespräch honorar 16682 special type","id":"t:d51da44b180938c2"},
-  {"foundAt":"2026-10-07T13:20:58.848Z","notify":false,"reason":"Honorar","title":"Wie gesund ist mein Alltag wirklich?","author":"Marktl Jakob","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16670 special type","id":"t:e51c49997cdbeab1"},
-  {"foundAt":"2026-10-07T12:20:53.488Z","notify":false,"reason":"Honorar","title":"Bunt. Süß. Gefährlich.","author":"Michlmayr David","role":"","typ":"vapes nikotinbeutel und co wie gefährlich ist nikotin wirklich honorar 16646 special type","id":"t:60f9fa774b7db2e3"}
+  {"foundAt":"2026-10-07T14:40:51.748Z","notify":false,"reason":"Honorar","title":"Von Segenssprüchen bis Gaza-Vorwürfen: Was unter jüdischen TikToks steht","author":"Filipov Kristian","role":"","typ":"antisemitismus unter jugendlichen welche projekte bringen jüdische muslimische christliche und andere jugendliche miteinander ins gespräch honorar 16682 special type","id":"t:d51da44b180938c2"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -497,10 +497,14 @@
   "t:d9c3b6cd35921d54",
   "t:76554c91b7fa7faf",
   "t:12580d2d84d8b092",
-  "t:8efe0d356ecbed1f"
+  "t:8efe0d356ecbed1f",
+  "t:7151bc21ce0cdb18",
+  "t:71ab04ad17c76c40"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
-  "t:1050237f1d0fbf02#v3"
+  "t:1050237f1d0fbf02#v3",
+  "t:7151bc21ce0cdb18#v1",
+  "t:71ab04ad17c76c40#v1"
 ]
 }
