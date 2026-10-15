@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:adc2aa3f5e162bf1#v3","rowId":"t:adc2aa3f5e162bf1","at":1792051844659}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-15T08:10:44.659Z","claimed":true,"reason":"geclaimt","title":"This is what women in sports look like — Sydney Sweeney vs. Frauenwelt","author":"Winterheller Johanna","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:adc2aa3f5e162bf1#v3"},
   {"foundAt":"2026-10-15T07:10:44.882Z","claimed":true,"reason":"geclaimt","title":"Schule oder Sport? Warum ich beides nicht perfekt machen kann","author":"Brandstetter Gabriel","role":"Volontär","version":3,"typ":"Honorar","id":"t:c0dd1234787db6f0#v3"},
   {"foundAt":"2026-10-15T06:50:44.501Z","claimed":true,"reason":"geclaimt","title":"This is what women in sports look like- Sydney Sweeney vs. Frauenwelt","author":"Winterheller Johanna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:71ab04ad17c76c40#v1"},
   {"foundAt":"2026-10-15T06:50:42.625Z","claimed":true,"reason":"geclaimt","title":"Aus den Augen aus dem Sinn: Die Gefahren des kontaktlosen Zahlens.","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:7151bc21ce0cdb18#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-07T19:01:25.447Z","notify":false,"reason":"Honorar","title":"Die ganze Welt macht Judo, aber jede Nation doch etwas anders","author":"Pavlov Theodor","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16227 special type","id":"t:caef018b40eb99cd"},
   {"foundAt":"2026-10-07T17:02:37.707Z","notify":false,"reason":"Sachpreis","title":"Mehr als nur Einkaufen – mein perfekter Shop","author":"Leuthner Yvonne","role":"","typ":"was macht ein gutes shopping erlebnis aus und wie sollte ein shop aussehen sachpreis 15578 special type","id":"t:f832a3c2bdbf0074"},
   {"foundAt":"2026-10-07T16:40:53.315Z","notify":false,"reason":"Honorar","title":"Wenn das Scrollen vorbei ist – Wann schalten wir wirklich ab?","author":"Grujic Elena","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16694 special type","id":"t:954b97bf3ff61dbb"},
-  {"foundAt":"2026-10-07T16:22:49.397Z","notify":false,"reason":"Honorar","title":"Unser seltsames Verhalten im Alltag","author":"Pascali Sophie","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16684 special type","id":"t:b4eaa87e3ace230c"},
-  {"foundAt":"2026-10-07T15:21:15.677Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Teuerster Immobilienkauf der Wiener Geschichte? ÖBB kaufen Wien Mitte","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:81393b42f7659e38"}
+  {"foundAt":"2026-10-07T16:22:49.397Z","notify":false,"reason":"Honorar","title":"Unser seltsames Verhalten im Alltag","author":"Pascali Sophie","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16684 special type","id":"t:b4eaa87e3ace230c"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -499,13 +499,15 @@
   "t:12580d2d84d8b092",
   "t:8efe0d356ecbed1f",
   "t:7151bc21ce0cdb18",
-  "t:71ab04ad17c76c40"
+  "t:71ab04ad17c76c40",
+  "t:adc2aa3f5e162bf1"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
   "t:1050237f1d0fbf02#v3",
   "t:7151bc21ce0cdb18#v1",
   "t:71ab04ad17c76c40#v1",
-  "t:c0dd1234787db6f0#v3"
+  "t:c0dd1234787db6f0#v3",
+  "t:adc2aa3f5e162bf1#v3"
 ]
 }
