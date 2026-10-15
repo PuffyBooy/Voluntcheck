@@ -3,9 +3,13 @@
 "adminWarnedAt": 0,
 "claimInitialized": true,
 "active": [],
-"queue": {},
+"queue": {"t:1050237f1d0fbf02#v3":{"after":1792044619453}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-15T06:01:19.502Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wieso wurde der Amokläufer Elliot Rodger in der Incel-Szene verherrlicht?","author":"Hasan Ela","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8efe0d356ecbed1f#v1"},
+  {"foundAt":"2026-10-15T06:01:19.502Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Der Mann, der dir das Obst verbieten will","author":"Martin Chris","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:12580d2d84d8b092#v1"},
+  {"foundAt":"2026-10-15T06:01:19.502Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Ich gebe alles was ich kann, aber fühle mich dennoch nicht gut genug. Woher kommt das?","author":"Callo Kristina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:76554c91b7fa7faf#v1"},
+  {"foundAt":"2026-10-15T06:01:19.453Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Finanzinfluencer: Reich werden mit ein paar Klicks?","author":"Angerer Lorenz","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:d9c3b6cd35921d54#v1"},
   {"foundAt":"2026-10-14T19:31:02.263Z","claimed":true,"reason":"geclaimt","title":"Griechenland: So schön wie auf TikTok?","author":"Miftari Semra","role":"Volontärin","version":1,"typ":"Honorar","id":"t:1050237f1d0fbf02#v1"},
   {"foundAt":"2026-10-14T17:40:43.801Z","notify":false,"reason":"Honorar","title":"mein letzter erster Schultag","author":"Callo Kristina","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17519 special type","id":"t:229783493865d6f1"},
   {"foundAt":"2026-10-14T17:20:55.754Z","notify":false,"reason":"Honorar","title":"Was mich alles aus der Bahn werfen kann","author":"Eccher Carina","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17516 special type","id":"t:c177e8d4e33708bc"},
@@ -201,11 +205,7 @@
   {"foundAt":"2026-10-07T14:40:51.748Z","notify":false,"reason":"Honorar","title":"Von Segenssprüchen bis Gaza-Vorwürfen: Was unter jüdischen TikToks steht","author":"Filipov Kristian","role":"","typ":"antisemitismus unter jugendlichen welche projekte bringen jüdische muslimische christliche und andere jugendliche miteinander ins gespräch honorar 16682 special type","id":"t:d51da44b180938c2"},
   {"foundAt":"2026-10-07T13:20:58.848Z","notify":false,"reason":"Honorar","title":"Wie gesund ist mein Alltag wirklich?","author":"Marktl Jakob","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16670 special type","id":"t:e51c49997cdbeab1"},
   {"foundAt":"2026-10-07T12:20:53.488Z","notify":false,"reason":"Honorar","title":"Bunt. Süß. Gefährlich.","author":"Michlmayr David","role":"","typ":"vapes nikotinbeutel und co wie gefährlich ist nikotin wirklich honorar 16646 special type","id":"t:60f9fa774b7db2e3"},
-  {"foundAt":"2026-10-07T11:40:54.406Z","notify":false,"reason":"Honorar","title":"Apes, Nikotinbeutel und Co.: Wie gefährlich ist Nikotin wirklich?","author":"Ibra Alejna","role":"","typ":"vapes nikotinbeutel und co wie gefährlich ist nikotin wirklich honorar 16654 special type","id":"t:90a537a917001aa5"},
-  {"foundAt":"2026-10-07T11:20:58.867Z","notify":false,"reason":"Honorar","title":"Schulstress und Freizeit: Was tut mir wirklich gut?","author":"Grujic Elena","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16652 special type","id":"t:725d7c51b323ec7d"},
-  {"foundAt":"2026-10-07T11:20:58.867Z","notify":false,"reason":"Honorar","title":"Wenn die KI plötzlich mehr weiß als du selbst","author":"Potisk Vanessa","role":"","typ":"wie ki unser denken und fühlen beeinflusst honorar 16645 special type","id":"t:f4c6db67cf812738"},
-  {"foundAt":"2026-10-07T11:20:58.862Z","notify":false,"reason":"Honorar","title":"Wenn gesund plötzlich nach Vanille schmeckt","author":"Michlmayr Hanna","role":"","typ":"fasten protein superfood ernährungstrends im check honorar 16644 special type","id":"t:a4247bb1caeca3fe"},
-  {"foundAt":"2026-10-07T10:40:52.813Z","notify":false,"reason":"Honorar","title":"Früher Club, heute Ruhe: Wie drei Generationen Urlaub machen","author":"Vamberger Maximilian","role":"","typ":"der perfekte urlaub eurer verwandten honorar 16635 special type","id":"t:917d198f48b1bfbb"}
+  {"foundAt":"2026-10-07T11:40:54.406Z","notify":false,"reason":"Honorar","title":"Apes, Nikotinbeutel und Co.: Wie gefährlich ist Nikotin wirklich?","author":"Ibra Alejna","role":"","typ":"vapes nikotinbeutel und co wie gefährlich ist nikotin wirklich honorar 16654 special type","id":"t:90a537a917001aa5"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -493,7 +493,11 @@
   "t:e23abad10863f42e",
   "t:c177e8d4e33708bc",
   "t:229783493865d6f1",
-  "t:1050237f1d0fbf02"
+  "t:1050237f1d0fbf02",
+  "t:d9c3b6cd35921d54",
+  "t:76554c91b7fa7faf",
+  "t:12580d2d84d8b092",
+  "t:8efe0d356ecbed1f"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1"
