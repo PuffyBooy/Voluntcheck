@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [],
-"queue": {"t:1050237f1d0fbf02#v3":{"after":1792044619453}},
+"active": [{"key":"t:1050237f1d0fbf02#v3","rowId":"t:1050237f1d0fbf02","at":1792044646488}],
+"queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-15T06:10:46.489Z","claimed":true,"reason":"geclaimt","title":"Griechenland: So schön wie auf TikTok?","author":"Miftari Semra","role":"Volontärin","version":3,"typ":"Honorar","id":"t:1050237f1d0fbf02#v3"},
   {"foundAt":"2026-10-15T06:01:19.502Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wieso wurde der Amokläufer Elliot Rodger in der Incel-Szene verherrlicht?","author":"Hasan Ela","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8efe0d356ecbed1f#v1"},
   {"foundAt":"2026-10-15T06:01:19.502Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Der Mann, der dir das Obst verbieten will","author":"Martin Chris","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:12580d2d84d8b092#v1"},
   {"foundAt":"2026-10-15T06:01:19.502Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Ich gebe alles was ich kann, aber fühle mich dennoch nicht gut genug. Woher kommt das?","author":"Callo Kristina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:76554c91b7fa7faf#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-07T15:21:15.677Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Teuerster Immobilienkauf der Wiener Geschichte? ÖBB kaufen Wien Mitte","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:81393b42f7659e38"},
   {"foundAt":"2026-10-07T14:40:51.748Z","notify":false,"reason":"Honorar","title":"Von Segenssprüchen bis Gaza-Vorwürfen: Was unter jüdischen TikToks steht","author":"Filipov Kristian","role":"","typ":"antisemitismus unter jugendlichen welche projekte bringen jüdische muslimische christliche und andere jugendliche miteinander ins gespräch honorar 16682 special type","id":"t:d51da44b180938c2"},
   {"foundAt":"2026-10-07T13:20:58.848Z","notify":false,"reason":"Honorar","title":"Wie gesund ist mein Alltag wirklich?","author":"Marktl Jakob","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16670 special type","id":"t:e51c49997cdbeab1"},
-  {"foundAt":"2026-10-07T12:20:53.488Z","notify":false,"reason":"Honorar","title":"Bunt. Süß. Gefährlich.","author":"Michlmayr David","role":"","typ":"vapes nikotinbeutel und co wie gefährlich ist nikotin wirklich honorar 16646 special type","id":"t:60f9fa774b7db2e3"},
-  {"foundAt":"2026-10-07T11:40:54.406Z","notify":false,"reason":"Honorar","title":"Apes, Nikotinbeutel und Co.: Wie gefährlich ist Nikotin wirklich?","author":"Ibra Alejna","role":"","typ":"vapes nikotinbeutel und co wie gefährlich ist nikotin wirklich honorar 16654 special type","id":"t:90a537a917001aa5"}
+  {"foundAt":"2026-10-07T12:20:53.488Z","notify":false,"reason":"Honorar","title":"Bunt. Süß. Gefährlich.","author":"Michlmayr David","role":"","typ":"vapes nikotinbeutel und co wie gefährlich ist nikotin wirklich honorar 16646 special type","id":"t:60f9fa774b7db2e3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -500,6 +500,7 @@
   "t:8efe0d356ecbed1f"
 ],
 "claimed": [
-  "t:1050237f1d0fbf02#v1"
+  "t:1050237f1d0fbf02#v1",
+  "t:1050237f1d0fbf02#v3"
 ]
 }
