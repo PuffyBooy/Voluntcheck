@@ -212,6 +212,8 @@ async function main() {
       const key = claimKey(r);
       const done = claimed.has(key);
       console.log(`${d.claim ? (done ? '✔' : '→') : ' '} ${r.title} – ${r.author} (${r.role || '?'}) – v${r.version} – ${typLabel(r)} – ${d.reason}${done ? ' – schon erledigt' : ''}`);
+      // Zur Kontrolle: welche Links hat eine Zeile ohne Bearbeiten-Knopf (gesperrt von jemand anderem?)
+      if (d.reason === 'kein Bearbeiten-Link') console.log('    Links:', JSON.stringify(r.hrefs), '· Aktionen:', JSON.stringify(r.cells[r.cells.length - 1] || ''));
       if (d.claim && !done) due.push(r);
       else if (!d.claim && !isSeen(seen, r)) skipped.push({ r, reason: d.reason });
       seen.add(rowId(r));
