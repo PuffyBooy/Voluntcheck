@@ -17,7 +17,15 @@ const IGNORED_FILE = process.env.IGNORED_FILE || path.join(__dirname, 'ignored-a
 const MAX_LOG = 200;
 const MAX_SEEN = 3000;
 const ROLE_TTL = 14 * 24 * 3600 * 1000; // Rang aus dem Profil 14 Tage merken
-const AUTO_CLAIM = process.env.AUTO_CLAIM !== 'false';
+// Bot-Schalter (Workflow „Bot-Schalter“ schreibt mode.json in den state-Branch): an | nur-melden | aus
+const MODE = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'mode.json'), 'utf8')).mode || 'an';
+  } catch {
+    return 'an';
+  }
+})();
+const AUTO_CLAIM = process.env.AUTO_CLAIM !== 'false' && MODE !== 'nur-melden';
 const MAX_VERSION = +(process.env.MAX_VERSION || 3); // Version 1–3 claimen, ab 4 nicht
 const MAX_ACTIVE = +(process.env.MAX_ACTIVE || 3); // höchstens so viele Texte gleichzeitig reserviert
 // Turbo: auf Knopfdruck X Minuten lang alle 30 s prüfen und sofort claimen, ohne 3er-Limit (max. TURBO_MAX_CLAIMS).
@@ -442,7 +450,14 @@ async function warn(state, problems) {
     .catch(() => {});
 }
 
-(TURBO_MIN && AUTO_CLAIM && process.env.TEST_MODE !== 'true' ? turbo() : main()).catch((e) => {
+const isTestRun = process.env.TEST_MODE === 'true';
+if (MODE === 'aus' && !isTestRun && !TURBO_MIN) {
+  // Ausgeschaltet: nichts prüfen, nichts claimen. Test und Turbo laufen trotzdem (bewusst von Hand gestartet).
+  console.log('Bot ist AUS (Bot-Schalter) – nichts zu tun.');
+  process.exit(0);
+}
+console.log(`Bot-Schalter: ${MODE}`);
+(TURBO_MIN && process.env.AUTO_CLAIM !== 'false' && !isTestRun ? turbo() : main()).catch((e) => {
   console.error('Prüfung fehlgeschlagen:', e.message);
   process.exit(1);
 });

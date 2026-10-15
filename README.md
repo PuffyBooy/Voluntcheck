@@ -122,6 +122,18 @@ cron-job.org drückt per Internet-Aufruf den „Run workflow“-Knopf – alle 2
 - **404** – URL vertippt, oder das Token hat keinen Zugriff auf das Repo.
 - **422** – Request body fehlerhaft, oder der Workflow ist in GitHub deaktiviert (Actions → Volontärs-Check → Enable).
 
+### Bot an/aus (Bot-Schalter)
+
+In der GitHub-App (oder im Browser): **Actions → Bot-Schalter → Run workflow** und den Modus wählen:
+
+- **an** – normal: passende Texte werden geclaimt und gemeldet.
+- **nur-melden** – nichts wird geclaimt, du bekommst nur Benachrichtigungen über passende Texte.
+- **aus** – der Bot macht gar nichts mehr (Test-Läufe und Turbo funktionieren trotzdem).
+
+Der Modus wird als `mode.json` im Branch `state` gespeichert und gilt ab dem nächsten Lauf; du bekommst
+eine Bestätigung aufs Handy. Hinweis: Auch bei „aus“ startet cron-job.org weiter Läufe (je ca. 1 Actions-Minute).
+Wer länger pausiert, kann zusätzlich den Cronjob bei cron-job.org deaktivieren.
+
 ### Am Mac
 
 ntfy hat eine Web-App, die sich wie ein Programm verhält:

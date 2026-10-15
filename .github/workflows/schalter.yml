@@ -1,0 +1,64 @@
+name: Bot-Schalter
+
+# Bot an/aus schalten: Actions → Bot-Schalter → Run workflow → Modus wählen → Run.
+#   an          – prüfen und claimen (normal)
+#   nur-melden  – nur Benachrichtigungen, nichts claimen
+#   aus         – nichts tun (Test und Turbo laufen trotzdem, wenn du sie von Hand startest)
+# Der Modus wird als mode.json im Branch "state" gespeichert und gilt ab dem nächsten Lauf.
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: 'Bot-Modus'
+        type: choice
+        options: [an, nur-melden, aus]
+        default: an
+
+permissions:
+  contents: write
+
+concurrency:
+  group: volontaers-check
+  cancel-in-progress: false
+
+jobs:
+  schalten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Modus im Branch "state" speichern
+        env:
+          MODUS: ${{ inputs.modus }}
+        run: |
+          git config user.name "volontaers-alarm"
+          git config user.email "volontaers-alarm@users.noreply.github.com"
+          git fetch --depth=1 origin state
+          git worktree add --detach state-dir FETCH_HEAD
+          cd state-dir
+          printf '{"mode":"%s","at":"%s"}\n' "$MODUS" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > mode.json
+          git add mode.json
+          git diff --cached --quiet && { echo "Modus war schon: $MODUS"; exit 0; }
+          git commit -q -m "Bot-Schalter: $MODUS"
+          git push -q origin HEAD:state
+          echo "Bot-Schalter steht jetzt auf: $MODUS"
+
+      - name: Bestätigung aufs Handy
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          NTFY_SERVER: ${{ vars.NTFY_SERVER }}
+          MODUS: ${{ inputs.modus }}
+        run: |
+          [ -n "$NTFY_TOPIC" ] || exit 0
+          case "$MODUS" in
+            an) text="Bot ist AN – prüft und claimt wieder." ;;
+            nur-melden) text="Bot meldet nur noch, claimt nichts." ;;
+            aus) text="Bot ist AUS – prüft nichts mehr (Test/Turbo gehen trotzdem)." ;;
+          esac
+          topic=$(printf '%s' "$NTFY_TOPIC" | sed -E 's#^ *https?://[^/]+/##; s#/+$##; s# ##g')
+          auth=(); [ -n "$NTFY_TOKEN" ] && auth=(-H "Authorization: Bearer $NTFY_TOKEN")
+          curl -sS -o /dev/null -w "ntfy HTTP %{http_code}\n" "${auth[@]}" -H "Content-Type: application/json" \
+            -d "{\"topic\":\"$topic\",\"title\":\"Bot-Schalter: $MODUS\",\"message\":\"$text\",\"tags\":[\"electric_plug\"],\"priority\":3}" \
+            "${NTFY_SERVER:-https://ntfy.sh}"
