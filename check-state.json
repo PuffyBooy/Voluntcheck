@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [{"key":"t:59c5734599ad5cdd#v3","rowId":"t:59c5734599ad5cdd","at":1792054243114},{"key":"t:a16773515443f990#v1","rowId":"t:a16773515443f990","at":1792056045338}],
+"active": [{"key":"t:59c5734599ad5cdd#v3","rowId":"t:59c5734599ad5cdd","at":1792054243114},{"key":"t:a16773515443f990#v1","rowId":"t:a16773515443f990","at":1792056045338},{"key":"t:a16773515443f990#v3","rowId":"t:a16773515443f990","at":1792057244741}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-15T09:40:44.741Z","claimed":true,"reason":"geclaimt","title":"ChatGPT statt selbst denken – macht KI die Schule leichter?","author":"Suppan Amelie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:a16773515443f990#v3"},
   {"foundAt":"2026-10-15T09:20:45.339Z","claimed":true,"reason":"geclaimt","title":"ChatGPT statt selbst denken – macht KI die Schule leichter?","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:a16773515443f990#v1"},
   {"foundAt":"2026-10-15T09:10:43.854Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Krümel: Ein Abschied, der bis heute wehtut","author":"Kreuzer Enya","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:bfd4b45a3ab0a9b4#v1"},
   {"foundAt":"2026-10-15T08:50:43.114Z","claimed":true,"reason":"geclaimt","title":"Aus den Augen, aus dem Sinn: Die Gefahren des kontaktlosen Zahlens.","author":"Blacha Nicole","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:59c5734599ad5cdd#v3"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-07T19:21:06.192Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"900 Menschen wollen einen Tierheimhund – aber wer bleibt, wenn der Alltag beginnt?","author":"Lu Leon","role":"Volontär","typ":"was bedeutet es wirklich ein haustier aus dem tierheim zu adoptieren thema 16716 special type","id":"t:b6fd40b04e4d5e3d"},
   {"foundAt":"2026-10-07T19:01:25.454Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schluss mit PFAS? Warum wir weiter Gift auf der Haut tragen","author":"Geck Christian","role":"Volontär","typ":"","id":"t:4cfc077e9f9f5544"},
   {"foundAt":"2026-10-07T19:01:25.453Z","notify":false,"reason":"Honorar","title":"23:03 Uhr – Und mein Kopf schaltet einfach nicht ab","author":"Grujic Elena","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16721 special type","id":"t:2ae7989aaff4c64c"},
-  {"foundAt":"2026-10-07T19:01:25.453Z","notify":false,"reason":"Honorar","title":"Teurer Döner, besserer Döner?: Erzähle von einer Beobachtungen, die du gemacht hast","author":"Teodosievski Maksim","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16719 special type","id":"t:e8c2cbdf29a2e559"},
-  {"foundAt":"2026-10-07T19:01:25.447Z","notify":false,"reason":"Honorar","title":"Die ganze Welt macht Judo, aber jede Nation doch etwas anders","author":"Pavlov Theodor","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16227 special type","id":"t:caef018b40eb99cd"}
+  {"foundAt":"2026-10-07T19:01:25.453Z","notify":false,"reason":"Honorar","title":"Teurer Döner, besserer Döner?: Erzähle von einer Beobachtungen, die du gemacht hast","author":"Teodosievski Maksim","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16719 special type","id":"t:e8c2cbdf29a2e559"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -513,6 +513,7 @@
   "t:c0dd1234787db6f0#v3",
   "t:adc2aa3f5e162bf1#v3",
   "t:59c5734599ad5cdd#v3",
-  "t:a16773515443f990#v1"
+  "t:a16773515443f990#v1",
+  "t:a16773515443f990#v3"
 ]
 }
