@@ -58,6 +58,8 @@ jobs:
           TEST_MODE: ${{ inputs.test }}
           # Repo-Variable AUTO_CLAIM=false schaltet das Claimen ab (dann nur Benachrichtigungen wie früher)
           AUTO_CLAIM: ${{ vars.AUTO_CLAIM }}
+          # Zufällige Wartezeit vor dem Claim in Minuten (leer/0 = aus, z. B. 20 = 0–20 Min.)
+          CLAIM_DELAY_MAX: ${{ vars.CLAIM_DELAY_MAX }}
         run: node check.js
 
       - name: Zustand speichern
