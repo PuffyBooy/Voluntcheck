@@ -20,7 +20,8 @@ const ROLE_TTL = 14 * 24 * 3600 * 1000; // Rang aus dem Profil 14 Tage merken
 const AUTO_CLAIM = process.env.AUTO_CLAIM !== 'false';
 const MAX_VERSION = +(process.env.MAX_VERSION || 3); // Version 1–3 claimen, ab 4 nicht
 const MAX_ACTIVE = +(process.env.MAX_ACTIVE || 3); // höchstens so viele Texte gleichzeitig reserviert
-const DELAY_MAX_MIN = +(process.env.CLAIM_DELAY_MAX || 20); // zufällige Wartezeit 0–20 Min. vor dem Claim
+// Zufällige Wartezeit vor dem Claim (Minuten). Derzeit AUS (0). Einschalten: Repo-Variable CLAIM_DELAY_MAX, z. B. 20.
+const DELAY_MAX_MIN = Math.max(0, +(process.env.CLAIM_DELAY_MAX || 0));
 const CLAIM_MINUTES = 60;
 
 function load() {
@@ -212,6 +213,8 @@ async function main() {
       const key = claimKey(r);
       const done = claimed.has(key);
       console.log(`${d.claim ? (done ? '✔' : '→') : ' '} ${r.title} – ${r.author} (${r.role || '?'}) – v${r.version} – ${typLabel(r)} – ${d.reason}${done ? ' – schon erledigt' : ''}`);
+      // Zur Kontrolle: welche Links hat eine Zeile ohne Bearbeiten-Knopf (gesperrt von jemand anderem?)
+      if (d.reason === 'kein Bearbeiten-Link') console.log('    Links:', JSON.stringify(r.hrefs), '· Aktionen:', JSON.stringify(r.cells[r.cells.length - 1] || ''));
       if (d.claim && !done) due.push(r);
       else if (!d.claim && !isSeen(seen, r)) skipped.push({ r, reason: d.reason });
       seen.add(rowId(r));
@@ -255,7 +258,7 @@ async function main() {
         const k = claimKey(r);
         if (!state.queue[k]) state.queue[k] = { after: now + Math.floor(Math.random() * (DELAY_MAX_MIN + 1)) * 60000 };
       }
-      const ready = due.filter((r) => state.queue[claimKey(r)].after <= now);
+      const ready = due.filter((r) => !DELAY_MAX_MIN || state.queue[claimKey(r)].after <= now); // Wartezeit aus → sofort
       const waiting = due.length - ready.length;
       if (waiting) console.log(`${waiting} Text(e) warten noch auf ihre zufällige Wartezeit`);
       // Punkt 5: zufällige Reihenfolge statt immer der neueste zuerst.

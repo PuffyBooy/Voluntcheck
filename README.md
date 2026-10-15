@@ -18,8 +18,9 @@ Jede Version eines Texts wird höchstens einmal geclaimt.
 - **Höchstens 3 gleichzeitig reserviert.** Ein Platz wird frei, wenn die Stunde um ist oder der Text nicht mehr
   „Ausstehend“ ist. Passende Texte ohne freien Platz melden sich einmal mit „⏳ Wartet“ und werden geclaimt, sobald ein
   Platz frei wird (falls sie dann noch ausstehen).
-- **Zufällige Wartezeit:** Pro neuem Text wird einmal eine Wartezeit von 0–20 Minuten gewürfelt; geclaimt wird im ersten
-  Lauf danach.
+- **Zufällige Wartezeit (derzeit aus):** Pro neuem Text kann einmal eine Wartezeit gewürfelt werden; geclaimt wird im
+  ersten Lauf danach. Einschalten: Repo-Variable `CLAIM_DELAY_MAX` = Höchstwartezeit in Minuten (z. B. `20`). Leer oder
+  `0` = aus, es wird sofort geclaimt.
 - **Zufällige Reihenfolge**, wenn mehrere Texte gleichzeitig dran sind.
 
 **Beim Einschalten** werden die gerade wartenden Texte **nicht** geclaimt (die könnte schon jemand bearbeiten) – du
