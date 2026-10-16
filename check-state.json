@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-16T08:20:48.292Z","notify":true,"reason":"Volontär*in, Version 1","title":"Früher habe ich Fußball geliebt. Heute denke ich ans Aufhören.","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:8604756ce2fb74ba"},
   {"foundAt":"2026-10-16T07:10:44.114Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wenn „Alles gut“ nicht alles bedeutet","author":"Sahingöz Nehir","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17673 special type","id":"t:7b4c40cd8d740c4a"},
   {"foundAt":"2026-10-16T06:31:01.428Z","notify":true,"reason":"Volontär*in, Version 3","title":"Rechts oder links: Wie wir Treppen wählen","author":"Filipov Kristian","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17672 special type","id":"t:6b50ffe961d63733"},
   {"foundAt":"2026-10-16T06:01:16.508Z","notify":false,"reason":"Version 5 (> 3)","title":"„Noch 5 Minuten“ – und plötzlich ist es Mitternacht","author":"Maderbacher Ella","role":"Volontärin","typ":"","id":"t:802e11d71e64d8e5"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-08T15:40:48.920Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Zwei Dosen Gift, kein Tod: Was der Fall Pike für mich zeigt","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:8c1b04c38821044a"},
   {"foundAt":"2026-10-08T14:40:45.343Z","notify":false,"reason":"Honorar","title":"Wieso wir immer weniger telefonieren","author":"Tiamiou Claire","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16841 special type","id":"t:aa8c5e70f625f359"},
   {"foundAt":"2026-10-08T14:20:47.005Z","notify":false,"reason":"Honorar","title":"Mein perfekter Sommerurlaub in Südfrankreich","author":"Suppan Amelie","role":"","typ":"urlaub für tiktok honorar 16849 special type","id":"t:6b0ba97145d0e0f3"},
-  {"foundAt":"2026-10-08T14:01:14.926Z","notify":false,"reason":"Honorar","title":"Einsam trotz Chatverlauf: Warum so viele junge Menschen sich allein fühlen","author":"Vamberger Maximilian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16835 special type","id":"t:7ab17d497bba8f37"},
-  {"foundAt":"2026-10-08T14:01:14.919Z","notify":false,"reason":"Honorar","title":"Was ich mir aufschreibe, wenn eigentlich Mathe läuft","author":"Geck Christian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16833 special type","id":"t:54f10cc1445695ec"}
+  {"foundAt":"2026-10-08T14:01:14.926Z","notify":false,"reason":"Honorar","title":"Einsam trotz Chatverlauf: Warum so viele junge Menschen sich allein fühlen","author":"Vamberger Maximilian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16835 special type","id":"t:7ab17d497bba8f37"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -528,7 +528,8 @@
   "t:88d01e01c8c76a01",
   "t:802e11d71e64d8e5",
   "t:6b50ffe961d63733",
-  "t:7b4c40cd8d740c4a"
+  "t:7b4c40cd8d740c4a",
+  "t:8604756ce2fb74ba"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
