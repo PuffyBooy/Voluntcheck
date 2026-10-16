@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:a8c93eec4b354950#v3","rowId":"t:a8c93eec4b354950","at":1792171870875}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-16T17:31:10.875Z","claimed":true,"reason":"geclaimt","title":"Panik schieben oder Sofortmaßnahmen to go? Dein Guide für den nächsten Wespensommer!","author":"Mairhofer Melanie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:a8c93eec4b354950#v3"},
   {"foundAt":"2026-10-16T16:31:01.424Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Vier Freunde, vier Handys und kein einziges Wort","author":"Rubenser Diego","role":"Redakteur","version":3,"typ":"Honorar","id":"t:cd8bbfd3cae47ec2#v3"},
   {"foundAt":"2026-10-16T16:10:44.790Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Online ein Ass, bei der Schularbeit blank: Was KI mit unserem Lernen macht","author":"Hoebe Alexander","role":"Redakteur","typ":"","id":"t:57e498c126020848"},
   {"foundAt":"2026-10-16T16:01:18.675Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein perfekter Urlaub ist nicht der meiner Eltern: Der perfekte Urlaub eurer Verwandten","author":"Teodosievski Maksim","role":"Volontär","typ":"der perfekte urlaub eurer verwandten honorar 17725 special type","id":"t:0327ad65e20bbefa"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-08T19:01:15.855Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Kannst du die Realität von KI unterscheiden? - Ich oft tatsächlich nicht.","author":"Lee Laura","role":"Volontärin","typ":"","id":"t:b2f8b7ac2055be80"},
   {"foundAt":"2026-10-08T18:40:41.295Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Kritik oder Antisemitismus? So lässt sich die Grenze erkennen","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:2ff9329fc30f9237"},
   {"foundAt":"2026-10-08T18:01:11.431Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Slime Lives auf TikTok","author":"Kara Elif","role":"Volontärin","typ":"","id":"t:d36c75e9db748d8f"},
-  {"foundAt":"2026-10-08T18:01:11.431Z","notify":false,"reason":"Honorar","title":"Tiktok und Social Media beeinflusst meine Entscheidung stark!","author":"Suppan Elena","role":"","typ":"urlaub für tiktok honorar 16918 special type","id":"t:b6f39be684f5f161"},
-  {"foundAt":"2026-10-08T18:01:11.424Z","notify":false,"reason":"Honorar","title":"Der perfekte Urlaub eurer Verwandten","author":"Grujic Elena","role":"","typ":"der perfekte urlaub eurer verwandten honorar 16921 special type","id":"t:391fb7a4a7e61b03"}
+  {"foundAt":"2026-10-08T18:01:11.431Z","notify":false,"reason":"Honorar","title":"Tiktok und Social Media beeinflusst meine Entscheidung stark!","author":"Suppan Elena","role":"","typ":"urlaub für tiktok honorar 16918 special type","id":"t:b6f39be684f5f161"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -571,6 +571,7 @@
   "t:cbd96cb50851b1be#v3",
   "t:1a0f98b2c1bc1690#v1",
   "t:ef9c3128dfb097a1#v1",
-  "t:1a0f98b2c1bc1690#v3"
+  "t:1a0f98b2c1bc1690#v3",
+  "t:a8c93eec4b354950#v3"
 ]
 }
