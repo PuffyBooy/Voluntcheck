@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-16T10:10:48.988Z","notify":true,"reason":"Volontär*in, Version 1","title":"Jeder verdient eine Chance, egal wie gut man ist","author":"Teodosievski Vilim","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17702 special type","id":"t:725dcea494e940ce"},
   {"foundAt":"2026-10-16T09:10:50.249Z","notify":true,"reason":"Volontär*in, Version 1","title":"30 Euro für eine Stunde Nachhilfe – entscheidet Geld über gute Noten?","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:06cdcc013c1f6140"},
   {"foundAt":"2026-10-16T08:50:46.257Z","notify":true,"reason":"Volontär*in, Version 1","title":"Was alle über Eishockey wissen sollten!","author":"Schall Nicolas","role":"Volontär","typ":"was alle in deiner klasse wissen sollten perfect words sachpreis 17699 special type","id":"t:0e46913d3f26becf"},
   {"foundAt":"2026-10-16T08:20:48.292Z","notify":true,"reason":"Volontär*in, Version 1","title":"Früher habe ich Fußball geliebt. Heute denke ich ans Aufhören.","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:8604756ce2fb74ba"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-08T16:01:23.616Z","notify":false,"reason":"Honorar","title":": Was bei Bienen- und Wespenstichen wirklich hilft","author":"Grujic Elena","role":"","typ":"was bei bienen und wespenstichen wirklich hilft honorar 16822 special type","id":"t:aa8a5e1df5c78ce3"},
   {"foundAt":"2026-10-08T15:40:48.995Z","notify":false,"reason":"Honorar","title":"Warum wir sogar Maschinen Gefühle geben","author":"Potisk Vanessa","role":"","typ":"wie ki unser denken und fühlen beeinflusst honorar 16879 special type","id":"t:5ddf1521b7cf690b"},
   {"foundAt":"2026-10-08T15:40:48.995Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Vivienne Westwood – Als Mode zur politischen Botschaft wurde und wie diese Entwicklung durch Andere weitergeführt wird","author":"Tiamiou Claire","role":"Volontärin","typ":"","id":"t:cddcc3d4e0e6638f"},
-  {"foundAt":"2026-10-08T15:40:48.920Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Zwei Dosen Gift, kein Tod: Was der Fall Pike für mich zeigt","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:8c1b04c38821044a"},
-  {"foundAt":"2026-10-08T14:40:45.343Z","notify":false,"reason":"Honorar","title":"Wieso wir immer weniger telefonieren","author":"Tiamiou Claire","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16841 special type","id":"t:aa8c5e70f625f359"}
+  {"foundAt":"2026-10-08T15:40:48.920Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Zwei Dosen Gift, kein Tod: Was der Fall Pike für mich zeigt","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:8c1b04c38821044a"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -531,7 +531,8 @@
   "t:7b4c40cd8d740c4a",
   "t:8604756ce2fb74ba",
   "t:0e46913d3f26becf",
-  "t:06cdcc013c1f6140"
+  "t:06cdcc013c1f6140",
+  "t:725dcea494e940ce"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
