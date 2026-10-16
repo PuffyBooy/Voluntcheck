@@ -6,6 +6,8 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-16T16:01:18.675Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein perfekter Urlaub ist nicht der meiner Eltern: Der perfekte Urlaub eurer Verwandten","author":"Teodosievski Maksim","role":"Volontär","typ":"der perfekte urlaub eurer verwandten honorar 17725 special type","id":"t:0327ad65e20bbefa"},
+  {"foundAt":"2026-10-16T16:01:18.670Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wie gefährlich Social Media wirklich ist","author":"Marhold Franz","role":"Volontär","typ":"","id":"t:15649c8e57044709"},
   {"foundAt":"2026-10-16T15:40:42.828Z","notify":true,"reason":"Volontär*in, Version 1","title":"Zwischen Traumurlaub und Instagram-Realität","author":"Piackova Alexandra","role":"Volontärin","typ":"urlaub für tiktok honorar 17726 special type","id":"t:ce767649d28e68b1"},
   {"foundAt":"2026-10-16T15:40:42.823Z","notify":true,"reason":"Volontär*in, Version 1","title":"Sekunden nach dem Stich: Was im Körper passiert, wenn die Wespe zuckt","author":"Saeed Bahar","role":"Volontärin","typ":"was bei bienen und wespenstichen wirklich hilft honorar 17322 special type","id":"t:1ff1088c96e4bf68"},
   {"foundAt":"2026-10-16T13:01:21.647Z","notify":true,"reason":"Volontär*in, Version 1","title":"Teure Mittagspause: Warum die Preise uns das Geld aus der Tasche ziehen","author":"Lu Leon","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17677 special type","id":"t:78895e84c422a7fe"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-08T18:01:11.431Z","notify":false,"reason":"Honorar","title":"Tiktok und Social Media beeinflusst meine Entscheidung stark!","author":"Suppan Elena","role":"","typ":"urlaub für tiktok honorar 16918 special type","id":"t:b6f39be684f5f161"},
   {"foundAt":"2026-10-08T18:01:11.424Z","notify":false,"reason":"Honorar","title":"Der perfekte Urlaub eurer Verwandten","author":"Grujic Elena","role":"","typ":"der perfekte urlaub eurer verwandten honorar 16921 special type","id":"t:391fb7a4a7e61b03"},
   {"foundAt":"2026-10-08T17:40:43.412Z","notify":false,"reason":"Honorar","title":"Popeyes in Budapest, Domino's weg in Wien: Mir fällt auf, was bei uns fehlt","author":"Filipov Kristian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16885 special type","id":"t:14d08ab882a20149"},
-  {"foundAt":"2026-10-08T17:40:43.412Z","notify":false,"reason":"Honorar","title":"Er tippt, lächelt und schaut niemanden an","author":"Vamberger Maximilian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16919 special type","id":"t:47d37e706bea7bd2"},
-  {"foundAt":"2026-10-08T17:40:43.407Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"New York – die Stadt, die niemals schläft","author":"Miftari Semra","role":"Volontärin","typ":"","id":"t:0473596962d7c4eb"},
-  {"foundAt":"2026-10-08T17:01:12.482Z","notify":false,"reason":"Honorar","title":"Selber schuld? Warum wir so wenig schlafen.","author":"Hwong Jasmin","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16901 special type","id":"t:d308577be40f52ae"}
+  {"foundAt":"2026-10-08T17:40:43.412Z","notify":false,"reason":"Honorar","title":"Er tippt, lächelt und schaut niemanden an","author":"Vamberger Maximilian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16919 special type","id":"t:47d37e706bea7bd2"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -541,7 +541,9 @@
   "t:5f0894789debea88",
   "t:78895e84c422a7fe",
   "t:1ff1088c96e4bf68",
-  "t:ce767649d28e68b1"
+  "t:ce767649d28e68b1",
+  "t:15649c8e57044709",
+  "t:0327ad65e20bbefa"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
