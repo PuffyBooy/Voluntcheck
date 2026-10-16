@@ -6,6 +6,8 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-16T13:01:21.647Z","notify":true,"reason":"Volontär*in, Version 1","title":"Teure Mittagspause: Warum die Preise uns das Geld aus der Tasche ziehen","author":"Lu Leon","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17677 special type","id":"t:78895e84c422a7fe"},
+  {"foundAt":"2026-10-16T13:01:21.641Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein Traum-Lieblingurlaub","author":"Khalaf Yosef","role":"Volontär","typ":"euer lieblingsurlaub honorar 17453 special type","id":"t:5f0894789debea88"},
   {"foundAt":"2026-10-16T12:40:50.077Z","notify":true,"reason":"Volontär*in, Version 3","title":"Zwischen Schutz und Selbstständigkeit: Was Kinder wirklich stark macht","author":"Eberle Elena","role":"Volontärin","typ":"stark durch krisen was kinder resilient macht honorar 17716 special type","id":"t:5171ba0e4d03fe8d"},
   {"foundAt":"2026-10-16T12:40:50.071Z","notify":true,"reason":"Volontär*in, Version 1","title":"Von Silber zu Gold: Eine Analyse verändert alles","author":"Pavlov Mathilda","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17311 special type","id":"t:7d5762b40a71e0ee"},
   {"foundAt":"2026-10-16T12:31:04.519Z","notify":false,"reason":"Version 5 (> 3)","title":"Der Blick im Tunnel","author":"Uzsoy Rüya","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17714 special type","id":"t:c1b1ea39c740f198"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-08T17:40:43.407Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"New York – die Stadt, die niemals schläft","author":"Miftari Semra","role":"Volontärin","typ":"","id":"t:0473596962d7c4eb"},
   {"foundAt":"2026-10-08T17:01:12.482Z","notify":false,"reason":"Honorar","title":"Selber schuld? Warum wir so wenig schlafen.","author":"Hwong Jasmin","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16901 special type","id":"t:d308577be40f52ae"},
   {"foundAt":"2026-10-08T17:01:12.444Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Paketsteuer: Was Online-Shopping in Österreich jetzt kostet","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:6ab63ce4101b135f"},
-  {"foundAt":"2026-10-08T16:20:47.082Z","notify":false,"reason":"Honorar","title":"Sport-eine Frage des Geldes?","author":"Fahrngruber Marleen","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16895 special type","id":"t:9c103bbc305d1edd"},
-  {"foundAt":"2026-10-08T16:01:23.689Z","notify":false,"reason":"Honorar","title":"Alle wollen nach Hause, aber niemand geht","author":"Prinz Simon","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16877 special type","id":"t:a0cd4f8653a63a84"},
-  {"foundAt":"2026-10-08T16:01:23.689Z","notify":false,"reason":"Honorar","title":"Warum ich lieber schreibe als telefoniere","author":"Tiamiou Claire","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16884 special type","id":"t:aedaf545f04ccdee"}
+  {"foundAt":"2026-10-08T16:20:47.082Z","notify":false,"reason":"Honorar","title":"Sport-eine Frage des Geldes?","author":"Fahrngruber Marleen","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16895 special type","id":"t:9c103bbc305d1edd"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -537,7 +537,9 @@
   "t:9a126ccb2dd14bfc",
   "t:c1b1ea39c740f198",
   "t:7d5762b40a71e0ee",
-  "t:5171ba0e4d03fe8d"
+  "t:5171ba0e4d03fe8d",
+  "t:5f0894789debea88",
+  "t:78895e84c422a7fe"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
