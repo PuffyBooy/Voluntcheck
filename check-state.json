@@ -6,6 +6,8 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-16T15:40:42.828Z","notify":true,"reason":"Volontär*in, Version 1","title":"Zwischen Traumurlaub und Instagram-Realität","author":"Piackova Alexandra","role":"Volontärin","typ":"urlaub für tiktok honorar 17726 special type","id":"t:ce767649d28e68b1"},
+  {"foundAt":"2026-10-16T15:40:42.823Z","notify":true,"reason":"Volontär*in, Version 1","title":"Sekunden nach dem Stich: Was im Körper passiert, wenn die Wespe zuckt","author":"Saeed Bahar","role":"Volontärin","typ":"was bei bienen und wespenstichen wirklich hilft honorar 17322 special type","id":"t:1ff1088c96e4bf68"},
   {"foundAt":"2026-10-16T13:01:21.647Z","notify":true,"reason":"Volontär*in, Version 1","title":"Teure Mittagspause: Warum die Preise uns das Geld aus der Tasche ziehen","author":"Lu Leon","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17677 special type","id":"t:78895e84c422a7fe"},
   {"foundAt":"2026-10-16T13:01:21.641Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein Traum-Lieblingurlaub","author":"Khalaf Yosef","role":"Volontär","typ":"euer lieblingsurlaub honorar 17453 special type","id":"t:5f0894789debea88"},
   {"foundAt":"2026-10-16T12:40:50.077Z","notify":true,"reason":"Volontär*in, Version 3","title":"Zwischen Schutz und Selbstständigkeit: Was Kinder wirklich stark macht","author":"Eberle Elena","role":"Volontärin","typ":"stark durch krisen was kinder resilient macht honorar 17716 special type","id":"t:5171ba0e4d03fe8d"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-08T17:40:43.412Z","notify":false,"reason":"Honorar","title":"Popeyes in Budapest, Domino's weg in Wien: Mir fällt auf, was bei uns fehlt","author":"Filipov Kristian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16885 special type","id":"t:14d08ab882a20149"},
   {"foundAt":"2026-10-08T17:40:43.412Z","notify":false,"reason":"Honorar","title":"Er tippt, lächelt und schaut niemanden an","author":"Vamberger Maximilian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16919 special type","id":"t:47d37e706bea7bd2"},
   {"foundAt":"2026-10-08T17:40:43.407Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"New York – die Stadt, die niemals schläft","author":"Miftari Semra","role":"Volontärin","typ":"","id":"t:0473596962d7c4eb"},
-  {"foundAt":"2026-10-08T17:01:12.482Z","notify":false,"reason":"Honorar","title":"Selber schuld? Warum wir so wenig schlafen.","author":"Hwong Jasmin","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16901 special type","id":"t:d308577be40f52ae"},
-  {"foundAt":"2026-10-08T17:01:12.444Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Paketsteuer: Was Online-Shopping in Österreich jetzt kostet","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:6ab63ce4101b135f"},
-  {"foundAt":"2026-10-08T16:20:47.082Z","notify":false,"reason":"Honorar","title":"Sport-eine Frage des Geldes?","author":"Fahrngruber Marleen","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16895 special type","id":"t:9c103bbc305d1edd"}
+  {"foundAt":"2026-10-08T17:01:12.482Z","notify":false,"reason":"Honorar","title":"Selber schuld? Warum wir so wenig schlafen.","author":"Hwong Jasmin","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16901 special type","id":"t:d308577be40f52ae"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -539,7 +539,9 @@
   "t:7d5762b40a71e0ee",
   "t:5171ba0e4d03fe8d",
   "t:5f0894789debea88",
-  "t:78895e84c422a7fe"
+  "t:78895e84c422a7fe",
+  "t:1ff1088c96e4bf68",
+  "t:ce767649d28e68b1"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
