@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-16T12:20:44.768Z","notify":true,"reason":"Volontär*in, Version 3","title":"21,1 Kilometer und noch immer nicht angekommen","author":"Callo Kristina","role":"Volontärin","typ":"","id":"t:9a126ccb2dd14bfc"},
   {"foundAt":"2026-10-16T11:31:02.785Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ehrlich sein? Lieber nicht zu ehrlich.","author":"Haindl Florentina","role":"Volontärin","typ":"","id":"t:433579d626207abd"},
   {"foundAt":"2026-10-16T10:10:48.988Z","notify":true,"reason":"Volontär*in, Version 1","title":"Jeder verdient eine Chance, egal wie gut man ist","author":"Teodosievski Vilim","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17702 special type","id":"t:725dcea494e940ce"},
   {"foundAt":"2026-10-16T09:10:50.249Z","notify":true,"reason":"Volontär*in, Version 1","title":"30 Euro für eine Stunde Nachhilfe – entscheidet Geld über gute Noten?","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:06cdcc013c1f6140"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-08T16:01:23.689Z","notify":false,"reason":"Honorar","title":"Warum ich lieber schreibe als telefoniere","author":"Tiamiou Claire","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16884 special type","id":"t:aedaf545f04ccdee"},
   {"foundAt":"2026-10-08T16:01:23.689Z","notify":false,"reason":"Honorar","title":"Drei Sekunden vor dem Lehrerzimmer","author":"Geck Christian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16888 special type","id":"t:2df15aadfbb4ea36"},
   {"foundAt":"2026-10-08T16:01:23.616Z","notify":false,"reason":"Honorar","title":": Was bei Bienen- und Wespenstichen wirklich hilft","author":"Grujic Elena","role":"","typ":"was bei bienen und wespenstichen wirklich hilft honorar 16822 special type","id":"t:aa8a5e1df5c78ce3"},
-  {"foundAt":"2026-10-08T15:40:48.995Z","notify":false,"reason":"Honorar","title":"Warum wir sogar Maschinen Gefühle geben","author":"Potisk Vanessa","role":"","typ":"wie ki unser denken und fühlen beeinflusst honorar 16879 special type","id":"t:5ddf1521b7cf690b"},
-  {"foundAt":"2026-10-08T15:40:48.995Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Vivienne Westwood – Als Mode zur politischen Botschaft wurde und wie diese Entwicklung durch Andere weitergeführt wird","author":"Tiamiou Claire","role":"Volontärin","typ":"","id":"t:cddcc3d4e0e6638f"}
+  {"foundAt":"2026-10-08T15:40:48.995Z","notify":false,"reason":"Honorar","title":"Warum wir sogar Maschinen Gefühle geben","author":"Potisk Vanessa","role":"","typ":"wie ki unser denken und fühlen beeinflusst honorar 16879 special type","id":"t:5ddf1521b7cf690b"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -533,7 +533,8 @@
   "t:0e46913d3f26becf",
   "t:06cdcc013c1f6140",
   "t:725dcea494e940ce",
-  "t:433579d626207abd"
+  "t:433579d626207abd",
+  "t:9a126ccb2dd14bfc"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
