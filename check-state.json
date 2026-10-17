@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-17T16:31:02.462Z","claimed":false,"reason":"Version 5 (> 3)","title":"AfD stärkste Kraft in Sachsen-Anhalt: Was hinter dem Wahlerfolg steckt","author":"Berezovskaya Polina","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:4e24cf6600baf192#v5"},
   {"foundAt":"2026-10-17T16:20:42.881Z","claimed":true,"reason":"geclaimt","title":"Demokratiebildung statt Latein? Warum die Bildungsreform mehr als nur die AHS-Oberstufe betreffen sollte","author":"Berezovskaya Polina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:be0fb1f71413e116#v1"},
   {"foundAt":"2026-10-17T16:10:43.525Z","claimed":false,"reason":"Version 5 (> 3)","title":"Urlaub mit Freunden ist das Beste!","author":"Milojkovic Maria","role":"Volontärin","version":5,"typ":"Honorar","id":"t:e14f5683c9f7165d#v5"},
   {"foundAt":"2026-10-17T16:10:42.405Z","claimed":true,"reason":"geclaimt","title":"Sachsen-Anhalt: Was ist passiert?","author":"Berezovskaya Polina","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:344e8c55bb184ada#v3"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-09T14:20:43.155Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok: Wie Social Media meine Reiseträume beeinflusst","author":"Nalbandian Arsen","role":"","typ":"urlaub für tiktok honorar 17009 special type","id":"t:10be28ee299aefce"},
   {"foundAt":"2026-10-09T13:40:40.862Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Kannst du die Realität von KI unterscheiden? – Ich oft tatsächlich nicht.","author":"Lee Laura","role":"Volontärin","typ":"","id":"t:6dee30a48bdfc4df"},
   {"foundAt":"2026-10-09T13:01:13.237Z","notify":false,"reason":"Honorar","title":"Gummibärchen für Champions: Warum Sportler anders essen","author":"Dürr Michael","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16770 special type","id":"t:0bfab03c58f420d3"},
-  {"foundAt":"2026-10-09T13:01:13.232Z","notify":false,"reason":"Honorar","title":"Die Kunst des Beschützens: Wie lernen Kinder, Krisen zu meistern?","author":"Callo Kristina","role":"","typ":"stark durch krisen was kinder resilient macht honorar 17004 special type","id":"t:0378d13acabb6cd2"},
-  {"foundAt":"2026-10-09T11:20:44.246Z","notify":false,"reason":"Honorar","title":"Drei Freunde, drei Wege: Was ist der perfekte Urlaub?","author":"Bezakova Ema","role":"","typ":"welcher urlaubstyp bin ich honorar 15997 special type","id":"t:7a8b1eae6d0dc066"}
+  {"foundAt":"2026-10-09T13:01:13.232Z","notify":false,"reason":"Honorar","title":"Die Kunst des Beschützens: Wie lernen Kinder, Krisen zu meistern?","author":"Callo Kristina","role":"","typ":"stark durch krisen was kinder resilient macht honorar 17004 special type","id":"t:0378d13acabb6cd2"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -557,7 +557,8 @@
   "t:a01a6b0d2e2905f4",
   "t:344e8c55bb184ada",
   "t:e14f5683c9f7165d",
-  "t:be0fb1f71413e116"
+  "t:be0fb1f71413e116",
+  "t:4e24cf6600baf192"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
