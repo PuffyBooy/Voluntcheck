@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [{"key":"t:59ba839974c5732b#v1","rowId":"t:59ba839974c5732b","at":1792258260708},{"key":"t:9424a040362262be#v1","rowId":"t:9424a040362262be","at":1792258845116}],
+"active": [{"key":"t:59ba839974c5732b#v1","rowId":"t:59ba839974c5732b","at":1792258260708},{"key":"t:9424a040362262be#v1","rowId":"t:9424a040362262be","at":1792258845116},{"key":"t:77f2281e49de9926#v1","rowId":"t:77f2281e49de9926","at":1792259444141}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-17T17:50:44.141Z","claimed":true,"reason":"geclaimt","title":"Kopfüber an der Rampe: Was Teslas Raketen-Roadster über die Zukunft sagt","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:77f2281e49de9926#v1"},
   {"foundAt":"2026-10-17T17:40:45.116Z","claimed":true,"reason":"geclaimt","title":"„Lügen ist schlecht“ - außer wenn Erwachsene es tun?","author":"Al Mashhadani Daniah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9424a040362262be#v1"},
   {"foundAt":"2026-10-17T17:31:00.708Z","claimed":true,"reason":"geclaimt","title":"Wie spontan ist unser Konsumverhalten wirklich?","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:59ba839974c5732b#v1"},
   {"foundAt":"2026-10-17T16:31:02.462Z","claimed":false,"reason":"Version 5 (> 3)","title":"AfD stärkste Kraft in Sachsen-Anhalt: Was hinter dem Wahlerfolg steckt","author":"Berezovskaya Polina","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:4e24cf6600baf192#v5"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-09T16:01:15.437Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ein zerbrochenes Reagenzglas und 200 Menschen in Quarantäne","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:4390929bf20a0a61"},
   {"foundAt":"2026-10-09T16:01:15.427Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Soll die Schule um 9:00 Uhr beginnen?","author":"Hwong Jasmin","role":"Volontärin","typ":"","id":"t:9c6e1b74fb2f1bf7"},
   {"foundAt":"2026-10-09T14:20:43.454Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Lohnt sich die Matura überhaupt noch?","author":"Milojkovic Maria","role":"Volontärin","typ":"","id":"t:be2f41f0f1ad3f39"},
-  {"foundAt":"2026-10-09T14:20:43.155Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok: Wie Social Media meine Reiseträume beeinflusst","author":"Nalbandian Arsen","role":"","typ":"urlaub für tiktok honorar 17009 special type","id":"t:10be28ee299aefce"},
-  {"foundAt":"2026-10-09T13:40:40.862Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Kannst du die Realität von KI unterscheiden? – Ich oft tatsächlich nicht.","author":"Lee Laura","role":"Volontärin","typ":"","id":"t:6dee30a48bdfc4df"}
+  {"foundAt":"2026-10-09T14:20:43.155Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok: Wie Social Media meine Reiseträume beeinflusst","author":"Nalbandian Arsen","role":"","typ":"urlaub für tiktok honorar 17009 special type","id":"t:10be28ee299aefce"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -560,7 +560,8 @@
   "t:be0fb1f71413e116",
   "t:4e24cf6600baf192",
   "t:59ba839974c5732b",
-  "t:9424a040362262be"
+  "t:9424a040362262be",
+  "t:77f2281e49de9926"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -601,6 +602,7 @@
   "t:344e8c55bb184ada#v3",
   "t:be0fb1f71413e116#v1",
   "t:59ba839974c5732b#v1",
-  "t:9424a040362262be#v1"
+  "t:9424a040362262be#v1",
+  "t:77f2281e49de9926#v1"
 ]
 }
