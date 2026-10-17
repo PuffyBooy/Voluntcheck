@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [{"key":"t:addaf49af511eda2#v1","rowId":"t:addaf49af511eda2","at":1792239046027},{"key":"t:7f78f9c93e8487ce#v1","rowId":"t:7f78f9c93e8487ce","at":1792239645385},{"key":"t:0910ec28907cc5cc#v1","rowId":"t:0910ec28907cc5cc","at":1792239647706}],
+"active": [{"key":"t:7f78f9c93e8487ce#v1","rowId":"t:7f78f9c93e8487ce","at":1792239645385},{"key":"t:0910ec28907cc5cc#v1","rowId":"t:0910ec28907cc5cc","at":1792239647706},{"key":"t:5f0894789debea88#v3","rowId":"t:5f0894789debea88","at":1792240261404}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-17T12:31:02.948Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Coca-Cola macht aus zwei Sorten ein Suchbild","author":"Pell Elias","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:d20e5a29e15e2f08#v1"},
+  {"foundAt":"2026-10-17T12:31:01.404Z","claimed":true,"reason":"geclaimt","title":"Mein Traum-Lieblingurlaub","author":"Khalaf Yosef","role":"Volontär","version":3,"typ":"Honorar","id":"t:5f0894789debea88#v3"},
   {"foundAt":"2026-10-17T12:20:47.706Z","claimed":true,"reason":"geclaimt","title":"Urlaub mit Freunden ist das beste!","author":"Milojkovic Maria","role":"Volontärin","version":1,"typ":"Honorar","id":"t:0910ec28907cc5cc#v1"},
   {"foundAt":"2026-10-17T12:20:45.385Z","claimed":true,"reason":"geclaimt","title":"Der perfekte Urlaub eurer Verwandten","author":"Karaköse Azra","role":"Volontär","version":1,"typ":"Honorar","id":"t:7f78f9c93e8487ce#v1"},
   {"foundAt":"2026-10-17T12:10:46.027Z","claimed":true,"reason":"geclaimt","title":"Wenn Schweigen plötzlich nicht mehr peinlich ist","author":"Grujic Elena","role":"Volontärin","version":1,"typ":"Honorar","id":"t:addaf49af511eda2#v1"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-09T06:20:39.786Z","notify":false,"reason":"Honorar","title":"Ein Tag ohne Social Media: Mein Selbstversuch","author":"Brinzan Alexandru","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16957 special type","id":"t:3fd49633bc7ac799"},
   {"foundAt":"2026-10-09T05:40:40.311Z","notify":false,"reason":"Honorar","title":"Ich nehme Protein und Kreatin, und trotzdem glaube ich nicht jedem Trend","author":"Wiesflecker Manuel","role":"","typ":"fasten protein superfood ernährungstrends im check honorar 16954 special type","id":"t:9052bc0c6be20621"},
   {"foundAt":"2026-10-08T21:01:08.829Z","notify":false,"reason":"Honorar","title":"Ist Sport eine Frage des Geldes?","author":"Fahrngruber Marleen","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16951 special type","id":"t:c14a11a43e45a019"},
-  {"foundAt":"2026-10-08T21:01:08.823Z","notify":false,"reason":"Honorar","title":"Wenn Instagram und TikTok mit in den Urlaub fahren","author":"Suppan Amelie","role":"","typ":"urlaub für tiktok honorar 16947 special type","id":"t:e1e91ef4e127b1d1"},
-  {"foundAt":"2026-10-08T20:40:41.573Z","notify":false,"reason":"Honorar","title":"Ein kleines „Hallo“ kann viel bedeuten","author":"Anwari Hejna","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16948 special type","id":"t:9a4246cd1258e257"},
-  {"foundAt":"2026-10-08T20:40:41.568Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Von Grünalgen zum ferngesteuerten Gehirn: der Medizinnobelpreis 2026","author":"Pichler Lena","role":"Volontärin","typ":"","id":"t:b9eb463ae9489ae6"}
+  {"foundAt":"2026-10-08T21:01:08.823Z","notify":false,"reason":"Honorar","title":"Wenn Instagram und TikTok mit in den Urlaub fahren","author":"Suppan Amelie","role":"","typ":"urlaub für tiktok honorar 16947 special type","id":"t:e1e91ef4e127b1d1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -551,7 +551,8 @@
   "t:5b7633da64cad344",
   "t:addaf49af511eda2",
   "t:7f78f9c93e8487ce",
-  "t:0910ec28907cc5cc"
+  "t:0910ec28907cc5cc",
+  "t:d20e5a29e15e2f08"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -584,6 +585,7 @@
   "t:5b7633da64cad344#v1",
   "t:addaf49af511eda2#v1",
   "t:7f78f9c93e8487ce#v1",
-  "t:0910ec28907cc5cc#v1"
+  "t:0910ec28907cc5cc#v1",
+  "t:5f0894789debea88#v3"
 ]
 }
