@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:78895e84c422a7fe#v3","rowId":"t:78895e84c422a7fe","at":1792242644089},{"key":"t:062a611687033495#v1","rowId":"t:062a611687033495","at":1792242648149}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-17T13:10:48.149Z","claimed":true,"reason":"geclaimt","title":"467 Euro, und es wird mehr: Was in Wien 2027 für Junge teurer wird","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:062a611687033495#v1"},
+  {"foundAt":"2026-10-17T13:10:44.090Z","claimed":true,"reason":"geclaimt","title":"Teure Mittagspause: Warum die Preise uns das Geld aus der Tasche ziehen","author":"Lu Leon","role":"Volontär","version":3,"typ":"Honorar","id":"t:78895e84c422a7fe#v3"},
   {"foundAt":"2026-10-17T12:31:02.948Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Coca-Cola macht aus zwei Sorten ein Suchbild","author":"Pell Elias","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:d20e5a29e15e2f08#v1"},
   {"foundAt":"2026-10-17T12:31:01.404Z","claimed":true,"reason":"geclaimt","title":"Mein Traum-Lieblingurlaub","author":"Khalaf Yosef","role":"Volontär","version":3,"typ":"Honorar","id":"t:5f0894789debea88#v3"},
   {"foundAt":"2026-10-17T12:20:47.706Z","claimed":true,"reason":"geclaimt","title":"Urlaub mit Freunden ist das beste!","author":"Milojkovic Maria","role":"Volontärin","version":1,"typ":"Honorar","id":"t:0910ec28907cc5cc#v1"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-09T10:01:17.375Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schulstreik gegen Kopftuchverbot: Die Unterdrückungsfrage der sich Schüler stellen","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:00b639ee90fb6a53"},
   {"foundAt":"2026-10-09T06:20:39.792Z","notify":false,"reason":"Honorar","title":"Gesund durch den Alltag – reicht Protein allein?","author":"Köckeis Sebastian","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16776 special type","id":"t:b992e7865e89cf0d"},
   {"foundAt":"2026-10-09T06:20:39.786Z","notify":false,"reason":"Honorar","title":"Ein Tag ohne Social Media: Mein Selbstversuch","author":"Brinzan Alexandru","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16957 special type","id":"t:3fd49633bc7ac799"},
-  {"foundAt":"2026-10-09T05:40:40.311Z","notify":false,"reason":"Honorar","title":"Ich nehme Protein und Kreatin, und trotzdem glaube ich nicht jedem Trend","author":"Wiesflecker Manuel","role":"","typ":"fasten protein superfood ernährungstrends im check honorar 16954 special type","id":"t:9052bc0c6be20621"},
-  {"foundAt":"2026-10-08T21:01:08.829Z","notify":false,"reason":"Honorar","title":"Ist Sport eine Frage des Geldes?","author":"Fahrngruber Marleen","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16951 special type","id":"t:c14a11a43e45a019"},
-  {"foundAt":"2026-10-08T21:01:08.823Z","notify":false,"reason":"Honorar","title":"Wenn Instagram und TikTok mit in den Urlaub fahren","author":"Suppan Amelie","role":"","typ":"urlaub für tiktok honorar 16947 special type","id":"t:e1e91ef4e127b1d1"}
+  {"foundAt":"2026-10-09T05:40:40.311Z","notify":false,"reason":"Honorar","title":"Ich nehme Protein und Kreatin, und trotzdem glaube ich nicht jedem Trend","author":"Wiesflecker Manuel","role":"","typ":"fasten protein superfood ernährungstrends im check honorar 16954 special type","id":"t:9052bc0c6be20621"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -552,7 +552,8 @@
   "t:addaf49af511eda2",
   "t:7f78f9c93e8487ce",
   "t:0910ec28907cc5cc",
-  "t:d20e5a29e15e2f08"
+  "t:d20e5a29e15e2f08",
+  "t:062a611687033495"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -586,6 +587,8 @@
   "t:addaf49af511eda2#v1",
   "t:7f78f9c93e8487ce#v1",
   "t:0910ec28907cc5cc#v1",
-  "t:5f0894789debea88#v3"
+  "t:5f0894789debea88#v3",
+  "t:78895e84c422a7fe#v3",
+  "t:062a611687033495#v1"
 ]
 }
