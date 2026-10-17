@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:344e8c55bb184ada#v3","rowId":"t:344e8c55bb184ada","at":1792253442404}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-17T16:10:43.525Z","claimed":false,"reason":"Version 5 (> 3)","title":"Urlaub mit Freunden ist das Beste!","author":"Milojkovic Maria","role":"Volontärin","version":5,"typ":"Honorar","id":"t:e14f5683c9f7165d#v5"},
+  {"foundAt":"2026-10-17T16:10:42.405Z","claimed":true,"reason":"geclaimt","title":"Sachsen-Anhalt: Was ist passiert?","author":"Berezovskaya Polina","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:344e8c55bb184ada#v3"},
   {"foundAt":"2026-10-17T13:40:43.694Z","claimed":true,"reason":"geclaimt","title":"Urlaub mit Freunden ist das beste!","author":"Milojkovic Maria","role":"Volontärin","version":3,"typ":"Honorar","id":"t:0910ec28907cc5cc#v3"},
   {"foundAt":"2026-10-17T13:30:56.940Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"500 Euro zur Geburt: Was das Zukunftsdepot Kindern wirklich bringt","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:a01a6b0d2e2905f4#v1"},
   {"foundAt":"2026-10-17T13:10:48.149Z","claimed":true,"reason":"geclaimt","title":"467 Euro, und es wird mehr: Was in Wien 2027 für Junge teurer wird","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:062a611687033495#v1"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-09T13:01:13.237Z","notify":false,"reason":"Honorar","title":"Gummibärchen für Champions: Warum Sportler anders essen","author":"Dürr Michael","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16770 special type","id":"t:0bfab03c58f420d3"},
   {"foundAt":"2026-10-09T13:01:13.232Z","notify":false,"reason":"Honorar","title":"Die Kunst des Beschützens: Wie lernen Kinder, Krisen zu meistern?","author":"Callo Kristina","role":"","typ":"stark durch krisen was kinder resilient macht honorar 17004 special type","id":"t:0378d13acabb6cd2"},
   {"foundAt":"2026-10-09T11:20:44.246Z","notify":false,"reason":"Honorar","title":"Drei Freunde, drei Wege: Was ist der perfekte Urlaub?","author":"Bezakova Ema","role":"","typ":"welcher urlaubstyp bin ich honorar 15997 special type","id":"t:7a8b1eae6d0dc066"},
-  {"foundAt":"2026-10-09T10:20:42.509Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Bürokratie darf kein Nachteil für die Kleinen sein","author":"Pell Elias","role":"Redakteur","typ":"","id":"t:590f849bc2811edb"},
-  {"foundAt":"2026-10-09T10:01:17.375Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schulstreik gegen Kopftuchverbot: Die Unterdrückungsfrage der sich Schüler stellen","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:00b639ee90fb6a53"},
-  {"foundAt":"2026-10-09T06:20:39.792Z","notify":false,"reason":"Honorar","title":"Gesund durch den Alltag – reicht Protein allein?","author":"Köckeis Sebastian","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16776 special type","id":"t:b992e7865e89cf0d"}
+  {"foundAt":"2026-10-09T10:20:42.509Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Bürokratie darf kein Nachteil für die Kleinen sein","author":"Pell Elias","role":"Redakteur","typ":"","id":"t:590f849bc2811edb"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -554,7 +554,9 @@
   "t:0910ec28907cc5cc",
   "t:d20e5a29e15e2f08",
   "t:062a611687033495",
-  "t:a01a6b0d2e2905f4"
+  "t:a01a6b0d2e2905f4",
+  "t:344e8c55bb184ada",
+  "t:e14f5683c9f7165d"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -591,6 +593,7 @@
   "t:5f0894789debea88#v3",
   "t:78895e84c422a7fe#v3",
   "t:062a611687033495#v1",
-  "t:0910ec28907cc5cc#v3"
+  "t:0910ec28907cc5cc#v3",
+  "t:344e8c55bb184ada#v3"
 ]
 }
