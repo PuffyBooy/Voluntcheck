@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:481f0c595f875930#v1","rowId":"t:481f0c595f875930","at":1792338044622}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-18T15:40:44.622Z","claimed":true,"reason":"geclaimt","title":"Hymne der Unabhängigkeit: Der globale Hype um Ashes „Stop The Wedding!“","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:481f0c595f875930#v1"},
   {"foundAt":"2026-10-18T14:50:43.836Z","claimed":true,"reason":"geclaimt","title":"550.000 auf der Straße: Was am Samstag in Paris passiert ist","author":"Vamberger Maximilian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:ce9ce04829ea71f3#v3"},
   {"foundAt":"2026-10-18T14:10:46.404Z","claimed":true,"reason":"geclaimt","title":"Zwei Lizenzen, zwei Welten: Frauen- und Männerfußball bei der Vienna im Vergleich","author":"Maderbacher Ella","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:16d1c88a7561ce77#v1"},
   {"foundAt":"2026-10-18T12:31:04.791Z","claimed":true,"reason":"geclaimt","title":"Entspannung oder Abenteuer: Was im Urlaub wirklich zählt","author":"Maderbacher Ella","role":"Volontärin","version":3,"typ":"Honorar","id":"t:37ab80e09db7000c#v3"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-10T08:40:40.305Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schulstreik gegen Kopftuchverbot: Die Unterdrückungsfrage, der sich Schüler stellen","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:d5c41a617b3a34b2"},
   {"foundAt":"2026-10-10T06:20:41.161Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schuluniform: Eine Einschränkung oder eine Erleichterung?","author":"Hwong Jasmin","role":"Volontärin","typ":"","id":"t:40a1ce4f218c5f67"},
   {"foundAt":"2026-10-10T06:20:41.089Z","notify":false,"reason":"Honorar","title":"Ein Sommer mit meinem Großvater","author":"Hwong Jasmin","role":"","typ":"der perfekte urlaub eurer verwandten honorar 17040 special type","id":"t:7f75aa8ca32dafee"},
-  {"foundAt":"2026-10-09T20:01:09.166Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Über Tausend Jahre Geschichte: Die Rückkehr von Zar Samuil nach Bulgarien","author":"Atanassova Kristin","role":"Volontärin","typ":"","id":"t:5026af1f33458bcf"},
-  {"foundAt":"2026-10-09T19:40:40.454Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Das Kopftuchverbot ist da, und der Streit darüber geht weiter.","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:cafe44c1022325ab"}
+  {"foundAt":"2026-10-09T20:01:09.166Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Über Tausend Jahre Geschichte: Die Rückkehr von Zar Samuil nach Bulgarien","author":"Atanassova Kristin","role":"Volontärin","typ":"","id":"t:5026af1f33458bcf"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -567,7 +567,8 @@
   "t:0f57f57fbdc1062b",
   "t:ccb90a0a66f52fdf",
   "t:37ab80e09db7000c",
-  "t:16d1c88a7561ce77"
+  "t:16d1c88a7561ce77",
+  "t:481f0c595f875930"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -616,6 +617,7 @@
   "t:ccb90a0a66f52fdf#v3",
   "t:37ab80e09db7000c#v3",
   "t:16d1c88a7561ce77#v1",
-  "t:ce9ce04829ea71f3#v3"
+  "t:ce9ce04829ea71f3#v3",
+  "t:481f0c595f875930#v1"
 ]
 }
