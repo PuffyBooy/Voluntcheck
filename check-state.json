@@ -2,10 +2,13 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [],
-"queue": {},
+"active": [{"key":"t:d04a26a219a2c2bc#v1","rowId":"t:d04a26a219a2c2bc","at":1792389676140},{"key":"t:cdd6115f544e22ca#v1","rowId":"t:cdd6115f544e22ca","at":1792389678127},{"key":"t:3fa71066456ebe5c#v1","rowId":"t:3fa71066456ebe5c","at":1792389680106}],
+"queue": {"t:f832a3c2bdbf0074#v3":{"after":1792389674232,"waitNotified":true},"t:838ecbe6cc55883f#v1":{"after":1792389674232,"waitNotified":true},"t:53c3a5b0766d8c60#v1":{"after":1792389674232,"waitNotified":true}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-19T06:01:20.106Z","claimed":true,"reason":"geclaimt","title":"Handy aus, Schlaf an? Mein Selbstversuch","author":"Leuthner Yvonne","role":"Volontärin","version":1,"typ":"Honorar","id":"t:3fa71066456ebe5c#v1"},
+  {"foundAt":"2026-10-19T06:01:18.127Z","claimed":true,"reason":"geclaimt","title":"Schlaf ist wichtiger, als du denkst – Was passiert, wenn wir zu wenig schlafen?","author":"Wiltschnig Julian","role":"Volontär","version":1,"typ":"Honorar","id":"t:cdd6115f544e22ca#v1"},
+  {"foundAt":"2026-10-19T06:01:16.140Z","claimed":true,"reason":"geclaimt","title":"Fußball WM 2027, “Kein Traum mehr, sondern eine Motivation”","author":"Schwarz-Kröll Florentina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:d04a26a219a2c2bc#v1"},
   {"foundAt":"2026-10-18T15:40:44.622Z","claimed":true,"reason":"geclaimt","title":"Hymne der Unabhängigkeit: Der globale Hype um Ashes „Stop The Wedding!“","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:481f0c595f875930#v1"},
   {"foundAt":"2026-10-18T14:50:43.836Z","claimed":true,"reason":"geclaimt","title":"550.000 auf der Straße: Was am Samstag in Paris passiert ist","author":"Vamberger Maximilian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:ce9ce04829ea71f3#v3"},
   {"foundAt":"2026-10-18T14:10:46.404Z","claimed":true,"reason":"geclaimt","title":"Zwei Lizenzen, zwei Welten: Frauen- und Männerfußball bei der Vienna im Vergleich","author":"Maderbacher Ella","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:16d1c88a7561ce77#v1"},
@@ -202,10 +205,7 @@
   {"foundAt":"2026-10-10T10:40:38.138Z","notify":false,"reason":"Honorar","title":"Ein Teil von mir könnte jemand anderem das Leben retten","author":"Pavlov Mathilda","role":"","typ":"ein neues organ ein neues leben organtransplantation honorar 16741 special type","id":"t:7ee6e3ebb8820511"},
   {"foundAt":"2026-10-10T10:20:39.874Z","notify":false,"reason":"Sachpreis","title":"Weniger Autos, mehr Freiheit? – Ist Carsharing unsere Zukunft?","author":"varcar adin","role":"","typ":"15 euro uber gutschein das ende des eigenen autos ist carsharing die zukunft sachpreis 17085 special type","id":"t:35efb8f9acecfd61"},
   {"foundAt":"2026-10-10T10:01:12.530Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"20 Jahre alt, Vizeweltmeister im Fliesenlegen","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:2d307e29ee43a053"},
-  {"foundAt":"2026-10-10T08:40:40.305Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schulstreik gegen Kopftuchverbot: Die Unterdrückungsfrage, der sich Schüler stellen","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:d5c41a617b3a34b2"},
-  {"foundAt":"2026-10-10T06:20:41.161Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schuluniform: Eine Einschränkung oder eine Erleichterung?","author":"Hwong Jasmin","role":"Volontärin","typ":"","id":"t:40a1ce4f218c5f67"},
-  {"foundAt":"2026-10-10T06:20:41.089Z","notify":false,"reason":"Honorar","title":"Ein Sommer mit meinem Großvater","author":"Hwong Jasmin","role":"","typ":"der perfekte urlaub eurer verwandten honorar 17040 special type","id":"t:7f75aa8ca32dafee"},
-  {"foundAt":"2026-10-09T20:01:09.166Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Über Tausend Jahre Geschichte: Die Rückkehr von Zar Samuil nach Bulgarien","author":"Atanassova Kristin","role":"Volontärin","typ":"","id":"t:5026af1f33458bcf"}
+  {"foundAt":"2026-10-10T08:40:40.305Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Schulstreik gegen Kopftuchverbot: Die Unterdrückungsfrage, der sich Schüler stellen","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:d5c41a617b3a34b2"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -568,7 +568,12 @@
   "t:ccb90a0a66f52fdf",
   "t:37ab80e09db7000c",
   "t:16d1c88a7561ce77",
-  "t:481f0c595f875930"
+  "t:481f0c595f875930",
+  "t:3fa71066456ebe5c",
+  "t:838ecbe6cc55883f",
+  "t:53c3a5b0766d8c60",
+  "t:cdd6115f544e22ca",
+  "t:d04a26a219a2c2bc"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -618,6 +623,9 @@
   "t:37ab80e09db7000c#v3",
   "t:16d1c88a7561ce77#v1",
   "t:ce9ce04829ea71f3#v3",
-  "t:481f0c595f875930#v1"
+  "t:481f0c595f875930#v1",
+  "t:d04a26a219a2c2bc#v1",
+  "t:cdd6115f544e22ca#v1",
+  "t:3fa71066456ebe5c#v1"
 ]
 }
