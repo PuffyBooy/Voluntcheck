@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:59ba839974c5732b#v3","rowId":"t:59ba839974c5732b","at":1792407675447}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-19T11:01:16.224Z","claimed":false,"reason":"Version 15 (> 3)","title":"Mein Sommer in Hurghada","author":"Khalaf Yosef","role":"Volontär","version":15,"typ":"Honorar","id":"t:4d078b6832bcc92a#v15"},
+  {"foundAt":"2026-10-19T11:01:15.447Z","claimed":true,"reason":"geclaimt","title":"Wie spontan ist unser Konsumverhalten wirklich?","author":"Filipov Kristian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:59ba839974c5732b#v3"},
   {"foundAt":"2026-10-19T08:31:05.450Z","claimed":true,"reason":"geclaimt","title":"Schlaf ist wichtiger, als du denkst – Was passiert, wenn wir zu wenig schlafen?","author":"Wiltschnig Julian","role":"Volontär","version":3,"typ":"Honorar","id":"t:cdd6115f544e22ca#v3"},
   {"foundAt":"2026-10-19T08:31:03.388Z","claimed":true,"reason":"geclaimt","title":"Ein Tesla, der fliegen kann?! Ist das wirklich die Zukunft?","author":"Wiltschnig Julian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:53c3a5b0766d8c60#v3"},
   {"foundAt":"2026-10-19T07:31:01.209Z","claimed":true,"reason":"geclaimt","title":"Warum hat er nicht einfach gepasst?","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Honorar","id":"t:0d9e9e437ab57cf0#v3"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-10T17:40:40.179Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Doomscrolling und wie das Scrollen auf dem Handy uns unsere freie Zeit stiehlt","author":"Glantschnig Marina","role":"Volontärin","typ":"doomscrolling und wie handyscrollen uns unsere freie zeit stiehlt thema 17119 special type","id":"t:82a5ed6201031ad5"},
   {"foundAt":"2026-10-10T17:20:41.525Z","notify":false,"reason":"Honorar","title":"Wenn das echte Leben zu langsam wird","author":"Uzsoy Rüya","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17023 special type","id":"t:d78b0b4c6429e6be"},
   {"foundAt":"2026-10-10T17:01:07.655Z","notify":false,"reason":"Honorar","title":"Der Sekunden-Reflex","author":"Urban Tobias","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16648 special type","id":"t:9620c6e8dc18866e"},
-  {"foundAt":"2026-10-10T14:40:43.131Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Doomscrolling und wie Handyscrollen uns unsere freie Zeit stiehlt","author":"Glantschnig Marina","role":"Volontärin","typ":"doomscrolling und wie handyscrollen uns unsere freie zeit stiehlt thema 17103 special type","id":"t:9496129b65d6a244"},
-  {"foundAt":"2026-10-10T14:20:38.235Z","notify":false,"reason":"Honorar","title":"Weshalb vergessen unsere Geliebten uns?","author":"Kreuzer Enya","role":"","typ":"vergesslich oder krank demenz und alzheimer verstehen honorar 17099 special type","id":"t:2fa777ea07e7ec2c"},
-  {"foundAt":"2026-10-10T14:01:09.008Z","notify":false,"reason":"Honorar","title":"Beobachtungen in meinem Leben und was dahinter steckt!","author":"Suppan Elena","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17093 special type","id":"t:9259e5c70e10188e"}
+  {"foundAt":"2026-10-10T14:40:43.131Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Doomscrolling und wie Handyscrollen uns unsere freie Zeit stiehlt","author":"Glantschnig Marina","role":"Volontärin","typ":"doomscrolling und wie handyscrollen uns unsere freie zeit stiehlt thema 17103 special type","id":"t:9496129b65d6a244"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -577,7 +577,8 @@
   "t:60234c85ba1a42e6",
   "t:459caccf83916dc6",
   "t:b591b15d75b6f33f",
-  "t:0d9e9e437ab57cf0"
+  "t:0d9e9e437ab57cf0",
+  "t:4d078b6832bcc92a"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -639,6 +640,7 @@
   "t:459caccf83916dc6#v1",
   "t:0d9e9e437ab57cf0#v3",
   "t:53c3a5b0766d8c60#v3",
-  "t:cdd6115f544e22ca#v3"
+  "t:cdd6115f544e22ca#v3",
+  "t:59ba839974c5732b#v3"
 ]
 }
