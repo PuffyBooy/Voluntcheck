@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [{"key":"t:d04a26a219a2c2bc#v1","rowId":"t:d04a26a219a2c2bc","at":1792389676140},{"key":"t:cdd6115f544e22ca#v1","rowId":"t:cdd6115f544e22ca","at":1792389678127},{"key":"t:53c3a5b0766d8c60#v1","rowId":"t:53c3a5b0766d8c60","at":1792390246629}],
-"queue": {"t:f832a3c2bdbf0074#v3":{"after":1792389674232,"waitNotified":true},"t:838ecbe6cc55883f#v1":{"after":1792389674232,"waitNotified":true}},
+"active": [{"key":"t:53c3a5b0766d8c60#v1","rowId":"t:53c3a5b0766d8c60","at":1792390246629},{"key":"t:06cdcc013c1f6140#v3","rowId":"t:06cdcc013c1f6140","at":1792390846361},{"key":"t:838ecbe6cc55883f#v1","rowId":"t:838ecbe6cc55883f","at":1792390848396}],
+"queue": {"t:f832a3c2bdbf0074#v3":{"after":1792389674232,"waitNotified":true},"t:60234c85ba1a42e6#v3":{"after":1792390844484,"waitNotified":true}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-19T06:20:48.396Z","claimed":true,"reason":"geclaimt","title":"Wie mich ein 2,50-Euro-Buch aus dem Doomscrolling holte","author":"Hossain Nihad","role":"Volontär","version":1,"typ":"Honorar","id":"t:838ecbe6cc55883f#v1"},
+  {"foundAt":"2026-10-19T06:20:46.361Z","claimed":true,"reason":"geclaimt","title":"30 Euro für eine Stunde Nachhilfe – entscheidet Geld über gute Noten?","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:06cdcc013c1f6140#v3"},
   {"foundAt":"2026-10-19T06:10:46.629Z","claimed":true,"reason":"geclaimt","title":"Ein Tesla, der fliegen kann?! Ist das wirklich die Zukunft?","author":"Wiltschnig Julian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:53c3a5b0766d8c60#v1"},
   {"foundAt":"2026-10-19T06:01:20.106Z","claimed":true,"reason":"geclaimt","title":"Handy aus, Schlaf an? Mein Selbstversuch","author":"Leuthner Yvonne","role":"Volontärin","version":1,"typ":"Honorar","id":"t:3fa71066456ebe5c#v1"},
   {"foundAt":"2026-10-19T06:01:18.127Z","claimed":true,"reason":"geclaimt","title":"Schlaf ist wichtiger, als du denkst – Was passiert, wenn wir zu wenig schlafen?","author":"Wiltschnig Julian","role":"Volontär","version":1,"typ":"Honorar","id":"t:cdd6115f544e22ca#v1"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-10T13:01:12.088Z","notify":false,"reason":"Honorar","title":"Was dein Schlaf über deine Gesundheit verrät","author":"Kalteis Lisa","role":"","typ":"was dein schlaf über deine gesundheit verrät honorar 16797 special type","id":"t:6c21063377e02b5e"},
   {"foundAt":"2026-10-10T11:20:38.834Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Machen Influencer Jugendliche unglücklich?","author":"Brückl Sophie","role":"Volontärin","typ":"","id":"t:c6815ca7e1785bd3"},
   {"foundAt":"2026-10-10T11:01:09.734Z","notify":false,"reason":"Honorar","title":"Nebeneinander und doch jeder für sich","author":"Suppan Amelie","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17082 special type","id":"t:2d3014d655212254"},
-  {"foundAt":"2026-10-10T10:40:38.138Z","notify":false,"reason":"Honorar","title":"Ein Teil von mir könnte jemand anderem das Leben retten","author":"Pavlov Mathilda","role":"","typ":"ein neues organ ein neues leben organtransplantation honorar 16741 special type","id":"t:7ee6e3ebb8820511"},
-  {"foundAt":"2026-10-10T10:20:39.874Z","notify":false,"reason":"Sachpreis","title":"Weniger Autos, mehr Freiheit? – Ist Carsharing unsere Zukunft?","author":"varcar adin","role":"","typ":"15 euro uber gutschein das ende des eigenen autos ist carsharing die zukunft sachpreis 17085 special type","id":"t:35efb8f9acecfd61"},
-  {"foundAt":"2026-10-10T10:01:12.530Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"20 Jahre alt, Vizeweltmeister im Fliesenlegen","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:2d307e29ee43a053"}
+  {"foundAt":"2026-10-10T10:40:38.138Z","notify":false,"reason":"Honorar","title":"Ein Teil von mir könnte jemand anderem das Leben retten","author":"Pavlov Mathilda","role":"","typ":"ein neues organ ein neues leben organtransplantation honorar 16741 special type","id":"t:7ee6e3ebb8820511"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -573,7 +573,8 @@
   "t:838ecbe6cc55883f",
   "t:53c3a5b0766d8c60",
   "t:cdd6115f544e22ca",
-  "t:d04a26a219a2c2bc"
+  "t:d04a26a219a2c2bc",
+  "t:60234c85ba1a42e6"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -627,6 +628,8 @@
   "t:d04a26a219a2c2bc#v1",
   "t:cdd6115f544e22ca#v1",
   "t:3fa71066456ebe5c#v1",
-  "t:53c3a5b0766d8c60#v1"
+  "t:53c3a5b0766d8c60#v1",
+  "t:06cdcc013c1f6140#v3",
+  "t:838ecbe6cc55883f#v1"
 ]
 }
