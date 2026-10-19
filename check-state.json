@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-19T07:01:10.725Z","claimed":false,"reason":"Version 5 (> 3)","title":"30 Euro oder 10 Euro für Nachhilfe – macht der Preis den Unterschied?","author":"Nalbandian Arsen","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:b591b15d75b6f33f#v5"},
   {"foundAt":"2026-10-19T06:50:46.015Z","claimed":true,"reason":"geclaimt","title":"Warum sehen wir die Fehler anderer schneller als unsere eigenen?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Honorar","id":"t:459caccf83916dc6#v1"},
   {"foundAt":"2026-10-19T06:31:04.758Z","claimed":true,"reason":"geclaimt","title":"Warum hören Jugendliche mit Fußball auf, obwohl sie ihn lieben?","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:60234c85ba1a42e6#v3"},
   {"foundAt":"2026-10-19T06:31:00.188Z","claimed":true,"reason":"geclaimt","title":"Mehr als nur Einkaufen – mein perfekter Shop","author":"Leuthner Yvonne","role":"Volontärin","version":3,"typ":"Sachpreis","id":"t:f832a3c2bdbf0074#v3"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-10T14:01:09.008Z","notify":false,"reason":"Honorar","title":"Beobachtungen in meinem Leben und was dahinter steckt!","author":"Suppan Elena","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17093 special type","id":"t:9259e5c70e10188e"},
   {"foundAt":"2026-10-10T13:40:40.238Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok?","author":"Sahingöz Nehir","role":"","typ":"urlaub für tiktok honorar 17089 special type","id":"t:ccd42674077f3728"},
   {"foundAt":"2026-10-10T13:20:44.213Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Wahre Freundschaft ist unbezahlbar.","author":"Sahingöz Nehir","role":"Volontärin","typ":"","id":"t:54fbb69d93f43d3b"},
-  {"foundAt":"2026-10-10T13:01:12.093Z","notify":false,"reason":"Honorar","title":"„Eh nur Kopfweh“? Was hinter Migräne steckt","author":"Al Mashhadani Daniah","role":"","typ":"was wirklich gegen migräne hilft honorar 16697 special type","id":"t:34977f5f447afbde"},
-  {"foundAt":"2026-10-10T13:01:12.088Z","notify":false,"reason":"Honorar","title":"Was dein Schlaf über deine Gesundheit verrät","author":"Kalteis Lisa","role":"","typ":"was dein schlaf über deine gesundheit verrät honorar 16797 special type","id":"t:6c21063377e02b5e"}
+  {"foundAt":"2026-10-10T13:01:12.093Z","notify":false,"reason":"Honorar","title":"„Eh nur Kopfweh“? Was hinter Migräne steckt","author":"Al Mashhadani Daniah","role":"","typ":"was wirklich gegen migräne hilft honorar 16697 special type","id":"t:34977f5f447afbde"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -575,7 +575,8 @@
   "t:cdd6115f544e22ca",
   "t:d04a26a219a2c2bc",
   "t:60234c85ba1a42e6",
-  "t:459caccf83916dc6"
+  "t:459caccf83916dc6",
+  "t:b591b15d75b6f33f"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
