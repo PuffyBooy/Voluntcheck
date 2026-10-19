@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-19T16:20:47.501Z","notify":true,"reason":"Volontär*in, Version 3","title":"Mit oder ohne","author":"Vamberger Maximilian","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17931 special type","id":"t:35d068339ccbf0ca"},
   {"foundAt":"2026-10-19T16:01:16.935Z","notify":true,"reason":"Volontär*in, Version 1","title":"Hausaufgaben auf Knopfdruck: Hilft uns KI oder macht sie uns das Lernen zu leicht?","author":"Fritz Natalie","role":"Volontärin","typ":"","id":"t:c37f9841438ddbe3"},
   {"foundAt":"2026-10-19T15:50:57.293Z","notify":true,"reason":"Volontär*in, Version 1","title":"Angriff oder Ansichtssache? Die Doppelmoral im Umgang mit Ikkimel und Farid Bang","author":"Bećirović Merjem","role":"Volontärin","typ":"","id":"t:c2072cc045e5d627"},
   {"foundAt":"2026-10-19T15:40:44.290Z","notify":true,"reason":"Volontär*in, Version 1","title":"Die zwei Sekunden vor der Butter","author":"Vamberger Maximilian","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17915 special type","id":"t:83cf2fb17e5e5b0b"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-11T09:01:09.931Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Freie Sitze, aber nicht für uns? Warum Jugendliche in der U-Bahn ständig aufstehen sollen.","author":"Hwong Jasmin","role":"Volontärin","typ":"","id":"t:9d123e1b0ee98ae2"},
   {"foundAt":"2026-10-11T07:40:38.998Z","notify":false,"reason":"Honorar","title":"Der perfekte Urlaub eurer Verwandten","author":"Glantschnig Marina","role":"","typ":"der perfekte urlaub eurer verwandten honorar 17102 special type","id":"t:b8ddf37c77fdbe1c"},
   {"foundAt":"2026-10-11T07:01:07.416Z","notify":false,"reason":"Honorar","title":"Vielleicht sollte ich weniger nachdenken","author":"Kara Elif","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16897 special type","id":"t:cb4ddfb67377e837"},
-  {"foundAt":"2026-10-10T20:20:38.356Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Wenn Pop-Musik wehtut: Die schmerzhafte Wahrheit hinter Taylor Swifts neuem Rekord-Hit","author":"Schuh Michelle","role":"Volontärin","typ":"","id":"t:331c1a96bf1f9829"},
-  {"foundAt":"2026-10-10T19:20:39.511Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"„Warum wir beim Scrollen die Zeit vergessen“ passt besser zum überwiegenden Inhalt.","author":"Glantschnig Marina","role":"Volontärin","typ":"doomscrolling und wie handyscrollen uns unsere freie zeit stiehlt thema 17142 special type","id":"t:dbcb5d2d7640eb83"}
+  {"foundAt":"2026-10-10T20:20:38.356Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Wenn Pop-Musik wehtut: Die schmerzhafte Wahrheit hinter Taylor Swifts neuem Rekord-Hit","author":"Schuh Michelle","role":"Volontärin","typ":"","id":"t:331c1a96bf1f9829"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -585,7 +585,8 @@
   "t:b2f92d41ed81496d",
   "t:83cf2fb17e5e5b0b",
   "t:c2072cc045e5d627",
-  "t:c37f9841438ddbe3"
+  "t:c37f9841438ddbe3",
+  "t:35d068339ccbf0ca"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
