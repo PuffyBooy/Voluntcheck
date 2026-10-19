@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-19T17:50:44.190Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"16 Milliarden für die Unis: Gleich viel Geld, weniger Studium","author":"Hoebe Alexander","role":"Redakteur","typ":"","id":"t:c332db0ddfae2090"},
   {"foundAt":"2026-10-19T17:40:46.380Z","notify":true,"reason":"Volontär*in, Version 1","title":"Handyfrei im Klassenzimmer: Warum Österreichs Pausenhöfe plötzlich wieder laut werden","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:7574521b0280feb8"},
   {"foundAt":"2026-10-19T16:20:47.501Z","notify":true,"reason":"Volontär*in, Version 3","title":"Mit oder ohne","author":"Vamberger Maximilian","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17931 special type","id":"t:35d068339ccbf0ca"},
   {"foundAt":"2026-10-19T16:01:16.935Z","notify":true,"reason":"Volontär*in, Version 1","title":"Hausaufgaben auf Knopfdruck: Hilft uns KI oder macht sie uns das Lernen zu leicht?","author":"Fritz Natalie","role":"Volontärin","typ":"","id":"t:c37f9841438ddbe3"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-11T09:20:38.426Z","notify":false,"reason":"Honorar","title":"Alleine oder gemeinsam: Wie macht mir Bewegung mehr Spaß?","author":"Stromberger Valentina","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16348 special type","id":"t:d00c58f38d9cd188"},
   {"foundAt":"2026-10-11T09:20:38.421Z","notify":false,"reason":"Honorar","title":"Bodrum – mehr als nur Sonne und Meer","author":"Sahingöz Nehir","role":"","typ":"urlaub für tiktok honorar 17159 special type","id":"t:b379df55f3eebf8b"},
   {"foundAt":"2026-10-11T09:01:09.931Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Freie Sitze, aber nicht für uns? Warum Jugendliche in der U-Bahn ständig aufstehen sollen.","author":"Hwong Jasmin","role":"Volontärin","typ":"","id":"t:9d123e1b0ee98ae2"},
-  {"foundAt":"2026-10-11T07:40:38.998Z","notify":false,"reason":"Honorar","title":"Der perfekte Urlaub eurer Verwandten","author":"Glantschnig Marina","role":"","typ":"der perfekte urlaub eurer verwandten honorar 17102 special type","id":"t:b8ddf37c77fdbe1c"},
-  {"foundAt":"2026-10-11T07:01:07.416Z","notify":false,"reason":"Honorar","title":"Vielleicht sollte ich weniger nachdenken","author":"Kara Elif","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16897 special type","id":"t:cb4ddfb67377e837"}
+  {"foundAt":"2026-10-11T07:40:38.998Z","notify":false,"reason":"Honorar","title":"Der perfekte Urlaub eurer Verwandten","author":"Glantschnig Marina","role":"","typ":"der perfekte urlaub eurer verwandten honorar 17102 special type","id":"t:b8ddf37c77fdbe1c"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -587,7 +587,8 @@
   "t:c2072cc045e5d627",
   "t:c37f9841438ddbe3",
   "t:35d068339ccbf0ca",
-  "t:7574521b0280feb8"
+  "t:7574521b0280feb8",
+  "t:c332db0ddfae2090"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
