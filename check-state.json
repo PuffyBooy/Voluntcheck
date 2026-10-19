@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-19T15:50:57.293Z","notify":true,"reason":"Volontär*in, Version 1","title":"Angriff oder Ansichtssache? Die Doppelmoral im Umgang mit Ikkimel und Farid Bang","author":"Bećirović Merjem","role":"Volontärin","typ":"","id":"t:c2072cc045e5d627"},
   {"foundAt":"2026-10-19T15:40:44.290Z","notify":true,"reason":"Volontär*in, Version 1","title":"Die zwei Sekunden vor der Butter","author":"Vamberger Maximilian","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17915 special type","id":"t:83cf2fb17e5e5b0b"},
   {"foundAt":"2026-10-19T15:20:46.522Z","notify":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Die gute alte Betty","author":"Hoebe Alexander","role":"Chefredakteur","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17923 special type","id":"t:b2f92d41ed81496d"},
   {"foundAt":"2026-10-19T12:50:42.585Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mit 13 wollte mich Salzburg – ich sagte Nein","author":"Anwari Jahed","role":"Volontär","typ":"","id":"t:85c95f11c8704a94"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-11T07:01:07.416Z","notify":false,"reason":"Honorar","title":"Vielleicht sollte ich weniger nachdenken","author":"Kara Elif","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16897 special type","id":"t:cb4ddfb67377e837"},
   {"foundAt":"2026-10-10T20:20:38.356Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Wenn Pop-Musik wehtut: Die schmerzhafte Wahrheit hinter Taylor Swifts neuem Rekord-Hit","author":"Schuh Michelle","role":"Volontärin","typ":"","id":"t:331c1a96bf1f9829"},
   {"foundAt":"2026-10-10T19:20:39.511Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"„Warum wir beim Scrollen die Zeit vergessen“ passt besser zum überwiegenden Inhalt.","author":"Glantschnig Marina","role":"Volontärin","typ":"doomscrolling und wie handyscrollen uns unsere freie zeit stiehlt thema 17142 special type","id":"t:dbcb5d2d7640eb83"},
-  {"foundAt":"2026-10-10T19:01:11.209Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Seit der ersten Klasse unzertrennlich: Warum Elena meine allerbeste Freundin ist","author":"Sahingöz Nehir","role":"Volontärin","typ":"","id":"t:032099074b001aec"},
-  {"foundAt":"2026-10-10T19:01:11.204Z","notify":false,"reason":"Honorar","title":"Sechs Jahre Kopfweh - und noch immer keine Antwort","author":"Al Mashhadani Daniah","role":"","typ":"was wirklich gegen migräne hilft honorar 17141 special type","id":"t:0ba04676dbef74d6"}
+  {"foundAt":"2026-10-10T19:01:11.209Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Seit der ersten Klasse unzertrennlich: Warum Elena meine allerbeste Freundin ist","author":"Sahingöz Nehir","role":"Volontärin","typ":"","id":"t:032099074b001aec"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -583,7 +583,8 @@
   "t:bf2605a9a8d6ac67",
   "t:85c95f11c8704a94",
   "t:b2f92d41ed81496d",
-  "t:83cf2fb17e5e5b0b"
+  "t:83cf2fb17e5e5b0b",
+  "t:c2072cc045e5d627"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
