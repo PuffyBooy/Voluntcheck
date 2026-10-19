@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-19T15:20:46.522Z","notify":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Die gute alte Betty","author":"Hoebe Alexander","role":"Chefredakteur","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17923 special type","id":"t:b2f92d41ed81496d"},
   {"foundAt":"2026-10-19T12:50:42.585Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mit 13 wollte mich Salzburg – ich sagte Nein","author":"Anwari Jahed","role":"Volontär","typ":"","id":"t:85c95f11c8704a94"},
   {"foundAt":"2026-10-19T12:01:17.649Z","notify":true,"reason":"Volontär*in, Version 1","title":"Baška in Kroatien: Wo ich den Alltag einfach vergessen kan","author":"Wiltschnig Julian","role":"Volontär","typ":"euer lieblingsurlaub honorar 17911 special type","id":"t:bf2605a9a8d6ac67"},
   {"foundAt":"2026-10-19T11:40:44.883Z","claimed":true,"reason":"geclaimt","title":"Die KI schreibt den Code, die HTL bleibt trotzdem.","author":"Hossain Nihad","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:8053af023c101aa5#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-10T19:20:39.511Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"„Warum wir beim Scrollen die Zeit vergessen“ passt besser zum überwiegenden Inhalt.","author":"Glantschnig Marina","role":"Volontärin","typ":"doomscrolling und wie handyscrollen uns unsere freie zeit stiehlt thema 17142 special type","id":"t:dbcb5d2d7640eb83"},
   {"foundAt":"2026-10-10T19:01:11.209Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Seit der ersten Klasse unzertrennlich: Warum Elena meine allerbeste Freundin ist","author":"Sahingöz Nehir","role":"Volontärin","typ":"","id":"t:032099074b001aec"},
   {"foundAt":"2026-10-10T19:01:11.204Z","notify":false,"reason":"Honorar","title":"Sechs Jahre Kopfweh - und noch immer keine Antwort","author":"Al Mashhadani Daniah","role":"","typ":"was wirklich gegen migräne hilft honorar 17141 special type","id":"t:0ba04676dbef74d6"},
-  {"foundAt":"2026-10-10T18:40:40.381Z","notify":false,"reason":"Honorar","title":"Kopfweh, wie immer","author":"Weiskopf Sarah","role":"","typ":"was wirklich gegen migräne hilft honorar 17125 special type","id":"t:56da2fdcfff51566"},
-  {"foundAt":"2026-10-10T17:40:40.179Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Doomscrolling und wie das Scrollen auf dem Handy uns unsere freie Zeit stiehlt","author":"Glantschnig Marina","role":"Volontärin","typ":"doomscrolling und wie handyscrollen uns unsere freie zeit stiehlt thema 17119 special type","id":"t:82a5ed6201031ad5"}
+  {"foundAt":"2026-10-10T18:40:40.381Z","notify":false,"reason":"Honorar","title":"Kopfweh, wie immer","author":"Weiskopf Sarah","role":"","typ":"was wirklich gegen migräne hilft honorar 17125 special type","id":"t:56da2fdcfff51566"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -581,7 +581,8 @@
   "t:4d078b6832bcc92a",
   "t:8053af023c101aa5",
   "t:bf2605a9a8d6ac67",
-  "t:85c95f11c8704a94"
+  "t:85c95f11c8704a94",
+  "t:b2f92d41ed81496d"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
