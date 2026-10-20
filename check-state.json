@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-20T07:31:01.941Z","claimed":false,"reason":"Version 5 (> 3)","title":"Warum sind Jugendliche morgens immer so müde?","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Honorar","id":"t:c2601b7dd5aea0b1#v5"},
   {"foundAt":"2026-10-20T06:50:44.962Z","notify":true,"reason":"Volontär*in, Version 1","title":"Nur kurz TikTok: Wenn aus einer Pause eine Stunde wird","author":"Blacha Nicole","role":"Volontärin","typ":"doomscrolling und wie handyscrollen uns unsere freie zeit stiehlt thema 17973 special type","id":"t:a6de49d684f03724"},
   {"foundAt":"2026-10-20T06:10:51.424Z","claimed":true,"reason":"geclaimt","title":"16 statt 18 Milliarden: Was das Uni-Budget für uns bedeutet","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:f817f151b40049f2#v1"},
   {"foundAt":"2026-10-19T18:10:44.858Z","notify":true,"reason":"Volontär*in, Version 3","title":"Baška in Kroatien: Wo ich den Alltag einfach vergessen kann","author":"Wiltschnig Julian","role":"Volontär","typ":"euer lieblingsurlaub honorar 17943 special type","id":"t:908db3819110aec5"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-11T12:01:12.490Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Blinken oder bremsen? Was die neue E-Scooter-Pflicht im Alltag bringt","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:d5faf8d570395e73"},
   {"foundAt":"2026-10-11T11:40:38.433Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Mentale Gesundheit im Leistungssport: Wie wirkt sie sich auf die Performance der Athleten aus","author":"Eberle Elena","role":"Volontärin","typ":"","id":"t:eeb3645f32ed0231"},
   {"foundAt":"2026-10-11T10:40:38.000Z","notify":false,"reason":"Honorar","title":"Wollen wir wirklich unsere Ruhe?","author":"Al Mashhadani Daniah","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17152 special type","id":"t:e410ac6f920f30c7"},
-  {"foundAt":"2026-10-11T10:20:38.998Z","notify":false,"reason":"Honorar","title":"Was uns die leisen Momente im Alltag verraten","author":"Schmidt Sarah","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16562 special type","id":"t:4522113aaacc349b"},
-  {"foundAt":"2026-10-11T09:20:38.426Z","notify":false,"reason":"Honorar","title":"Alleine oder gemeinsam: Wie macht mir Bewegung mehr Spaß?","author":"Stromberger Valentina","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16348 special type","id":"t:d00c58f38d9cd188"}
+  {"foundAt":"2026-10-11T10:20:38.998Z","notify":false,"reason":"Honorar","title":"Was uns die leisen Momente im Alltag verraten","author":"Schmidt Sarah","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16562 special type","id":"t:4522113aaacc349b"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -591,7 +591,8 @@
   "t:c332db0ddfae2090",
   "t:908db3819110aec5",
   "t:f817f151b40049f2",
-  "t:a6de49d684f03724"
+  "t:a6de49d684f03724",
+  "t:c2601b7dd5aea0b1"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
