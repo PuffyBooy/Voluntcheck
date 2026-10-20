@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-20T17:31:02.506Z","notify":true,"reason":"Volontär*in, Version 1","title":"Entspannung oder Ablenkung? Wie könnt ihr euch wirklich nach einem langen Tag ausruhen?","author":"Szepvölgyi Barnabas","role":"Volontär","typ":"schulstress und freizeit was tut mir wirklich gut honorar 18035 special type","id":"t:b3ad200620a3ded7"},
   {"foundAt":"2026-10-20T17:11:00.022Z","notify":true,"reason":"Volontär*in, Version 1","title":"Gesund leben – leichter gesagt als getan?","author":"Wiltschnig Julian","role":"Volontär","typ":"wie gesund ist mein alltag wirklich honorar 18051 special type","id":"t:5e63c48239d641b1"},
   {"foundAt":"2026-10-20T17:10:59.772Z","notify":true,"reason":"Volontär*in, Version 1","title":"Die unsichtbare Seite des Sports","author":"Dönmez Selina","role":"Volontärin","typ":"wie viel bewegung steckt in meinem leben honorar 16807 special type","id":"t:e83d87505102be9c"},
   {"foundAt":"2026-10-20T17:01:16.057Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Schokolade wird zum Luxusgut: Lindt wirft den Chef raus","author":"Urban Tobias","role":"Redakteur","typ":"","id":"t:743fca8b4a254196"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-12T12:20:45.481Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Lernen mit KI: Werden wir schlauer oder nur bequemer?","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:c64436a035da4f50"},
   {"foundAt":"2026-10-12T12:01:17.476Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"TikTok erst ab 14: Was das geplante Social-Media-Verbot für uns bedeutet","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:fb8669537259447c"},
   {"foundAt":"2026-10-12T12:01:17.469Z","notify":false,"reason":"Honorar","title":"Warum sagen wir immer „Ja“, obwohl wir etwas nicht verstanden haben?","author":"Nalbandian Arsen","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17245 special type","id":"t:2fe88f1f28e7a887"},
-  {"foundAt":"2026-10-12T11:20:41.636Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Warum wir Dinge plötzlich überall sehen","author":"Kramer Anton","role":"Volontär","typ":"","id":"t:bf487785e4d4c41c"},
-  {"foundAt":"2026-10-12T11:01:14.046Z","notify":false,"reason":"Honorar","title":"Drei Beobachtungen aus dem Alltag","author":"Zechner-Serschön Emelie","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 16550 special type","id":"t:31bfd6762efbc63d"}
+  {"foundAt":"2026-10-12T11:20:41.636Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Warum wir Dinge plötzlich überall sehen","author":"Kramer Anton","role":"Volontär","typ":"","id":"t:bf487785e4d4c41c"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -615,7 +615,8 @@
   "t:c6f38148fd0a34a3",
   "t:743fca8b4a254196",
   "t:e83d87505102be9c",
-  "t:5e63c48239d641b1"
+  "t:5e63c48239d641b1",
+  "t:b3ad200620a3ded7"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
