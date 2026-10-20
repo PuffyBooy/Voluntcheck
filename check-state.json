@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-20T11:50:44.983Z","claimed":false,"reason":"Version 5 (> 3)","title":"46 % der Jugendlichen in Deutschland leiden unter Schlafproblemen – was tun?","author":"Monz Annika","role":"Volontär*in","version":5,"typ":"Honorar","id":"t:d5d3078abe6d9c77#v5"},
   {"foundAt":"2026-10-20T10:01:20.737Z","claimed":true,"reason":"geclaimt","title":"Immer in Eile","author":"Suppan Amelie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:04dc7d05aa7b500a#v3"},
   {"foundAt":"2026-10-20T08:50:47.975Z","claimed":true,"reason":"geclaimt","title":"Ein Tanzkurs, der plötzlich nach Abschied klingt","author":"Biasi-Bosin Liv-Grete","role":"Volontärin","version":1,"typ":"Honorar","id":"t:827ffe87ba35e45c#v1"},
   {"foundAt":"2026-10-20T07:50:46.088Z","claimed":true,"reason":"geclaimt","title":"Immer in Eile","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:04dc7d05aa7b500a#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-11T13:20:39.926Z","notify":false,"reason":"Honorar","title":"Warum hören viele Jugendliche mit dem Vereinssport auf?","author":"Böjtös David","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 17172 special type","id":"t:a0bab1dd41350e0b"},
   {"foundAt":"2026-10-11T13:01:08.051Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Yaki ist groß genug","author":"Schall Nicolas","role":"Volontär","typ":"","id":"t:365241d66566425f"},
   {"foundAt":"2026-10-11T12:40:41.328Z","notify":false,"reason":"Honorar","title":"Urlaub für Tiktok - Wie wirkt sich Social Media auf unsere Reiseziele aus?","author":"Lee Laura","role":"","typ":"urlaub für tiktok honorar 17031 special type","id":"t:9d071326b4ad016d"},
-  {"foundAt":"2026-10-11T12:20:46.900Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Würdest du deinen besten Freund fallen lassen?","author":"Rock Alexander","role":"Volontär","typ":"wie weit geht freundschaft thema 17166 special type","id":"t:155ad47dced426aa"},
-  {"foundAt":"2026-10-11T12:20:46.842Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Arbeiten von zu Hause? Für mich ganz klar!","author":"Rock Alexander","role":"Volontär","typ":"working remote oder vor ort was würdest du bevorzugen für dein berufsleben thema 17168 special type","id":"t:e2d196c8c25047e7"}
+  {"foundAt":"2026-10-11T12:20:46.900Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Würdest du deinen besten Freund fallen lassen?","author":"Rock Alexander","role":"Volontär","typ":"wie weit geht freundschaft thema 17166 special type","id":"t:155ad47dced426aa"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -595,7 +595,8 @@
   "t:c2601b7dd5aea0b1",
   "t:abfe0558a3395c6d",
   "t:04dc7d05aa7b500a",
-  "t:827ffe87ba35e45c"
+  "t:827ffe87ba35e45c",
+  "t:d5d3078abe6d9c77"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
