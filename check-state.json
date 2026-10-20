@@ -6,6 +6,8 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-20T12:31:04.550Z","notify":true,"reason":"Volontär*in, Version 1","title":"Handyzeit- Kontrolle oder Vorsicht?","author":"Lampert Frida","role":"Volontärin","typ":"","id":"t:25a13a4425a04b86"},
+  {"foundAt":"2026-10-20T12:31:04.544Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wie wichtig sind Freundschaften für unser Wohlbefinden?","author":"Troy Leonie","role":"Volontärin","typ":"","id":"t:3f54e9c7faac4a5e"},
   {"foundAt":"2026-10-20T12:20:46.767Z","notify":true,"reason":"Volontär*in, Version 1","title":"Das Spiel der Mächtigen: Jared Kushner, die Insel Sazan und Albaniens geopolitischer Deal","author":"Ibra Alejna","role":"Volontärin","typ":"","id":"t:292aeda8c8171a73"},
   {"foundAt":"2026-10-20T12:10:45.253Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wir lernen für die Prüfung – aber fürs Leben?","author":"Kathrein Johanna","role":"Volontärin","typ":"","id":"t:912f7c117ca8fa9c"},
   {"foundAt":"2026-10-20T12:01:24.264Z","claimed":true,"reason":"geclaimt","title":"Der Hate über Natlan (Genshin impact)","author":"Mayer Laura","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:caa1c8ffa7d38c40#v1"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-12T06:20:39.642Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Blinken oder Bremsen? Was die neue E-Scooter-Pflicht im Alltag bringt","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:116094b8398e6a7c"},
   {"foundAt":"2026-10-12T05:01:12.830Z","notify":false,"reason":"Honorar","title":"Was ich jeden Dienstag im Bus beobachte","author":"Schmidt Sarah","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17213 special type","id":"t:7530362c3159bad0"},
   {"foundAt":"2026-10-11T19:20:38.541Z","notify":false,"reason":"Sachpreis","title":"Meine erste Skiwoche – mehr als nur Skifahren?","author":"Lu Leon","role":"","typ":"schulreisen lohnt sich das wirklich sachpreis 16961 special type","id":"t:e2a221440f71f8a0"},
-  {"foundAt":"2026-10-11T19:01:10.635Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ein Jahr Pause oder gleich an die Uni?","author":"Rock Alexander","role":"Volontär","typ":"ein jahr pause oder gleich an die uni thema 17201 special type","id":"t:bbbf84329b16794c"},
-  {"foundAt":"2026-10-11T19:01:10.629Z","notify":false,"reason":"Honorar","title":"Wenn TikTok den Urlaub plant","author":"Rock Alexander","role":"","typ":"urlaub für tiktok honorar 17198 special type","id":"t:91d379de6429bff8"},
-  {"foundAt":"2026-10-11T16:20:39.523Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Hundefotografie und Schwierigkeiten mit dem Licht","author":"Gianfrate Francesca","role":"Volontärin","typ":"","id":"t:005556f862030199"}
+  {"foundAt":"2026-10-11T19:01:10.635Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ein Jahr Pause oder gleich an die Uni?","author":"Rock Alexander","role":"Volontär","typ":"ein jahr pause oder gleich an die uni thema 17201 special type","id":"t:bbbf84329b16794c"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -599,7 +599,9 @@
   "t:d5d3078abe6d9c77",
   "t:caa1c8ffa7d38c40",
   "t:912f7c117ca8fa9c",
-  "t:292aeda8c8171a73"
+  "t:292aeda8c8171a73",
+  "t:3f54e9c7faac4a5e",
+  "t:25a13a4425a04b86"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
