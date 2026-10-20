@@ -6,6 +6,8 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-20T12:50:43.018Z","notify":true,"reason":"Volontär*in, Version 1","title":"Sollte jede Schule eine Schuluniform besitzen","author":"Mayer Laura","role":"Volontärin","typ":"","id":"t:e4a673ecb7b8c059"},
+  {"foundAt":"2026-10-20T12:50:43.011Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein bester Freund Teddy","author":"Fehr Lena","role":"Volontärin","typ":"","id":"t:2d013fb1d43ae5f4"},
   {"foundAt":"2026-10-20T12:40:46.669Z","notify":true,"reason":"Volontär*in, Version 1","title":"Staffel für Staffel - Die besten Serien auf einen Blick!","author":"Stampfl Mia","role":"Volontärin","typ":"welche serie kannst du empfehlen thema 16539 special type","id":"t:a0457f928cdb76bf"},
   {"foundAt":"2026-10-20T12:31:04.550Z","notify":true,"reason":"Volontär*in, Version 1","title":"Handyzeit- Kontrolle oder Vorsicht?","author":"Lampert Frida","role":"Volontärin","typ":"","id":"t:25a13a4425a04b86"},
   {"foundAt":"2026-10-20T12:31:04.544Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wie wichtig sind Freundschaften für unser Wohlbefinden?","author":"Troy Leonie","role":"Volontärin","typ":"","id":"t:3f54e9c7faac4a5e"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-12T09:01:15.561Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ein erfolgreicher Mensch, der in der Schule Schwierigkeiten hatte","author":"Marko Emma","role":"Volontär","typ":"ein erfolgreicher mensch der in der schule durchgefallen ist thema 17222 special type","id":"t:b77a84729ca0295a"},
   {"foundAt":"2026-10-12T08:20:43.493Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Interessiert, aber enttäuscht: Warum viele Junge mit der Demokratie hadern","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:15fee087b3e2071e"},
   {"foundAt":"2026-10-12T08:20:43.428Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Digital Detox im Zeitalter der KI: Wie viel Bildschirmzeit tut unserer Psyche gut?","author":"Callo Kristina","role":"Volontärin","typ":"","id":"t:c6cb7b13f07d0a32"},
-  {"foundAt":"2026-10-12T06:20:39.642Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Blinken oder Bremsen? Was die neue E-Scooter-Pflicht im Alltag bringt","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:116094b8398e6a7c"},
-  {"foundAt":"2026-10-12T05:01:12.830Z","notify":false,"reason":"Honorar","title":"Was ich jeden Dienstag im Bus beobachte","author":"Schmidt Sarah","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17213 special type","id":"t:7530362c3159bad0"},
-  {"foundAt":"2026-10-11T19:20:38.541Z","notify":false,"reason":"Sachpreis","title":"Meine erste Skiwoche – mehr als nur Skifahren?","author":"Lu Leon","role":"","typ":"schulreisen lohnt sich das wirklich sachpreis 16961 special type","id":"t:e2a221440f71f8a0"}
+  {"foundAt":"2026-10-12T06:20:39.642Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Blinken oder Bremsen? Was die neue E-Scooter-Pflicht im Alltag bringt","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:116094b8398e6a7c"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -602,7 +602,9 @@
   "t:292aeda8c8171a73",
   "t:3f54e9c7faac4a5e",
   "t:25a13a4425a04b86",
-  "t:a0457f928cdb76bf"
+  "t:a0457f928cdb76bf",
+  "t:2d013fb1d43ae5f4",
+  "t:e4a673ecb7b8c059"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
