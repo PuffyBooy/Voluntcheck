@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-20T14:31:04.994Z","notify":true,"reason":"Volontär*in, Version 1","title":"Social Media erst ab 14: Schützt uns ein Verbot wirklich?","author":"Fritz Natalie","role":"Volontärin","typ":"","id":"t:00435445fc90d083"},
   {"foundAt":"2026-10-20T13:31:05.769Z","notify":true,"reason":"Volontär*in, Version 1","title":"Warum wollen viele Jugendliche raus aus Vorarlberg?","author":"Heckenbichler Lea","role":"Volontärin","typ":"","id":"t:31e2a801d49986b1"},
   {"foundAt":"2026-10-20T12:50:43.018Z","notify":true,"reason":"Volontär*in, Version 1","title":"Sollte jede Schule eine Schuluniform besitzen","author":"Mayer Laura","role":"Volontärin","typ":"","id":"t:e4a673ecb7b8c059"},
   {"foundAt":"2026-10-20T12:50:43.011Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein bester Freund Teddy","author":"Fehr Lena","role":"Volontärin","typ":"","id":"t:2d013fb1d43ae5f4"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-12T10:01:13.807Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Handy weg, Pinsel her: Craft Café eröffnet in der Jakoministraße","author":"Ellmer Helene","role":"Volontärin","typ":"","id":"t:9d51c2096bd800e8"},
   {"foundAt":"2026-10-12T09:40:41.895Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok? Wie Social Media unsere Reiseträume steuert","author":"Ibra Alejna","role":"","typ":"urlaub für tiktok honorar 17226 special type","id":"t:9f87944d71916872"},
   {"foundAt":"2026-10-12T09:01:15.561Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ein erfolgreicher Mensch, der in der Schule Schwierigkeiten hatte","author":"Marko Emma","role":"Volontär","typ":"ein erfolgreicher mensch der in der schule durchgefallen ist thema 17222 special type","id":"t:b77a84729ca0295a"},
-  {"foundAt":"2026-10-12T08:20:43.493Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Interessiert, aber enttäuscht: Warum viele Junge mit der Demokratie hadern","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:15fee087b3e2071e"},
-  {"foundAt":"2026-10-12T08:20:43.428Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Digital Detox im Zeitalter der KI: Wie viel Bildschirmzeit tut unserer Psyche gut?","author":"Callo Kristina","role":"Volontärin","typ":"","id":"t:c6cb7b13f07d0a32"}
+  {"foundAt":"2026-10-12T08:20:43.493Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Interessiert, aber enttäuscht: Warum viele Junge mit der Demokratie hadern","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:15fee087b3e2071e"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -605,7 +605,8 @@
   "t:a0457f928cdb76bf",
   "t:2d013fb1d43ae5f4",
   "t:e4a673ecb7b8c059",
-  "t:31e2a801d49986b1"
+  "t:31e2a801d49986b1",
+  "t:00435445fc90d083"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
