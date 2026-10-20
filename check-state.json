@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-20T15:40:45.196Z","notify":true,"reason":"Volontär*in, Version 1","title":"Das Geschäft mit den Proteinen.","author":"Chirkovski Alexander","role":"Volontär","typ":"wie gesund ist mein alltag wirklich honorar 17730 special type","id":"t:a85858c95c66f5db"},
   {"foundAt":"2026-10-20T15:10:51.257Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Wiens Öffi-Jahreskarte wird schon wieder teurer","author":"Pell Elias","role":"Redakteur","typ":"","id":"t:d43cd3b5e9ad66d5"},
   {"foundAt":"2026-10-20T14:40:52.816Z","notify":true,"reason":"Volontär*in, Version 1","title":"Gipfelsturm trifft auf Kaffeepause: Warum der Generationenurlaub in Südtirol die Nerven strapaziert","author":"Peter Philipp","role":"Volontär","typ":"der perfekte urlaub eurer verwandten honorar 17941 special type","id":"t:77c5b9ef5b3bd96c"},
   {"foundAt":"2026-10-20T14:40:52.811Z","notify":true,"reason":"Volontär*in, Version 1","title":"Zwischen Schulhof-Verbot und TikTok-Trend: Warum das Rauchverbot an Österreichs Schulen an seine Grenzen stößt","author":"Fritz Natalie","role":"Volontärin","typ":"","id":"t:ee330e8aba76979e"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-12T10:01:13.811Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Warum Tickets in Stadien für Schüler*innen gratis sein sollten","author":"Undercover Max","role":"Volontär","typ":"","id":"t:f2447b9879684435"},
   {"foundAt":"2026-10-12T10:01:13.811Z","notify":false,"reason":"Honorar","title":"Wie gesund ist mein Alltag als Schüler:in wirklich?","author":"Profoß Mia","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16786 special type","id":"t:0ef0bf89e72bfbf7"},
   {"foundAt":"2026-10-12T10:01:13.811Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Insel im Kreuzfeuer: Wie der Streit um Sazan und Zvërnec ganz Albanien ins Wanken bringt","author":"Ibra Alejna","role":"Volontärin","typ":"","id":"t:49d5b2803b7f2314"},
-  {"foundAt":"2026-10-12T10:01:13.811Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Insel im Kreuzfeuer: Wie der Streit um Sazan und Zvërnec ganz Albanien ins Wanken bringt","author":"Ibra Alejna","role":"Volontärin","typ":"","id":"t:49d5b2803b7f2314"},
-  {"foundAt":"2026-10-12T10:01:13.807Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Handy weg, Pinsel her: Craft Café eröffnet in der Jakoministraße","author":"Ellmer Helene","role":"Volontärin","typ":"","id":"t:9d51c2096bd800e8"}
+  {"foundAt":"2026-10-12T10:01:13.811Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Insel im Kreuzfeuer: Wie der Streit um Sazan und Zvërnec ganz Albanien ins Wanken bringt","author":"Ibra Alejna","role":"Volontärin","typ":"","id":"t:49d5b2803b7f2314"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -609,7 +609,8 @@
   "t:00435445fc90d083",
   "t:ee330e8aba76979e",
   "t:77c5b9ef5b3bd96c",
-  "t:d43cd3b5e9ad66d5"
+  "t:d43cd3b5e9ad66d5",
+  "t:a85858c95c66f5db"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
