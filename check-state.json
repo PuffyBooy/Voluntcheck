@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:04dc7d05aa7b500a#v3","rowId":"t:04dc7d05aa7b500a","at":1792490480736}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-20T10:01:20.737Z","claimed":true,"reason":"geclaimt","title":"Immer in Eile","author":"Suppan Amelie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:04dc7d05aa7b500a#v3"},
   {"foundAt":"2026-10-20T08:50:47.975Z","claimed":true,"reason":"geclaimt","title":"Ein Tanzkurs, der plötzlich nach Abschied klingt","author":"Biasi-Bosin Liv-Grete","role":"Volontärin","version":1,"typ":"Honorar","id":"t:827ffe87ba35e45c#v1"},
   {"foundAt":"2026-10-20T07:50:46.088Z","claimed":true,"reason":"geclaimt","title":"Immer in Eile","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:04dc7d05aa7b500a#v1"},
   {"foundAt":"2026-10-20T07:40:45.219Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wenn der Schultag langsam losgeht","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Honorar","id":"t:abfe0558a3395c6d#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-11T13:01:08.051Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Yaki ist groß genug","author":"Schall Nicolas","role":"Volontär","typ":"","id":"t:365241d66566425f"},
   {"foundAt":"2026-10-11T12:40:41.328Z","notify":false,"reason":"Honorar","title":"Urlaub für Tiktok - Wie wirkt sich Social Media auf unsere Reiseziele aus?","author":"Lee Laura","role":"","typ":"urlaub für tiktok honorar 17031 special type","id":"t:9d071326b4ad016d"},
   {"foundAt":"2026-10-11T12:20:46.900Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Würdest du deinen besten Freund fallen lassen?","author":"Rock Alexander","role":"Volontär","typ":"wie weit geht freundschaft thema 17166 special type","id":"t:155ad47dced426aa"},
-  {"foundAt":"2026-10-11T12:20:46.842Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Arbeiten von zu Hause? Für mich ganz klar!","author":"Rock Alexander","role":"Volontär","typ":"working remote oder vor ort was würdest du bevorzugen für dein berufsleben thema 17168 special type","id":"t:e2d196c8c25047e7"},
-  {"foundAt":"2026-10-11T12:01:12.490Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Blinken oder bremsen? Was die neue E-Scooter-Pflicht im Alltag bringt","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:d5faf8d570395e73"}
+  {"foundAt":"2026-10-11T12:20:46.842Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Arbeiten von zu Hause? Für mich ganz klar!","author":"Rock Alexander","role":"Volontär","typ":"working remote oder vor ort was würdest du bevorzugen für dein berufsleben thema 17168 special type","id":"t:e2d196c8c25047e7"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -662,6 +662,7 @@
   "t:8053af023c101aa5#v1",
   "t:f817f151b40049f2#v1",
   "t:04dc7d05aa7b500a#v1",
-  "t:827ffe87ba35e45c#v1"
+  "t:827ffe87ba35e45c#v1",
+  "t:04dc7d05aa7b500a#v3"
 ]
 }
