@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:cddb368ae32a1919#v3","rowId":"t:cddb368ae32a1919","at":1792583444703}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-21T11:50:44.703Z","claimed":true,"reason":"geclaimt","title":"Die Hausübung ist tot? Wie KI die Noten verändern soll","author":"Vamberger Maximilian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:cddb368ae32a1919#v3"},
   {"foundAt":"2026-10-21T11:10:48.223Z","claimed":true,"reason":"geclaimt","title":"Ein zweites Leben: Wie Organspende Hoffnung schenkt","author":"Bischof Emma","role":"Volontärin","version":3,"typ":"Honorar","id":"t:03cedcbae8bf3dd9#v3"},
   {"foundAt":"2026-10-21T11:01:20.022Z","claimed":true,"reason":"geclaimt","title":"Die Hausübung ist tot? Wie KI die Noten verändern soll","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:cddb368ae32a1919#v1"},
   {"foundAt":"2026-10-21T09:20:47.367Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"20 Euro für einen Abend in Wien: Wie weit komme ich damit?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:2973afd955007e5c#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-12T16:01:20.306Z","notify":false,"reason":"Honorar","title":"Gefangen im Feed","author":"Rester Katharina","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16799 special type","id":"t:2d017efac8856643"},
   {"foundAt":"2026-10-12T16:01:20.251Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Der Ukraine Krieg ist in den Hintergrund geraten?","author":"hausner Luis","role":"Volontär","typ":"","id":"t:f7fc7023d057da20"},
   {"foundAt":"2026-10-12T15:20:42.701Z","notify":false,"reason":"Honorar","title":"Jeder achte Meter","author":"Hoebe Alexander","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17275 special type","id":"t:95f46fc76fcb604d"},
-  {"foundAt":"2026-10-12T15:20:42.701Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Kennt ihr Lehrerschmidt? Er erklärt Mathe auf YouTube","author":"Radlinger Otto","role":"Volontär","typ":"mathematik lernen mit youtube thema 17277 special type","id":"t:a1b9f0df58070713"},
-  {"foundAt":"2026-10-12T15:20:42.697Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ich gehe immer vom Schlechten aus, dann bin ich positiv überrascht","author":"Ohlwerter Amelie","role":"Volontärin","typ":"","id":"t:a3c1848ee0038aa6"}
+  {"foundAt":"2026-10-12T15:20:42.701Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Kennt ihr Lehrerschmidt? Er erklärt Mathe auf YouTube","author":"Radlinger Otto","role":"Volontär","typ":"mathematik lernen mit youtube thema 17277 special type","id":"t:a1b9f0df58070713"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -696,6 +696,7 @@
   "t:caa1c8ffa7d38c40#v1",
   "t:d056a1303755d97f#v1",
   "t:cddb368ae32a1919#v1",
-  "t:03cedcbae8bf3dd9#v3"
+  "t:03cedcbae8bf3dd9#v3",
+  "t:cddb368ae32a1919#v3"
 ]
 }
