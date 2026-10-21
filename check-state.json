@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 0,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:cddb368ae32a1919#v1","rowId":"t:cddb368ae32a1919","at":1792580480021}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-21T11:01:20.022Z","claimed":true,"reason":"geclaimt","title":"Die Hausübung ist tot? Wie KI die Noten verändern soll","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:cddb368ae32a1919#v1"},
   {"foundAt":"2026-10-21T09:20:47.367Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"20 Euro für einen Abend in Wien: Wie weit komme ich damit?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:2973afd955007e5c#v1"},
   {"foundAt":"2026-10-21T08:01:10.780Z","claimed":true,"reason":"geclaimt","title":"iPads im Unterricht: digital lernen, bewusst begrenzen","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:d056a1303755d97f#v1"},
   {"foundAt":"2026-10-21T07:31:01.094Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein Weg in die Technik – Online-Infoabend für Eltern & Töchter mit weiblichen Role Models aus der HTL & Lehre","author":"Steinbach Sarah","role":"Volontärin","typ":"","id":"t:797f722c7b425171"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-12T15:20:42.701Z","notify":false,"reason":"Honorar","title":"Jeder achte Meter","author":"Hoebe Alexander","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17275 special type","id":"t:95f46fc76fcb604d"},
   {"foundAt":"2026-10-12T15:20:42.701Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Kennt ihr Lehrerschmidt? Er erklärt Mathe auf YouTube","author":"Radlinger Otto","role":"Volontär","typ":"mathematik lernen mit youtube thema 17277 special type","id":"t:a1b9f0df58070713"},
   {"foundAt":"2026-10-12T15:20:42.697Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Ich gehe immer vom Schlechten aus, dann bin ich positiv überrascht","author":"Ohlwerter Amelie","role":"Volontärin","typ":"","id":"t:a3c1848ee0038aa6"},
-  {"foundAt":"2026-10-12T14:01:24.163Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Programmieren lernen, wenn KI programmiert: Wer stellt uns noch ein?","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:827d90cb001a0f9a"},
-  {"foundAt":"2026-10-12T14:01:24.159Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"72 Prozent wollen das Social-Media-Verbot, die 13-Jährigen haben längst einen Plan B","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:0c524fa732bd07b9"}
+  {"foundAt":"2026-10-12T14:01:24.163Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Programmieren lernen, wenn KI programmiert: Wer stellt uns noch ein?","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:827d90cb001a0f9a"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -621,7 +621,8 @@
   "t:9597268d913bc802",
   "t:797f722c7b425171",
   "t:d056a1303755d97f",
-  "t:2973afd955007e5c"
+  "t:2973afd955007e5c",
+  "t:cddb368ae32a1919"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -692,6 +693,7 @@
   "t:04dc7d05aa7b500a#v3",
   "t:0e53b9668ed21972#v3",
   "t:caa1c8ffa7d38c40#v1",
-  "t:d056a1303755d97f#v1"
+  "t:d056a1303755d97f#v1",
+  "t:cddb368ae32a1919#v1"
 ]
 }
