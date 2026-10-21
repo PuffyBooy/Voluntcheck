@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-21T16:50:44.987Z","claimed":false,"reason":"Version 7 (> 3)","title":"Wiener Linien: Wer wenig hat, zahlt prozentual am meisten","author":"Urban Tobias","role":"Redakteur","version":7,"typ":"Thema/kein Typ","id":"t:403c7f898487096b#v7"},
   {"foundAt":"2026-10-21T16:10:47.236Z","claimed":true,"reason":"geclaimt","title":"Wie wir nach einem stressigen Schultag wirklich abschalten - Erfahrungen aus meinem Freundeskreis","author":"Szepvölgyi Barnabas","role":"Volontär","version":3,"typ":"Honorar","id":"t:d3d6bd73203ef646#v3"},
   {"foundAt":"2026-10-21T14:20:48.485Z","claimed":true,"reason":"geclaimt","title":"Bis zu 800 Euro fürs Schwänzen: Wer jetzt zahlt und ob es hilft","author":"Vamberger Maximilian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:6cf516505787b2a4#v3"},
   {"foundAt":"2026-10-21T14:01:16.615Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"HR Inside Summit: Acht Stunden, die mehrere Schulwochen schlagen","author":"Pell Elias","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:d798d6810f35fbcc#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-13T06:20:42.518Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Handyverbot in der Schule: Lernen wir ohne Smartphone wirklich besser?","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:4de6d29996d038ec"},
   {"foundAt":"2026-10-12T21:20:41.605Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Gibt es eine gesunde Bildschirmzeit? Was Studien über Social Media und unsere Psyche zeigen","author":"Callo Kristina","role":"Volontärin","typ":"","id":"t:4c8a3b97eb852c29"},
   {"foundAt":"2026-10-12T21:01:15.781Z","notify":false,"reason":"Honorar","title":"Meer, Berge und Familienzeit – unser perfekter Urlaub","author":"Schall Nicolas","role":"","typ":"der perfekte urlaub eurer verwandten honorar 17330 special type","id":"t:dc83c58eeab07bde"},
-  {"foundAt":"2026-10-12T20:20:44.404Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"The seven deadly sins","author":"Karkucak Ensar","role":"Volontär","typ":"","id":"t:5681081ce2aaf6d0"},
-  {"foundAt":"2026-10-12T20:01:10.423Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Nobelpreis 2026: Ein Überblick","author":"Pichler Lena","role":"Volontärin","typ":"","id":"t:b239eb80e46f4c06"}
+  {"foundAt":"2026-10-12T20:20:44.404Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"The seven deadly sins","author":"Karkucak Ensar","role":"Volontär","typ":"","id":"t:5681081ce2aaf6d0"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -629,7 +629,8 @@
   "t:c26f333efe16469d",
   "t:04501917b1397053",
   "t:d798d6810f35fbcc",
-  "t:d3d6bd73203ef646"
+  "t:d3d6bd73203ef646",
+  "t:403c7f898487096b"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
