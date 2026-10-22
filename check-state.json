@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:11296598131113fd#v3","rowId":"t:11296598131113fd","at":1792671648213,"href":"/artikel/edit/trage-hier-einen-titel-ein-der-perfekte-urlaub-eurer-verwandten-3953","title":"Der perfekte Urlaub eurer Verwandten"}],
+"active": [{"key":"t:0601c0ca7aa52c0d#v1","rowId":"t:0601c0ca7aa52c0d","at":1792673446247,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-4394","title":"Smartphones im Schließfach: Der digitale Handy-Locker am Sacré Cœur im Praxis-Check"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T12:50:46.301Z","claimed":true,"reason":"geclaimt","title":"Smartphones im Schließfach: Der digitale Handy-Locker am Sacré Cœur im Praxis-Check","author":"Lu Leon","role":"Volontär","version":1,"typ":"Honorar","id":"t:0601c0ca7aa52c0d#v1"},
   {"foundAt":"2026-10-22T12:20:48.309Z","claimed":true,"reason":"geclaimt","title":"Der perfekte Urlaub eurer Verwandten","author":"varcar adin","role":"Volontär","version":3,"typ":"Honorar","id":"t:11296598131113fd#v3"},
   {"foundAt":"2026-10-22T11:31:06.764Z","claimed":true,"reason":"geclaimt","title":"Was kostet es, regelmäßig Sport zu machen?","author":"Blacha Nicole","role":"Volontärin","version":3,"typ":"Honorar","id":"t:9221a782fa6d3330#v3"},
   {"foundAt":"2026-10-22T11:10:47.916Z","claimed":true,"reason":"geclaimt","title":"Genauso viel, aber weniger Wert: Wie die Generation Z mit dem Budget kämpft","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:65cef0c3ad2f0ec3#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-13T13:01:14.978Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Stadioncheck First Vienna FC: “Drei Tore für Döbling.”","author":"Chirkovski Alexander","role":"Volontär","typ":"","id":"t:ffbcd9f63b869ffb"},
   {"foundAt":"2026-10-13T12:40:48.416Z","notify":false,"reason":"Honorar","title":"Wenn Bewegung plötzlich Spaß macht","author":"Fehr Lena","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16542 special type","id":"t:a9c615c1bcc00b7b"},
   {"foundAt":"2026-10-13T12:20:46.021Z","notify":false,"reason":"Honorar","title":"Wie viel Freizeit bleibt mir neben Schule, Hausaufgaben und Hobbys?","author":"Handle Matilda","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16540 special type","id":"t:0e53b9668ed21972"},
-  {"foundAt":"2026-10-13T11:20:45.205Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Mehr als 6.500 Festnahmen: Frankreichs Schüler:innen gehen auf die Barrikaden","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:f3de0374a7cc4bf8"},
-  {"foundAt":"2026-10-13T10:01:14.907Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok: Wie Videos Reiseziele berühmt machen und überfüllen","author":"Hossain Nihad","role":"","typ":"urlaub für tiktok honorar 17354 special type","id":"t:228b65a6594658fa"}
+  {"foundAt":"2026-10-13T11:20:45.205Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Mehr als 6.500 Festnahmen: Frankreichs Schüler:innen gehen auf die Barrikaden","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:f3de0374a7cc4bf8"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -637,7 +637,8 @@
   "t:11296598131113fd",
   "t:6dc57b1905708a2e",
   "t:9221a782fa6d3330",
-  "t:65cef0c3ad2f0ec3"
+  "t:65cef0c3ad2f0ec3",
+  "t:0601c0ca7aa52c0d"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -721,6 +722,7 @@
   "t:9221a782fa6d3330#v1",
   "t:65cef0c3ad2f0ec3#v1",
   "t:9221a782fa6d3330#v3",
-  "t:11296598131113fd#v3"
+  "t:11296598131113fd#v3",
+  "t:0601c0ca7aa52c0d#v1"
 ]
 }
