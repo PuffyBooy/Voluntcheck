@@ -106,7 +106,10 @@ Text), dem Empfehlungstext an die Redaktion (Knopf „Empfehlung kopieren“) �
 „Normal“ (Vorschlag der Prüfung) oder „⭐ Veröffentlichen + Goldstern“ (Feedback, das den Text lobt und sagt, dass er
 für einen Goldstern empfohlen wurde). Die Goldstern-Variante geht nur mit Veröffentlichen; danach kommt die Empfehlung
 mit Link aufs Handy, damit du sie an die Redaktion schicken kannst, und in der Honorarnote steht „Goldstern-Empfehlung“.
-Fehlt nur noch etwas (z. B. eigenes Foto), zeigt die Seite „☆ Goldstern-Potenzial“ mit dem, was fehlt. Honorartexte
+Fehlt nur noch etwas (z. B. eigenes Foto), zeigt die Seite „☆ Goldstern-Potenzial“ mit dem, was fehlt. Schlägt
+Claude trotzdem **Veröffentlichen** vor (weil der Text gut genug ist), gibt es zusätzlich die Variante **„☆ Zurückweisen
+mit Goldstern-Tipps“**: Feedback, das sagt, dass der Text schon gut ist, und konkret nennt, womit er einen Goldstern
+bekommen könnte (geht nur mit Zurückweisen; in der Honorarnote steht „mit Goldstern-Tipps“). Honorartexte
 bekommen nie einen Goldstern-Vorschlag.
 
 Der Bot bedient dafür die echte Bearbeiten-Seite in einem unsichtbaren Browser (wie ein Klick von dir). Er **bricht

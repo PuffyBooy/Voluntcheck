@@ -2,7 +2,7 @@
 // Zurückweisen bzw. Veröffentlichen drücken. Läuft im unsichtbaren Browser auf der echten Bearbeiten-Seite.
 // Danach: Prüfung als „ausgeführt“ markieren, Zeile in die Honorarnote, Nachricht aufs Handy.
 //   CAC_USER=… CAC_PASSWORD=… STATE_DIR=… ARTIKEL=18182[-v1] [AKTION=vorschlag|zurueckweisen|veroeffentlichen]
-//   [VARIANTE=normal|goldstern] [FEEDBACK=…] [KORREKTUREN=alle|keine|0,2] [PROBELAUF=true] node ausfuehren.js
+//   [VARIANTE=normal|goldstern|tipps] [FEEDBACK=…] [KORREKTUREN=alle|keine|0,2] [PROBELAUF=true] node ausfuehren.js
 'use strict';
 
 const fs = require('fs');
@@ -55,10 +55,18 @@ async function main() {
   const aktion = wahl === 'vorschlag' ? (r.entscheidung === 'VEROEFFENTLICHEN' ? 'veroeffentlichen' : 'zurueckweisen') : wahl;
   if (!['zurueckweisen', 'veroeffentlichen'].includes(aktion)) throw new execute.Abbruch(`Unbekannte Aktion „${wahl}“`);
   // Variante „goldstern“: das zweite Feedback (Veröffentlichen + Goldstern-Empfehlung) – nur bei Kandidaten
+  // Varianten: normal · goldstern (Veröffentlichen + Goldstern-Empfehlung) · tipps (Zurückweisen mit Goldstern-Tipps)
   const variante = (process.env.VARIANTE || 'normal').trim();
-  if (variante === 'goldstern' && !r.goldstern_feedback) throw new execute.Abbruch('Für diesen Text gibt es keine Goldstern-Variante');
-  if (variante === 'goldstern' && aktion !== 'veroeffentlichen') throw new execute.Abbruch('Die Goldstern-Variante geht nur mit „Veröffentlichen“');
-  const feedback = String(process.env.FEEDBACK || '').trim() || (variante === 'goldstern' ? r.goldstern_feedback : r.feedback);
+  const VARIANTEN = {
+    normal: { text: r.feedback },
+    goldstern: { text: r.goldstern_feedback, aktion: 'veroeffentlichen', name: 'Goldstern-Variante', geht: '„Veröffentlichen“' },
+    tipps: { text: r.goldstern_tipps_feedback, aktion: 'zurueckweisen', name: 'Variante mit Goldstern-Tipps', geht: '„Zurückweisen“' },
+  };
+  const v = VARIANTEN[variante];
+  if (!v) throw new execute.Abbruch(`Unbekannte Variante „${variante}“`);
+  if (variante !== 'normal' && !v.text) throw new execute.Abbruch(`Für diesen Text gibt es keine ${v.name}`);
+  if (v.aktion && aktion !== v.aktion) throw new execute.Abbruch(`Die ${v.name} geht nur mit ${v.geht}`);
+  const feedback = String(process.env.FEEDBACK || '').trim() || v.text;
   if (!feedback.trim()) throw new execute.Abbruch('Kein Feedback vorhanden');
   const plan = {
     aktion,
@@ -109,7 +117,7 @@ async function main() {
   if (still) throw new Error(`Nach dem Abschicken steht „${titel}“ noch unter „Ausstehend“ (HTTP ${result.status}) – bitte selbst nachsehen`);
 
   review.status = 'ausgefuehrt';
-  review.ausgefuehrt = { aktion, variante, am: new Date().toISOString(), feedback, aenderungen: changes, feedbackGeaendert: feedback !== (variante === 'goldstern' ? r.goldstern_feedback : r.feedback) };
+  review.ausgefuehrt = { aktion, variante, am: new Date().toISOString(), feedback, aenderungen: changes, feedbackGeaendert: feedback !== v.text };
   save(review);
   fs.appendFileSync(
     path.join(OUT, base + '.md'),
@@ -125,6 +133,7 @@ async function main() {
       plan.notizen.length ? 'Notiz gelöscht' : '',
       plan.bestOf ? 'Tag: Best of campus a college' : '',
       variante === 'goldstern' ? 'Goldstern-Empfehlung' : '',
+      variante === 'tipps' ? 'mit Goldstern-Tipps' : '',
     ].filter(Boolean),
     autor: review.autor.name,
     aktion: aktion === 'veroeffentlichen' ? 'Veröffentlicht' : 'Zurückgewiesen',

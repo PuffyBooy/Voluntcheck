@@ -66,7 +66,7 @@
   ul.check li:first-child { border-top: 0; }
   ul.check .mark { font-weight: 700; width: 1.2em; flex: 0 0 auto; }
   ul.check li.yes .mark { color: var(--ok); } ul.check li.no .mark { color: var(--warn); }
-  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
   .opts .opt { background: var(--field); color: var(--text); border: 1px solid var(--line); text-align: left; padding: 10px 12px; }
   .opts .opt.on { border: 2px solid var(--ok); }
   .opts .opt.gold.on { border-color: var(--gold); background: var(--gold-bg); }
@@ -330,10 +330,16 @@ async function showReview(id) {
   const done = r.status === 'ausgefuehrt';
   const kandidat = !!(e.goldstern_kandidat && e.goldstern_feedback);
   const einschaetzung = e.goldstern_einschaetzung || (e.goldstern_kandidat ? 'KANDIDAT' : 'NEIN');
-  // Zwei Feedback-Varianten bei Goldstern-Kandidaten; Änderungen bleiben je Variante erhalten
-  const original = { normal: e.feedback || '', goldstern: e.goldstern_feedback || '' };
+  // Feedback-Varianten: normal · ⭐ Veröffentlichen + Goldstern · ☆ Zurückweisen mit Goldstern-Tipps.
+  // Änderungen am Text bleiben je Variante erhalten.
+  const original = { normal: e.feedback || '', goldstern: e.goldstern_feedback || '', tipps: e.goldstern_tipps_feedback || '' };
   const texts = { ...original };
-  let variante = done && r.ausgefuehrt && r.ausgefuehrt.variante === 'goldstern' ? 'goldstern' : 'normal';
+  const VARIANTS = {
+    normal: { aktion: null },
+    goldstern: { aktion: 'veroeffentlichen', label: '⭐ Veröffentlichen + Goldstern-Empfehlung', cls: 'btn-gold' },
+    tipps: { aktion: 'zurueckweisen', label: '☆ Zurückweisen mit Goldstern-Tipps', cls: 'btn-gold' },
+  };
+  let variante = done && r.ausgefuehrt && VARIANTS[r.ausgefuehrt.variante] ? r.ausgefuehrt.variante : 'normal';
   const fb = h('textarea', { id: 'fb' });
   fb.value = done && r.ausgefuehrt ? r.ausgefuehrt.feedback : texts[variante];
   fb.addEventListener('input', () => (texts[variante] = fb.value));
@@ -342,22 +348,27 @@ async function showReview(id) {
   const msg = h('div', { id: 'msg', hidden: true, class: 'msg' });
   const btnRej = h('button', { class: 'btn-rej', onclick: () => go('zurueckweisen', false) }, '↩️ Zurückweisen');
   const btnPub = h('button', { class: 'btn-pub', onclick: () => go('veroeffentlichen', false) }, '✅ Veröffentlichen');
-  const btnTest = h('button', { class: 'btn-test', onclick: () => go(variante === 'goldstern' || e.entscheidung === 'VEROEFFENTLICHEN' ? 'veroeffentlichen' : 'zurueckweisen', true) }, '🧪 Probelauf');
+  const btnTest = h('button', { class: 'btn-test', onclick: () => go(VARIANTS[variante].aktion || (e.entscheidung === 'VEROEFFENTLICHEN' ? 'veroeffentlichen' : 'zurueckweisen'), true) }, '🧪 Probelauf');
   const buttons = h('div', { class: 'row' }, btnRej, btnPub, btnTest);
   const allButtons = () => [...buttons.querySelectorAll('button')];
   const decisionLabel = e.entscheidung === 'VEROEFFENTLICHEN' ? 'Veröffentlichen' : 'Zurückweisen';
-  const optNormal = h('button', { class: 'opt', onclick: () => pick('normal') }, `Normal: ${decisionLabel}`, h('small', {}, 'Vorschlag der Prüfung'));
-  const optGold = h('button', { class: 'opt gold', onclick: () => pick('goldstern') }, '⭐ Veröffentlichen + Goldstern', h('small', {}, 'Feedback mit Goldstern-Empfehlung'));
+  const opts = { normal: h('button', { class: 'opt', onclick: () => pick('normal') }, `Normal: ${decisionLabel}`, h('small', {}, 'Vorschlag der Prüfung')) };
+  if (original.goldstern) opts.goldstern = h('button', { class: 'opt gold', onclick: () => pick('goldstern') }, '⭐ Veröffentlichen + Goldstern', h('small', {}, 'Feedback mit Goldstern-Empfehlung'));
+  if (original.tipps) opts.tipps = h('button', { class: 'opt gold', onclick: () => pick('tipps') }, '☆ Zurückweisen mit Goldstern-Tipps', h('small', {}, 'Text ist gut – mit Tipps, was für den Goldstern fehlt'));
+  const hasVariants = Object.keys(opts).length > 1;
   function pick(v) {
     if (done) return;
     variante = v;
     fb.value = texts[v];
-    optNormal.classList.toggle('on', v === 'normal');
-    optGold.classList.toggle('on', v === 'goldstern');
-    // Die Goldstern-Variante gibt es nur zusammen mit Veröffentlichen
-    btnRej.disabled = v === 'goldstern';
-    btnPub.textContent = v === 'goldstern' ? '⭐ Veröffentlichen + Goldstern-Empfehlung' : '✅ Veröffentlichen';
-    btnPub.className = v === 'goldstern' ? 'btn-gold' : 'btn-pub';
+    for (const [k, el] of Object.entries(opts)) el.classList.toggle('on', k === v);
+    // Goldstern geht nur mit Veröffentlichen, Goldstern-Tipps nur mit Zurückweisen
+    const fixed = VARIANTS[v].aktion;
+    btnRej.disabled = fixed === 'veroeffentlichen';
+    btnPub.disabled = fixed === 'zurueckweisen';
+    btnPub.textContent = fixed === 'veroeffentlichen' ? VARIANTS[v].label : '✅ Veröffentlichen';
+    btnPub.className = fixed === 'veroeffentlichen' ? 'btn-gold' : 'btn-pub';
+    btnRej.textContent = fixed === 'zurueckweisen' ? VARIANTS[v].label : '↩️ Zurückweisen';
+    btnRej.className = fixed === 'zurueckweisen' ? 'btn-gold' : 'btn-rej';
   }
   if (done) allButtons().forEach((b) => (b.disabled = true));
 
@@ -366,7 +377,7 @@ async function showReview(id) {
     const korrekturen = !(e.kleine_korrekturen || []).length || sel.length === e.kleine_korrekturen.length ? 'alle' : sel.length ? sel.join(',') : 'keine';
     const text = fb.value.trim();
     if (!text) return show('Das Feedback ist leer.', 'err');
-    const was = aktion === 'veroeffentlichen' ? (variante === 'goldstern' ? 'VERÖFFENTLICHEN (mit Goldstern-Feedback)' : 'VERÖFFENTLICHEN') : 'ZURÜCKWEISEN';
+    const was = aktion === 'veroeffentlichen' ? (variante === 'goldstern' ? 'VERÖFFENTLICHEN (mit Goldstern-Feedback)' : 'VERÖFFENTLICHEN') : variante === 'tipps' ? 'ZURÜCKWEISEN (mit Goldstern-Tipps)' : 'ZURÜCKWEISEN';
     if (!probelauf && !confirm(`Wirklich ${was}?\n\n„${r.artikel.titel}“`)) return;
     allButtons().forEach((b) => (b.disabled = true));
     try {
@@ -429,8 +440,8 @@ async function showReview(id) {
     h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Begründung für dich'), h('div', { class: 'pre' }, e.begruendung_fuer_mich)),
     r.hinweise && r.hinweise.length ? h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Hinweise des Bots'), h('ul', {}, r.hinweise.map((x) => h('li', {}, x)))) : null,
     h('div', { class: 'card' },
-      kandidat ? h('div', {}, h('h2', { style: 'margin-top:0' }, 'Welches Feedback?'), h('div', { class: 'opts' }, optNormal, optGold)) : null,
-      h('h2', { style: kandidat ? '' : 'margin-top:0' }, 'Feedback (änderbar)'), fb,
+      hasVariants ? h('div', {}, h('h2', { style: 'margin-top:0' }, 'Welches Feedback?'), h('div', { class: 'opts' }, Object.values(opts))) : null,
+      h('h2', { style: hasVariants ? '' : 'margin-top:0' }, 'Feedback (änderbar)'), fb,
       korr.length ? h('div', {}, h('h2', {}, 'Kleine Korrekturen (nur beim Veröffentlichen)'), korr) : null,
       e.notizen_am_textende && e.notizen_am_textende.length ? h('p', { class: 'muted' }, `Wird beim Veröffentlichen gelöscht: ${e.notizen_am_textende.map((n) => `„${n}“`).join(' · ')}`) : null,
       e.tag_best_of ? h('p', { class: 'muted' }, 'Beim Veröffentlichen wird der Tag „Best of campus a college“ gesetzt.') : null,
@@ -439,7 +450,7 @@ async function showReview(id) {
       r.letzterVersuch && !done ? h('p', { class: 'muted' }, `Letzter Versuch ${new Date(r.letzterVersuch.am).toLocaleString('de-AT')}: ${r.letzterVersuch.fehler}`) : null),
     h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Faktencheck'),
       h('ul', {}, (e.faktencheck || []).map((f) => h('li', {}, `${f.aussage} → `, h('strong', {}, f.ergebnis), ' ', f.quelle && /^https?:\/\//.test(f.quelle) ? h('a', { href: f.quelle, target: '_blank', rel: 'noopener noreferrer' }, 'Quelle') : null)))));
-  if (kandidat) pick(variante);
+  if (hasVariants) pick(variante);
 }
 
 function setup() {

@@ -15,9 +15,9 @@ on:
         options: [vorschlag, zurueckweisen, veroeffentlichen]
         default: vorschlag
       variante:
-        description: 'Feedback-Variante: normal, oder goldstern (Veröffentlichen + Goldstern-Empfehlung, nur bei Kandidaten)'
+        description: 'Feedback-Variante: normal · goldstern (Veröffentlichen + Goldstern-Empfehlung) · tipps (Zurückweisen mit Goldstern-Tipps)'
         type: choice
-        options: [normal, goldstern]
+        options: [normal, goldstern, tipps]
         default: normal
       feedback:
         description: 'Optional: eigenes Feedback statt des Vorschlags'

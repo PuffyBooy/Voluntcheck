@@ -68,6 +68,7 @@ function markdown(p) {
     for (const c of r.goldstern_check || []) gold.push(`- ${c.erfuellt ? '✅' : '❌'} **${c.kriterium}** – ${c.beleg}`);
     gold.push('');
   }
+  if (r.goldstern_tipps_feedback) gold.push('**Alternative: Zurückweisen mit Goldstern-Tipps:**', '', r.goldstern_tipps_feedback, '');
   lines.splice(lines.indexOf('## Begründung für dich'), 0, ...gold);
   if (p.medUni) lines.push('## Med Uni Innsbruck', '', `Bundesland: ${p.medUni.bundesland} → ${p.medUni.teilnahmeberechtigt === false ? '**nicht teilnahmeberechtigt**' : p.medUni.teilnahmeberechtigt ? 'teilnahmeberechtigt' : 'unklar'}`, r.med_uni ? `Expert*in: ${r.med_uni.expertin} · ${r.med_uni.zitate_gefunden} Zitat(e)` : '', '');
   if (r.kleine_korrekturen.length) {
@@ -145,7 +146,7 @@ async function pruefe(item) {
   const res = await review(input, { model: TK.modell, effort: TK.aufwand, richtlinien: TK.richtlinien });
   if (a.honorar ?? /Honorar/.test(a.typ)) {
     // Honorartexte bekommen keinen Goldstern – auch wenn das Modell etwas anderes meint
-    Object.assign(res.ergebnis, { goldstern_kandidat: false, goldstern_einschaetzung: 'NEIN', goldstern_check: null, goldstern_feedback: null, goldstern_empfehlung: null });
+    Object.assign(res.ergebnis, { goldstern_kandidat: false, goldstern_einschaetzung: 'NEIN', goldstern_check: null, goldstern_feedback: null, goldstern_tipps_feedback: null, goldstern_empfehlung: null });
   }
   if (!res.usage.searches || !res.ergebnis.faktencheck.length) hinweise.push('Kein Faktencheck per Websuche gemacht – bitte selbst prüfen.');
   const p = {
@@ -179,7 +180,10 @@ async function pruefe(item) {
       .send({
         title: `📝 Dry-Run: ${r.entscheidung === 'VEROEFFENTLICHEN' ? 'Veröffentlichen' : 'Zurückweisen'} – ${a.titel}`.slice(0, 200),
         // Keine Inhalte/Bewertung über ntfy.sh (fremder Server) – die stehen nur im privaten Repo hinter dem Link.
-        message: `${autor.name} · ${autor.rang} · Runde ${snap.version} · ${r.textsorte}${hinweise.length ? '\n⚠️ ' + hinweise.length + ' Hinweis(e) des Bots' : ''}`,
+        message:
+          `${autor.name} · ${autor.rang} · Runde ${snap.version} · ${r.textsorte}` +
+          (r.goldstern_tipps_feedback ? '\n☆ Goldstern-Potenzial: auch „Zurückweisen mit Goldstern-Tipps“ möglich' : '') +
+          (hinweise.length ? '\n⚠️ ' + hinweise.length + ' Hinweis(e) des Bots' : ''),
         click: freigabeLink(base),
         tags: ['memo'],
         priority: 3,
