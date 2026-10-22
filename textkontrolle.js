@@ -188,13 +188,22 @@ async function main() {
     console.log('ANTHROPIC_API_KEY fehlt – keine Prüfung. Gelesene Versionen bleiben gespeichert.');
     return;
   }
+  // Verbrauchte Actions-Minuten laufend mitzählen (aufgerundet, plus 1 Minute für Node/npm-Installation). Laufend statt
+  // erst am Ende: wird der Schritt abgebrochen (Job-Zeitlimit), stehen die Minuten trotzdem in kosten.json.
   const start = Date.now();
-  // Verbrauchte Actions-Minuten mitzählen (aufgerundet, plus 1 Minute für Node/npm-Installation)
-  process.on('exit', () => {
-    budget.update(STATE_DIR, (m) => {
-      m.minuten += Math.ceil((Date.now() - start) / 60000) + 1;
-    });
-  });
+  let charged = 0;
+  const charge = () => {
+    const due = Math.ceil((Date.now() - start) / 60000) + 1;
+    if (due > charged) {
+      budget.update(STATE_DIR, (m) => {
+        m.minuten += due - charged;
+      });
+      charged = due;
+    }
+  };
+  charge();
+  setInterval(charge, 30000).unref();
+  process.on('exit', charge);
   const limit = budget.limitReached(STATE_DIR, TK);
   if (limit && !process.env.ARTIKEL) {
     console.log(`Monatslimit erreicht (${limit}) – keine Prüfung. Limits in config.json.`);
@@ -221,6 +230,12 @@ async function main() {
     const l = budget.limitReached(STATE_DIR, TK);
     if (l && !item.vonHand) {
       console.log(`Monatslimit erreicht (${l}) – Rest bleibt in der Warteschlange.`);
+      break;
+    }
+    // Zeitrahmen: nach 10 Min. keine neue Prüfung mehr anfangen (je Prüfung max. 12 Min.) – passt mit 20 Min. Turbo
+    // ins Job-Zeitlimit von 45 Min. Der Rest kommt im nächsten Lauf dran.
+    if (Date.now() - start > 10 * 60000) {
+      console.log('Zeitrahmen dieses Laufs erreicht – Rest bleibt in der Warteschlange.');
       break;
     }
     // Vor jeder Prüfung den Versuch zählen und die Warteschlange speichern: bricht der Job mitten drin ab
