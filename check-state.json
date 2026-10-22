@@ -3,9 +3,10 @@
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
 "active": [{"key":"t:2912a7588bc06cd6#v1","rowId":"t:2912a7588bc06cd6","at":1792688479824,"href":"/artikel/edit/generation-ehrenamt-warum-engagieren-sich-jugendliche-trotz-alltagsdrucks-3557","title":"Generation Ehrenamt: Warum engagieren sich Jugendliche trotz Alltagsdrucks?"},{"key":"t:16a6027195f0929e#v1","rowId":"t:16a6027195f0929e","at":1792689048309,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-was-kann-unsere-schule-konkret-gegen-antisemitismus-tun-3577","title":"Das Wort, das niemand laut korrigiert"},{"key":"t:21b519b9342c9899#v3","rowId":"t:21b519b9342c9899","at":1792690850782,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4523","title":"Sport und mentale Gesundheit"}],
-"queue": {"t:ddbedcdad9348994#v3":{"after":1792690261830,"waitNotified":true},"t:4a9a636ed2df37a0#v1":{"after":1792691443531,"waitNotified":true}},
+"queue": {"t:ddbedcdad9348994#v3":{"after":1792690261830,"waitNotified":true},"t:4a9a636ed2df37a0#v1":{"after":1792691443531,"waitNotified":true},"t:c0cb78cfadf1ec35#v1":{"after":1792692074801,"waitNotified":true}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T18:01:15.032Z","claimed":false,"reason":"Version 9 (> 3)","title":"Drei Wochen ohne Handy: Mein Selbstexperiment!","author":"Marhold Franz","role":"Volontär","version":9,"typ":"Thema/kein Typ","id":"t:b15e9d5fe658eb4e#v9"},
   {"foundAt":"2026-10-22T17:40:50.905Z","claimed":true,"reason":"geclaimt","title":"Sport und mentale Gesundheit","author":"Suppan Elena","role":"Volontärin","version":3,"typ":"Honorar","id":"t:21b519b9342c9899#v3"},
   {"foundAt":"2026-10-22T17:20:50.267Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Wien baut seine Gleise im Dunkeln","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:03d97fc219b2c69a#v1"},
   {"foundAt":"2026-10-22T17:20:49.517Z","claimed":true,"reason":"geclaimt","title":"Mehr als Vorurteile: Was ein Besuch in einer Synagoge über jüdisches Leben heute zeigt","author":"Suppan Amelie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:9b5c92acd6729d07#v3"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-14T17:01:16.508Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Diebstahl im Supermarkt? Nicht gut.","author":"Khalaf Yosef","role":"Volontär","typ":"","id":"t:e23abad10863f42e"},
   {"foundAt":"2026-10-14T17:01:16.502Z","notify":false,"reason":"Honorar","title":"Warum echte Dankbarkeit manchmal peinlicher wirkt als Gleichgültigkeit","author":"Schmidt Sarah","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17508 special type","id":"t:2142d40ea4081104"},
   {"foundAt":"2026-10-14T15:14:03.436Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Diebstahl in einem Shoppingcenter? Nicht gut.","author":"Khalaf Yosef","role":"Volontär","typ":"","id":"t:5cb8dc111235095a"},
-  {"foundAt":"2026-10-14T15:01:18.029Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"32 Cent pro Liter: Deutschland plant eine Zuckersteuer, und wir?","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:3daca5ddbf5f10ee"},
-  {"foundAt":"2026-10-14T14:01:17.268Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Warum habe ich Angst vor Präsentation, obwohl ich extrovertiert bin?","author":"Milojkovic Maria","role":"Volontärin","typ":"","id":"t:21b896e5be1b4511"}
+  {"foundAt":"2026-10-14T15:01:18.029Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"32 Cent pro Liter: Deutschland plant eine Zuckersteuer, und wir?","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:3daca5ddbf5f10ee"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -658,7 +658,9 @@
   "t:2912a7588bc06cd6",
   "t:16a6027195f0929e",
   "t:03d97fc219b2c69a",
-  "t:4a9a636ed2df37a0"
+  "t:4a9a636ed2df37a0",
+  "t:c0cb78cfadf1ec35",
+  "t:b15e9d5fe658eb4e"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
