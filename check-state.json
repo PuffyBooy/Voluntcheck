@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:0601c0ca7aa52c0d#v1","rowId":"t:0601c0ca7aa52c0d","at":1792673446247,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-4394","title":"Smartphones im Schließfach: Der digitale Handy-Locker am Sacré Cœur im Praxis-Check"},{"key":"t:e83d87505102be9c#v1","rowId":"t:e83d87505102be9c","at":1792674080178,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-4496","title":"Die unsichtbare Seite des Sports"},{"key":"t:0306412cb24572db#v1","rowId":"t:0306412cb24572db","at":1792674649053,"href":"/artikel/edit/pilates-oder-krafttraining-warum-ich-beides-mache-4544","title":"Pilates oder Krafttraining: Warum ich beides mache"}],
+"active": [{"key":"t:e83d87505102be9c#v1","rowId":"t:e83d87505102be9c","at":1792674080178,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-4496","title":"Die unsichtbare Seite des Sports"},{"key":"t:0306412cb24572db#v1","rowId":"t:0306412cb24572db","at":1792674649053,"href":"/artikel/edit/pilates-oder-krafttraining-warum-ich-beides-mache-4544","title":"Pilates oder Krafttraining: Warum ich beides mache"},{"key":"t:b3bf668bad619f3d#v1","rowId":"t:b3bf668bad619f3d","at":1792675247173,"href":"/artikel/edit/fuehrt-unzufriedenheit-nach-rechts-4593","title":"Führt Unzufriedenheit nach rechts?"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T13:20:47.228Z","claimed":true,"reason":"geclaimt","title":"Führt Unzufriedenheit nach rechts?","author":"Robausch Mia","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:b3bf668bad619f3d#v1"},
   {"foundAt":"2026-10-22T13:10:49.099Z","claimed":true,"reason":"geclaimt","title":"Pilates oder Krafttraining: Warum ich beides mache","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:0306412cb24572db#v1"},
   {"foundAt":"2026-10-22T13:01:20.230Z","claimed":true,"reason":"geclaimt","title":"Die unsichtbare Seite des Sports","author":"Dönmez Selina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:e83d87505102be9c#v1"},
   {"foundAt":"2026-10-22T12:50:46.301Z","claimed":true,"reason":"geclaimt","title":"Smartphones im Schließfach: Der digitale Handy-Locker am Sacré Cœur im Praxis-Check","author":"Lu Leon","role":"Volontär","version":1,"typ":"Honorar","id":"t:0601c0ca7aa52c0d#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-13T18:01:14.628Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Rund jede:r achte Befragte: Wenn Schüler:innen depressiv sind und wo es Hilfe gibt","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:55e44cab2908b420"},
   {"foundAt":"2026-10-13T15:20:44.630Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Rund jede:r Achte: Wenn Schüler:innen depressiv sind und wo es Hilfe gibt","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:758d2f586691438a"},
   {"foundAt":"2026-10-13T13:40:44.792Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok?","author":"Blacha Nicole","role":"","typ":"urlaub für tiktok honorar 17338 special type","id":"t:cc3746c06dacced2"},
-  {"foundAt":"2026-10-13T13:01:14.978Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Stadioncheck First Vienna FC: “Drei Tore für Döbling.”","author":"Chirkovski Alexander","role":"Volontär","typ":"","id":"t:ffbcd9f63b869ffb"},
-  {"foundAt":"2026-10-13T12:40:48.416Z","notify":false,"reason":"Honorar","title":"Wenn Bewegung plötzlich Spaß macht","author":"Fehr Lena","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16542 special type","id":"t:a9c615c1bcc00b7b"}
+  {"foundAt":"2026-10-13T13:01:14.978Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Stadioncheck First Vienna FC: “Drei Tore für Döbling.”","author":"Chirkovski Alexander","role":"Volontär","typ":"","id":"t:ffbcd9f63b869ffb"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -639,7 +639,8 @@
   "t:9221a782fa6d3330",
   "t:65cef0c3ad2f0ec3",
   "t:0601c0ca7aa52c0d",
-  "t:0306412cb24572db"
+  "t:0306412cb24572db",
+  "t:b3bf668bad619f3d"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -726,6 +727,7 @@
   "t:11296598131113fd#v3",
   "t:0601c0ca7aa52c0d#v1",
   "t:e83d87505102be9c#v1",
-  "t:0306412cb24572db#v1"
+  "t:0306412cb24572db#v1",
+  "t:b3bf668bad619f3d#v1"
 ]
 }
