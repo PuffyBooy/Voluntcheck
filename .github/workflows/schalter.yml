@@ -21,6 +21,8 @@ permissions:
 concurrency:
   group: volontaers-check
   cancel-in-progress: false
+  # wartende Läufe nicht verwerfen (siehe freigabe.yml)
+  queue: max
 
 jobs:
   schalten:

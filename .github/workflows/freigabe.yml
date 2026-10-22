@@ -14,6 +14,11 @@ on:
         type: choice
         options: [vorschlag, zurueckweisen, veroeffentlichen]
         default: vorschlag
+      variante:
+        description: 'Feedback-Variante: normal · goldstern (Veröffentlichen + Goldstern-Empfehlung) · tipps (Zurückweisen mit Goldstern-Tipps)'
+        type: choice
+        options: [normal, goldstern, tipps]
+        default: normal
       feedback:
         description: 'Optional: eigenes Feedback statt des Vorschlags'
         type: string
@@ -33,6 +38,9 @@ permissions:
 concurrency:
   group: volontaers-check
   cancel-in-progress: false
+  # Wartende Läufe nicht gegenseitig verwerfen (Standard: nur einer wartet, ein neuer ersetzt ihn) – sonst geht z. B.
+  # eine Freigabe verloren, wenn währenddessen der nächste 10-Minuten-Check kommt.
+  queue: max
 
 jobs:
   freigabe:
@@ -66,6 +74,7 @@ jobs:
           STATE_DIR: ${{ github.workspace }}/state-dir
           ARTIKEL: ${{ inputs.artikel }}
           AKTION: ${{ inputs.aktion }}
+          VARIANTE: ${{ inputs.variante }}
           FEEDBACK: ${{ inputs.feedback }}
           KORREKTUREN: ${{ inputs.korrekturen }}
           PROBELAUF: ${{ inputs.probelauf }}

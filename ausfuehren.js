@@ -2,7 +2,7 @@
 // Zurückweisen bzw. Veröffentlichen drücken. Läuft im unsichtbaren Browser auf der echten Bearbeiten-Seite.
 // Danach: Prüfung als „ausgeführt“ markieren, Zeile in die Honorarnote, Nachricht aufs Handy.
 //   CAC_USER=… CAC_PASSWORD=… STATE_DIR=… ARTIKEL=18182[-v1] [AKTION=vorschlag|zurueckweisen|veroeffentlichen]
-//   [FEEDBACK=…] [KORREKTUREN=alle|keine|0,2] [PROBELAUF=true] node ausfuehren.js
+//   [VARIANTE=normal|goldstern|tipps] [FEEDBACK=…] [KORREKTUREN=alle|keine|0,2] [PROBELAUF=true] node ausfuehren.js
 'use strict';
 
 const fs = require('fs');
@@ -18,6 +18,7 @@ const OUT = path.join(STATE_DIR, 'pruefungen');
 const PROBELAUF = process.env.PROBELAUF === 'true';
 const REPO = process.env.GITHUB_REPOSITORY || 'PuffyBooy/Voluntcheck';
 const stateLink = (rel) => `https://github.com/${REPO}/blob/state/${rel}`;
+let abgeschickt = false; // Formular in diesem Lauf schon an die Plattform geschickt?
 
 /** Prüfung finden: „18182-v1“ oder nur „18182“ (dann die neueste Version). */
 function findReview(arg) {
@@ -54,7 +55,19 @@ async function main() {
   const wahl = (process.env.AKTION || 'vorschlag').trim();
   const aktion = wahl === 'vorschlag' ? (r.entscheidung === 'VEROEFFENTLICHEN' ? 'veroeffentlichen' : 'zurueckweisen') : wahl;
   if (!['zurueckweisen', 'veroeffentlichen'].includes(aktion)) throw new execute.Abbruch(`Unbekannte Aktion „${wahl}“`);
-  const feedback = String(process.env.FEEDBACK || '').trim() || r.feedback;
+  // Variante „goldstern“: das zweite Feedback (Veröffentlichen + Goldstern-Empfehlung) – nur bei Kandidaten
+  // Varianten: normal · goldstern (Veröffentlichen + Goldstern-Empfehlung) · tipps (Zurückweisen mit Goldstern-Tipps)
+  const variante = (process.env.VARIANTE || 'normal').trim();
+  const VARIANTEN = {
+    normal: { text: r.feedback },
+    goldstern: { text: r.goldstern_feedback, aktion: 'veroeffentlichen', name: 'Goldstern-Variante', geht: '„Veröffentlichen“' },
+    tipps: { text: r.goldstern_tipps_feedback, aktion: 'zurueckweisen', name: 'Variante mit Goldstern-Tipps', geht: '„Zurückweisen“' },
+  };
+  const v = VARIANTEN[variante];
+  if (!v) throw new execute.Abbruch(`Unbekannte Variante „${variante}“`);
+  if (variante !== 'normal' && !v.text) throw new execute.Abbruch(`Für diesen Text gibt es keine ${v.name}`);
+  if (v.aktion && aktion !== v.aktion) throw new execute.Abbruch(`Die ${v.name} geht nur mit ${v.geht}`);
+  const feedback = String(process.env.FEEDBACK || '').trim() || v.text;
   if (!feedback.trim()) throw new execute.Abbruch('Kein Feedback vorhanden');
   const plan = {
     aktion,
@@ -83,6 +96,12 @@ async function main() {
     await page.goto(snap.editLink, { waitUntil: 'load', timeout: 60000 });
     if (!/^\/artikel\/edit\//.test(new URL(page.url()).pathname)) throw new execute.Abbruch(`Bearbeiten-Seite nicht geöffnet (gelandet auf ${new URL(page.url()).pathname})`);
     changes = await execute.prepare(page, snap, plan);
+    if (!PROBELAUF) {
+      // Vor dem Klick vermerken: geht danach etwas schief, weiß die Seite, dass vielleicht schon abgeschickt wurde.
+      abgeschickt = true;
+      review.gesendet = { aktion, variante, am: new Date().toISOString() };
+      save(review);
+    }
     result = await execute.submit(page, aktion, { probelauf: PROBELAUF });
   } finally {
     await browser.close();
@@ -99,13 +118,24 @@ async function main() {
     return;
   }
 
-  // Hat die Plattform übernommen? Der Text darf nicht mehr unter „Ausstehend“ stehen.
+  // Hat die Plattform übernommen? Der Text darf nicht mehr unter „Ausstehend“ stehen (bis zu 3 Versuche).
   const editPath = new URL(snap.editLink).pathname;
-  const still = (await session.listPending()).some((row) => row.hrefs.some((h) => h === editPath));
+  let still = true;
+  for (let i = 0; i < 3 && still; i++) {
+    if (i) await new Promise((ok) => setTimeout(ok, 5000));
+    still = await session
+      .listPending()
+      .then((rows) => rows.some((row) => row.hrefs.some((h) => h === editPath)))
+      .catch((e) => {
+        if (i === 2) throw e;
+        return true;
+      });
+  }
   if (still) throw new Error(`Nach dem Abschicken steht „${titel}“ noch unter „Ausstehend“ (HTTP ${result.status}) – bitte selbst nachsehen`);
 
   review.status = 'ausgefuehrt';
-  review.ausgefuehrt = { aktion, am: new Date().toISOString(), feedback, aenderungen: changes, feedbackGeaendert: feedback !== r.feedback };
+  delete review.gesendet;
+  review.ausgefuehrt = { aktion, variante, am: new Date().toISOString(), feedback, aenderungen: changes, feedbackGeaendert: feedback !== v.text };
   save(review);
   fs.appendFileSync(
     path.join(OUT, base + '.md'),
@@ -120,7 +150,8 @@ async function main() {
       korr ? `selbst ausgebessert: ${korr} Kleinigkeit${korr > 1 ? 'en' : ''}` : '',
       plan.notizen.length ? 'Notiz gelöscht' : '',
       plan.bestOf ? 'Tag: Best of campus a college' : '',
-      r.goldstern_kandidat && !(review.artikel.honorar ?? /Honorar/.test(review.artikel.typ)) ? 'Goldstern-Empfehlung' : '',
+      variante === 'goldstern' ? 'Goldstern-Empfehlung' : '',
+      variante === 'tipps' ? 'mit Goldstern-Tipps' : '',
     ].filter(Boolean),
     autor: review.autor.name,
     aktion: aktion === 'veroeffentlichen' ? 'Veröffentlicht' : 'Zurückgewiesen',
@@ -130,7 +161,8 @@ async function main() {
     await ntfy
       .send({
         title: `${aktion === 'veroeffentlichen' ? '✅ Veröffentlicht' : '↩️ Zurückgewiesen'}: ${titel}`.slice(0, 200),
-        message: `${review.autor.name} · Runde ${review.version}${korr ? ` · ${korr} Korrektur(en)` : ''}`,
+        message: `${review.autor.name} · Runde ${review.version}${korr ? ` · ${korr} Korrektur(en)` : ''}` +
+          (variante === 'goldstern' ? `\n⭐ Jetzt der Redaktion empfehlen: ${snap.editLink}\n${r.goldstern_empfehlung || ''}` : ''),
         click: stateLink(`pruefungen/${base}.md`),
         tags: ['white_check_mark'],
         priority: 3,
@@ -140,14 +172,14 @@ async function main() {
 
 main().catch(async (e) => {
   const abbruch = e instanceof execute.Abbruch;
-  console.error(`${abbruch ? 'Abgebrochen' : 'Fehler'}: ${e.message}`);
+  console.error(`${abbruch ? 'Abgebrochen' : 'Fehler'}${abgeschickt ? ' (nach dem Abschicken)' : ''}: ${e.message}`);
   // Letzten Versuch in der Prüfung vermerken (die Freigabe-Seite zeigt ihn an)
   try {
     const review = findReview(process.env.ARTIKEL);
-    review.letzterVersuch = { am: new Date().toISOString(), probelauf: PROBELAUF, fehler: e.message };
+    review.letzterVersuch = { am: new Date().toISOString(), probelauf: PROBELAUF, fehler: e.message, ...(abgeschickt ? { abgeschickt: true } : {}) };
     save(review);
   } catch {}
-  if (ntfy.enabled())
-    await ntfy.send({ title: `⚠️ Nicht ausgeführt${PROBELAUF ? ' (Probelauf)' : ''}`, message: e.message.slice(0, 300), tags: ['warning'], priority: 4 }).catch(() => {});
+  const title = abgeschickt ? '⚠️ Abgeschickt, aber nicht bestätigt – bitte auf der Plattform nachsehen' : `⚠️ Nicht ausgeführt${PROBELAUF ? ' (Probelauf)' : ''}`;
+  if (ntfy.enabled()) await ntfy.send({ title, message: e.message.slice(0, 300), tags: ['warning'], priority: 4 }).catch(() => {});
   process.exit(1);
 });
