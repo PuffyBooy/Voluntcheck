@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:b3bf668bad619f3d#v3","rowId":"t:b3bf668bad619f3d","at":1792680048632,"href":"/artikel/edit/fuehrt-unzufriedenheit-nach-rechts-4593","title":"Führt Unzufriedenheit nach rechts?"}],
+"active": [],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T15:50:43.823Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Wem Benni Raich im Weltcup den Durchbruch zutraut und worauf er bei jungen Bewerbern achtet","author":"Pell Elias","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:2efe0df0446520e0#v1"},
   {"foundAt":"2026-10-22T15:20:45.010Z","claimed":false,"reason":"Version 5 (> 3)","title":"Der Spiegel im Abendglas","author":"Urban Tobias","role":"Redakteur","version":5,"typ":"Honorar","id":"t:2d4541c466b15d6a#v5"},
   {"foundAt":"2026-10-22T14:40:48.676Z","claimed":true,"reason":"geclaimt","title":"Führt Unzufriedenheit nach rechts?","author":"Robausch Mia","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:b3bf668bad619f3d#v3"},
   {"foundAt":"2026-10-22T14:10:49.024Z","claimed":true,"reason":"geclaimt","title":"Macht TikTok uns wirklich glücklich?","author":"Scheiber Elias","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:ddbedcdad9348994#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-14T07:20:50.415Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Für Österreich spielen – aber zu welchen Bedingungen?","author":"Suppan Amelie","role":"Volontärin","typ":"","id":"t:029506e615497e65"},
   {"foundAt":"2026-10-14T07:20:50.410Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Studienwahl: Sicherheit und Geld oder Leidenschaft und Erfüllung?","author":"Blacha Nicole","role":"Volontärin","typ":"studienwahl sicherheit und geld oder leidenschaft und erfüllung thema 17432 special type","id":"t:b5a72d8459400f45"},
   {"foundAt":"2026-10-14T07:01:14.581Z","notify":false,"reason":"Honorar","title":"Nach der Schule abschalten: Warum Scrollen keine echte Pause ist","author":"Martin Chris","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 17430 special type","id":"t:49d31ac827f4f6c9"},
-  {"foundAt":"2026-10-14T06:01:14.879Z","notify":false,"reason":"Honorar","title":"Wir wissen, was uns guttut. Warum machen wir es dann nicht?","author":"Haindl Florentina","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16128 special type","id":"t:b4e1dd59e6f2555e"},
-  {"foundAt":"2026-10-13T19:20:44.466Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"#Booktok - Kein Buch mehr ohne Romance","author":"Burtscher Tanja","role":"Volontärin","typ":"","id":"t:b4fc1d67140900a7"}
+  {"foundAt":"2026-10-14T06:01:14.879Z","notify":false,"reason":"Honorar","title":"Wir wissen, was uns guttut. Warum machen wir es dann nicht?","author":"Haindl Florentina","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16128 special type","id":"t:b4e1dd59e6f2555e"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -644,7 +644,8 @@
   "t:95179b1bf2a823d1",
   "t:ce4a91723afde6c1",
   "t:ddbedcdad9348994",
-  "t:2d4541c466b15d6a"
+  "t:2d4541c466b15d6a",
+  "t:2efe0df0446520e0"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
