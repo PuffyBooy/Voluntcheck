@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:7a6c05c1b1dc2c15#v1","rowId":"t:7a6c05c1b1dc2c15","at":1792687850006,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-3557","title":"Warum nicht jeder Baum gleich ist!"},{"key":"t:2912a7588bc06cd6#v1","rowId":"t:2912a7588bc06cd6","at":1792688479824,"href":"/artikel/edit/generation-ehrenamt-warum-engagieren-sich-jugendliche-trotz-alltagsdrucks-3557","title":"Generation Ehrenamt: Warum engagieren sich Jugendliche trotz Alltagsdrucks?"},{"key":"t:16a6027195f0929e#v1","rowId":"t:16a6027195f0929e","at":1792689048309,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-was-kann-unsere-schule-konkret-gegen-antisemitismus-tun-3577","title":"Das Wort, das niemand laut korrigiert"}],
-"queue": {"t:9b5c92acd6729d07#v3":{"after":1792687847888,"waitNotified":true},"t:5796e75d5df980d8#v3":{"after":1792687847888,"waitNotified":true},"t:21b519b9342c9899#v3":{"after":1792689046243,"waitNotified":true}},
+"active": [{"key":"t:2912a7588bc06cd6#v1","rowId":"t:2912a7588bc06cd6","at":1792688479824,"href":"/artikel/edit/generation-ehrenamt-warum-engagieren-sich-jugendliche-trotz-alltagsdrucks-3557","title":"Generation Ehrenamt: Warum engagieren sich Jugendliche trotz Alltagsdrucks?"},{"key":"t:16a6027195f0929e#v1","rowId":"t:16a6027195f0929e","at":1792689048309,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-was-kann-unsere-schule-konkret-gegen-antisemitismus-tun-3577","title":"Das Wort, das niemand laut korrigiert"},{"key":"t:9b5c92acd6729d07#v3","rowId":"t:9b5c92acd6729d07","at":1792689649464,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-was-erfaehrt-man-bei-einem-besuch-in-einer-synagoge-ueber-juedisches-leben-heute-3729","title":"Mehr als Vorurteile: Was ein Besuch in einer Synagoge über jüdisches Leben heute zeigt"}],
+"queue": {"t:5796e75d5df980d8#v3":{"after":1792687847888,"waitNotified":true},"t:21b519b9342c9899#v3":{"after":1792689046243,"waitNotified":true}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T17:20:50.267Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Wien baut seine Gleise im Dunkeln","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:03d97fc219b2c69a#v1"},
+  {"foundAt":"2026-10-22T17:20:49.517Z","claimed":true,"reason":"geclaimt","title":"Mehr als Vorurteile: Was ein Besuch in einer Synagoge über jüdisches Leben heute zeigt","author":"Suppan Amelie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:9b5c92acd6729d07#v3"},
   {"foundAt":"2026-10-22T17:10:48.369Z","claimed":true,"reason":"geclaimt","title":"Das Wort, das niemand laut korrigiert","author":"Grujic Elena","role":"Volontärin","version":1,"typ":"Honorar","id":"t:16a6027195f0929e#v1"},
   {"foundAt":"2026-10-22T17:01:19.877Z","claimed":true,"reason":"geclaimt","title":"Generation Ehrenamt: Warum engagieren sich Jugendliche trotz Alltagsdrucks?","author":"Ibra Alejna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:2912a7588bc06cd6#v1"},
   {"foundAt":"2026-10-22T16:50:50.640Z","claimed":false,"reason":"Version 7 (> 3)","title":"Welche Zukunft haben Jugendliche, wenn sie das Vertrauen in ihre Regierung verlieren?","author":"Ibra Alejna","role":"Volontärin","version":7,"typ":"Thema/kein Typ","id":"t:c833a1deb25dc908#v7"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-14T15:14:03.436Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Diebstahl in einem Shoppingcenter? Nicht gut.","author":"Khalaf Yosef","role":"Volontär","typ":"","id":"t:5cb8dc111235095a"},
   {"foundAt":"2026-10-14T15:01:18.029Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"32 Cent pro Liter: Deutschland plant eine Zuckersteuer, und wir?","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:3daca5ddbf5f10ee"},
   {"foundAt":"2026-10-14T14:01:17.268Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Warum habe ich Angst vor Präsentation, obwohl ich extrovertiert bin?","author":"Milojkovic Maria","role":"Volontärin","typ":"","id":"t:21b896e5be1b4511"},
-  {"foundAt":"2026-10-14T14:01:17.262Z","notify":false,"reason":"Honorar","title":"Panik schieben oder Sofortmaßnahmen to go? Dein Guide für den nächsten Wespensommer!","author":"Mairhofer Melanie","role":"","typ":"was bei bienen und wespenstichen wirklich hilft honorar 17429 special type","id":"t:a8c93eec4b354950"},
-  {"foundAt":"2026-10-14T13:01:16.485Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"30 Prozent, sonst fünf: Was die Matura-Reform für uns bedeutet","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:b7135c3f0cdf19ef"},
-  {"foundAt":"2026-10-14T13:01:16.480Z","notify":false,"reason":"Honorar","title":"Vergesslich oder krank? Wenn Oma dieselbe Geschichte noch einmal erzählt","author":"Biasi-Bosin Liv-Grete","role":"","typ":"vergesslich oder krank demenz und alzheimer verstehen honorar 17484 special type","id":"t:f79038f72ae4e90f"}
+  {"foundAt":"2026-10-14T14:01:17.262Z","notify":false,"reason":"Honorar","title":"Panik schieben oder Sofortmaßnahmen to go? Dein Guide für den nächsten Wespensommer!","author":"Mairhofer Melanie","role":"","typ":"was bei bienen und wespenstichen wirklich hilft honorar 17429 special type","id":"t:a8c93eec4b354950"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -656,7 +656,8 @@
   "t:c833a1deb25dc908",
   "t:5796e75d5df980d8",
   "t:2912a7588bc06cd6",
-  "t:16a6027195f0929e"
+  "t:16a6027195f0929e",
+  "t:03d97fc219b2c69a"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -756,6 +757,7 @@
   "t:2421c5c978a11941#v1",
   "t:7a6c05c1b1dc2c15#v1",
   "t:2912a7588bc06cd6#v1",
-  "t:16a6027195f0929e#v1"
+  "t:16a6027195f0929e#v1",
+  "t:9b5c92acd6729d07#v3"
 ]
 }
