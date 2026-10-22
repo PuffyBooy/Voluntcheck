@@ -384,21 +384,49 @@ async function showReview(id) {
     }
   }
   function show(text, kind) { msg.hidden = false; msg.className = 'msg ' + kind; msg.textContent = text; }
+  // Ergebnis abwarten: die Prüfung im Branch state (ausgeführt / letzter Versuch) und der Freigabe-Lauf selbst –
+  // so fällt auch auf, wenn der Lauf wartet, abgebrochen wurde oder gar nicht gestartet ist.
+  const findRun = (since) => gh('/actions/workflows/freigabe.yml/runs?event=workflow_dispatch&per_page=10')
+    .then((x) => (x.workflow_runs || []).filter((w) => Date.parse(w.created_at) >= since - 60000).sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at))[0] || null)
+    .catch(() => undefined);
   async function poll(since, probelauf) {
-    for (let i = 0; i < 24; i++) {
-      await new Promise((ok) => setTimeout(ok, 15000));
-      const cur = await loadReview(id).catch(() => null);
-      if (!cur) continue;
-      if (cur.status === 'ausgefuehrt') return show(`Erledigt: ${cur.ausgefuehrt.aktion === 'veroeffentlichen' ? 'veröffentlicht' : 'zurückgewiesen'}${cur.ausgefuehrt.variante === 'goldstern' ? ' – jetzt die Goldstern-Empfehlung an die Redaktion schicken (Knopf oben)' : ''}.\n${(cur.ausgefuehrt.aenderungen || []).join('\n')}`, 'ok');
-      if (cur.letzterVersuch && Date.parse(cur.letzterVersuch.am) > since - 5000) {
-        setButtons(true);
-        if (cur.letzterVersuch.abgeschickt) return show(`Abgeschickt, aber nicht bestätigt: ${cur.letzterVersuch.fehler}\nBitte auf der Plattform nachsehen. Ein zweiter Klick schickt nichts doppelt – der Bot bricht ab, wenn der Text nicht mehr „Ausstehend“ ist.`, 'err');
-        return show(`Nicht ausgeführt${cur.letzterVersuch.probelauf ? ' (Probelauf)' : ''}: ${cur.letzterVersuch.fehler}`, 'err');
+    // Liegt schon ein Ergebnis vor? Dann anzeigen und true.
+    const result = (cur) => {
+      if (cur.status === 'ausgefuehrt') {
+        show(`Erledigt: ${cur.ausgefuehrt.aktion === 'veroeffentlichen' ? 'veröffentlicht' : 'zurückgewiesen'}${cur.ausgefuehrt.variante === 'goldstern' ? ' – jetzt die Goldstern-Empfehlung an die Redaktion schicken (Knopf oben)' : ''}.\n${(cur.ausgefuehrt.aenderungen || []).join('\n')}`, 'ok');
+        return true;
       }
-      if (probelauf && i >= 6) break;
+      if (!cur.letzterVersuch || Date.parse(cur.letzterVersuch.am) <= since - 5000) return false;
+      setButtons(true);
+      if (cur.letzterVersuch.abgeschickt) show(`Abgeschickt, aber nicht bestätigt: ${cur.letzterVersuch.fehler}\nBitte auf der Plattform nachsehen. Ein zweiter Klick schickt nichts doppelt – der Bot bricht ab, wenn der Text nicht mehr „Ausstehend“ ist.`, 'err');
+      else show(`Nicht ausgeführt${cur.letzterVersuch.probelauf ? ' (Probelauf)' : ''}: ${cur.letzterVersuch.fehler}`, 'err');
+      return true;
+    };
+    for (let i = 0; i < 150; i++) {
+      await new Promise((ok) => setTimeout(ok, i < 20 ? 15000 : 30000));
+      const cur = await loadReview(id).catch(() => null);
+      if (cur && result(cur)) return;
+      const run = await findRun(since);
+      if (run === undefined) continue;
+      if (!run) {
+        if (i < 8) continue;
+        setButtons(true);
+        return show('Kein Freigabe-Lauf gefunden – bitte unter Übersicht → Letzte Läufe nachsehen und ggf. noch einmal starten.', 'err');
+      }
+      if (run.status !== 'completed') {
+        if (run.status !== 'in_progress') show(`${probelauf ? 'Probelauf' : 'Freigabe'} wartet, bis ein anderer Lauf des Bots fertig ist …`, '');
+        continue;
+      }
+      // Lauf fertig: Zustand noch einmal lesen (er wird am Ende des Laufs gespeichert)
+      await new Promise((ok) => setTimeout(ok, 5000));
+      const last = await loadReview(id).catch(() => null);
+      if (last && result(last)) return;
+      setButtons(true);
+      if (run.conclusion === 'success') return show(probelauf ? 'Probelauf fertig – nichts abgeschickt. Details in der ntfy-Nachricht.' : 'Lauf fertig, aber kein Ergebnis gespeichert – bitte unter Übersicht → Letzte Läufe nachsehen.', probelauf ? 'ok' : 'err');
+      return show(`Der Freigabe-Lauf wurde ${run.conclusion === 'cancelled' ? 'abgebrochen' : 'mit Fehler beendet'}, ohne dass etwas eingetragen wurde – bitte noch einmal starten.`, 'err');
     }
     setButtons(true);
-    if (probelauf) show('Probelauf fertig – das Ergebnis steht in der ntfy-Nachricht (bei einem Fehler auch hier).', '');
+    show('Noch kein Ergebnis – bitte unter Übersicht → Letzte Läufe nachsehen.', 'err');
   }
 
   // Goldstern-Karte: Checkliste mit Belegen, Empfehlung an die Redaktion (zum Kopieren)
