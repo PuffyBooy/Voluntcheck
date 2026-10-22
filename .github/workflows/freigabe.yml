@@ -38,6 +38,9 @@ permissions:
 concurrency:
   group: volontaers-check
   cancel-in-progress: false
+  # Wartende Läufe nicht gegenseitig verwerfen (Standard: nur einer wartet, ein neuer ersetzt ihn) – sonst geht z. B.
+  # eine Freigabe verloren, wenn währenddessen der nächste 10-Minuten-Check kommt.
+  queue: max
 
 jobs:
   freigabe:

@@ -142,6 +142,7 @@ const loadReview = async (id) => JSON.parse(await gh(`/contents/pruefungen/${enc
 
 function statusBadge(r) {
   if (r.status === 'ausgefuehrt') return h('span', { class: 'badge b-done' }, r.ausgefuehrt && r.ausgefuehrt.aktion === 'veroeffentlichen' ? 'veröffentlicht' : 'zurückgewiesen');
+  if (r.letzterVersuch && r.letzterVersuch.abgeschickt) return h('span', { class: 'badge b-err' }, 'abgeschickt – bitte nachsehen');
   if (r.letzterVersuch && !r.letzterVersuch.probelauf) return h('span', { class: 'badge b-err' }, 'nicht ausgeführt');
   return r.ergebnis.entscheidung === 'VEROEFFENTLICHEN' ? h('span', { class: 'badge b-pub' }, 'Vorschlag: veröffentlichen') : h('span', { class: 'badge b-rej' }, 'Vorschlag: zurückweisen');
 }
@@ -401,6 +402,7 @@ async function showReview(id) {
       if (cur.letzterVersuch && Date.parse(cur.letzterVersuch.am) > since - 5000) {
         allButtons().forEach((b) => (b.disabled = false));
         pick(variante);
+        if (cur.letzterVersuch.abgeschickt) return show(`Abgeschickt, aber nicht bestätigt: ${cur.letzterVersuch.fehler}\nBitte auf der Plattform nachsehen. Ein zweiter Klick schickt nichts doppelt – der Bot bricht ab, wenn der Text nicht mehr „Ausstehend“ ist.`, 'err');
         return show(`Nicht ausgeführt${cur.letzterVersuch.probelauf ? ' (Probelauf)' : ''}: ${cur.letzterVersuch.fehler}`, 'err');
       }
       if (probelauf && i >= 6) break;
@@ -447,7 +449,7 @@ async function showReview(id) {
       e.tag_best_of ? h('p', { class: 'muted' }, 'Beim Veröffentlichen wird der Tag „Best of campus a college“ gesetzt.') : null,
       e.co_autoren && e.co_autoren.length ? h('p', { class: 'muted' }, `Co-Autor*innen: ${e.co_autoren.join(', ')} – bitte vor dem Veröffentlichen selbst eintragen.`) : null,
       buttons, msg,
-      r.letzterVersuch && !done ? h('p', { class: 'muted' }, `Letzter Versuch ${new Date(r.letzterVersuch.am).toLocaleString('de-AT')}: ${r.letzterVersuch.fehler}`) : null),
+      r.letzterVersuch && !done ? h('p', { class: 'muted' }, `Letzter Versuch ${new Date(r.letzterVersuch.am).toLocaleString('de-AT')}${r.letzterVersuch.abgeschickt ? ' (schon abgeschickt – bitte auf der Plattform nachsehen)' : ''}: ${r.letzterVersuch.fehler}`) : null),
     h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Faktencheck'),
       h('ul', {}, (e.faktencheck || []).map((f) => h('li', {}, `${f.aussage} → `, h('strong', {}, f.ergebnis), ' ', f.quelle && /^https?:\/\//.test(f.quelle) ? h('a', { href: f.quelle, target: '_blank', rel: 'noopener noreferrer' }, 'Quelle') : null)))));
   if (hasVariants) pick(variante);

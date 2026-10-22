@@ -18,6 +18,7 @@ const OUT = path.join(STATE_DIR, 'pruefungen');
 const PROBELAUF = process.env.PROBELAUF === 'true';
 const REPO = process.env.GITHUB_REPOSITORY || 'PuffyBooy/Voluntcheck';
 const stateLink = (rel) => `https://github.com/${REPO}/blob/state/${rel}`;
+let abgeschickt = false; // Formular in diesem Lauf schon an die Plattform geschickt?
 
 /** Prüfung finden: „18182-v1“ oder nur „18182“ (dann die neueste Version). */
 function findReview(arg) {
@@ -95,6 +96,12 @@ async function main() {
     await page.goto(snap.editLink, { waitUntil: 'load', timeout: 60000 });
     if (!/^\/artikel\/edit\//.test(new URL(page.url()).pathname)) throw new execute.Abbruch(`Bearbeiten-Seite nicht geöffnet (gelandet auf ${new URL(page.url()).pathname})`);
     changes = await execute.prepare(page, snap, plan);
+    if (!PROBELAUF) {
+      // Vor dem Klick vermerken: geht danach etwas schief, weiß die Seite, dass vielleicht schon abgeschickt wurde.
+      abgeschickt = true;
+      review.gesendet = { aktion, variante, am: new Date().toISOString() };
+      save(review);
+    }
     result = await execute.submit(page, aktion, { probelauf: PROBELAUF });
   } finally {
     await browser.close();
@@ -111,12 +118,23 @@ async function main() {
     return;
   }
 
-  // Hat die Plattform übernommen? Der Text darf nicht mehr unter „Ausstehend“ stehen.
+  // Hat die Plattform übernommen? Der Text darf nicht mehr unter „Ausstehend“ stehen (bis zu 3 Versuche).
   const editPath = new URL(snap.editLink).pathname;
-  const still = (await session.listPending()).some((row) => row.hrefs.some((h) => h === editPath));
+  let still = true;
+  for (let i = 0; i < 3 && still; i++) {
+    if (i) await new Promise((ok) => setTimeout(ok, 5000));
+    still = await session
+      .listPending()
+      .then((rows) => rows.some((row) => row.hrefs.some((h) => h === editPath)))
+      .catch((e) => {
+        if (i === 2) throw e;
+        return true;
+      });
+  }
   if (still) throw new Error(`Nach dem Abschicken steht „${titel}“ noch unter „Ausstehend“ (HTTP ${result.status}) – bitte selbst nachsehen`);
 
   review.status = 'ausgefuehrt';
+  delete review.gesendet;
   review.ausgefuehrt = { aktion, variante, am: new Date().toISOString(), feedback, aenderungen: changes, feedbackGeaendert: feedback !== v.text };
   save(review);
   fs.appendFileSync(
@@ -154,14 +172,14 @@ async function main() {
 
 main().catch(async (e) => {
   const abbruch = e instanceof execute.Abbruch;
-  console.error(`${abbruch ? 'Abgebrochen' : 'Fehler'}: ${e.message}`);
+  console.error(`${abbruch ? 'Abgebrochen' : 'Fehler'}${abgeschickt ? ' (nach dem Abschicken)' : ''}: ${e.message}`);
   // Letzten Versuch in der Prüfung vermerken (die Freigabe-Seite zeigt ihn an)
   try {
     const review = findReview(process.env.ARTIKEL);
-    review.letzterVersuch = { am: new Date().toISOString(), probelauf: PROBELAUF, fehler: e.message };
+    review.letzterVersuch = { am: new Date().toISOString(), probelauf: PROBELAUF, fehler: e.message, ...(abgeschickt ? { abgeschickt: true } : {}) };
     save(review);
   } catch {}
-  if (ntfy.enabled())
-    await ntfy.send({ title: `⚠️ Nicht ausgeführt${PROBELAUF ? ' (Probelauf)' : ''}`, message: e.message.slice(0, 300), tags: ['warning'], priority: 4 }).catch(() => {});
+  const title = abgeschickt ? '⚠️ Abgeschickt, aber nicht bestätigt – bitte auf der Plattform nachsehen' : `⚠️ Nicht ausgeführt${PROBELAUF ? ' (Probelauf)' : ''}`;
+  if (ntfy.enabled()) await ntfy.send({ title, message: e.message.slice(0, 300), tags: ['warning'], priority: 4 }).catch(() => {});
   process.exit(1);
 });
