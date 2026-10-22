@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:16a6027195f0929e#v1","rowId":"t:16a6027195f0929e","at":1792689048309,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-was-kann-unsere-schule-konkret-gegen-antisemitismus-tun-3577","title":"Das Wort, das niemand laut korrigiert"},{"key":"t:21b519b9342c9899#v3","rowId":"t:21b519b9342c9899","at":1792690850782,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4523","title":"Sport und mentale Gesundheit"},{"key":"t:4a9a636ed2df37a0#v1","rowId":"t:4a9a636ed2df37a0","at":1792692649008,"href":"/artikel/edit/trage-hier-einen-titel-ein-schulstress-und-freizeit-was-tut-mir-wirklich-gut-1250","title":"Wie wichtig sind Freundschaften für unser Wohlbefinden?"}],
-"queue": {"t:ddbedcdad9348994#v3":{"after":1792690261830,"waitNotified":true},"t:c0cb78cfadf1ec35#v1":{"after":1792692074801,"waitNotified":true},"t:7fe4ab7ad66fa960#v3":{"after":1792692647000,"waitNotified":true}},
+"active": [{"key":"t:21b519b9342c9899#v3","rowId":"t:21b519b9342c9899","at":1792690850782,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4523","title":"Sport und mentale Gesundheit"},{"key":"t:c0cb78cfadf1ec35#v1","rowId":"t:c0cb78cfadf1ec35","at":1792693248371,"href":"/artikel/edit/laut-wuetend-vereint-der-protest-gegen-das-uni-budget-4545","title":"Laut, wütend, vereint: Der Protest gegen das Uni-Budget"},{"key":"t:7fe4ab7ad66fa960#v3","rowId":"t:7fe4ab7ad66fa960","at":1792693250868,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4549","title":"Wie Gesund ist mein Alltag wirklich?"}],
+"queue": {"t:ddbedcdad9348994#v3":{"after":1792690261830,"waitNotified":true}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T18:20:50.903Z","claimed":true,"reason":"geclaimt","title":"Wie Gesund ist mein Alltag wirklich?","author":"Khalaf Yosef","role":"Volontär","version":3,"typ":"Honorar","id":"t:7fe4ab7ad66fa960#v3"},
+  {"foundAt":"2026-10-22T18:20:48.414Z","claimed":true,"reason":"geclaimt","title":"Laut, wütend, vereint: Der Protest gegen das Uni-Budget","author":"Hossain Nihad","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:c0cb78cfadf1ec35#v1"},
   {"foundAt":"2026-10-22T18:10:49.050Z","claimed":true,"reason":"geclaimt","title":"Wie wichtig sind Freundschaften für unser Wohlbefinden?","author":"Ayyürek Melis","role":"Volontärin","version":1,"typ":"Honorar","id":"t:4a9a636ed2df37a0#v1"},
   {"foundAt":"2026-10-22T18:01:15.032Z","claimed":false,"reason":"Version 9 (> 3)","title":"Drei Wochen ohne Handy: Mein Selbstexperiment!","author":"Marhold Franz","role":"Volontär","version":9,"typ":"Thema/kein Typ","id":"t:b15e9d5fe658eb4e#v9"},
   {"foundAt":"2026-10-22T17:40:50.905Z","claimed":true,"reason":"geclaimt","title":"Sport und mentale Gesundheit","author":"Suppan Elena","role":"Volontärin","version":3,"typ":"Honorar","id":"t:21b519b9342c9899#v3"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-14T19:31:02.263Z","claimed":true,"reason":"geclaimt","title":"Griechenland: So schön wie auf TikTok?","author":"Miftari Semra","role":"Volontärin","version":1,"typ":"Honorar","id":"t:1050237f1d0fbf02#v1"},
   {"foundAt":"2026-10-14T17:40:43.801Z","notify":false,"reason":"Honorar","title":"mein letzter erster Schultag","author":"Callo Kristina","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17519 special type","id":"t:229783493865d6f1"},
   {"foundAt":"2026-10-14T17:20:55.754Z","notify":false,"reason":"Honorar","title":"Was mich alles aus der Bahn werfen kann","author":"Eccher Carina","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17516 special type","id":"t:c177e8d4e33708bc"},
-  {"foundAt":"2026-10-14T17:01:16.508Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Diebstahl im Supermarkt? Nicht gut.","author":"Khalaf Yosef","role":"Volontär","typ":"","id":"t:e23abad10863f42e"},
-  {"foundAt":"2026-10-14T17:01:16.502Z","notify":false,"reason":"Honorar","title":"Warum echte Dankbarkeit manchmal peinlicher wirkt als Gleichgültigkeit","author":"Schmidt Sarah","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17508 special type","id":"t:2142d40ea4081104"},
-  {"foundAt":"2026-10-14T15:14:03.436Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Diebstahl in einem Shoppingcenter? Nicht gut.","author":"Khalaf Yosef","role":"Volontär","typ":"","id":"t:5cb8dc111235095a"}
+  {"foundAt":"2026-10-14T17:01:16.508Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Diebstahl im Supermarkt? Nicht gut.","author":"Khalaf Yosef","role":"Volontär","typ":"","id":"t:e23abad10863f42e"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -763,6 +763,8 @@
   "t:16a6027195f0929e#v1",
   "t:9b5c92acd6729d07#v3",
   "t:21b519b9342c9899#v3",
-  "t:4a9a636ed2df37a0#v1"
+  "t:4a9a636ed2df37a0#v1",
+  "t:c0cb78cfadf1ec35#v1",
+  "t:7fe4ab7ad66fa960#v3"
 ]
 }
