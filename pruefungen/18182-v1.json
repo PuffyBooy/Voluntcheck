@@ -115,5 +115,14 @@
  },
  "kosten": 0.4726,
  "repariert": false,
- "status": "wartet-auf-freigabe"
+ "status": "ausgefuehrt",
+ "ausgefuehrt": {
+  "aktion": "zurueckweisen",
+  "am": "2026-10-22T12:08:45.308Z",
+  "feedback": "Lieber Philipp, du hast dir ein richtig wichtiges Thema ausgesucht, und dein Einstieg mit der aktuellen Inflationszahl ist genau der richtige Weg für einen Faktentext. Die 3,6 Prozent stimmen, und deine Zwischenüberschriften sind auch korrekt formatiert, super! Eine Sache stört aber noch: Die ersten beiden Sätze deines Texts sind wortgleich mit dem Vorspann. Wer den Artikel öffnet, liest also zweimal dasselbe. Der Vorspann fasst zusammen, der Text braucht einen eigenen Einstieg. Dazu kommt: Es geht in deinem Text um die Gen Z, aber es kommt keine einzige Zahl über Jugendliche vor. Mein Vorschlag: Schau dir den AK-Jugendmonitor 2026 der Arbeiterkammer Wien an, dort steht genau, wie sehr junge Menschen unter der Teuerung leiden. Ich zeig dir mal den Einstieg vor, damit du siehst, was ich meine: „Mehr als die Hälfte der jungen Menschen in Österreich muss bei der Freizeit sparen: Laut dem aktuellen Jugendmonitor der *Arbeiterkammer Wien* haben 57 Prozent der 16- bis 29-Jährigen ihre Freizeitaktivitäten aus Kostengründen eingeschränkt. 52 Prozent haben ihre Ersparnisse aufgebraucht oder Schulden gemacht.“ Danach kann die Inflation von 3,6 Prozent laut *Statistik Austria* kommen. Auch die Taschengeldstudie 2026 von *durchblicker* passt gut zu deinem Thema. Nach der ersten Zwischenüberschrift darfst du dann persönlich werden, Philipp: Wie viel zahlst du heute für einen Döner oder einen Kaffee nach der Schule, und wie sparen deine Freund*innen? Frag zwei aus deiner Klasse und schreib dazu „…, sagte XY gegenüber *campus a college*“. Damit ist dein Text schon viel greifbarer als mit allgemeinen Sätzen über „viele junge Menschen“. Bitte setz außerdem Firmen, Institutionen und Plattformen kursiv, also *Statistik Austria*, *IHS*, *Vinted*, *TikTok* und *Instagram*. Zwei Kleinigkeiten noch: Im Titel muss es „weniger wert“ heißen, kleingeschrieben, und im Bildtext „gefährdet“ mit h. Du hast eine gute Basis, bald ist’s geschafft! Bei Fragen melde dich :)",
+  "aenderungen": [
+   "Feedback eingetragen (1972 Zeichen)"
+  ],
+  "feedbackGeaendert": false
+ }
 }
