@@ -77,6 +77,17 @@ nur ausgelesen und gespeichert, nicht geprüft. Ein- und ausschalten über den *
   Alle Stellen, an denen gelesen wird, stehen in `lib/selectors.js`.
 - Texte werden nach 180 Tagen aus `texte/` gelöscht. Erstversionen werden vor Folgeversionen geclaimt.
 
+### 📱 Steuerzentrale (GitHub Pages)
+
+`https://puffybooy.github.io/Voluntcheck/` (Einrichtung unten bei „Einmal einrichten“). Drei Reiter:
+
+- **Übersicht** – Bot-Modus umschalten (korrigieren / claimen / benachrichtigen / aus), **⚡ Turbo** (5–20 Min.),
+  **▶️ Jetzt prüfen**, **🧪 Test-Lauf**, **📝 Wartende prüfen**, **📄 Seite erfassen**; dazu Status: reservierte Texte
+  mit Restzeit, Warteschlange, Kosten und Actions-Minuten im Monat, was gerade läuft, letzte Läufe mit Log-Link und
+  die zuletzt gefundenen Texte.
+- **Freigabe** – alle Prüfungen, offene zuerst (siehe unten).
+- **Honorarnote** – die Monatstabellen aus `honorarnote/honorarnote-textbearbeitung.md`.
+
 ### ✅ Freigabe per Knopf (Zurückweisen / Veröffentlichen)
 
 Jede ntfy-Nachricht „📝 Dry-Run …“ hat einen Knopf **Freigeben**. Er öffnet die Freigabe-Seite mit der Prüfung:
