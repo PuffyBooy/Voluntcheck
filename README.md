@@ -77,6 +77,33 @@ nur ausgelesen und gespeichert, nicht geprüft. Ein- und ausschalten über den *
   Alle Stellen, an denen gelesen wird, stehen in `lib/selectors.js`.
 - Texte werden nach 180 Tagen aus `texte/` gelöscht. Erstversionen werden vor Folgeversionen geclaimt.
 
+### ✅ Freigabe per Knopf (Zurückweisen / Veröffentlichen)
+
+Jede ntfy-Nachricht „📝 Dry-Run …“ hat einen Knopf **Freigeben**. Er öffnet die Freigabe-Seite mit der Prüfung:
+Begründung, Feedback (änderbar), kleine Korrekturen (abwählbar), Faktencheck – und drei Knöpfe:
+
+- **↩️ Zurückweisen** – trägt das Feedback als Zurückweisungsgrund ein und weist zurück.
+- **✅ Veröffentlichen** – baut die angehakten kleinen Korrekturen ein, löscht Notizen am Textende, setzt bei
+  herausragenden Texten den Tag „Best of campus a college“, trägt das Feedback als Kommentar ein und veröffentlicht.
+- **🧪 Probelauf** – macht alles bis kurz vor dem Absenden, schickt aber nichts ab. Für das erste Mal empfohlen.
+
+Der Bot bedient dafür die echte Bearbeiten-Seite in einem unsichtbaren Browser (wie ein Klick von dir). Er **bricht
+ab und meldet es**, statt zu raten, wenn: der Text seit der Prüfung geändert wurde, jemand anders ihn gerade
+bearbeitet, eine Korrektur nicht eindeutig im Text steht, Co-Autor*innen noch eingetragen werden müssen, oder die Seite
+das Formular nicht annimmt. Kategorie und Goldsterne fasst er nie an, das Feld „Alternativer Titel“ bleibt leer.
+Nach jedem Klick kommt eine Zeile in `honorarnote/honorarnote-textbearbeitung.md` (Branch `state`), und eine
+Nachricht „✅ Veröffentlicht …“ bzw. „↩️ Zurückgewiesen …“ aufs Handy.
+
+**Einmal einrichten:**
+1. GitHub → Repo → **Settings → Pages** → Source „Deploy from a branch“ → Branch `main`, Ordner `/docs` → Save.
+   Die Seite liegt dann unter `https://puffybooy.github.io/Voluntcheck/` (enthält keine Daten, nur die Knöpfe).
+2. github.com → Settings → Developer settings → **Fine-grained tokens** → Generate: nur Repository `Voluntcheck`,
+   Rechte **Contents: Read** und **Actions: Read and write**. Den Token beim ersten Öffnen der Seite einfügen – er
+   bleibt nur in deinem Browser gespeichert.
+
+Ohne Seite geht es auch in der GitHub-App: **Actions → Freigabe → Run workflow** (Artikel-ID wie `18182-v1`, Aktion,
+optional eigenes Feedback, Probelauf).
+
 **Seite erfassen** (für Anpassungen am Auslesen): Actions → **Seite erfassen** → Run workflow. Ohne Link nimmt er die
 Texte, die der Bot gerade reserviert hat; Download unter **Artifacts** (1 Tag). Sicherheits-Token sind entfernt, der
 Inhalt nicht – nur an Claude weitergeben.

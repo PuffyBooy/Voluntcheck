@@ -1,0 +1,153 @@
+// Freigabe ausführen: eine Prüfung (pruefungen/<id>-v<n>.json) auf der Plattform umsetzen – Feedback eintragen und
+// Zurückweisen bzw. Veröffentlichen drücken. Läuft im unsichtbaren Browser auf der echten Bearbeiten-Seite.
+// Danach: Prüfung als „ausgeführt“ markieren, Zeile in die Honorarnote, Nachricht aufs Handy.
+//   CAC_USER=… CAC_PASSWORD=… STATE_DIR=… ARTIKEL=18182[-v1] [AKTION=vorschlag|zurueckweisen|veroeffentlichen]
+//   [FEEDBACK=…] [KORREKTUREN=alle|keine|0,2] [PROBELAUF=true] node ausfuehren.js
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const admin = require('./lib/admin');
+const ntfy = require('./lib/ntfy');
+const history = require('./lib/history');
+const honorarnote = require('./lib/honorarnote');
+const execute = require('./lib/execute');
+
+const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
+const OUT = path.join(STATE_DIR, 'pruefungen');
+const PROBELAUF = process.env.PROBELAUF === 'true';
+const REPO = process.env.GITHUB_REPOSITORY || 'PuffyBooy/Voluntcheck';
+const stateLink = (rel) => `https://github.com/${REPO}/blob/state/${rel}`;
+
+/** Prüfung finden: „18182-v1“ oder nur „18182“ (dann die neueste Version). */
+function findReview(arg) {
+  const m = /^(\d+)(?:-v(\d+))?$/.exec(String(arg || '').trim());
+  if (!m) throw new execute.Abbruch(`Ungültige Artikel-Angabe „${arg}“ (erwartet z. B. 18182 oder 18182-v1)`);
+  const all = history.reviews(STATE_DIR, m[1]);
+  const r = m[2] ? all.find((x) => String(x.version) === m[2]) : all[all.length - 1];
+  if (!r) throw new execute.Abbruch(`Keine Prüfung für Artikel ${arg} gefunden`);
+  return r;
+}
+
+function pickKorrekturen(list, arg) {
+  const a = String(arg || 'alle').trim().toLowerCase();
+  if (a === 'alle' || a === '') return list;
+  if (a === 'keine') return [];
+  const idx = a.split(/[\s,]+/).filter(Boolean).map(Number);
+  if (idx.some((i) => !Number.isInteger(i) || i < 0 || i >= list.length)) throw new execute.Abbruch(`Ungültige Auswahl der Korrekturen „${arg}“`);
+  return idx.map((i) => list[i]);
+}
+
+function save(review) {
+  const base = `${review.newsId}-v${review.version}`;
+  fs.writeFileSync(path.join(OUT, base + '.json'), JSON.stringify(review, null, 1) + '\n');
+  return base;
+}
+
+async function main() {
+  const review = findReview(process.env.ARTIKEL);
+  const base = `${review.newsId}-v${review.version}`;
+  const titel = review.artikel.titel;
+  if (review.status === 'ausgefuehrt') throw new execute.Abbruch(`„${titel}“ wurde schon ausgeführt (${review.ausgefuehrt && review.ausgefuehrt.aktion})`);
+
+  const r = review.ergebnis;
+  const wahl = (process.env.AKTION || 'vorschlag').trim();
+  const aktion = wahl === 'vorschlag' ? (r.entscheidung === 'VEROEFFENTLICHEN' ? 'veroeffentlichen' : 'zurueckweisen') : wahl;
+  if (!['zurueckweisen', 'veroeffentlichen'].includes(aktion)) throw new execute.Abbruch(`Unbekannte Aktion „${wahl}“`);
+  const feedback = String(process.env.FEEDBACK || '').trim() || r.feedback;
+  if (!feedback.trim()) throw new execute.Abbruch('Kein Feedback vorhanden');
+  const plan = {
+    aktion,
+    feedback,
+    korrekturen: aktion === 'veroeffentlichen' ? pickKorrekturen(r.kleine_korrekturen || [], process.env.KORREKTUREN) : [],
+    notizen: aktion === 'veroeffentlichen' ? r.notizen_am_textende || [] : [],
+    bestOf: aktion === 'veroeffentlichen' && !!r.tag_best_of,
+    coAutoren: r.co_autoren || [],
+  };
+  const snap = history.versions(STATE_DIR, review.newsId).find((s) => s.version === review.version);
+  if (!snap) throw new execute.Abbruch(`Gespeicherte Version v${review.version} fehlt – kann nicht prüfen, ob der Text inzwischen geändert wurde`);
+
+  console.log(`${PROBELAUF ? 'Probelauf' : 'Ausführen'}: ${aktion} – „${titel}“ (Artikel ${review.newsId}, Runde ${review.version}) · ${plan.korrekturen.length} Korrektur(en)`);
+
+  const session = admin.createSession();
+  if (!session.enabled) throw new Error('CAC_USER / CAC_PASSWORD fehlen');
+  await session.login();
+  const { chromium } = require('playwright-core');
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
+  let result;
+  let changes;
+  try {
+    const context = await browser.newContext({ locale: 'de-AT' });
+    await context.addCookies(session.cookieList());
+    const page = await context.newPage();
+    await page.goto(snap.editLink, { waitUntil: 'load', timeout: 60000 });
+    if (!/^\/artikel\/edit\//.test(new URL(page.url()).pathname)) throw new execute.Abbruch(`Bearbeiten-Seite nicht geöffnet (gelandet auf ${new URL(page.url()).pathname})`);
+    changes = await execute.prepare(page, snap, plan);
+    result = await execute.submit(page, aktion, { probelauf: PROBELAUF });
+  } finally {
+    await browser.close();
+  }
+
+  if (PROBELAUF) {
+    const P = 'tx_hirokicampus_articleedit';
+    const get = (n) => result.felder.filter(([k]) => k === n).map(([, v]) => v);
+    console.log('Würde senden:', JSON.stringify({ submitAction: get('submitAction'), autor: get(`${P}[author]`), coAutoren: get('coAuthors[]'), kategorie: get(`${P}[news][categories]`), tags: get(`${P}[tags][]`) }));
+    console.log('Felder:', result.felder.map(([k]) => k.replace(P, 'tx')).join(', '));
+    console.log('Änderungen:', changes.join(' | '));
+    if (ntfy.enabled())
+      await ntfy.send({ title: `🧪 Probelauf ok: ${aktion === 'veroeffentlichen' ? 'Veröffentlichen' : 'Zurückweisen'} – ${titel}`.slice(0, 200), message: `Nichts gesendet. ${changes.length} Schritt(e) vorbereitet.`, tags: ['test_tube'], priority: 3 }).catch(() => {});
+    return;
+  }
+
+  // Hat die Plattform übernommen? Der Text darf nicht mehr unter „Ausstehend“ stehen.
+  const editPath = new URL(snap.editLink).pathname;
+  const still = (await session.listPending()).some((row) => row.hrefs.some((h) => h === editPath));
+  if (still) throw new Error(`Nach dem Abschicken steht „${titel}“ noch unter „Ausstehend“ (HTTP ${result.status}) – bitte selbst nachsehen`);
+
+  review.status = 'ausgefuehrt';
+  review.ausgefuehrt = { aktion, am: new Date().toISOString(), feedback, aenderungen: changes, feedbackGeaendert: feedback !== r.feedback };
+  save(review);
+  fs.appendFileSync(
+    path.join(OUT, base + '.md'),
+    `\n## ${aktion === 'veroeffentlichen' ? '✅ Veröffentlicht' : '↩️ Zurückgewiesen'} am ${new Date().toLocaleString('de-AT', { timeZone: 'Europe/Vienna' })}\n\n${changes.map((c) => `- ${c}`).join('\n')}\n` +
+      (review.ausgefuehrt.feedbackGeaendert ? `\nEingetragenes Feedback (von dir geändert):\n\n${feedback}\n` : '')
+  );
+  const korr = plan.korrekturen.length;
+  honorarnote.add(path.join(STATE_DIR, 'honorarnote', 'honorarnote-textbearbeitung.md'), {
+    titel,
+    details: [
+      `Runde ${review.version}`,
+      korr ? `selbst ausgebessert: ${korr} Kleinigkeit${korr > 1 ? 'en' : ''}` : '',
+      plan.notizen.length ? 'Notiz gelöscht' : '',
+      plan.bestOf ? 'Tag: Best of campus a college' : '',
+      r.goldstern_kandidat && !(review.artikel.honorar ?? /Honorar/.test(review.artikel.typ)) ? 'Goldstern-Empfehlung' : '',
+    ].filter(Boolean),
+    autor: review.autor.name,
+    aktion: aktion === 'veroeffentlichen' ? 'Veröffentlicht' : 'Zurückgewiesen',
+  });
+  console.log(`✔ ${aktion === 'veroeffentlichen' ? 'Veröffentlicht' : 'Zurückgewiesen'}: ${titel} · ${changes.join(' | ')}`);
+  if (ntfy.enabled())
+    await ntfy
+      .send({
+        title: `${aktion === 'veroeffentlichen' ? '✅ Veröffentlicht' : '↩️ Zurückgewiesen'}: ${titel}`.slice(0, 200),
+        message: `${review.autor.name} · Runde ${review.version}${korr ? ` · ${korr} Korrektur(en)` : ''}`,
+        click: stateLink(`pruefungen/${base}.md`),
+        tags: ['white_check_mark'],
+        priority: 3,
+      })
+      .catch(() => {});
+}
+
+main().catch(async (e) => {
+  const abbruch = e instanceof execute.Abbruch;
+  console.error(`${abbruch ? 'Abgebrochen' : 'Fehler'}: ${e.message}`);
+  // Letzten Versuch in der Prüfung vermerken (die Freigabe-Seite zeigt ihn an)
+  try {
+    const review = findReview(process.env.ARTIKEL);
+    review.letzterVersuch = { am: new Date().toISOString(), probelauf: PROBELAUF, fehler: e.message };
+    save(review);
+  } catch {}
+  if (ntfy.enabled())
+    await ntfy.send({ title: `⚠️ Nicht ausgeführt${PROBELAUF ? ' (Probelauf)' : ''}`, message: e.message.slice(0, 300), tags: ['warning'], priority: 4 }).catch(() => {});
+  process.exit(1);
+});

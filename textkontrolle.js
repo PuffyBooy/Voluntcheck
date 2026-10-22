@@ -18,6 +18,8 @@ const OUT = path.join(STATE_DIR, 'pruefungen');
 const MAX_AGE_H = 24; // ältere Einträge in der Warteschlange werden nicht mehr geprüft (Text ist längst weiter)
 const REPO = process.env.GITHUB_REPOSITORY || 'PuffyBooy/Voluntcheck';
 const stateLink = (rel) => `https://github.com/${REPO}/blob/state/${rel}`;
+// Freigabe-Seite (GitHub Pages aus docs/): https://<owner>.github.io/<repo>/?id=<artikel>-v<n>
+const freigabeLink = (id) => `https://${REPO.split('/')[0].toLowerCase()}.github.io/${REPO.split('/')[1]}/?id=${id}`;
 
 const vorname = (name) => String(name || '').trim().split(/\s+/)[0] || '';
 
@@ -162,10 +164,11 @@ async function pruefe(item) {
         title: `📝 Dry-Run: ${r.entscheidung === 'VEROEFFENTLICHEN' ? 'Veröffentlichen' : 'Zurückweisen'} – ${a.titel}`.slice(0, 200),
         // Keine Inhalte/Bewertung über ntfy.sh (fremder Server) – die stehen nur im privaten Repo hinter dem Link.
         message: `${autor.name} · ${autor.rang} · Runde ${snap.version} · ${r.textsorte}${hinweise.length ? '\n⚠️ ' + hinweise.length + ' Hinweis(e) des Bots' : ''}`,
-        click: link,
+        click: freigabeLink(base),
         tags: ['memo'],
         priority: 3,
         actions: [
+          { action: 'view', label: 'Freigeben', url: freigabeLink(base) },
           { action: 'view', label: 'Prüfung ansehen', url: link },
           { action: 'view', label: 'Text öffnen', url: snap.editLink },
         ],
