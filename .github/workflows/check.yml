@@ -77,7 +77,7 @@ jobs:
 
       # Textkontrolle (Dry-Run): nur wenn oben ein Text geclaimt und ausgelesen wurde (Modus „korrigieren“, API-Key da,
       # Monatslimit nicht erreicht). Im selben Job statt in einem zweiten – das spart pro Prüfung Actions-Minuten.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.pruefen.outputs.zu_pruefen == 'true'
         with:
           node-version: 22
