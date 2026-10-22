@@ -3,7 +3,7 @@
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
 "active": [{"key":"t:21b519b9342c9899#v3","rowId":"t:21b519b9342c9899","at":1792690850782,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4523","title":"Sport und mentale Gesundheit"},{"key":"t:c0cb78cfadf1ec35#v1","rowId":"t:c0cb78cfadf1ec35","at":1792693248371,"href":"/artikel/edit/laut-wuetend-vereint-der-protest-gegen-das-uni-budget-4545","title":"Laut, wütend, vereint: Der Protest gegen das Uni-Budget"},{"key":"t:7fe4ab7ad66fa960#v3","rowId":"t:7fe4ab7ad66fa960","at":1792693250868,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4549","title":"Wie Gesund ist mein Alltag wirklich?"}],
-"queue": {"t:ddbedcdad9348994#v3":{"after":1792690261830,"waitNotified":true}},
+"queue": {"t:ddbedcdad9348994#v3":{"after":1792690261830,"waitNotified":true},"t:d51d51618a5adc07#v1":{"after":1792694445344,"waitNotified":true}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
   {"foundAt":"2026-10-22T18:20:50.903Z","claimed":true,"reason":"geclaimt","title":"Wie Gesund ist mein Alltag wirklich?","author":"Khalaf Yosef","role":"Volontär","version":3,"typ":"Honorar","id":"t:7fe4ab7ad66fa960#v3"},
@@ -660,7 +660,8 @@
   "t:03d97fc219b2c69a",
   "t:4a9a636ed2df37a0",
   "t:c0cb78cfadf1ec35",
-  "t:b15e9d5fe658eb4e"
+  "t:b15e9d5fe658eb4e",
+  "t:d51d51618a5adc07"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
