@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T06:01:19.121Z","claimed":false,"reason":"Claim fehlgeschlagen","title":"MORE-Produkte: Brauchen wir das wirklich?","author":"Fritz Natalie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:1a0ab480dcc607e0#v3"},
   {"foundAt":"2026-10-21T17:01:17.419Z","claimed":false,"reason":"Version 7 (> 3)","title":"Wenn die Lieblingstafel zum Luxusgut wird: Lindt tauscht den Konzernchef aus","author":"Urban Tobias","role":"Redakteur","version":7,"typ":"Thema/kein Typ","id":"t:27eed177037f0c5b#v7"},
   {"foundAt":"2026-10-21T16:50:44.987Z","claimed":false,"reason":"Version 7 (> 3)","title":"Wiener Linien: Wer wenig hat, zahlt prozentual am meisten","author":"Urban Tobias","role":"Redakteur","version":7,"typ":"Thema/kein Typ","id":"t:403c7f898487096b#v7"},
   {"foundAt":"2026-10-21T16:10:47.236Z","claimed":true,"reason":"geclaimt","title":"Wie wir nach einem stressigen Schultag wirklich abschalten - Erfahrungen aus meinem Freundeskreis","author":"Szepvölgyi Barnabas","role":"Volontär","version":3,"typ":"Honorar","id":"t:d3d6bd73203ef646#v3"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-13T07:01:12.371Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Neben der Schule arbeiten: Eigenes Geld oder zu viel Stress?","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:c5b94b445abdc246"},
   {"foundAt":"2026-10-13T06:20:42.525Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Nachrichten aus dem Feed: Fast jede:r zweite Junge informiert sich über Social Media","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:d7cf7d1373afae5d"},
   {"foundAt":"2026-10-13T06:20:42.518Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Handyverbot in der Schule: Lernen wir ohne Smartphone wirklich besser?","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:4de6d29996d038ec"},
-  {"foundAt":"2026-10-12T21:20:41.605Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Gibt es eine gesunde Bildschirmzeit? Was Studien über Social Media und unsere Psyche zeigen","author":"Callo Kristina","role":"Volontärin","typ":"","id":"t:4c8a3b97eb852c29"},
-  {"foundAt":"2026-10-12T21:01:15.781Z","notify":false,"reason":"Honorar","title":"Meer, Berge und Familienzeit – unser perfekter Urlaub","author":"Schall Nicolas","role":"","typ":"der perfekte urlaub eurer verwandten honorar 17330 special type","id":"t:dc83c58eeab07bde"}
+  {"foundAt":"2026-10-12T21:20:41.605Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Gibt es eine gesunde Bildschirmzeit? Was Studien über Social Media und unsere Psyche zeigen","author":"Callo Kristina","role":"Volontärin","typ":"","id":"t:4c8a3b97eb852c29"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -709,6 +709,7 @@
   "t:6cf516505787b2a4#v1",
   "t:1a0ab480dcc607e0#v1",
   "t:6cf516505787b2a4#v3",
-  "t:d3d6bd73203ef646#v3"
+  "t:d3d6bd73203ef646#v3",
+  "t:1a0ab480dcc607e0#v3"
 ]
 }
