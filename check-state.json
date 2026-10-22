@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:65cef0c3ad2f0ec3#v1","rowId":"t:65cef0c3ad2f0ec3","at":1792667447861,"href":"/artikel/edit/genauso-viel-aber-weniger-wert-wie-die-generation-z-mit-dem-budget-kaempft-4311","title":"Genauso viel, aber weniger Wert: Wie die Generation Z mit dem Budget kämpft"}],
+"active": [{"key":"t:65cef0c3ad2f0ec3#v1","rowId":"t:65cef0c3ad2f0ec3","at":1792667447861,"href":"/artikel/edit/genauso-viel-aber-weniger-wert-wie-die-generation-z-mit-dem-budget-kaempft-4311","title":"Genauso viel, aber weniger Wert: Wie die Generation Z mit dem Budget kämpft"},{"key":"t:9221a782fa6d3330#v3","rowId":"t:9221a782fa6d3330","at":1792668666721,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-4544","title":"Was kostet es, regelmäßig Sport zu machen?"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T11:31:06.764Z","claimed":true,"reason":"geclaimt","title":"Was kostet es, regelmäßig Sport zu machen?","author":"Blacha Nicole","role":"Volontärin","version":3,"typ":"Honorar","id":"t:9221a782fa6d3330#v3"},
   {"foundAt":"2026-10-22T11:10:47.916Z","claimed":true,"reason":"geclaimt","title":"Genauso viel, aber weniger Wert: Wie die Generation Z mit dem Budget kämpft","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:65cef0c3ad2f0ec3#v1"},
   {"foundAt":"2026-10-22T09:31:05.407Z","claimed":true,"reason":"geclaimt","title":"Was kostet es, regelmäßig Sport zu machen?","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9221a782fa6d3330#v1"},
   {"foundAt":"2026-10-22T08:50:44.136Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wie viel Bewegung steckt wirklich in meinem Alltag?","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:6dc57b1905708a2e#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-13T12:20:46.021Z","notify":false,"reason":"Honorar","title":"Wie viel Freizeit bleibt mir neben Schule, Hausaufgaben und Hobbys?","author":"Handle Matilda","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16540 special type","id":"t:0e53b9668ed21972"},
   {"foundAt":"2026-10-13T11:20:45.205Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Mehr als 6.500 Festnahmen: Frankreichs Schüler:innen gehen auf die Barrikaden","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:f3de0374a7cc4bf8"},
   {"foundAt":"2026-10-13T10:01:14.907Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok: Wie Videos Reiseziele berühmt machen und überfüllen","author":"Hossain Nihad","role":"","typ":"urlaub für tiktok honorar 17354 special type","id":"t:228b65a6594658fa"},
-  {"foundAt":"2026-10-13T08:40:44.753Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Sind Noten wirklich gerecht? Warum ich sie trotzdem brauche","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:c89a2a50ca6779eb"},
-  {"foundAt":"2026-10-13T08:40:44.753Z","notify":false,"reason":"Honorar","title":"Warum habe ich gezögert?","author":"Suppan Amelie","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17368 special type","id":"t:ef460484791c0fd2"}
+  {"foundAt":"2026-10-13T08:40:44.753Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Sind Noten wirklich gerecht? Warum ich sie trotzdem brauche","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:c89a2a50ca6779eb"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -719,6 +719,7 @@
   "t:1a0ab480dcc607e0#v3",
   "t:a65d9af2efad60a1#v1",
   "t:9221a782fa6d3330#v1",
-  "t:65cef0c3ad2f0ec3#v1"
+  "t:65cef0c3ad2f0ec3#v1",
+  "t:9221a782fa6d3330#v3"
 ]
 }
