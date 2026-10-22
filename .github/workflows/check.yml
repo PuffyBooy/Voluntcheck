@@ -76,7 +76,7 @@ jobs:
         working-directory: state-dir
         run: |
           [ -f check-state.json ] || exit 0
-          git add check-state.json
+          git add -A
           git diff --cached --quiet && exit 0
           git commit -q -m "Zustand $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q origin HEAD:state
