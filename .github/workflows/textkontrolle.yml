@@ -1,0 +1,58 @@
+name: Textkontrolle
+
+# Von Hand: wartende Texte prüfen, oder einen bestimmten Artikel (Artikel-ID) noch einmal prüfen lassen.
+# Dry-Run – trägt nichts ein, klickt nichts. Ergebnis: Branch "state", Ordner pruefungen/, plus ntfy-Nachricht.
+on:
+  workflow_dispatch:
+    inputs:
+      artikel:
+        description: 'Optional: Artikel-ID (steht in der Prüfung bzw. im Ordner texte/ des Branch state). Leer = wartende Texte'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: volontaers-check
+  cancel-in-progress: false
+
+jobs:
+  textkontrolle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --omit=dev --no-audit --no-fund
+
+      - name: Zustand aus Branch "state" holen
+        run: |
+          git config user.name "volontaers-alarm"
+          git config user.email "volontaers-alarm@users.noreply.github.com"
+          git fetch --depth=1 origin state
+          git worktree add -B state state-dir FETCH_HEAD
+
+      - name: Texte prüfen
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          NTFY_SERVER: ${{ vars.NTFY_SERVER }}
+          STATE_DIR: ${{ github.workspace }}/state-dir
+          ARTIKEL: ${{ inputs.artikel }}
+        run: node textkontrolle.js
+
+      - name: Zustand speichern
+        if: always()
+        working-directory: state-dir
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Textkontrolle $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin HEAD:state
