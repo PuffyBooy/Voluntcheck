@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:21b519b9342c9899#v1","rowId":"t:21b519b9342c9899","at":1792686664629,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4523","title":"Sport und mentale Gesundheit"},{"key":"t:2421c5c978a11941#v1","rowId":"t:2421c5c978a11941","at":1792687249877,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4545","title":"Mealprep statt Supermarkt-Slops: Mein Alltag zwischen Kalorienzählen und Schlaf-Tracking"},{"key":"t:7a6c05c1b1dc2c15#v1","rowId":"t:7a6c05c1b1dc2c15","at":1792687850006,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-3557","title":"Warum nicht jeder Baum gleich ist!"}],
+"active": [{"key":"t:2421c5c978a11941#v1","rowId":"t:2421c5c978a11941","at":1792687249877,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4545","title":"Mealprep statt Supermarkt-Slops: Mein Alltag zwischen Kalorienzählen und Schlaf-Tracking"},{"key":"t:7a6c05c1b1dc2c15#v1","rowId":"t:7a6c05c1b1dc2c15","at":1792687850006,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-3557","title":"Warum nicht jeder Baum gleich ist!"},{"key":"t:2912a7588bc06cd6#v1","rowId":"t:2912a7588bc06cd6","at":1792688479824,"href":"/artikel/edit/generation-ehrenamt-warum-engagieren-sich-jugendliche-trotz-alltagsdrucks-3557","title":"Generation Ehrenamt: Warum engagieren sich Jugendliche trotz Alltagsdrucks?"}],
 "queue": {"t:9b5c92acd6729d07#v3":{"after":1792687847888,"waitNotified":true},"t:5796e75d5df980d8#v3":{"after":1792687847888,"waitNotified":true}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T17:01:19.877Z","claimed":true,"reason":"geclaimt","title":"Generation Ehrenamt: Warum engagieren sich Jugendliche trotz Alltagsdrucks?","author":"Ibra Alejna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:2912a7588bc06cd6#v1"},
   {"foundAt":"2026-10-22T16:50:50.640Z","claimed":false,"reason":"Version 7 (> 3)","title":"Welche Zukunft haben Jugendliche, wenn sie das Vertrauen in ihre Regierung verlieren?","author":"Ibra Alejna","role":"Volontärin","version":7,"typ":"Thema/kein Typ","id":"t:c833a1deb25dc908#v7"},
   {"foundAt":"2026-10-22T16:50:50.044Z","claimed":true,"reason":"geclaimt","title":"Warum nicht jeder Baum gleich ist!","author":"Ibra Alejna","role":"Volontärin","version":1,"typ":"Honorar","id":"t:7a6c05c1b1dc2c15#v1"},
   {"foundAt":"2026-10-22T16:40:49.930Z","claimed":true,"reason":"geclaimt","title":"Mealprep statt Supermarkt-Slops: Mein Alltag zwischen Kalorienzählen und Schlaf-Tracking","author":"Hossain Nihad","role":"Volontär","version":1,"typ":"Honorar","id":"t:2421c5c978a11941#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-14T14:01:17.262Z","notify":false,"reason":"Honorar","title":"Panik schieben oder Sofortmaßnahmen to go? Dein Guide für den nächsten Wespensommer!","author":"Mairhofer Melanie","role":"","typ":"was bei bienen und wespenstichen wirklich hilft honorar 17429 special type","id":"t:a8c93eec4b354950"},
   {"foundAt":"2026-10-14T13:01:16.485Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"30 Prozent, sonst fünf: Was die Matura-Reform für uns bedeutet","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:b7135c3f0cdf19ef"},
   {"foundAt":"2026-10-14T13:01:16.480Z","notify":false,"reason":"Honorar","title":"Vergesslich oder krank? Wenn Oma dieselbe Geschichte noch einmal erzählt","author":"Biasi-Bosin Liv-Grete","role":"","typ":"vergesslich oder krank demenz und alzheimer verstehen honorar 17484 special type","id":"t:f79038f72ae4e90f"},
-  {"foundAt":"2026-10-14T12:40:42.915Z","notify":false,"reason":"Honorar","title":"Das Phänomen des zweiten Kontakts","author":"Urban Tobias","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17477 special type","id":"t:179ea719191cffc0"},
-  {"foundAt":"2026-10-14T12:20:44.158Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"32 Cent pro Liter: Deutschland bekommt eine Zuckersteuer, und wir?","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:0bebce5af40b50da"}
+  {"foundAt":"2026-10-14T12:40:42.915Z","notify":false,"reason":"Honorar","title":"Das Phänomen des zweiten Kontakts","author":"Urban Tobias","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17477 special type","id":"t:179ea719191cffc0"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -654,7 +654,8 @@
   "t:21b519b9342c9899",
   "t:7a6c05c1b1dc2c15",
   "t:c833a1deb25dc908",
-  "t:5796e75d5df980d8"
+  "t:5796e75d5df980d8",
+  "t:2912a7588bc06cd6"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -752,6 +753,7 @@
   "t:7fe4ab7ad66fa960#v1",
   "t:21b519b9342c9899#v1",
   "t:2421c5c978a11941#v1",
-  "t:7a6c05c1b1dc2c15#v1"
+  "t:7a6c05c1b1dc2c15#v1",
+  "t:2912a7588bc06cd6#v1"
 ]
 }
