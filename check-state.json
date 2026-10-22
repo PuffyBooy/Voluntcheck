@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:11296598131113fd#v3","rowId":"t:11296598131113fd","at":1792671648213,"href":"/artikel/edit/trage-hier-einen-titel-ein-der-perfekte-urlaub-eurer-verwandten-3953","title":"Der perfekte Urlaub eurer Verwandten"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T12:20:48.309Z","claimed":true,"reason":"geclaimt","title":"Der perfekte Urlaub eurer Verwandten","author":"varcar adin","role":"Volontär","version":3,"typ":"Honorar","id":"t:11296598131113fd#v3"},
   {"foundAt":"2026-10-22T11:31:06.764Z","claimed":true,"reason":"geclaimt","title":"Was kostet es, regelmäßig Sport zu machen?","author":"Blacha Nicole","role":"Volontärin","version":3,"typ":"Honorar","id":"t:9221a782fa6d3330#v3"},
   {"foundAt":"2026-10-22T11:10:47.916Z","claimed":true,"reason":"geclaimt","title":"Genauso viel, aber weniger Wert: Wie die Generation Z mit dem Budget kämpft","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:65cef0c3ad2f0ec3#v1"},
   {"foundAt":"2026-10-22T09:31:05.407Z","claimed":true,"reason":"geclaimt","title":"Was kostet es, regelmäßig Sport zu machen?","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9221a782fa6d3330#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-13T12:40:48.416Z","notify":false,"reason":"Honorar","title":"Wenn Bewegung plötzlich Spaß macht","author":"Fehr Lena","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 16542 special type","id":"t:a9c615c1bcc00b7b"},
   {"foundAt":"2026-10-13T12:20:46.021Z","notify":false,"reason":"Honorar","title":"Wie viel Freizeit bleibt mir neben Schule, Hausaufgaben und Hobbys?","author":"Handle Matilda","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 16540 special type","id":"t:0e53b9668ed21972"},
   {"foundAt":"2026-10-13T11:20:45.205Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Mehr als 6.500 Festnahmen: Frankreichs Schüler:innen gehen auf die Barrikaden","author":"Filipov Kristian","role":"Volontär","typ":"","id":"t:f3de0374a7cc4bf8"},
-  {"foundAt":"2026-10-13T10:01:14.907Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok: Wie Videos Reiseziele berühmt machen und überfüllen","author":"Hossain Nihad","role":"","typ":"urlaub für tiktok honorar 17354 special type","id":"t:228b65a6594658fa"},
-  {"foundAt":"2026-10-13T08:40:44.753Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Sind Noten wirklich gerecht? Warum ich sie trotzdem brauche","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:c89a2a50ca6779eb"}
+  {"foundAt":"2026-10-13T10:01:14.907Z","notify":false,"reason":"Honorar","title":"Urlaub für TikTok: Wie Videos Reiseziele berühmt machen und überfüllen","author":"Hossain Nihad","role":"","typ":"urlaub für tiktok honorar 17354 special type","id":"t:228b65a6594658fa"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -720,6 +720,7 @@
   "t:a65d9af2efad60a1#v1",
   "t:9221a782fa6d3330#v1",
   "t:65cef0c3ad2f0ec3#v1",
-  "t:9221a782fa6d3330#v3"
+  "t:9221a782fa6d3330#v3",
+  "t:11296598131113fd#v3"
 ]
 }

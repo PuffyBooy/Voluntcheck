@@ -1,0 +1,106 @@
+{
+ "newsId": "18188",
+ "version": 3,
+ "geprueftAm": "2026-10-22T12:21:59.645Z",
+ "dryRun": true,
+ "editLink": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-der-perfekte-urlaub-eurer-verwandten-3953",
+ "artikel": {
+  "newsId": "18188",
+  "url": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-der-perfekte-urlaub-eurer-verwandten-3953",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend Honorar-Artikel \"Der perfekte Urlaub eurer Verwandten\"",
+  "titel": "Der perfekte Urlaub eurer Verwandten",
+  "vorspann": "Ein Urlaub läuft nicht immer so, wie man ihn geplant hat. Besonders wenn mehrere Familienmitglieder gemeinsam verreisen, hat jeder andere Wünsche. Manchmal sorgt gerade eine Planänderung dafür, dass ein Tag besonders schön wird. Bei meinen Verwandten war das im Sommer der Fall, als das Wetter plötzlich nicht mitspielte.",
+  "zeichen": 1278,
+  "kategorie": "Meinung",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "Honorar",
+  "kampagne": "Der perfekte Urlaub eurer Verwandten",
+  "medUni": false,
+  "honorar": true,
+  "ressort": "Panorama",
+  "region": "Steiermark",
+  "tags": [
+   "Kooperation dertour.at"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/3953/IMG_6509.jpeg",
+    "breite": 4284,
+    "hoehe": 5712,
+    "bildtitel": "Bild des Urlaubs",
+    "bildtext": "schönes Wasser",
+    "copyright": "Adin Varcar"
+   }
+  ],
+  "coAutorenVorschlag": "Adin Varcar, Oeversee",
+  "coAutoren": [],
+  "autorUid": "3953",
+  "schule": {
+   "name": "BRG Oeverseegasse",
+   "adresse": "8020 Graz, Oeverseegasse 28",
+   "plz": "8020",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "Hallo Adin, der ungeplante Ausflug bei schlechtem Wetter ist ein schöner Ausgangspunkt. Die unterschiedlichen Wünsche deiner Verwandten machen verständlich, warum ein gemeinsamer Urlaub manchmal Kompromisse braucht. Schön auch, dass du ein eigenes Foto beisteuerst! Jetzt möchte ich eure Geschichte noch besser kennenlernen: Wo wart ihr unterwegs und wie heißt die Küstenstadt? Warst du selbst dabei oder haben deine Verwandten dir davon erzählt? Mach das im Text deutlich. Wenn du dabei warst, beschreibe einen Moment, an den du dich erinnerst. Sonst frag einen deiner Verwandten, was diesen Tag besonders gemacht hat, und lass ihn mit einer echten Aussage zu Wort kommen. Für einen Meinungsbeitrag fehlt außerdem noch dein eigener Gedanke: Planst du selbst gerne alles vor oder magst du spontane Ausflüge? Was findest du an der Erfahrung deiner Familie interessant? Dafür kannst du die allgemeinen Sätze im Vorspann kürzen. Beginne die Geschichte beim verregneten Urlaubstag und lass „Geschichte: Ein Urlaub mit kleinen Überraschungen“ davor weg. Ein eigener Titel, etwa „Als der Strandtag ins Wasser fiel“, würde neugieriger machen. Du hast eine gute Grundidee, jetzt fehlen noch die Details, die daraus eure persönliche Geschichte machen!",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ },
+ "autor": {
+  "name": "adin varcar",
+  "rang": "Volontär*in",
+  "sterne": 41,
+  "goldsterne": 0,
+  "alter": 14
+ },
+ "medUni": null,
+ "hinweise": [
+  "Vorige Version nicht gespeichert (der Bot hat sie nicht gelesen) – kein Versionsvergleich."
+ ],
+ "ergebnis": {
+  "entscheidung": "ZURUECKWEISEN",
+  "begruendung_fuer_mich": "Runde 3 eines Honorartexts (Kooperation dertour.at) von Adin, 14 Jahre, Volontär mit 41 Sternen und ohne Goldsterne. Umgesetzt hat er aus dem letzten Feedback nur wenig: Die Zeile „Geschichte: …“ ist weg, und am Ende steht jetzt ein Absatz mit seiner Meinung. Der bleibt aber sehr allgemein, hat viele „man“-Sätze und endet mit dem typischen Schluss „Vielleicht sind es gerade die ungeplanten Momente …“. Nicht umgesetzt: Der Ort fehlt weiter (Platzhalter „[Ort einfügen]“), statt der verlangten echten Aussage eines Verwandten steht der Platzhalter „[Hier eine echte Erinnerung oder Aussage eines Verwandten ergänzen.]“, und ob Adin selbst dabei war, bleibt offen. Der Vorspann ist noch immer allgemein und wird vom Text einfach fortgesetzt („als das Wetter plötzlich nicht mitspielte“ → „Es regnete …“). Der Titel ist weiter der Kampagnenname. Plausibilität: Die eckigen Klammern sind klar KI-Platzhalter, auch wenn das Feld oTonPlatzhalter auf false steht. Deshalb spreche ich die KI-Nutzung im Feedback freundlich, aber konkret an. Mit 1.278 Zeichen ist der Text für ein Honorar viel zu kurz. Das eigene Foto ist gut, der Bildtext „schönes Wasser“ sagt aber nichts aus. Im Feld Co-Autor*innen hat sich Adin nur selbst eingetragen, also niemanden hinzufügen. Kein Med-Uni-Text, Schule in der Steiermark. In den Eingabedaten steht nur eine frühere Rückmeldung, obwohl es Runde 3 ist. Das Feedback ist bewusst auf zwei Hauptpunkte beschränkt: Platzhalter echt füllen und mehr persönliche Details. Ein Einstiegsbeispiel zeige ich vor.",
+  "feedback": "Hallo Adin, schön, dass du den Text überarbeitet hast! Die Zeile „Geschichte: …“ ist weg, und am Schluss sagst du jetzt, was du selbst denkst. Das ist ein guter Schritt. Zwei Dinge aus dem letzten Feedback fehlen aber noch: Im Text stehen weiter die Platzhalter „[Ort einfügen]“ und „[Hier eine echte Erinnerung oder Aussage eines Verwandten ergänzen.]“. Das sieht so aus, als hätte dir eine KI beim Schreiben geholfen. Das ist bei uns völlig okay, aber diese Lücken kannst nur du füllen, und sie sind das Wichtigste an deinem Text. Mein Vorschlag: Frag deine Tante oder einen deiner Cousins, wo sie Urlaub gemacht haben, wie die Küstenstadt hieß und was ihnen von diesem Tag am meisten in Erinnerung geblieben ist. Schreib ihre Antwort wörtlich in den Text, zum Beispiel so: „…“, erzählte mir meine Tante. Mach auch klar, ob du selbst dabei warst. Wenn ja, beginne mit einem Moment, den du wirklich erlebt hast. Ich zeig dir mal vor, wie so ein Einstieg klingen kann: „Schon wieder Regen!“, stöhnte mein Cousin und drückte die Nase gegen die Fensterscheibe. Draußen lag das Meer grau da, die Liegen am Strand waren leer. Bei einem Honorartext darf der Text außerdem ruhig doppelt so lang werden. Erzähl mehr Details: Was habt ihr gegessen, was gab es in den kleinen Geschäften, wie hat das Café am Hafen ausgesehen? Und schreib in den Bildtext, wo das Foto entstanden ist, denn „schönes Wasser“ verrät noch nicht viel. Du hast eine gute Basis, Adin. Mit diesen Details wird daraus eure ganz eigene Geschichte. Bald ist’s geschafft!",
+  "kleine_korrekturen": [],
+  "co_autoren": [],
+  "tag_best_of": false,
+  "goldstern_kandidat": false,
+  "goldstern_empfehlung": null,
+  "kategorie_hinweis": null,
+  "faktencheck": [
+   {
+    "aussage": "Honorar-Kampagne „Der perfekte Urlaub eurer Verwandten“ in Kooperation mit dertour.at",
+    "ergebnis": "nicht gefunden: keine öffentliche Seite zur Aktion gefunden, nur Treffer zu den Dertour-Campus-Schulungen für Reisebüros, die damit nichts zu tun haben",
+    "quelle": "https://www.dertour-group.com/expedienten-im-fokus-dertour-baut-campus-schulungsangebot-stark-aus/"
+   },
+   {
+    "aussage": "Ausflug der Verwandten in eine Küstenstadt bei Regen im Sommer",
+    "ergebnis": "nicht prüfbar: persönliches Erlebnis, der Ort fehlt (Platzhalter „[Ort einfügen]“); grundsätzlich plausibel",
+    "quelle": "keine"
+   }
+  ],
+  "textsorte": "Meinung (Erlebnisbericht mit kurzem Meinungsteil)",
+  "notizen_am_textende": [],
+  "med_uni": null
+ },
+ "model": "claude-opus-5-5",
+ "usage": {
+  "input": 3001,
+  "output": 5399,
+  "cacheWrite": 31829,
+  "cacheRead": 55017,
+  "searches": 3
+ },
+ "kosten": 0.3201,
+ "repariert": false,
+ "status": "wartet-auf-freigabe"
+}

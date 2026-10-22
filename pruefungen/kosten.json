@@ -1,9 +1,10 @@
 {
  "2026-10": {
-  "texte": 2,
-  "dollar": 1.0402,
-  "suchen": 16,
-  "tokensIn": 346718,
-  "tokensOut": 18103
+  "texte": 3,
+  "dollar": 1.3603,
+  "suchen": 19,
+  "tokensIn": 436565,
+  "tokensOut": 23502,
+  "minuten": 3
  }
 }
