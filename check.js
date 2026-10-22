@@ -145,6 +145,17 @@ async function claimDecision(r, state) {
 }
 
 const typLabel = (r) => ({ fee: 'Honorar', prize: 'Sachpreis' })[admin.typeOf(r.typ)] || 'Thema/kein Typ';
+/** Nachricht schicken, ohne den Lauf abzubrechen – sonst ginge der Zustand (z. B. frische Claims) verloren. */
+async function notify(msg, problems) {
+  if (!ntfy.enabled()) return;
+  try {
+    await ntfy.send(msg);
+  } catch (e) {
+    console.error('Nachricht nicht verschickt:', e.message);
+    problems.push(e.message);
+  }
+}
+
 const hhmm = (d) => d.toLocaleTimeString('de-AT', { timeZone: 'Europe/Vienna', hour: '2-digit', minute: '2-digit' });
 
 /** Nachricht nach einem Claim-Versuch. */
@@ -201,7 +212,8 @@ async function main(session = admin.createSession(), { keepSession = false } = {
   try {
     rows = await session.listPending();
   } catch (e) {
-    await session.logout();
+    // Im Turbo angemeldet bleiben – Abmelden könnte frühere Claims dieser Sitzung freigeben.
+    if (!keepSession) await session.logout();
     await warn(state, [e.message]);
     save(state);
     throw e;
@@ -284,14 +296,17 @@ async function main(session = admin.createSession(), { keepSession = false } = {
         const q = state.queue[claimKey(r)];
         if (q.waitNotified) continue;
         q.waitNotified = true;
-        if (ntfy.enabled())
-          await ntfy.send({
+        const full = turboActive ? `Turbo-Obergrenze (${TURBO_MAX_CLAIMS}) erreicht` : `Schon ${MAX_ACTIVE} Texte reserviert`;
+        await notify(
+          {
             title: `⏳ Wartet: ${r.title}`.slice(0, 200),
-            message: `${[r.author, r.role, r.ressort].filter(Boolean).join(' · ')}\n${typLabel(r)} · Version ${r.version || '?'}\nSchon ${MAX_ACTIVE} Texte reserviert – wird geclaimt, sobald ein Platz frei ist (falls noch ausstehend).`,
+            message: `${[r.author, r.role, r.ressort].filter(Boolean).join(' · ')}\n${typLabel(r)} · Version ${r.version || '?'}\n${full} – wird geclaimt, sobald ein Platz frei ist (falls noch ausstehend).`,
             click: new URL(editHref(r), scraper.BASE).href,
             tags: ['hourglass'],
             priority: 3,
-          });
+          },
+          problems
+        );
       }
       for (let i = 0; i < batch.length; i++) {
         const r = batch[i];
@@ -319,7 +334,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
           typ: typLabel(r),
           id: claimKey(r),
         });
-        if (ntfy.enabled()) await ntfy.send(claimMessage(r, res, i, batch.length));
+        await notify(claimMessage(r, res, i, batch.length), problems);
         await new Promise((res2) => setTimeout(res2, 500));
       }
       for (const { r, reason } of skipped)
@@ -381,9 +396,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
         problems.push(`„${r.title}“: ${e.message}`);
       }
     }
-    if (ntfy.enabled()) {
-      for (let i = 0; i < hits.length; i++) await ntfy.send(hitMessage(hits[i], i, hits.length));
-    }
+    for (let i = 0; i < hits.length; i++) await notify(hitMessage(hits[i], i, hits.length), problems);
   }
 
   // Nach einem Claim nicht abmelden – sonst gibt die Seite die Reservierung womöglich wieder frei.
@@ -454,7 +467,7 @@ if (MODE === 'aus' && !isTestRun && !TURBO_MIN) {
   process.exit(0);
 }
 console.log(`Bot-Schalter: ${MODE}`);
-(TURBO_MIN && process.env.AUTO_CLAIM !== 'false' && !isTestRun ? turbo() : main()).catch((e) => {
+(TURBO_MIN && AUTO_CLAIM && !isTestRun ? turbo() : main()).catch((e) => {
   console.error('Prüfung fehlgeschlagen:', e.message);
   process.exit(1);
 });
