@@ -9,10 +9,12 @@
   :root {
     --bg: #f6f6f4; --card: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #e3e3de;
     --accent: #c4002f; --ok: #1f7a3a; --back: #2456a6; --warn: #9a5b00; --field: #ffffff;
+    --gold: #e0a800; --gold-bg: #fff8e1; --gold-text: #8a6500;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #161615; --card: #20201f; --text: #ecece8; --muted: #a3a39c; --line: #34342f;
-      --accent: #ff4d6d; --ok: #4cc472; --back: #6e9bff; --warn: #e3a646; --field: #1a1a19; }
+      --accent: #ff4d6d; --ok: #4cc472; --back: #6e9bff; --warn: #e3a646; --field: #1a1a19;
+      --gold: #f0c040; --gold-bg: #2b2410; --gold-text: #f0c040; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -54,6 +56,21 @@
   th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .ok { color: var(--ok); } .bad { color: var(--warn); } .run { color: var(--back); }
   .btn-sm { flex: 0 0 auto; padding: 8px 12px; font-size: .9rem; }
+  .btn-gold { background: var(--gold); color: #1d1600; }
+  .b-gold { color: var(--gold-text); }
+  .goldcard { border: 2px solid var(--gold); background: var(--gold-bg); }
+  .potcard { border: 1px dashed var(--gold); }
+  .goldcard blockquote { margin: 8px 0; padding: 8px 12px; border-left: 4px solid var(--gold); background: var(--card); border-radius: 6px; white-space: pre-wrap; }
+  ul.check { list-style: none; padding: 0; margin: 8px 0 0; }
+  ul.check li { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+  ul.check li:first-child { border-top: 0; }
+  ul.check .mark { font-weight: 700; width: 1.2em; flex: 0 0 auto; }
+  ul.check li.yes .mark { color: var(--ok); } ul.check li.no .mark { color: var(--warn); }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opts .opt { background: var(--field); color: var(--text); border: 1px solid var(--line); text-align: left; padding: 10px 12px; }
+  .opts .opt.on { border: 2px solid var(--ok); }
+  .opts .opt.gold.on { border-color: var(--gold); background: var(--gold-bg); }
+  .opts small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
   .cardhead { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   #print { display: none; }
   @media print {
@@ -106,6 +123,8 @@ const h = (tag, attrs = {}, ...kids) => {
   for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
   return el;
 };
+/** replaceChildren ohne leere Einträge (sonst stünde „null“ als Text auf der Seite). */
+const fill = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter((k) => k != null && k !== false));
 let token = '';
 try { token = localStorage.getItem('gh-token') || ''; } catch {}
 
@@ -140,7 +159,7 @@ const WF = { 'check.yml': 'Prüfung', 'schalter.yml': 'Bot-Schalter', 'freigabe.
 
 async function showOverview() {
   const view = $('#view');
-  view.replaceChildren(h('p', { class: 'muted' }, 'Lade Status …'));
+  fill(view, h('p', { class: 'muted' }, 'Lade Status …'));
   const [modeRaw, stateRaw, kostenRaw, queueRaw, runs, cfgRaw] = await Promise.all([
     loadState('mode.json').catch(() => '{}'),
     loadState('check-state.json').catch(() => '{}'),
@@ -180,7 +199,7 @@ async function showOverview() {
     tk.maxDollarProMonat ? `${(k.dollar || 0).toFixed(2)} $ von ${tk.maxDollarProMonat} $` : `${(k.dollar || 0).toFixed(2)} $`,
     tk.maxMinutenProMonat ? `${k.minuten || 0} von ${tk.maxMinutenProMonat} Actions-Min.` : `${k.minuten || 0} Actions-Min.`,
   ];
-  view.replaceChildren(
+  fill(view, 
     h('div', { class: 'card' },
       h('h2', { style: 'margin-top:0' }, 'Bot-Modus'),
       h('div', { class: 'modes' }, MODES.map(([id, name, sub]) => h('button', { class: id === mode ? 'on' : '', onclick: () => id !== mode && start(`Bot-Schalter „${name}“`, 'schalter.yml', { modus: id }) },
@@ -250,7 +269,7 @@ function downloadCsv(sections, name) {
 function printMonth(sec, person) {
   const pub = sec.rows.filter((r) => /veröffentlicht/i.test(r.aktion)).length;
   const rej = sec.rows.filter((r) => /zurückgewiesen/i.test(r.aktion)).length;
-  $('#print').replaceChildren(
+  fill($('#print'), 
     h('h1', {}, `Honorarnote Textbearbeitung – ${sec.monat}`),
     person ? h('div', {}, person) : null,
     h('div', {}, 'campus a college · Textkontrolle'),
@@ -267,15 +286,15 @@ function printMonth(sec, person) {
 /** Honorarnote anzeigen und exportieren (PDF über den Druckdialog, Excel als CSV). */
 async function showHonorar() {
   const view = $('#view');
-  view.replaceChildren(h('p', { class: 'muted' }, 'Lade Honorarnote …'));
+  fill(view, h('p', { class: 'muted' }, 'Lade Honorarnote …'));
   const sections = parseHonorar(await loadState('honorarnote/honorarnote-textbearbeitung.md').catch(() => ''));
-  if (!sections.length) return view.replaceChildren(h('div', { class: 'card' }, h('p', {}, 'Noch keine Einträge – jede Freigabe (Zurückweisen/Veröffentlichen) kommt hier dazu.')));
+  if (!sections.length) return fill(view, h('div', { class: 'card' }, h('p', {}, 'Noch keine Einträge – jede Freigabe (Zurückweisen/Veröffentlichen) kommt hier dazu.')));
   let saved = '';
   try { saved = localStorage.getItem('hn-name') || ''; } catch {}
   const person = h('input', { type: 'text', placeholder: 'Dein Name für die PDF (optional)', value: saved });
   person.addEventListener('change', () => { try { localStorage.setItem('hn-name', person.value.trim()); } catch {} });
   const slug = (m) => m.toLowerCase().replace(/ä/g, 'ae').replace(/[^a-z0-9]+/g, '-');
-  view.replaceChildren(
+  fill(view, 
     h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Exportieren'), person,
       h('div', { class: 'row' }, h('button', { class: 'btn-sec', onclick: () => downloadCsv(sections, 'honorarnote-alle-monate.csv') }, '📊 Alle Monate als Excel (CSV)')),
       h('p', { class: 'muted' }, 'PDF: beim Monat auf „PDF“ tippen und im Druckdialog „Als PDF sichern“ wählen.')),
@@ -290,51 +309,75 @@ async function showHonorar() {
 
 async function showList() {
   const view = $('#view');
-  view.replaceChildren(h('p', { class: 'muted' }, 'Lade Prüfungen …'));
+  fill(view, h('p', { class: 'muted' }, 'Lade Prüfungen …'));
   const files = (await gh('/contents/pruefungen?ref=state')).filter((f) => /^\d+-v\d+\.json$/.test(f.name));
   const reviews = (await Promise.all(files.slice(-40).map((f) => loadReview(f.name.replace(/\.json$/, '')).catch(() => null)))).filter(Boolean);
   reviews.sort((a, b) => (b.geprueftAm || '').localeCompare(a.geprueftAm || ''));
   const open = reviews.filter((r) => r.status !== 'ausgefuehrt');
   const done = reviews.filter((r) => r.status === 'ausgefuehrt').slice(0, 10);
-  const item = (r) => h('div', { class: 'card list' }, h('a', { href: `?id=${r.newsId}-v${r.version}` },
-    h('div', {}, statusBadge(r)), h('strong', {}, r.artikel.titel), h('div', { class: 'muted' }, `${r.autor.name} · Runde ${r.version} · ${new Date(r.geprueftAm).toLocaleString('de-AT')}`)));
-  view.replaceChildren(
+  const item = (r) => h('div', { class: 'card list' + (r.ergebnis.goldstern_kandidat && r.status !== 'ausgefuehrt' ? ' goldcard' : '') }, h('a', { href: `?id=${r.newsId}-v${r.version}` },
+    h('div', {}, statusBadge(r), r.ergebnis.goldstern_kandidat ? h('span', { class: 'badge b-gold', style: 'margin-left:6px' }, '⭐ Goldstern-Kandidat') : null), h('strong', {}, r.artikel.titel), h('div', { class: 'muted' }, `${r.autor.name} · Runde ${r.version} · ${new Date(r.geprueftAm).toLocaleString('de-AT')}`)));
+  fill(view, 
     h('h2', {}, `Wartet auf Freigabe (${open.length})`), ...(open.length ? open.map(item) : [h('p', { class: 'muted' }, 'Nichts offen.')]),
     done.length ? h('h2', {}, 'Zuletzt erledigt') : null, ...done.map(item));
 }
 
 async function showReview(id) {
   const view = $('#view');
-  view.replaceChildren(h('p', { class: 'muted' }, 'Lade Prüfung …'));
+  fill(view, h('p', { class: 'muted' }, 'Lade Prüfung …'));
   const r = await loadReview(id);
   const e = r.ergebnis;
   const done = r.status === 'ausgefuehrt';
+  const kandidat = !!(e.goldstern_kandidat && e.goldstern_feedback);
+  const einschaetzung = e.goldstern_einschaetzung || (e.goldstern_kandidat ? 'KANDIDAT' : 'NEIN');
+  // Zwei Feedback-Varianten bei Goldstern-Kandidaten; Änderungen bleiben je Variante erhalten
+  const original = { normal: e.feedback || '', goldstern: e.goldstern_feedback || '' };
+  const texts = { ...original };
+  let variante = done && r.ausgefuehrt && r.ausgefuehrt.variante === 'goldstern' ? 'goldstern' : 'normal';
   const fb = h('textarea', { id: 'fb' });
-  fb.value = done && r.ausgefuehrt ? r.ausgefuehrt.feedback : e.feedback;
+  fb.value = done && r.ausgefuehrt ? r.ausgefuehrt.feedback : texts[variante];
+  fb.addEventListener('input', () => (texts[variante] = fb.value));
   const korr = (e.kleine_korrekturen || []).map((k, i) => h('label', { class: 'k' }, h('input', { type: 'checkbox', checked: true, 'data-i': i }),
     h('span', {}, h('span', { class: 'muted' }, k.stelle), h('br'), h('span', { class: 'alt' }, k.alt || '–'), ' → ', h('span', {}, k.neu || '(löschen)'))));
   const msg = h('div', { id: 'msg', hidden: true, class: 'msg' });
-  const buttons = h('div', { class: 'row' },
-    h('button', { class: 'btn-rej', onclick: () => go('zurueckweisen', false) }, '↩️ Zurückweisen'),
-    h('button', { class: 'btn-pub', onclick: () => go('veroeffentlichen', false) }, '✅ Veröffentlichen'),
-    h('button', { class: 'btn-test', onclick: () => go(e.entscheidung === 'VEROEFFENTLICHEN' ? 'veroeffentlichen' : 'zurueckweisen', true) }, '🧪 Probelauf'));
-  if (done) [...buttons.querySelectorAll('button')].forEach((b) => (b.disabled = true));
+  const btnRej = h('button', { class: 'btn-rej', onclick: () => go('zurueckweisen', false) }, '↩️ Zurückweisen');
+  const btnPub = h('button', { class: 'btn-pub', onclick: () => go('veroeffentlichen', false) }, '✅ Veröffentlichen');
+  const btnTest = h('button', { class: 'btn-test', onclick: () => go(variante === 'goldstern' || e.entscheidung === 'VEROEFFENTLICHEN' ? 'veroeffentlichen' : 'zurueckweisen', true) }, '🧪 Probelauf');
+  const buttons = h('div', { class: 'row' }, btnRej, btnPub, btnTest);
+  const allButtons = () => [...buttons.querySelectorAll('button')];
+  const decisionLabel = e.entscheidung === 'VEROEFFENTLICHEN' ? 'Veröffentlichen' : 'Zurückweisen';
+  const optNormal = h('button', { class: 'opt', onclick: () => pick('normal') }, `Normal: ${decisionLabel}`, h('small', {}, 'Vorschlag der Prüfung'));
+  const optGold = h('button', { class: 'opt gold', onclick: () => pick('goldstern') }, '⭐ Veröffentlichen + Goldstern', h('small', {}, 'Feedback mit Goldstern-Empfehlung'));
+  function pick(v) {
+    if (done) return;
+    variante = v;
+    fb.value = texts[v];
+    optNormal.classList.toggle('on', v === 'normal');
+    optGold.classList.toggle('on', v === 'goldstern');
+    // Die Goldstern-Variante gibt es nur zusammen mit Veröffentlichen
+    btnRej.disabled = v === 'goldstern';
+    btnPub.textContent = v === 'goldstern' ? '⭐ Veröffentlichen + Goldstern-Empfehlung' : '✅ Veröffentlichen';
+    btnPub.className = v === 'goldstern' ? 'btn-gold' : 'btn-pub';
+  }
+  if (done) allButtons().forEach((b) => (b.disabled = true));
 
   async function go(aktion, probelauf) {
     const sel = [...document.querySelectorAll('input[data-i]')].filter((x) => x.checked).map((x) => x.dataset.i);
     const korrekturen = !(e.kleine_korrekturen || []).length || sel.length === e.kleine_korrekturen.length ? 'alle' : sel.length ? sel.join(',') : 'keine';
     const text = fb.value.trim();
     if (!text) return show('Das Feedback ist leer.', 'err');
-    if (!probelauf && !confirm(`Wirklich ${aktion === 'veroeffentlichen' ? 'VERÖFFENTLICHEN' : 'ZURÜCKWEISEN'}?\n\n„${r.artikel.titel}“`)) return;
-    [...buttons.querySelectorAll('button')].forEach((b) => (b.disabled = true));
+    const was = aktion === 'veroeffentlichen' ? (variante === 'goldstern' ? 'VERÖFFENTLICHEN (mit Goldstern-Feedback)' : 'VERÖFFENTLICHEN') : 'ZURÜCKWEISEN';
+    if (!probelauf && !confirm(`Wirklich ${was}?\n\n„${r.artikel.titel}“`)) return;
+    allButtons().forEach((b) => (b.disabled = true));
     try {
       await gh('/actions/workflows/freigabe.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: {
-        artikel: id, aktion, feedback: text === e.feedback.trim() ? '' : text, korrekturen, probelauf: probelauf ? 'true' : 'false' } }) });
+        artikel: id, aktion, variante, feedback: text === original[variante].trim() ? '' : text, korrekturen, probelauf: probelauf ? 'true' : 'false' } }) });
       show(`${probelauf ? 'Probelauf' : 'Freigabe'} gestartet. Das Ergebnis kommt in 1–3 Minuten per ntfy und erscheint hier.`, '');
       poll(Date.now(), probelauf);
     } catch (err) {
       show(err.message, 'err');
-      [...buttons.querySelectorAll('button')].forEach((b) => (b.disabled = false));
+      allButtons().forEach((b) => (b.disabled = false));
+      pick(variante);
     }
   }
   function show(text, kind) { msg.hidden = false; msg.className = 'msg ' + kind; msg.textContent = text; }
@@ -343,27 +386,51 @@ async function showReview(id) {
       await new Promise((ok) => setTimeout(ok, 15000));
       const cur = await loadReview(id).catch(() => null);
       if (!cur) continue;
-      if (cur.status === 'ausgefuehrt') return show(`Erledigt: ${cur.ausgefuehrt.aktion === 'veroeffentlichen' ? 'veröffentlicht' : 'zurückgewiesen'}.\n${(cur.ausgefuehrt.aenderungen || []).join('\n')}`, 'ok');
+      if (cur.status === 'ausgefuehrt') return show(`Erledigt: ${cur.ausgefuehrt.aktion === 'veroeffentlichen' ? 'veröffentlicht' : 'zurückgewiesen'}${cur.ausgefuehrt.variante === 'goldstern' ? ' – jetzt die Goldstern-Empfehlung an die Redaktion schicken (Knopf oben)' : ''}.\n${(cur.ausgefuehrt.aenderungen || []).join('\n')}`, 'ok');
       if (cur.letzterVersuch && Date.parse(cur.letzterVersuch.am) > since - 5000) {
-        [...buttons.querySelectorAll('button')].forEach((b) => (b.disabled = false));
+        allButtons().forEach((b) => (b.disabled = false));
+        pick(variante);
         return show(`Nicht ausgeführt${cur.letzterVersuch.probelauf ? ' (Probelauf)' : ''}: ${cur.letzterVersuch.fehler}`, 'err');
       }
       if (probelauf && i >= 6) break;
     }
-    [...buttons.querySelectorAll('button')].forEach((b) => (b.disabled = false));
+    allButtons().forEach((b) => (b.disabled = false));
+    pick(variante);
     if (probelauf) show('Probelauf fertig – das Ergebnis steht in der ntfy-Nachricht (bei einem Fehler auch hier).', '');
   }
 
-  view.replaceChildren(
+  // Goldstern-Karte: Checkliste mit Belegen, Empfehlung an die Redaktion (zum Kopieren)
+  const checklist = (e.goldstern_check || []).length
+    ? h('ul', { class: 'check' }, [...e.goldstern_check].sort((a, b) => (a.erfuellt === b.erfuellt ? 0 : a.erfuellt ? 1 : -1) * (einschaetzung === 'POTENZIAL' ? 1 : 0))
+        .map((c) => h('li', { class: c.erfuellt ? 'yes' : 'no' }, h('span', { class: 'mark' }, c.erfuellt ? '✓' : '✗'), h('span', {}, h('strong', {}, c.kriterium), h('br'), h('span', { class: 'muted' }, c.beleg)))))
+    : null;
+  const empfehlung = `Goldstern-Empfehlung: „${r.artikel.titel}“ von ${r.autor.name}\n${r.editLink}\n\n${e.goldstern_empfehlung || ''}`;
+  const copyBtn = h('button', { class: 'btn-gold btn-sm', onclick: async () => {
+    try { await navigator.clipboard.writeText(empfehlung); copyBtn.textContent = '✓ Kopiert'; } catch { prompt('Empfehlung zum Kopieren:', empfehlung); }
+  } }, '📋 Empfehlung kopieren');
+  const goldCard = kandidat
+    ? h('div', { class: 'card goldcard' },
+        h('div', { class: 'cardhead' }, h('h2', { style: 'margin:0' }, '⭐ Goldstern-Kandidat'), copyBtn),
+        h('p', { class: 'muted', style: 'margin:4px 0 8px' }, 'Der Bot vergibt keinen Goldstern – das entscheidest du bzw. die Redaktion.'),
+        e.goldstern_empfehlung ? h('blockquote', {}, e.goldstern_empfehlung) : null,
+        checklist)
+    : einschaetzung === 'POTENZIAL' && checklist
+      ? h('div', { class: 'card potcard' }, h('h2', { style: 'margin:0 0 6px' }, '☆ Goldstern-Potenzial – es fehlt noch etwas'), checklist)
+      : null;
+
+  fill(view, 
     h('p', {}, h('a', { href: '?seite=freigabe' }, '← alle Prüfungen')),
     h('div', { class: 'card' },
-      h('div', {}, statusBadge(r)),
+      h('div', {}, statusBadge(r), kandidat ? h('span', { class: 'badge b-gold', style: 'margin-left:6px' }, '⭐ Goldstern-Kandidat') : null),
       h('h2', { style: 'margin-top:6px' }, r.artikel.titel),
       h('div', { class: 'muted' }, `${r.autor.name} · ${r.autor.rang || ''} · ${r.autor.sterne ?? '?'} Sterne · ${r.autor.goldsterne ?? '?'} Goldsterne`),
       h('div', { class: 'muted' }, `${r.artikel.kategorie} · ${r.artikel.typ} · Runde ${r.version} · `, h('a', { href: r.editLink, target: '_blank', rel: 'noopener' }, 'Text öffnen'))),
+    goldCard,
     h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Begründung für dich'), h('div', { class: 'pre' }, e.begruendung_fuer_mich)),
     r.hinweise && r.hinweise.length ? h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Hinweise des Bots'), h('ul', {}, r.hinweise.map((x) => h('li', {}, x)))) : null,
-    h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Feedback (änderbar)'), fb,
+    h('div', { class: 'card' },
+      kandidat ? h('div', {}, h('h2', { style: 'margin-top:0' }, 'Welches Feedback?'), h('div', { class: 'opts' }, optNormal, optGold)) : null,
+      h('h2', { style: kandidat ? '' : 'margin-top:0' }, 'Feedback (änderbar)'), fb,
       korr.length ? h('div', {}, h('h2', {}, 'Kleine Korrekturen (nur beim Veröffentlichen)'), korr) : null,
       e.notizen_am_textende && e.notizen_am_textende.length ? h('p', { class: 'muted' }, `Wird beim Veröffentlichen gelöscht: ${e.notizen_am_textende.map((n) => `„${n}“`).join(' · ')}`) : null,
       e.tag_best_of ? h('p', { class: 'muted' }, 'Beim Veröffentlichen wird der Tag „Best of campus a college“ gesetzt.') : null,
@@ -372,6 +439,7 @@ async function showReview(id) {
       r.letzterVersuch && !done ? h('p', { class: 'muted' }, `Letzter Versuch ${new Date(r.letzterVersuch.am).toLocaleString('de-AT')}: ${r.letzterVersuch.fehler}`) : null),
     h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Faktencheck'),
       h('ul', {}, (e.faktencheck || []).map((f) => h('li', {}, `${f.aussage} → `, h('strong', {}, f.ergebnis), ' ', f.quelle && /^https?:\/\//.test(f.quelle) ? h('a', { href: f.quelle, target: '_blank', rel: 'noopener noreferrer' }, 'Quelle') : null)))));
+  if (kandidat) pick(variante);
 }
 
 function setup() {
@@ -396,7 +464,7 @@ async function route() {
     else if (seite === 'honorar') await showHonorar();
     else await showOverview();
   } catch (err) {
-    $('#view').replaceChildren(h('div', { class: 'msg err' }, err.message));
+    fill($('#view'), h('div', { class: 'msg err' }, err.message));
     if (/Token/.test(err.message)) setup();
   }
 }

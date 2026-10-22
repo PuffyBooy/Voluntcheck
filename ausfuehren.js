@@ -2,7 +2,7 @@
 // Zurückweisen bzw. Veröffentlichen drücken. Läuft im unsichtbaren Browser auf der echten Bearbeiten-Seite.
 // Danach: Prüfung als „ausgeführt“ markieren, Zeile in die Honorarnote, Nachricht aufs Handy.
 //   CAC_USER=… CAC_PASSWORD=… STATE_DIR=… ARTIKEL=18182[-v1] [AKTION=vorschlag|zurueckweisen|veroeffentlichen]
-//   [FEEDBACK=…] [KORREKTUREN=alle|keine|0,2] [PROBELAUF=true] node ausfuehren.js
+//   [VARIANTE=normal|goldstern] [FEEDBACK=…] [KORREKTUREN=alle|keine|0,2] [PROBELAUF=true] node ausfuehren.js
 'use strict';
 
 const fs = require('fs');
@@ -54,7 +54,11 @@ async function main() {
   const wahl = (process.env.AKTION || 'vorschlag').trim();
   const aktion = wahl === 'vorschlag' ? (r.entscheidung === 'VEROEFFENTLICHEN' ? 'veroeffentlichen' : 'zurueckweisen') : wahl;
   if (!['zurueckweisen', 'veroeffentlichen'].includes(aktion)) throw new execute.Abbruch(`Unbekannte Aktion „${wahl}“`);
-  const feedback = String(process.env.FEEDBACK || '').trim() || r.feedback;
+  // Variante „goldstern“: das zweite Feedback (Veröffentlichen + Goldstern-Empfehlung) – nur bei Kandidaten
+  const variante = (process.env.VARIANTE || 'normal').trim();
+  if (variante === 'goldstern' && !r.goldstern_feedback) throw new execute.Abbruch('Für diesen Text gibt es keine Goldstern-Variante');
+  if (variante === 'goldstern' && aktion !== 'veroeffentlichen') throw new execute.Abbruch('Die Goldstern-Variante geht nur mit „Veröffentlichen“');
+  const feedback = String(process.env.FEEDBACK || '').trim() || (variante === 'goldstern' ? r.goldstern_feedback : r.feedback);
   if (!feedback.trim()) throw new execute.Abbruch('Kein Feedback vorhanden');
   const plan = {
     aktion,
@@ -105,7 +109,7 @@ async function main() {
   if (still) throw new Error(`Nach dem Abschicken steht „${titel}“ noch unter „Ausstehend“ (HTTP ${result.status}) – bitte selbst nachsehen`);
 
   review.status = 'ausgefuehrt';
-  review.ausgefuehrt = { aktion, am: new Date().toISOString(), feedback, aenderungen: changes, feedbackGeaendert: feedback !== r.feedback };
+  review.ausgefuehrt = { aktion, variante, am: new Date().toISOString(), feedback, aenderungen: changes, feedbackGeaendert: feedback !== (variante === 'goldstern' ? r.goldstern_feedback : r.feedback) };
   save(review);
   fs.appendFileSync(
     path.join(OUT, base + '.md'),
@@ -120,7 +124,7 @@ async function main() {
       korr ? `selbst ausgebessert: ${korr} Kleinigkeit${korr > 1 ? 'en' : ''}` : '',
       plan.notizen.length ? 'Notiz gelöscht' : '',
       plan.bestOf ? 'Tag: Best of campus a college' : '',
-      r.goldstern_kandidat && !(review.artikel.honorar ?? /Honorar/.test(review.artikel.typ)) ? 'Goldstern-Empfehlung' : '',
+      variante === 'goldstern' ? 'Goldstern-Empfehlung' : '',
     ].filter(Boolean),
     autor: review.autor.name,
     aktion: aktion === 'veroeffentlichen' ? 'Veröffentlicht' : 'Zurückgewiesen',
@@ -130,7 +134,8 @@ async function main() {
     await ntfy
       .send({
         title: `${aktion === 'veroeffentlichen' ? '✅ Veröffentlicht' : '↩️ Zurückgewiesen'}: ${titel}`.slice(0, 200),
-        message: `${review.autor.name} · Runde ${review.version}${korr ? ` · ${korr} Korrektur(en)` : ''}`,
+        message: `${review.autor.name} · Runde ${review.version}${korr ? ` · ${korr} Korrektur(en)` : ''}` +
+          (variante === 'goldstern' ? `\n⭐ Jetzt der Redaktion empfehlen: ${snap.editLink}\n${r.goldstern_empfehlung || ''}` : ''),
         click: stateLink(`pruefungen/${base}.md`),
         tags: ['white_check_mark'],
         priority: 3,

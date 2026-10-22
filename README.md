@@ -100,6 +100,15 @@ Begründung, Feedback (änderbar), kleine Korrekturen (abwählbar), Faktencheck 
   herausragenden Texten den Tag „Best of campus a college“, trägt das Feedback als Kommentar ein und veröffentlicht.
 - **🧪 Probelauf** – macht alles bis kurz vor dem Absenden, schickt aber nichts ab. Für das erste Mal empfohlen.
 
+**Goldstern:** Der Bot vergibt nie selbst einen Goldstern. Hält Claude einen Text für einen **Goldstern-Kandidaten**,
+steht oben eine goldene Karte mit der Checkliste (sieben Kriterien aus „Der perfekte Text“, je ✓/✗ mit Beleg aus dem
+Text), dem Empfehlungstext an die Redaktion (Knopf „Empfehlung kopieren“) – und du wählst zwischen **zwei Feedbacks**:
+„Normal“ (Vorschlag der Prüfung) oder „⭐ Veröffentlichen + Goldstern“ (Feedback, das den Text lobt und sagt, dass er
+für einen Goldstern empfohlen wurde). Die Goldstern-Variante geht nur mit Veröffentlichen; danach kommt die Empfehlung
+mit Link aufs Handy, damit du sie an die Redaktion schicken kannst, und in der Honorarnote steht „Goldstern-Empfehlung“.
+Fehlt nur noch etwas (z. B. eigenes Foto), zeigt die Seite „☆ Goldstern-Potenzial“ mit dem, was fehlt. Honorartexte
+bekommen nie einen Goldstern-Vorschlag.
+
 Der Bot bedient dafür die echte Bearbeiten-Seite in einem unsichtbaren Browser (wie ein Klick von dir). Er **bricht
 ab und meldet es**, statt zu raten, wenn: der Text seit der Prüfung geändert wurde, jemand anders ihn gerade
 bearbeitet, eine Korrektur nicht eindeutig im Text steht, Co-Autor*innen noch eingetragen werden müssen, oder die Seite

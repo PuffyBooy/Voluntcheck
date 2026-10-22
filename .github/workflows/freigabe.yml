@@ -14,6 +14,11 @@ on:
         type: choice
         options: [vorschlag, zurueckweisen, veroeffentlichen]
         default: vorschlag
+      variante:
+        description: 'Feedback-Variante: normal, oder goldstern (Veröffentlichen + Goldstern-Empfehlung, nur bei Kandidaten)'
+        type: choice
+        options: [normal, goldstern]
+        default: normal
       feedback:
         description: 'Optional: eigenes Feedback statt des Vorschlags'
         type: string
@@ -66,6 +71,7 @@ jobs:
           STATE_DIR: ${{ github.workspace }}/state-dir
           ARTIKEL: ${{ inputs.artikel }}
           AKTION: ${{ inputs.aktion }}
+          VARIANTE: ${{ inputs.variante }}
           FEEDBACK: ${{ inputs.feedback }}
           KORREKTUREN: ${{ inputs.korrekturen }}
           PROBELAUF: ${{ inputs.probelauf }}

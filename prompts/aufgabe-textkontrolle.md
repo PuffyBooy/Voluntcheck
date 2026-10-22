@@ -35,6 +35,23 @@ Hat die Person am Ende des Texts eine Notiz an die Redaktion hinterlassen (z. B.
 ## Co-Autor*innen
 Steht etwas in „Vorschläge für Co-Autoren“, gib die vorgeschlagenen Personen in `co_autoren` zurück (Vorname Nachname, Schule wenn genannt). Hat sich die Person dort nur selbst eingetragen, gib eine leere Liste zurück.
 
+## Goldstern
+Du vergibst nie selbst einen Goldstern – du schätzt nur ein, der Redakteur entscheidet. Bei Honorartexten gibt es keinen Goldstern: dann `goldstern_einschaetzung` = "NEIN", `goldstern_check` = null, `goldstern_feedback` = null.
+
+Sonst prüfst du die Goldstern-Checkliste aus „Der perfekte Text“ und gibst in `goldstern_check` für jedes dieser sieben Kriterien an, ob es erfüllt ist, mit einem kurzen Beleg aus dem Text (Zitat oder Stelle) bzw. was fehlt:
+1. aktuelles, konkretes Thema mit klarem Aufhänger
+2. starker Einstieg passend zur Textsorte
+3. klare Brücke zur Lebenswelt Jugendlicher
+4. echte, selbst recherchierte Zitate („gegenüber *campus a college*“), idealerweise zwei Stimmen
+5. eigene Umfrage, eigenes Erlebnis oder eigene Fotos (eigenes Foto erkennst du am Copyright, z. B. „privat“ oder der Name der Person)
+6. KI höchstens zur Darstellung der eigenen Recherche
+7. Ausstieg ohne Aufsatz-Fazit
+
+`goldstern_einschaetzung`:
+- "KANDIDAT": alles oder fast alles erfüllt und richtig viel Eigenleistung – der Text könnte einen Goldstern bekommen. Dann schreibst du ZWEI Feedbacks: `feedback` wie immer passend zu deiner `entscheidung`, und zusätzlich `goldstern_feedback` – das Feedback für den Fall, dass der Redakteur den Text veröffentlicht und für einen Goldstern empfiehlt (konkret loben, was ihn so stark macht, sagen, dass du ihn der Redaktion für einen Goldstern empfohlen hast, aber nichts versprechen; gleiche Stilregeln: Fließtext, per du, Vorname, keine Grußformel). Dazu `goldstern_empfehlung`: zwei, drei Sätze an die Redaktion, warum er einen Goldstern verdient.
+- "POTENZIAL": stark, aber es fehlt noch etwas Wesentliches (z. B. eigenes Foto, zweite echte Stimme). Dann eher zurückgeben und im `feedback` sagen, was für einen Goldstern noch fehlt. `goldstern_feedback` und `goldstern_empfehlung` = null.
+- "NEIN": sonst. `goldstern_feedback` und `goldstern_empfehlung` = null.
+
 ## Ausgabe
 Antworte am Ende mit genau einem JSON-Block (```json … ```) in diesem Format – Texte auf Deutsch:
 
@@ -47,7 +64,10 @@ Antworte am Ende mit genau einem JSON-Block (```json … ```) in diesem Format �
   "co_autoren": ["…"],
   "tag_best_of": false,
   "goldstern_kandidat": false,
-  "goldstern_empfehlung": "kurzer Empfehlungstext an die Redaktion, nur wenn goldstern_kandidat true ist, sonst null",
+  "goldstern_einschaetzung": "KANDIDAT oder POTENZIAL oder NEIN",
+  "goldstern_check": [{ "kriterium": "…", "erfuellt": true, "beleg": "…" }],
+  "goldstern_feedback": "zweites Feedback für Veröffentlichen mit Goldstern-Empfehlung – nur bei KANDIDAT, sonst null",
+  "goldstern_empfehlung": "kurzer Empfehlungstext an die Redaktion – nur bei KANDIDAT, sonst null",
   "kategorie_hinweis": "… oder null",
   "faktencheck": [{ "aussage": "…", "ergebnis": "bestätigt / falsch / nicht gefunden / ungenau: …", "quelle": "URL" }],
   "textsorte": "Faktenstory / Meinung / Kurzgeschichte / Beobachtung / Porträt / Selbstversuch / Gedicht / …",
@@ -55,5 +75,7 @@ Antworte am Ende mit genau einem JSON-Block (```json … ```) in diesem Format �
   "med_uni": null
 }
 ```
+
+`goldstern_kandidat` ist genau dann true, wenn `goldstern_einschaetzung` "KANDIDAT" ist. `goldstern_check` ist bei Honorartexten null, sonst eine Liste mit den sieben Kriterien.
 
 `med_uni` nur bei Kooperation Med Uni Innsbruck, sonst `null`: `{ "teilnahmeberechtigt": true/false, "thema": "…", "expertin": "…", "zitate_gefunden": 0, "zitate": ["…"] }`.
