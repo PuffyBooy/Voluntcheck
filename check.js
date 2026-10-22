@@ -178,6 +178,9 @@ function remember(r, res, problems) {
 
 /** Gibt es Texte, die die Textkontrolle prüfen soll? → Ausgabe für den nächsten Job im Workflow. */
 function signalReview() {
+  // Alte Versionen (Texte von Schüler*innen) nach 180 Tagen löschen – bei jedem Lauf, auch ohne Textkontrolle.
+  const removed = history.prune(STATE_DIR);
+  if (removed) console.log(`${removed} alte Textversion(en) gelöscht (älter als 180 Tage)`);
   if (!process.env.GITHUB_OUTPUT || process.env.HAS_REVIEW_KEY !== 'true') return;
   if (history.queue(STATE_DIR).length) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'zu_pruefen=true\n');
 }

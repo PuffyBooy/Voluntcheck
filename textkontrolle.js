@@ -94,8 +94,8 @@ function logCost(p) {
 
 async function pruefe(item) {
   const all = history.versions(STATE_DIR, item.newsId);
-  const snap = all.find((s) => s.version === item.version) || all[all.length - 1];
-  if (!snap) throw new Error('gespeicherte Version nicht gefunden');
+  const snap = all.find((s) => s.version === item.version);
+  if (!snap) throw new Error(`gespeicherte Version v${item.version} nicht gefunden`);
   const prev = all.filter((s) => (s.version || 0) < (snap.version || 0)).pop() || null;
   const a = snap.artikel;
   const hinweise = [];
@@ -118,7 +118,8 @@ async function pruefe(item) {
     hinweise.push(`Runde ${snap.version}, aber kein früheres Feedback auf der Seite gefunden – bitte eine Bearbeiten-Seite einer Zweitversion mit „Seite erfassen“ schicken, damit es erkannt wird.`);
   const medUni = medUniInfo(a, prof);
   if (medUni && medUni.teilnahmeberechtigt === null) hinweise.push('Med Uni: Bundesland der Schule unbekannt – bitte selbst prüfen.');
-  const frueher = history.reviews(STATE_DIR, a.newsId).filter((r) => r.version < snap.version);
+  // Nur Feedback, das wirklich bei der Person angekommen ist. Dry-Run-Vorschläge hat sie nie gesehen.
+  const frueher = history.reviews(STATE_DIR, a.newsId).filter((r) => r.version < snap.version && r.status === 'ausgefuehrt');
 
   const { fliesstextHtml, ...artikel } = a;
   const input = {
@@ -134,6 +135,7 @@ async function pruefe(item) {
   if (!input.versionsvergleich && snap.version > 1) hinweise.push('Vorige Version nicht gespeichert (der Bot hat sie nicht gelesen) – kein Versionsvergleich.');
 
   const res = await review(input, { model: TK.modell, effort: TK.aufwand, richtlinien: TK.richtlinien });
+  if (!res.usage.searches || !res.ergebnis.faktencheck.length) hinweise.push('Kein Faktencheck per Websuche gemacht – bitte selbst prüfen.');
   const p = {
     newsId: a.newsId,
     version: snap.version,
@@ -164,7 +166,8 @@ async function pruefe(item) {
     await ntfy
       .send({
         title: `📝 Dry-Run: ${r.entscheidung === 'VEROEFFENTLICHEN' ? 'Veröffentlichen' : 'Zurückweisen'} – ${a.titel}`.slice(0, 200),
-        message: `${autor.name} · ${autor.rang} · Runde ${snap.version}\n${r.begruendung_fuer_mich}`.slice(0, 1500),
+        // Keine Inhalte/Bewertung über ntfy.sh (fremder Server) – die stehen nur im privaten Repo hinter dem Link.
+        message: `${autor.name} · ${autor.rang} · Runde ${snap.version} · ${r.textsorte}${hinweise.length ? '\n⚠️ ' + hinweise.length + ' Hinweis(e) des Bots' : ''}`,
         click: link,
         tags: ['memo'],
         priority: 3,
@@ -178,9 +181,9 @@ async function pruefe(item) {
       await ntfy
         .send({ title: `🚫 Med Uni: nicht teilnahmeberechtigt – ${a.titel}`.slice(0, 200), message: `${autor.name} · ${medUni.schule} · ${medUni.bundesland}\nNichts gelöscht – bitte selbst entscheiden.`, click: snap.editLink, tags: ['no_entry'], priority: 4 })
         .catch((e) => console.error('ntfy:', e.message));
-    if (r.goldstern_kandidat && a.typ !== 'Honorar')
+    if (r.goldstern_kandidat && !(a.honorar ?? /Honorar/.test(a.typ)))
       await ntfy
-        .send({ title: `⭐ Goldstern-Kandidat: ${a.titel}`.slice(0, 200), message: `${autor.name}\n${r.goldstern_empfehlung || ''}\n${snap.editLink}`.slice(0, 1500), click: snap.editLink, tags: ['star'], priority: 3 })
+        .send({ title: `⭐ Goldstern-Kandidat: ${a.titel}`.slice(0, 200), message: `${autor.name} – Empfehlung in der Prüfung`, click: link, tags: ['star'], priority: 3, actions: [{ action: 'view', label: 'Text öffnen', url: snap.editLink }] })
         .catch((e) => console.error('ntfy:', e.message));
   }
   return p;
@@ -191,8 +194,6 @@ async function main() {
     console.log('ANTHROPIC_API_KEY fehlt – keine Prüfung. Gelesene Versionen bleiben gespeichert.');
     return;
   }
-  const removed = history.prune(STATE_DIR);
-  if (removed) console.log(`${removed} alte Version(en) gelöscht (älter als 180 Tage)`);
   let q = history.queue(STATE_DIR);
   if (process.env.ARTIKEL) {
     // Von Hand: einen bestimmten Artikel (neueste gespeicherte Version) prüfen, auch wenn er schon geprüft wurde.
@@ -203,23 +204,31 @@ async function main() {
   const now = Date.now();
   const stale = q.filter((x) => !x.vonHand && now - Date.parse(x.at) > MAX_AGE_H * 3600000);
   for (const x of stale) console.log(`übersprungen (älter als ${MAX_AGE_H} h): ${x.titel} v${x.version}`);
-  q = q.filter((x) => !stale.includes(x));
+  const exhausted = q.filter((x) => !x.vonHand && (x.versuche || 0) >= 2); // zweimal abgebrochen (z. B. Zeitlimit)
+  for (const x of exhausted) console.log(`aufgegeben nach ${x.versuche} Versuchen: ${x.titel} v${x.version}`);
+  q = q.filter((x) => !stale.includes(x) && !exhausted.includes(x));
   const batch = q.slice(0, Math.max(1, TK.maxTexteProLauf));
-  const rest = q.slice(batch.length);
   console.log(`Zu prüfen: ${q.length} · jetzt: ${batch.length} · Modell ${TK.modell} · Dry-Run`);
-  const failed = [];
+  const clean = (list) => list.map(({ vonHand, ...x }) => x);
+  history.setQueue(STATE_DIR, clean(q));
   for (const item of batch) {
+    // Vor jeder Prüfung den Versuch zählen und die Warteschlange speichern: bricht der Job mitten drin ab
+    // (Zeitlimit), wird derselbe Text nicht endlos neu geprüft.
+    item.versuche = (item.versuche || 0) + 1;
+    history.setQueue(STATE_DIR, clean(q));
     try {
       await pruefe(item);
+      q = q.filter((x) => x !== item);
     } catch (e) {
       console.error(`✖ ${item.titel} (v${item.version}): ${e.message}`);
-      item.versuche = (item.versuche || 0) + 1;
-      if (item.versuche < 2) failed.push(item);
-      else if (ntfy.enabled())
-        await ntfy.send({ title: `⚠️ Prüfung fehlgeschlagen: ${item.titel}`.slice(0, 200), message: e.message.slice(0, 500), tags: ['warning'], priority: 3 }).catch(() => {});
+      if (item.versuche >= 2) {
+        q = q.filter((x) => x !== item);
+        if (ntfy.enabled())
+          await ntfy.send({ title: `⚠️ Prüfung fehlgeschlagen: ${item.titel}`.slice(0, 200), message: e.message.slice(0, 300), tags: ['warning'], priority: 3 }).catch(() => {});
+      }
     }
+    history.setQueue(STATE_DIR, clean(q));
   }
-  history.setQueue(STATE_DIR, [...rest, ...failed].map(({ vonHand, ...x }) => x));
 }
 
 main().catch((e) => {
