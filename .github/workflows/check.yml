@@ -29,6 +29,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      zu_pruefen: ${{ steps.pruefen.outputs.zu_pruefen }}
     steps:
       - name: Zeitfenster (8–22 Uhr in Wien)
         id: pause
@@ -55,6 +57,7 @@ jobs:
           fi
 
       - name: Prüfen
+        id: pruefen
         if: steps.pause.outputs.skip != 'true'
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -69,6 +72,8 @@ jobs:
           AUTO_CLAIM: ${{ vars.AUTO_CLAIM }}
           # Zufällige Wartezeit vor dem Claim in Minuten (leer/0 = aus, z. B. 20 = 0–20 Min.)
           CLAIM_DELAY_MAX: ${{ vars.CLAIM_DELAY_MAX }}
+          # Textkontrolle: nur anstoßen, wenn ein API-Key hinterlegt ist und sie nicht per Variable ausgeschaltet ist
+          HAS_REVIEW_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' && vars.TEXTKONTROLLE != 'aus' }}
         run: node check.js
 
       - name: Zustand speichern
@@ -79,4 +84,46 @@ jobs:
           git add -A
           git diff --cached --quiet && exit 0
           git commit -q -m "Zustand $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin HEAD:state
+
+  # Textkontrolle (Dry-Run): läuft nur, wenn oben ein Text geclaimt und ausgelesen wurde. Prüft mit Claude, legt das
+  # Ergebnis im Branch "state" unter pruefungen/ ab und meldet es per ntfy. Trägt nichts ein, klickt nichts.
+  textkontrolle:
+    needs: check
+    if: needs.check.outputs.zu_pruefen == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --omit=dev --no-audit --no-fund
+
+      - name: Zustand aus Branch "state" holen
+        run: |
+          git config user.name "volontaers-alarm"
+          git config user.email "volontaers-alarm@users.noreply.github.com"
+          git fetch --depth=1 origin state
+          git worktree add -B state state-dir FETCH_HEAD
+
+      - name: Texte prüfen
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          NTFY_SERVER: ${{ vars.NTFY_SERVER }}
+          STATE_DIR: ${{ github.workspace }}/state-dir
+        run: node textkontrolle.js
+
+      - name: Zustand speichern
+        if: always()
+        working-directory: state-dir
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Textkontrolle $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q origin HEAD:state

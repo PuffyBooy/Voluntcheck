@@ -8,8 +8,11 @@
     "start": "node server.js",
     "test-parse": "node lib/scraper.js"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.1.0",
     "web-push": "^3.6.7"
   }
 }

@@ -1,0 +1,228 @@
+// Textkontrolle (Dry-Run): geclaimte Texte aus der Warteschlange von Claude prüfen lassen, Ergebnis im Branch "state"
+// unter pruefungen/ ablegen und per ntfy melden. Trägt NICHTS ein und klickt NICHTS – das kommt erst nach deiner Freigabe.
+//   ANTHROPIC_API_KEY=… STATE_DIR=… [ARTIKEL=<artikel-id>] node textkontrolle.js
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const history = require('./lib/history');
+const profile = require('./lib/profile');
+const ntfy = require('./lib/ntfy');
+const { review } = require('./lib/review');
+
+const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
+const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
+const TK = CONFIG.textkontrolle;
+const OUT = path.join(STATE_DIR, 'pruefungen');
+const MAX_AGE_H = 24; // ältere Einträge in der Warteschlange werden nicht mehr geprüft (Text ist längst weiter)
+const REPO = process.env.GITHUB_REPOSITORY || 'PuffyBooy/Voluntcheck';
+const stateLink = (rel) => `https://github.com/${REPO}/blob/state/${rel}`;
+
+const vorname = (name) => String(name || '').trim().split(/\s+/)[0] || '';
+
+/** Med-Uni-Regel: Bundesland der Schule (aus der Bearbeiten-Seite, sonst aus dem Profil). */
+function medUniInfo(a, prof) {
+  if (!a.medUni) return null;
+  const bl = (a.schule && a.schule.bundesland) || (prof && prof.bundesland) || null;
+  const erlaubt = CONFIG.medUni.bundeslaender;
+  return {
+    bundesland: bl && bl !== 'anderes Bundesland' ? bl : bl ? `nicht ${erlaubt.join('/')}` : 'unbekannt',
+    teilnahmeberechtigt: bl === null ? null : erlaubt.includes(bl),
+    schule: a.schule ? `${a.schule.name} (${a.schule.adresse})` : prof ? `${prof.schule} (${prof.plz} ${prof.ort})` : '',
+    zitateNoetig: CONFIG.medUni.zitateNoetig,
+    themen: CONFIG.medUni.themen,
+  };
+}
+
+function markdown(p) {
+  const r = p.ergebnis;
+  const a = p.artikel;
+  const lines = [
+    `# ${r.entscheidung === 'VEROEFFENTLICHEN' ? '✅ Veröffentlichen' : '↩️ Zurückweisen'}: ${a.titel}`,
+    '',
+    `**${p.autor.name || '?'}** · ${p.autor.rang || '?'} · ${p.autor.sterne ?? '?'} Sterne · ${p.autor.goldsterne ?? '?'} Goldsterne · ${a.schule ? a.schule.name + ', ' + (a.schule.bundesland || '?') : 'Schule ?'}`,
+    `${a.kategorie} · ${a.typ}${a.kampagne ? ' „' + a.kampagne + '“' : ''} · Runde ${p.version} · ${a.zeichen} Zeichen · [Bearbeiten](${p.editLink})`,
+    '',
+    `> **Dry-Run** – nichts eingetragen, nichts geklickt. Geprüft ${new Date(p.geprueftAm).toLocaleString('de-AT', { timeZone: 'Europe/Vienna' })} mit ${p.model}, ca. ${p.kosten.toFixed(2)} $.`,
+    '',
+    '## Begründung für dich',
+    '',
+    r.begruendung_fuer_mich,
+    '',
+    '## Feedback für ' + (vorname(p.autor.name) || 'die Autorin/den Autor'),
+    '',
+    r.feedback,
+    '',
+  ];
+  if (p.medUni) lines.push('## Med Uni Innsbruck', '', `Bundesland: ${p.medUni.bundesland} → ${p.medUni.teilnahmeberechtigt === false ? '**nicht teilnahmeberechtigt**' : p.medUni.teilnahmeberechtigt ? 'teilnahmeberechtigt' : 'unklar'}`, r.med_uni ? `Expert*in: ${r.med_uni.expertin} · ${r.med_uni.zitate_gefunden} Zitat(e)` : '', '');
+  if (r.kleine_korrekturen.length) {
+    lines.push('## Kleine Korrekturen', '', '| Stelle | alt | neu |', '|---|---|---|');
+    for (const k of r.kleine_korrekturen) lines.push(`| ${[k.stelle, k.alt, k.neu].map((x) => String(x).replace(/\|/g, '/').replace(/\n/g, ' ')).join(' | ')} |`);
+    lines.push('');
+  }
+  lines.push('## Faktencheck', '');
+  for (const f of r.faktencheck) lines.push(`- ${f.aussage} → **${f.ergebnis}**${f.quelle ? ` ([Quelle](${f.quelle}))` : ''}`);
+  if (!r.faktencheck.length) lines.push('- (keine überprüfbaren Aussagen gefunden)');
+  lines.push('', '## Sonst', '');
+  lines.push(`- Textsorte: ${r.textsorte}`);
+  lines.push(`- Co-Autor*innen eintragen: ${r.co_autoren.length ? r.co_autoren.join(', ') : '–'}${a.coAutorenVorschlag ? ` (Vorschlag im Feld: „${a.coAutorenVorschlag}“)` : ''}`);
+  lines.push(`- Notizen am Textende (werden vor dem Veröffentlichen gelöscht): ${r.notizen_am_textende.length ? r.notizen_am_textende.map((n) => `„${n}“`).join(' · ') : '–'}`);
+  lines.push(`- Tag „Best of campus a college“: ${r.tag_best_of ? 'ja' : 'nein'} · Goldstern-Kandidat: ${r.goldstern_kandidat ? 'ja' : 'nein'}`);
+  if (r.goldstern_empfehlung) lines.push(`- Goldstern-Empfehlung: ${r.goldstern_empfehlung}`);
+  if (r.kategorie_hinweis) lines.push(`- Kategorie: ${r.kategorie_hinweis}`);
+  if (p.hinweise.length) lines.push('', '## Hinweise des Bots', '', ...p.hinweise.map((h) => `- ${h}`));
+  return lines.join('\n') + '\n';
+}
+
+/** Kosten pro Monat mitschreiben (pruefungen/kosten.json). */
+function logCost(p) {
+  const file = path.join(OUT, 'kosten.json');
+  let k = {};
+  try {
+    k = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {}
+  const m = p.geprueftAm.slice(0, 7);
+  k[m] = k[m] || { texte: 0, dollar: 0, suchen: 0, tokensIn: 0, tokensOut: 0 };
+  k[m].texte++;
+  k[m].dollar = +(k[m].dollar + p.kosten).toFixed(4);
+  k[m].suchen += p.usage.searches;
+  k[m].tokensIn += p.usage.input + p.usage.cacheWrite + p.usage.cacheRead;
+  k[m].tokensOut += p.usage.output;
+  fs.writeFileSync(file, JSON.stringify(k, null, 1) + '\n');
+  return k[m];
+}
+
+async function pruefe(item) {
+  const all = history.versions(STATE_DIR, item.newsId);
+  const snap = all.find((s) => s.version === item.version) || all[all.length - 1];
+  if (!snap) throw new Error('gespeicherte Version nicht gefunden');
+  const prev = all.filter((s) => (s.version || 0) < (snap.version || 0)).pop() || null;
+  const a = snap.artikel;
+  const hinweise = [];
+
+  let prof = null;
+  if (snap.liste && snap.liste.profile) {
+    prof = await profile.fetchProfile(snap.liste.profile).catch((e) => {
+      hinweise.push('Profil nicht lesbar: ' + e.message);
+      return null;
+    });
+  } else hinweise.push('Kein Profil-Link in der Artikelliste – Sterne unbekannt');
+  const autor = {
+    name: (prof && prof.name) || (snap.liste && snap.liste.author) || '',
+    rang: (prof && prof.rang) || (snap.liste && snap.liste.listRole) || '',
+    sterne: prof ? prof.sterne : null,
+    goldsterne: prof ? prof.goldsterne : null,
+    alter: prof ? prof.alter : null,
+  };
+  if (snap.version > 1 && !a.fruehereRueckmeldungen.length && !a.kommentarfelder.zurueckweisen)
+    hinweise.push(`Runde ${snap.version}, aber kein früheres Feedback auf der Seite gefunden – bitte eine Bearbeiten-Seite einer Zweitversion mit „Seite erfassen“ schicken, damit es erkannt wird.`);
+  const medUni = medUniInfo(a, prof);
+  if (medUni && medUni.teilnahmeberechtigt === null) hinweise.push('Med Uni: Bundesland der Schule unbekannt – bitte selbst prüfen.');
+  const frueher = history.reviews(STATE_DIR, a.newsId).filter((r) => r.version < snap.version);
+
+  const { fliesstextHtml, ...artikel } = a;
+  const input = {
+    artikel,
+    autor,
+    runde: snap.version,
+    eingereicht: snap.liste ? snap.liste.submitted : '',
+    fruehereRueckmeldungenDerRedaktion: [...a.fruehereRueckmeldungen, a.kommentarfelder.zurueckweisen].filter(Boolean),
+    fruehereBotPruefungen: frueher.map((r) => ({ version: r.version, entscheidung: r.ergebnis.entscheidung, feedback: r.ergebnis.feedback })),
+    versionsvergleich: history.compare(prev, snap),
+    medUni,
+  };
+  if (!input.versionsvergleich && snap.version > 1) hinweise.push('Vorige Version nicht gespeichert (der Bot hat sie nicht gelesen) – kein Versionsvergleich.');
+
+  const res = await review(input, { model: TK.modell, effort: TK.aufwand, richtlinien: TK.richtlinien });
+  const p = {
+    newsId: a.newsId,
+    version: snap.version,
+    geprueftAm: new Date().toISOString(),
+    dryRun: true,
+    editLink: snap.editLink,
+    artikel: { ...artikel, fliesstext: undefined },
+    autor,
+    medUni,
+    hinweise,
+    ergebnis: res.ergebnis,
+    model: res.model,
+    usage: res.usage,
+    kosten: res.kosten,
+    repariert: res.repariert,
+    status: 'wartet-auf-freigabe',
+  };
+  fs.mkdirSync(OUT, { recursive: true });
+  const base = `${a.newsId}-v${snap.version}`;
+  fs.writeFileSync(path.join(OUT, base + '.json'), JSON.stringify(p, null, 1) + '\n');
+  fs.writeFileSync(path.join(OUT, base + '.md'), markdown({ ...p, artikel: a }));
+  const monat = logCost(p);
+  console.log(`✔ ${a.titel} (v${snap.version}) → ${res.ergebnis.entscheidung} · ${res.usage.searches} Suchen · ${res.kosten.toFixed(3)} $ (Monat: ${monat.texte} Texte, ${monat.dollar.toFixed(2)} $)`);
+
+  const link = stateLink(`pruefungen/${base}.md`);
+  const r = res.ergebnis;
+  if (ntfy.enabled()) {
+    await ntfy
+      .send({
+        title: `📝 Dry-Run: ${r.entscheidung === 'VEROEFFENTLICHEN' ? 'Veröffentlichen' : 'Zurückweisen'} – ${a.titel}`.slice(0, 200),
+        message: `${autor.name} · ${autor.rang} · Runde ${snap.version}\n${r.begruendung_fuer_mich}`.slice(0, 1500),
+        click: link,
+        tags: ['memo'],
+        priority: 3,
+        actions: [
+          { action: 'view', label: 'Prüfung ansehen', url: link },
+          { action: 'view', label: 'Text öffnen', url: snap.editLink },
+        ],
+      })
+      .catch((e) => console.error('ntfy:', e.message));
+    if (medUni && medUni.teilnahmeberechtigt === false)
+      await ntfy
+        .send({ title: `🚫 Med Uni: nicht teilnahmeberechtigt – ${a.titel}`.slice(0, 200), message: `${autor.name} · ${medUni.schule} · ${medUni.bundesland}\nNichts gelöscht – bitte selbst entscheiden.`, click: snap.editLink, tags: ['no_entry'], priority: 4 })
+        .catch((e) => console.error('ntfy:', e.message));
+    if (r.goldstern_kandidat && a.typ !== 'Honorar')
+      await ntfy
+        .send({ title: `⭐ Goldstern-Kandidat: ${a.titel}`.slice(0, 200), message: `${autor.name}\n${r.goldstern_empfehlung || ''}\n${snap.editLink}`.slice(0, 1500), click: snap.editLink, tags: ['star'], priority: 3 })
+        .catch((e) => console.error('ntfy:', e.message));
+  }
+  return p;
+}
+
+async function main() {
+  if (!process.env.ANTHROPIC_API_KEY) {
+    console.log('ANTHROPIC_API_KEY fehlt – keine Prüfung. Gelesene Versionen bleiben gespeichert.');
+    return;
+  }
+  const removed = history.prune(STATE_DIR);
+  if (removed) console.log(`${removed} alte Version(en) gelöscht (älter als 180 Tage)`);
+  let q = history.queue(STATE_DIR);
+  if (process.env.ARTIKEL) {
+    // Von Hand: einen bestimmten Artikel (neueste gespeicherte Version) prüfen, auch wenn er schon geprüft wurde.
+    const v = history.versions(STATE_DIR, process.env.ARTIKEL).pop();
+    if (!v) throw new Error(`Artikel ${process.env.ARTIKEL}: keine gespeicherte Version`);
+    q = [{ newsId: v.artikel.newsId, version: v.version, titel: v.artikel.titel, at: new Date().toISOString(), vonHand: true }, ...q.filter((x) => x.newsId !== v.artikel.newsId)];
+  }
+  const now = Date.now();
+  const stale = q.filter((x) => !x.vonHand && now - Date.parse(x.at) > MAX_AGE_H * 3600000);
+  for (const x of stale) console.log(`übersprungen (älter als ${MAX_AGE_H} h): ${x.titel} v${x.version}`);
+  q = q.filter((x) => !stale.includes(x));
+  const batch = q.slice(0, Math.max(1, TK.maxTexteProLauf));
+  const rest = q.slice(batch.length);
+  console.log(`Zu prüfen: ${q.length} · jetzt: ${batch.length} · Modell ${TK.modell} · Dry-Run`);
+  const failed = [];
+  for (const item of batch) {
+    try {
+      await pruefe(item);
+    } catch (e) {
+      console.error(`✖ ${item.titel} (v${item.version}): ${e.message}`);
+      item.versuche = (item.versuche || 0) + 1;
+      if (item.versuche < 2) failed.push(item);
+      else if (ntfy.enabled())
+        await ntfy.send({ title: `⚠️ Prüfung fehlgeschlagen: ${item.titel}`.slice(0, 200), message: e.message.slice(0, 500), tags: ['warning'], priority: 3 }).catch(() => {});
+    }
+  }
+  history.setQueue(STATE_DIR, [...rest, ...failed].map(({ vonHand, ...x }) => x));
+}
+
+main().catch((e) => {
+  console.error('Textkontrolle fehlgeschlagen:', e.message);
+  process.exit(1);
+});

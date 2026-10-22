@@ -46,24 +46,36 @@ Dann kommen wieder nur Benachrichtigungen (Volontär*innen ohne Honorar/Sachprei
 
 Variante B (eigener Server, unten) arbeitet noch mit veröffentlichten Artikeln und der Tag-Sperrliste `blocked-tags.txt`.
 
-## 📝 Textkontrolle (im Aufbau)
+## 📝 Textkontrolle (Dry-Run)
 
-Nach dem Claimen soll der Bot jeden Text auslesen, von Claude nach den Redaktionsrichtlinien (`prompts/`) prüfen lassen
-und dir Feedback + Entscheidung (Zurückweisen/Veröffentlichen) zur Freigabe vorlegen. Einstellungen in `config.json`
-(Modus `freigabe`, Dry-Run an, max. Texte pro Lauf, Modell, Med-Uni-Themen). Die Blockliste bleibt `ignored-authors.txt`.
+Nach jedem Claim liest der Bot die Bearbeiten-Seite aus (Titel, Vorspann, Fließtext mit Zwischenüberschriften/Fett/
+Kursiv/Links, Kategorie, Typ, Bilder mit Bildtitel/Bildtext/Copyright, Tags, Co-Autor-Vorschläge, Schule mit
+Bundesland) und speichert die Version im Branch `state` unter `texte/<artikel-id>/v<version>.json`. Danach lässt ein
+zweiter Schritt im selben Lauf den Text von Claude prüfen – mit Websuche für den Faktencheck, nach den Richtlinien in
+`prompts/` – und legt das Ergebnis unter `pruefungen/<artikel-id>-v<version>.md` (zum Lesen) und `.json` ab. Du bekommst
+eine ntfy-Nachricht „📝 Dry-Run: Zurückweisen/Veröffentlichen – <Titel>“ mit Link zur Prüfung.
+**Im Dry-Run wird nichts eingetragen und nichts geklickt.** Freigeben und Ausführen kommt im nächsten Schritt.
 
-**Schritt 1 – Bearbeiten-Seiten erfassen** (damit das Auslesen an der echten Seite gebaut wird, nicht geraten):
-Actions → **Seite erfassen** → Run workflow. Ohne Link nimmt er die Texte, die der Bot gerade reserviert hat (sperrt
-also nichts zusätzlich); alternativ den Link zu einer Bearbeiten-Seite eintragen, z. B. eines eigenen Texts. Danach im
-Lauf unten bei **Artifacts** `bearbeiten-seiten` herunterladen (wird nach 1 Tag gelöscht). Sicherheits-Token sind
-entfernt, der Inhalt (Text, Namen) aber nicht – die Datei also nur an Claude weitergeben.
+**Einrichten:** GitHub → Settings → Secrets and variables → Actions → Secret `ANTHROPIC_API_KEY` anlegen. Ohne Key wird
+nur ausgelesen und gespeichert, nicht geprüft. Ausschalten trotz Key: Variable `TEXTKONTROLLE` = `aus`.
 
-Schon fertig:
-- Erstversionen werden vor Zweit- und Folgeversionen geclaimt.
-- `lib/profile.js`: Sterne, Goldsterne, Rang, Schule und Bundesland (über die Postleitzahl der Schulseite:
-  6000–6699 und 99xx = Tirol, 6700–6999 = Vorarlberg). Test: `node lib/profile.js /profil/<id>`.
-- `lib/honorarnote.js`: führt `honorarnote/honorarnote-textbearbeitung.md` im Branch `state` (pro Monat eine Tabelle,
-  Summe in der Überschrift). Die Datei wird beim nächsten Lauf angelegt.
+**Von Hand prüfen:** Actions → **Textkontrolle** → Run workflow. Leer = wartende Texte; mit Artikel-ID = diesen Text
+(neueste gespeicherte Version) noch einmal prüfen, z. B. nachdem du die Richtlinien geändert hast.
+
+- **Einstellungen** in `config.json`: Modell (`claude-opus-5-5`), Aufwand, max. Texte pro Lauf (3), Med-Uni-Themen.
+  Die Aufgabe für Claude steht in `prompts/aufgabe-textkontrolle.md`, die Richtlinien daneben – Änderungen dort wirken
+  ab dem nächsten Lauf. Blockliste bleibt `ignored-authors.txt`.
+- **Kosten** pro Monat: `pruefungen/kosten.json` im Branch `state` (Texte, Dollar, Suchen, Tokens).
+- **Med Uni Innsbruck:** Bundesland über die Postleitzahl der Schule (Tirol 6000–6699 + 99xx, Vorarlberg 6700–6999).
+  Nicht teilnahmeberechtigt → eigene Nachricht „🚫 Med Uni …“, nichts wird gelöscht.
+- **Goldstern-Kandidaten** (nie bei Honorartexten): eigene Nachricht „⭐ …“ mit Link und Empfehlungstext.
+- **Fehlt etwas auf der Seite** (Seite geändert), wird der Text nicht geprüft; die Meldung nennt das fehlende Element.
+  Alle Stellen, an denen gelesen wird, stehen in `lib/selectors.js`.
+- Texte werden nach 180 Tagen aus `texte/` gelöscht. Erstversionen werden vor Folgeversionen geclaimt.
+
+**Seite erfassen** (für Anpassungen am Auslesen): Actions → **Seite erfassen** → Run workflow. Ohne Link nimmt er die
+Texte, die der Bot gerade reserviert hat; Download unter **Artifacts** (1 Tag). Sicherheits-Token sind entfernt, der
+Inhalt nicht – nur an Claude weitergeben.
 
 Es gibt zwei Betriebsarten. **Variante A braucht keinen Server** und ist die einfachste.
 

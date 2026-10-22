@@ -11,6 +11,8 @@ const scraper = require('./lib/scraper');
 const ntfy = require('./lib/ntfy');
 const admin = require('./lib/admin');
 const honorarnote = require('./lib/honorarnote');
+const article = require('./lib/article');
+const history = require('./lib/history');
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const STATE_FILE = path.join(STATE_DIR, 'check-state.json');
@@ -158,6 +160,27 @@ async function notify(msg, problems) {
 }
 
 const hhmm = (d) => d.toLocaleTimeString('de-AT', { timeZone: 'Europe/Vienna', hour: '2-digit', minute: '2-digit' });
+
+/** Textkontrolle: geclaimte Bearbeiten-Seite auslesen, Version speichern und zur Prüfung vormerken. */
+function remember(r, res, problems) {
+  if (!res.html) return;
+  try {
+    const a = article.parseEditPage(res.html, { url: new URL(editHref(r), scraper.BASE).href });
+    const liste = { author: r.author, listRole: r.listRole, profile: r.profile ? new URL(r.profile, scraper.BASE).href : '', submitted: r.submitted, school: r.school };
+    history.saveVersion(STATE_DIR, { version: r.version || 0, gelesenAm: new Date().toISOString(), editLink: a.url, liste, artikel: a });
+    history.enqueue(STATE_DIR, { newsId: a.newsId, version: r.version || 0, titel: a.titel });
+    console.log(`    ausgelesen: Artikel ${a.newsId} · ${a.kategorie} · ${a.typ} · ${a.zeichen} Zeichen · ${a.bilder.length} Bild(er)`);
+  } catch (e) {
+    console.log('    Auslesen fehlgeschlagen:', e.message);
+    problems.push(`„${r.title}“: ${e.message}`);
+  }
+}
+
+/** Gibt es Texte, die die Textkontrolle prüfen soll? → Ausgabe für den nächsten Job im Workflow. */
+function signalReview() {
+  if (!process.env.GITHUB_OUTPUT || process.env.HAS_REVIEW_KEY !== 'true') return;
+  if (history.queue(STATE_DIR).length) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'zu_pruefen=true\n');
+}
 
 /** Nachricht nach einem Claim-Versuch. */
 function claimMessage(r, res, i, n) {
@@ -323,6 +346,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
         if (res.ok) {
           claimedNow++;
           state.active.push({ key: claimKey(r), rowId: rowId(r), at: Date.now(), href: editHref(r), title: r.title });
+          remember(r, res, problems);
         }
         console.log(`${res.ok ? '✅ geclaimt' : '⚠️ nicht geclaimt'}: ${r.title} – ${JSON.stringify({ status: res.status, path: res.finalPath, title: res.title, notice: res.notice, locked: res.lockedByOther, form: res.hasForm, error: res.error })}`);
         state.articles.unshift({
@@ -470,7 +494,7 @@ if (MODE === 'aus' && !isTestRun && !TURBO_MIN) {
   process.exit(0);
 }
 console.log(`Bot-Schalter: ${MODE}`);
-(TURBO_MIN && AUTO_CLAIM && !isTestRun ? turbo() : main()).catch((e) => {
+(TURBO_MIN && AUTO_CLAIM && !isTestRun ? turbo() : main()).then(signalReview, (e) => {
   console.error('Prüfung fehlgeschlagen:', e.message);
   process.exit(1);
 });
