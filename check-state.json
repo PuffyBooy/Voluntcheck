@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T08:50:44.136Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wie viel Bewegung steckt wirklich in meinem Alltag?","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:6dc57b1905708a2e#v1"},
   {"foundAt":"2026-10-22T08:40:49.958Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Der perfekte Urlaub eurer Verwandten","author":"varcar adin","role":"Volontär","version":1,"typ":"Honorar","id":"t:11296598131113fd#v1"},
   {"foundAt":"2026-10-22T08:40:49.952Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Zwei Freunde, zwei Schlafrhythmen: Wie gesund schlafen Jugendliche wirklich?","author":"Böjtös David","role":"Volontär","version":1,"typ":"Honorar","id":"t:dd7345d9c118c295#v1"},
   {"foundAt":"2026-10-22T07:10:48.127Z","claimed":true,"reason":"geclaimt","title":"Unser Heimatland zu verlassen","author":"Amaris Marianna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:a65d9af2efad60a1#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-13T08:40:44.753Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Sind Noten wirklich gerecht? Warum ich sie trotzdem brauche","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:c89a2a50ca6779eb"},
   {"foundAt":"2026-10-13T08:40:44.753Z","notify":false,"reason":"Honorar","title":"Warum habe ich gezögert?","author":"Suppan Amelie","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17368 special type","id":"t:ef460484791c0fd2"},
   {"foundAt":"2026-10-13T08:40:44.702Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"816 Gratis-Pässe für Österreich: Mit 18 kostenlos durch Europa","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:6f8fde6f1b8906b9"},
-  {"foundAt":"2026-10-13T07:20:43.329Z","notify":false,"reason":"Honorar","title":"Warum schaut niemand hin?","author":"Suppan Amelie","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17341 special type","id":"t:2f1b30f066a45ff9"},
-  {"foundAt":"2026-10-13T07:01:12.371Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Neben der Schule arbeiten: Eigenes Geld oder zu viel Stress?","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:c5b94b445abdc246"}
+  {"foundAt":"2026-10-13T07:20:43.329Z","notify":false,"reason":"Honorar","title":"Warum schaut niemand hin?","author":"Suppan Amelie","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17341 special type","id":"t:2f1b30f066a45ff9"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -634,7 +634,8 @@
   "t:27eed177037f0c5b",
   "t:a65d9af2efad60a1",
   "t:dd7345d9c118c295",
-  "t:11296598131113fd"
+  "t:11296598131113fd",
+  "t:6dc57b1905708a2e"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
