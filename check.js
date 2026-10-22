@@ -34,8 +34,17 @@ const MODE = (() => {
 const AUTO_CLAIM = process.env.AUTO_CLAIM !== 'false' && (MODE === 'korrigieren' || MODE === 'claimen');
 const KORRIGIEREN = MODE === 'korrigieren';
 const MAX_VERSION = +(process.env.MAX_VERSION || 3); // Version 1–3 claimen, ab 4 nicht
-const MAX_ACTIVE = +(process.env.MAX_ACTIVE || 3); // höchstens so viele Texte gleichzeitig reserviert
-// Turbo: auf Knopfdruck X Minuten lang alle 30 s prüfen und sofort claimen, ohne 3er-Limit (max. TURBO_MAX_CLAIMS).
+// Höchstens so viele Texte gleichzeitig reserviert: Einstellung von der Steuerzentrale (einstellungen.json im Branch
+// state, Workflow „Bot-Einstellung“), sonst MAX_ACTIVE, sonst 3.
+const MAX_ACTIVE = (() => {
+  let n;
+  try {
+    n = JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'einstellungen.json'), 'utf8')).maxGleichzeitig;
+  } catch {}
+  if (!Number.isInteger(n)) n = Math.trunc(+(process.env.MAX_ACTIVE || 3)) || 3;
+  return Math.min(10, Math.max(1, n));
+})();
+// Turbo: auf Knopfdruck X Minuten lang alle 30 s prüfen und sofort claimen, ohne Gleichzeitig-Limit (max. TURBO_MAX_CLAIMS).
 const TURBO_MIN = Math.min(20, Math.max(0, +(process.env.TURBO_MINUTES || 0)));
 const TURBO_EVERY_S = 30;
 const TURBO_MAX_CLAIMS = 10;
@@ -470,7 +479,7 @@ async function turbo() {
   if (ntfy.enabled())
     await ntfy.send({
       title: `⚡ Turbo an – ${TURBO_MIN} Min.`,
-      message: `Prüft alle ${TURBO_EVERY_S} Sekunden und claimt sofort, ohne 3er-Limit (höchstens ${TURBO_MAX_CLAIMS}).`,
+      message: `Prüft alle ${TURBO_EVERY_S} Sekunden und claimt sofort, ohne Gleichzeitig-Limit (höchstens ${TURBO_MAX_CLAIMS}).`,
       tags: ['zap'],
       priority: 3,
     });

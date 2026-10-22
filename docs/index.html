@@ -48,6 +48,7 @@
   .modes button { background: var(--field); color: var(--text); border: 1px solid var(--line); text-align: left; padding: 10px 12px; }
   .modes button.on { border: 2px solid var(--ok); }
   .modes small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
+  .modes.nums { grid-template-columns: repeat(5, 1fr); } .modes.nums button { text-align: center; padding: 10px 4px; }
   .btn-go { background: var(--accent); } .btn-sec { background: var(--back); }
   select { font: inherit; color: var(--text); background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
   .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; }
@@ -154,22 +155,25 @@ const MODES = [
   ['benachrichtigen', 'Benachrichtigen', 'nur melden'],
   ['aus', 'Aus', 'nichts tun'],
 ];
-const WF = { 'check.yml': 'Prüfung', 'schalter.yml': 'Bot-Schalter', 'freigabe.yml': 'Freigabe', 'textkontrolle.yml': 'Textkontrolle', 'seite-erfassen.yml': 'Seite erfassen' };
+const WF = { 'check.yml': 'Prüfung', 'schalter.yml': 'Bot-Schalter', 'einstellung.yml': 'Bot-Einstellung', 'freigabe.yml': 'Freigabe', 'textkontrolle.yml': 'Textkontrolle', 'seite-erfassen.yml': 'Seite erfassen' };
 
 async function showOverview() {
   const view = $('#view');
   fill(view, h('p', { class: 'muted' }, 'Lade Status …'));
-  const [modeRaw, stateRaw, kostenRaw, queueRaw, runs, cfgRaw] = await Promise.all([
+  const [modeRaw, stateRaw, kostenRaw, queueRaw, runs, cfgRaw, setRaw] = await Promise.all([
     loadState('mode.json').catch(() => '{}'),
     loadState('check-state.json').catch(() => '{}'),
     loadState('pruefungen/kosten.json').catch(() => '{}'),
     loadState('texte/offen.json').catch(() => '[]'),
     gh('/actions/runs?per_page=12').catch(() => ({ workflow_runs: [] })),
     gh(`/contents/config.json?ref=main&t=${Date.now()}`, { raw: true }).catch(() => '{}'),
+    loadState('einstellungen.json').catch(() => '{}'),
   ]);
   const parse = (t, d) => { try { return JSON.parse(t); } catch { return d; } };
   const mode = ({ an: 'korrigieren', 'nur-melden': 'benachrichtigen' })[parse(modeRaw, {}).mode] || parse(modeRaw, {}).mode || 'korrigieren';
   const st = parse(stateRaw, {});
+  const settings = parse(setRaw, {});
+  const maxGleichzeitig = Number.isInteger(settings.maxGleichzeitig) ? settings.maxGleichzeitig : 3;
   const queue = parse(queueRaw, []);
   const tk = (parse(cfgRaw, {}).textkontrolle) || {};
   const monat = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Vienna' }).slice(0, 7);
@@ -203,7 +207,11 @@ async function showOverview() {
       h('h2', { style: 'margin-top:0' }, 'Bot-Modus'),
       h('div', { class: 'modes' }, MODES.map(([id, name, sub]) => h('button', { class: id === mode ? 'on' : '', onclick: () => id !== mode && start(`Bot-Schalter „${name}“`, 'schalter.yml', { modus: id }) },
         `${id === mode ? '● ' : ''}${name}`, h('small', {}, sub)))),
-      h('p', { class: 'muted' }, `Gilt ab dem nächsten Lauf. Gesetzt ${parse(modeRaw, {}).at ? fmt(parse(modeRaw, {}).at) : '–'}.`)),
+      h('p', { class: 'muted' }, `Gilt ab dem nächsten Lauf. Gesetzt ${parse(modeRaw, {}).at ? fmt(parse(modeRaw, {}).at) : '–'}.`),
+      h('h3', {}, 'Gleichzeitig claimen'),
+      h('div', { class: 'modes nums' }, [1, 2, 3, 4, 5].map((n) => h('button', { class: n === maxGleichzeitig ? 'on' : '', onclick: () => n !== maxGleichzeitig && start(`Gleichzeitig claimen: ${n}`, 'einstellung.yml', { gleichzeitig: String(n) }) },
+        `${n === maxGleichzeitig ? '● ' : ''}${n}`, h('small', {}, n === 1 ? 'Text' : 'Texte')))),
+      h('p', { class: 'muted' }, `Höchstens so viele Texte sind gleichzeitig reserviert – ein Platz wird frei, wenn ein Text erledigt oder die Stunde um ist. Turbo ignoriert die Grenze.${settings.at ? ` Gesetzt ${fmt(settings.at)}.` : ''}`)),
     h('div', { class: 'card' },
       h('h2', { style: 'margin-top:0' }, 'Aktionen'),
       h('div', { class: 'row' }, turboMin,
@@ -218,7 +226,7 @@ async function showOverview() {
     h('div', { class: 'card' },
       h('h2', { style: 'margin-top:0' }, 'Status'),
       h('dl', { class: 'kv' },
-        h('dt', {}, 'Reserviert'), h('dd', {}, active.length ? active.map((a) => h('div', {}, `${a.title || a.key} – noch ${Math.max(0, 60 - Math.round((now - a.at) / 60000))} Min.`)) : '–'),
+        h('dt', {}, `Reserviert (${active.length} von ${maxGleichzeitig})`), h('dd', {}, active.length ? active.map((a) => h('div', {}, `${a.title || a.key} – noch ${Math.max(0, 60 - Math.round((now - a.at) / 60000))} Min.`)) : '–'),
         h('dt', {}, 'Wartet auf Prüfung'), h('dd', {}, queue.length ? queue.map((q) => h('div', {}, `${q.titel} (Runde ${q.version})`)) : '–'),
         h('dt', {}, `Monat ${monat}`), h('dd', {}, `${k.texte || 0} Texte geprüft · ${limits.join(' · ')}`),
         h('dt', {}, 'Läuft gerade'), h('dd', {}, running.length ? running.map((r) => `${WF[r.path.split('/').pop()] || r.name}`).join(', ') : 'nichts'))),
