@@ -3,7 +3,7 @@
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
 "active": [{"key":"t:2912a7588bc06cd6#v1","rowId":"t:2912a7588bc06cd6","at":1792688479824,"href":"/artikel/edit/generation-ehrenamt-warum-engagieren-sich-jugendliche-trotz-alltagsdrucks-3557","title":"Generation Ehrenamt: Warum engagieren sich Jugendliche trotz Alltagsdrucks?"},{"key":"t:16a6027195f0929e#v1","rowId":"t:16a6027195f0929e","at":1792689048309,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-was-kann-unsere-schule-konkret-gegen-antisemitismus-tun-3577","title":"Das Wort, das niemand laut korrigiert"},{"key":"t:9b5c92acd6729d07#v3","rowId":"t:9b5c92acd6729d07","at":1792689649464,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-was-erfaehrt-man-bei-einem-besuch-in-einer-synagoge-ueber-juedisches-leben-heute-3729","title":"Mehr als Vorurteile: Was ein Besuch in einer Synagoge über jüdisches Leben heute zeigt"}],
-"queue": {"t:5796e75d5df980d8#v3":{"after":1792687847888,"waitNotified":true},"t:21b519b9342c9899#v3":{"after":1792689046243,"waitNotified":true}},
+"queue": {"t:21b519b9342c9899#v3":{"after":1792689046243,"waitNotified":true},"t:ddbedcdad9348994#v3":{"after":1792690261830,"waitNotified":true}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
   {"foundAt":"2026-10-22T17:20:50.267Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Wien baut seine Gleise im Dunkeln","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:03d97fc219b2c69a#v1"},
