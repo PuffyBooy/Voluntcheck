@@ -15,8 +15,9 @@ der Text **eine Stunde für dich reserviert**. Danach kommt eine Nachricht aufs 
 Nicht geclaimt werden: Redakteur*innen, Version 4+, Personen in `ignored-authors.txt`, unbekannter Rang.
 Jede Version eines Texts wird höchstens einmal geclaimt.
 
-- **Höchstens 3 gleichzeitig reserviert.** Ein Platz wird frei, wenn die Stunde um ist oder der Text nicht mehr
-  „Ausstehend“ ist. Passende Texte ohne freien Platz melden sich einmal mit „⏳ Wartet“ und werden geclaimt, sobald ein
+- **Höchstens 3 gleichzeitig reserviert** (einstellbar 1–5 in der Steuerzentrale bzw. Actions → Bot-Einstellung; gilt ab
+  dem nächsten Lauf). Das ist eine Grenze für gleichzeitig, nicht pro Tag: Ein Platz wird frei, wenn die Stunde um ist oder
+  der Text nicht mehr „Ausstehend“ ist. Passende Texte ohne freien Platz melden sich einmal mit „⏳ Wartet“ und werden geclaimt, sobald ein
   Platz frei wird (falls sie dann noch ausstehen).
 - **Zufällige Wartezeit (derzeit aus):** Pro neuem Text kann einmal eine Wartezeit gewürfelt werden; geclaimt wird im
   ersten Lauf danach. Einschalten: Repo-Variable `CLAIM_DELAY_MAX` = Höchstwartezeit in Minuten (z. B. `20`). Leer oder
@@ -26,7 +27,7 @@ Jede Version eines Texts wird höchstens einmal geclaimt.
 ### ⚡ Turbo (auf Knopfdruck)
 
 Für eine kurze Zeit (Standard 10 Min., max. 20) prüft der Bot **alle 30 Sekunden** und claimt **sofort jeden** passenden
-Text – **ohne 3er-Limit** (höchstens 10 pro Turbo). Regeln sonst wie immer (Volontär*in, bis Version 3, Ausschlussliste).
+Text – **ohne Gleichzeitig-Limit** (höchstens 10 pro Turbo). Regeln sonst wie immer (Volontär*in, bis Version 3, Ausschlussliste).
 Du bekommst „⚡ Turbo an“ und am Ende „⚡ Turbo aus – N geclaimt“. Läuft auch außerhalb von 8–22 Uhr.
 Kostet so viele GitHub-Minuten, wie er läuft (10 Min. Turbo ≈ 10 Minuten vom Kontingent).
 
@@ -81,7 +82,8 @@ nur ausgelesen und gespeichert, nicht geprüft. Ein- und ausschalten über den *
 
 `https://puffybooy.github.io/Voluntcheck/` (Einrichtung unten bei „Einmal einrichten“). Drei Reiter:
 
-- **Übersicht** – Bot-Modus umschalten (korrigieren / claimen / benachrichtigen / aus), **⚡ Turbo** (5–20 Min.),
+- **Übersicht** – Bot-Modus umschalten (korrigieren / claimen / benachrichtigen / aus), **Gleichzeitig claimen** (1–5
+  Texte), **⚡ Turbo** (5–20 Min.),
   **▶️ Jetzt prüfen**, **🧪 Test-Lauf**, **📝 Wartende prüfen**, **📄 Seite erfassen**; dazu Status: reservierte Texte
   mit Restzeit, Warteschlange, Kosten und Actions-Minuten im Monat, was gerade läuft, letzte Läufe mit Log-Link und
   die zuletzt gefundenen Texte.

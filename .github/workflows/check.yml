@@ -10,7 +10,7 @@ on:
         type: boolean
         default: true
       turbo:
-        description: 'Turbo: alle 30 s prüfen und sofort claimen (ohne 3er-Limit) – Test wird dann ignoriert'
+        description: 'Turbo: alle 30 s prüfen und sofort claimen (ohne Gleichzeitig-Limit) – Test wird dann ignoriert'
         type: boolean
         default: false
       turbo_minuten:
