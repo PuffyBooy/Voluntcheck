@@ -20,15 +20,18 @@ const IGNORED_FILE = process.env.IGNORED_FILE || path.join(__dirname, 'ignored-a
 const MAX_LOG = 200;
 const MAX_SEEN = 3000;
 const ROLE_TTL = 14 * 24 * 3600 * 1000; // Rang aus dem Profil 14 Tage merken
-// Bot-Schalter (Workflow „Bot-Schalter“ schreibt mode.json in den state-Branch): an | nur-melden | aus
+// Bot-Schalter (Workflow „Bot-Schalter“ schreibt mode.json in den state-Branch):
+//   korrigieren – claimen + Textkontrolle · claimen – nur claimen · benachrichtigen – nur melden · aus – nichts
+// Alte Werte: an = korrigieren, nur-melden = benachrichtigen.
 const MODE = (() => {
+  let m = 'korrigieren';
   try {
-    return JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'mode.json'), 'utf8')).mode || 'an';
-  } catch {
-    return 'an';
-  }
+    m = JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'mode.json'), 'utf8')).mode || m;
+  } catch {}
+  return { an: 'korrigieren', 'nur-melden': 'benachrichtigen' }[m] || m;
 })();
-const AUTO_CLAIM = process.env.AUTO_CLAIM !== 'false' && MODE !== 'nur-melden';
+const AUTO_CLAIM = process.env.AUTO_CLAIM !== 'false' && (MODE === 'korrigieren' || MODE === 'claimen');
+const KORRIGIEREN = MODE === 'korrigieren';
 const MAX_VERSION = +(process.env.MAX_VERSION || 3); // Version 1–3 claimen, ab 4 nicht
 const MAX_ACTIVE = +(process.env.MAX_ACTIVE || 3); // höchstens so viele Texte gleichzeitig reserviert
 // Turbo: auf Knopfdruck X Minuten lang alle 30 s prüfen und sofort claimen, ohne 3er-Limit (max. TURBO_MAX_CLAIMS).
@@ -167,8 +170,9 @@ function remember(r, res, problems) {
   try {
     const a = article.parseEditPage(res.html, { url: new URL(editHref(r), scraper.BASE).href });
     const liste = { author: r.author, listRole: r.listRole, profile: r.profile ? new URL(r.profile, scraper.BASE).href : '', submitted: r.submitted, school: r.school };
+    // Version immer speichern (für den Vergleich später), zur Prüfung vormerken nur im Modus „korrigieren“
     history.saveVersion(STATE_DIR, { version: r.version || 0, gelesenAm: new Date().toISOString(), editLink: a.url, liste, artikel: a });
-    history.enqueue(STATE_DIR, { newsId: a.newsId, version: r.version || 0, titel: a.titel });
+    if (KORRIGIEREN) history.enqueue(STATE_DIR, { newsId: a.newsId, version: r.version || 0, titel: a.titel });
     console.log(`    ausgelesen: Artikel ${a.newsId} · ${a.kategorie} · ${a.typ} · ${a.zeichen} Zeichen · ${a.bilder.length} Bild(er)`);
   } catch (e) {
     console.log('    Auslesen fehlgeschlagen:', e.message);
@@ -181,7 +185,7 @@ function signalReview() {
   // Alte Versionen (Texte von Schüler*innen) nach 180 Tagen löschen – bei jedem Lauf, auch ohne Textkontrolle.
   const removed = history.prune(STATE_DIR);
   if (removed) console.log(`${removed} alte Textversion(en) gelöscht (älter als 180 Tage)`);
-  if (!process.env.GITHUB_OUTPUT || process.env.HAS_REVIEW_KEY !== 'true') return;
+  if (!KORRIGIEREN || !process.env.GITHUB_OUTPUT || process.env.HAS_REVIEW_KEY !== 'true') return;
   if (history.queue(STATE_DIR).length) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'zu_pruefen=true\n');
 }
 

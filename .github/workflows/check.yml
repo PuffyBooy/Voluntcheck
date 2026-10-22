@@ -72,8 +72,8 @@ jobs:
           AUTO_CLAIM: ${{ vars.AUTO_CLAIM }}
           # Zufällige Wartezeit vor dem Claim in Minuten (leer/0 = aus, z. B. 20 = 0–20 Min.)
           CLAIM_DELAY_MAX: ${{ vars.CLAIM_DELAY_MAX }}
-          # Textkontrolle: nur anstoßen, wenn ein API-Key hinterlegt ist und sie nicht per Variable ausgeschaltet ist
-          HAS_REVIEW_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' && vars.TEXTKONTROLLE != 'aus' }}
+          # Textkontrolle: nur im Bot-Modus „korrigieren“ und nur, wenn ein API-Key hinterlegt ist
+          HAS_REVIEW_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
         run: node check.js
 
       - name: Zustand speichern
