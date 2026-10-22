@@ -28,9 +28,8 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    outputs:
-      zu_pruefen: ${{ steps.pruefen.outputs.zu_pruefen }}
+    # 20 Min. Turbo + Textkontrolle (bis zu 3 Texte) müssen hineinpassen
+    timeout-minutes: 45
     steps:
       - name: Zeitfenster (8–22 Uhr in Wien)
         id: pause
@@ -76,41 +75,20 @@ jobs:
           HAS_REVIEW_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
         run: node check.js
 
-      - name: Zustand speichern
-        if: always() && steps.pause.outputs.skip != 'true'
-        working-directory: state-dir
-        run: |
-          [ -f check-state.json ] || exit 0
-          git add -A
-          git diff --cached --quiet && exit 0
-          git commit -q -m "Zustand $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q origin HEAD:state
-
-  # Textkontrolle (Dry-Run): läuft nur, wenn oben ein Text geclaimt und ausgelesen wurde. Prüft mit Claude, legt das
-  # Ergebnis im Branch "state" unter pruefungen/ ab und meldet es per ntfy. Trägt nichts ein, klickt nichts.
-  textkontrolle:
-    needs: check
-    if: needs.check.outputs.zu_pruefen == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-node@v4
+      # Textkontrolle (Dry-Run): nur wenn oben ein Text geclaimt und ausgelesen wurde (Modus „korrigieren“, API-Key da,
+      # Monatslimit nicht erreicht). Im selben Job statt in einem zweiten – das spart pro Prüfung Actions-Minuten.
+      - uses: actions/setup-node@v5
+        if: steps.pruefen.outputs.zu_pruefen == 'true'
         with:
           node-version: 22
           cache: npm
 
-      - run: npm ci --omit=dev --no-audit --no-fund
+      - name: Abhängigkeiten für die Textkontrolle
+        if: steps.pruefen.outputs.zu_pruefen == 'true'
+        run: npm ci --omit=dev --no-audit --no-fund
 
-      - name: Zustand aus Branch "state" holen
-        run: |
-          git config user.name "volontaers-alarm"
-          git config user.email "volontaers-alarm@users.noreply.github.com"
-          git fetch --depth=1 origin state
-          git worktree add -B state state-dir FETCH_HEAD
-
-      - name: Texte prüfen
+      - name: Texte prüfen (Textkontrolle)
+        if: steps.pruefen.outputs.zu_pruefen == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -120,10 +98,11 @@ jobs:
         run: node textkontrolle.js
 
       - name: Zustand speichern
-        if: always()
+        if: always() && steps.pause.outputs.skip != 'true'
         working-directory: state-dir
         run: |
+          [ -f check-state.json ] || exit 0
           git add -A
           git diff --cached --quiet && exit 0
-          git commit -q -m "Textkontrolle $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -q -m "Zustand $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q origin HEAD:state

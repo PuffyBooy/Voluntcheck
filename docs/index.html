@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Volontärs-Bot Steuerung</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --card: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #e3e3de;
+    --accent: #c4002f; --ok: #1f7a3a; --back: #2456a6; --warn: #9a5b00; --field: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --card: #20201f; --text: #ecece8; --muted: #a3a39c; --line: #34342f;
+      --accent: #ff4d6d; --ok: #4cc472; --back: #6e9bff; --warn: #e3a646; --field: #1a1a19; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.3rem; margin: 8px 0 16px; }
+  h2 { font-size: 1.05rem; margin: 20px 0 8px; }
+  a { color: var(--back); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid currentColor; }
+  .b-pub { color: var(--ok); } .b-rej { color: var(--back); } .b-done { color: var(--muted); } .b-err { color: var(--warn); }
+  textarea, input[type=password], input[type=text] { width: 100%; font: inherit; color: var(--text); background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  textarea { min-height: 260px; resize: vertical; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 12px 14px; cursor: pointer; flex: 1 1 140px; color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .btn-pub { background: var(--ok); } .btn-rej { background: var(--back); } .btn-test { background: var(--muted); } .btn-plain { background: var(--accent); flex: 0 0 auto; }
+  .list a { display: block; text-decoration: none; color: inherit; }
+  label.k { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; border-top: 1px solid var(--line); }
+  label.k:first-of-type { border-top: 0; }
+  .alt { text-decoration: line-through; color: var(--muted); }
+  .msg { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); margin-top: 12px; white-space: pre-wrap; }
+  .msg.err { border-color: var(--warn); color: var(--warn); }
+  .msg.ok { border-color: var(--ok); color: var(--ok); }
+  ul { padding-left: 20px; margin: 6px 0; }
+  .pre { white-space: pre-wrap; }
+  nav { display: flex; gap: 6px; margin: 0 0 14px; overflow-x: auto; }
+  nav a { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; color: var(--text); background: var(--card); white-space: nowrap; font-weight: 600; font-size: .95rem; }
+  nav a.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .modes button { background: var(--field); color: var(--text); border: 1px solid var(--line); text-align: left; padding: 10px 12px; }
+  .modes button.on { border: 2px solid var(--ok); }
+  .modes small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
+  .btn-go { background: var(--accent); } .btn-sec { background: var(--back); }
+  select { font: inherit; color: var(--text); background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .ok { color: var(--ok); } .bad { color: var(--warn); } .run { color: var(--back); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Volontärs-Bot</h1>
+  <nav id="nav">
+    <a href="./" data-p="uebersicht">Übersicht</a>
+    <a href="?seite=freigabe" data-p="freigabe">Freigabe</a>
+    <a href="?seite=honorar" data-p="honorar">Honorarnote</a>
+  </nav>
+  <div id="setup" class="card" hidden>
+    <p>Einmal einrichten: einen GitHub-Token einfügen. Er bleibt nur in diesem Browser gespeichert.</p>
+    <p class="muted">github.com → Settings → Developer settings → Fine-grained tokens → nur das Repository <b id="repoName"></b>,
+      Rechte <b>Contents: Read</b> und <b>Actions: Read and write</b>.</p>
+    <input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
+    <div class="row"><button class="btn-plain" id="saveToken">Speichern</button></div>
+  </div>
+  <div id="view"></div>
+  <p class="muted" id="foot"></p>
+</main>
+<script>
+'use strict';
+// Diese Seite enthält keine Daten: Zustand und Prüfungen werden mit deinem Token direkt aus dem privaten Repo (Branch
+// „state“) geladen, die Knöpfe starten die Workflows (Bot-Schalter, Volontärs-Check, Freigabe …). Alle Inhalte werden als
+// Text eingefügt (kein HTML).
+const OWNER = location.hostname.split('.')[0];
+const REPO = location.pathname.split('/').filter(Boolean)[0] || 'Voluntcheck';
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const $ = (s) => document.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return el;
+};
+let token = '';
+try { token = localStorage.getItem('gh-token') || ''; } catch {}
+
+async function gh(path, opts = {}) {
+  const res = await fetch(API + path, {
+    ...opts,
+    headers: { Authorization: `Bearer ${token}`, Accept: opts.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) },
+  });
+  if (res.status === 401 || res.status === 403) throw new Error(`GitHub sagt ${res.status} – Token ungültig oder ohne die nötigen Rechte`);
+  if (!res.ok && res.status !== 204) throw new Error(`GitHub ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  if (res.status === 204) return null;
+  return opts.raw ? res.text() : res.json();
+}
+const loadReview = async (id) => JSON.parse(await gh(`/contents/pruefungen/${encodeURIComponent(id)}.json?ref=state&t=${Date.now()}`, { raw: true }));
+
+function statusBadge(r) {
+  if (r.status === 'ausgefuehrt') return h('span', { class: 'badge b-done' }, r.ausgefuehrt && r.ausgefuehrt.aktion === 'veroeffentlichen' ? 'veröffentlicht' : 'zurückgewiesen');
+  if (r.letzterVersuch && !r.letzterVersuch.probelauf) return h('span', { class: 'badge b-err' }, 'nicht ausgeführt');
+  return r.ergebnis.entscheidung === 'VEROEFFENTLICHEN' ? h('span', { class: 'badge b-pub' }, 'Vorschlag: veröffentlichen') : h('span', { class: 'badge b-rej' }, 'Vorschlag: zurückweisen');
+}
+
+const loadState = async (file) => gh(`/contents/${file}?ref=state&t=${Date.now()}`, { raw: true });
+const dispatch = (workflow, inputs) => gh(`/actions/workflows/${workflow}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs }) });
+const fmt = (d) => new Date(d).toLocaleString('de-AT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const MODES = [
+  ['korrigieren', 'Korrigieren', 'claimen + Claude prüft'],
+  ['claimen', 'Claimen', 'ohne Textkontrolle'],
+  ['benachrichtigen', 'Benachrichtigen', 'nur melden'],
+  ['aus', 'Aus', 'nichts tun'],
+];
+const WF = { 'check.yml': 'Prüfung', 'schalter.yml': 'Bot-Schalter', 'freigabe.yml': 'Freigabe', 'textkontrolle.yml': 'Textkontrolle', 'seite-erfassen.yml': 'Seite erfassen' };
+
+async function showOverview() {
+  const view = $('#view');
+  view.replaceChildren(h('p', { class: 'muted' }, 'Lade Status …'));
+  const [modeRaw, stateRaw, kostenRaw, queueRaw, runs, cfgRaw] = await Promise.all([
+    loadState('mode.json').catch(() => '{}'),
+    loadState('check-state.json').catch(() => '{}'),
+    loadState('pruefungen/kosten.json').catch(() => '{}'),
+    loadState('texte/offen.json').catch(() => '[]'),
+    gh('/actions/runs?per_page=12').catch(() => ({ workflow_runs: [] })),
+    gh(`/contents/config.json?ref=main&t=${Date.now()}`, { raw: true }).catch(() => '{}'),
+  ]);
+  const parse = (t, d) => { try { return JSON.parse(t); } catch { return d; } };
+  const mode = ({ an: 'korrigieren', 'nur-melden': 'benachrichtigen' })[parse(modeRaw, {}).mode] || parse(modeRaw, {}).mode || 'korrigieren';
+  const st = parse(stateRaw, {});
+  const queue = parse(queueRaw, []);
+  const tk = (parse(cfgRaw, {}).textkontrolle) || {};
+  const monat = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Vienna' }).slice(0, 7);
+  const k = parse(kostenRaw, {})[monat] || {};
+  const now = Date.now();
+  const active = (st.active || []).filter((a) => now - a.at < 60 * 60000);
+  const running = (runs.workflow_runs || []).filter((r) => r.status !== 'completed');
+  const msg = h('div', { class: 'msg', hidden: true });
+  const say = (t, kind = '') => { msg.hidden = false; msg.className = 'msg ' + kind; msg.textContent = t; };
+  const busy = (on) => [...view.querySelectorAll('button')].forEach((b) => (b.disabled = on));
+  async function start(label, workflow, inputs, ask) {
+    if (ask && !confirm(ask)) return;
+    busy(true);
+    try {
+      await dispatch(workflow, inputs);
+      say(`${label} gestartet. In ein paar Sekunden unter „Letzte Läufe“ – Ergebnis wie gewohnt per ntfy.`, 'ok');
+      setTimeout(() => showOverview().catch((e) => say(e.message, 'err')), 8000);
+    } catch (e) {
+      say(e.message, 'err');
+      busy(false);
+    }
+  }
+  const turboMin = h('select', { id: 'turboMin' }, [5, 10, 15, 20].map((m) => h('option', { value: m, selected: m === 10 }, `${m} Min.`)));
+  const link = h('input', { type: 'text', placeholder: 'Optional: Link /artikel/edit/… (leer = reservierte Texte)' });
+  const limits = [
+    tk.maxDollarProMonat ? `${(k.dollar || 0).toFixed(2)} $ von ${tk.maxDollarProMonat} $` : `${(k.dollar || 0).toFixed(2)} $`,
+    tk.maxMinutenProMonat ? `${k.minuten || 0} von ${tk.maxMinutenProMonat} Actions-Min.` : `${k.minuten || 0} Actions-Min.`,
+  ];
+  view.replaceChildren(
+    h('div', { class: 'card' },
+      h('h2', { style: 'margin-top:0' }, 'Bot-Modus'),
+      h('div', { class: 'modes' }, MODES.map(([id, name, sub]) => h('button', { class: id === mode ? 'on' : '', onclick: () => id !== mode && start(`Bot-Schalter „${name}“`, 'schalter.yml', { modus: id }) },
+        `${id === mode ? '● ' : ''}${name}`, h('small', {}, sub)))),
+      h('p', { class: 'muted' }, `Gilt ab dem nächsten Lauf. Gesetzt ${parse(modeRaw, {}).at ? fmt(parse(modeRaw, {}).at) : '–'}.`)),
+    h('div', { class: 'card' },
+      h('h2', { style: 'margin-top:0' }, 'Aktionen'),
+      h('div', { class: 'row' }, turboMin,
+        h('button', { class: 'btn-go', onclick: () => start('⚡ Turbo', 'check.yml', { test: 'false', turbo: 'true', turbo_minuten: turboMin.value }, `Turbo für ${turboMin.value} Minuten starten? Er claimt sofort jeden passenden Text (bis zu 10).`) }, '⚡ Turbo starten')),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn-sec', onclick: () => start('Prüfung', 'check.yml', { test: 'false' }) }, '▶️ Jetzt prüfen'),
+        h('button', { class: 'btn-test', onclick: () => start('Test-Lauf', 'check.yml', { test: 'true' }) }, '🧪 Test-Lauf'),
+        h('button', { class: 'btn-sec', onclick: () => start('Textkontrolle', 'textkontrolle.yml', { artikel: '' }) }, '📝 Wartende prüfen')),
+      h('div', { class: 'row' }, link,
+        h('button', { class: 'btn-test', onclick: () => start('Seite erfassen', 'seite-erfassen.yml', { link: link.value.trim() }) }, '📄 Seite erfassen')),
+      msg),
+    h('div', { class: 'card' },
+      h('h2', { style: 'margin-top:0' }, 'Status'),
+      h('dl', { class: 'kv' },
+        h('dt', {}, 'Reserviert'), h('dd', {}, active.length ? active.map((a) => h('div', {}, `${a.title || a.key} – noch ${Math.max(0, 60 - Math.round((now - a.at) / 60000))} Min.`)) : '–'),
+        h('dt', {}, 'Wartet auf Prüfung'), h('dd', {}, queue.length ? queue.map((q) => h('div', {}, `${q.titel} (Runde ${q.version})`)) : '–'),
+        h('dt', {}, `Monat ${monat}`), h('dd', {}, `${k.texte || 0} Texte geprüft · ${limits.join(' · ')}`),
+        h('dt', {}, 'Läuft gerade'), h('dd', {}, running.length ? running.map((r) => `${WF[r.path.split('/').pop()] || r.name}`).join(', ') : 'nichts'))),
+    h('div', { class: 'card' },
+      h('h2', { style: 'margin-top:0' }, 'Letzte Läufe'),
+      h('table', {}, h('tbody', {}, (runs.workflow_runs || []).slice(0, 10).map((r) => h('tr', {},
+        h('td', {}, fmt(r.created_at)),
+        h('td', {}, WF[r.path.split('/').pop()] || r.name),
+        h('td', { class: r.status !== 'completed' ? 'run' : r.conclusion === 'success' ? 'ok' : 'bad' }, r.status !== 'completed' ? 'läuft' : r.conclusion === 'success' ? 'ok' : r.conclusion || '?'),
+        h('td', {}, /^https:\/\/github\.com\//.test(r.html_url) ? h('a', { href: r.html_url, target: '_blank', rel: 'noopener' }, 'Log') : '')))))),
+    h('div', { class: 'card' },
+      h('h2', { style: 'margin-top:0' }, 'Zuletzt gefunden'),
+      h('table', {}, h('tbody', {}, (st.articles || []).slice(0, 8).map((a) => h('tr', {},
+        h('td', {}, fmt(a.foundAt)), h('td', {}, a.title, h('div', { class: 'muted' }, `${a.author || ''} · v${a.version || '?'} · ${a.typ || ''}`)), h('td', { class: a.claimed ? 'ok' : 'muted' }, a.claimed ? 'geclaimt' : a.reason || ''))))))
+  );
+}
+
+/** Honorarnote (Markdown-Tabellen) als Text anzeigen. */
+async function showHonorar() {
+  const view = $('#view');
+  view.replaceChildren(h('p', { class: 'muted' }, 'Lade Honorarnote …'));
+  const md = await loadState('honorarnote/honorarnote-textbearbeitung.md').catch(() => '');
+  const sections = md.split(/^## /m).slice(1);
+  if (!sections.length) return view.replaceChildren(h('div', { class: 'card' }, h('p', {}, 'Noch keine Einträge – jede Freigabe (Zurückweisen/Veröffentlichen) kommt hier dazu.')));
+  view.replaceChildren(...sections.map((sec) => {
+    const [head, ...lines] = sec.split('\n');
+    const rows = lines.filter((l) => /^\|/.test(l) && !/^\|\s*Datum\s*\|/.test(l) && !/^\|[-\s|]+\|$/.test(l)).map((l) => l.replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
+    return h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, head.trim()),
+      h('table', {}, h('thead', {}, h('tr', {}, ['Datum', 'Titel', 'Autor*in', 'Aktion'].map((t) => h('th', {}, t)))), h('tbody', {}, rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c)))))));
+  }));
+}
+
+async function showList() {
+  const view = $('#view');
+  view.replaceChildren(h('p', { class: 'muted' }, 'Lade Prüfungen …'));
+  const files = (await gh('/contents/pruefungen?ref=state')).filter((f) => /^\d+-v\d+\.json$/.test(f.name));
+  const reviews = (await Promise.all(files.slice(-40).map((f) => loadReview(f.name.replace(/\.json$/, '')).catch(() => null)))).filter(Boolean);
+  reviews.sort((a, b) => (b.geprueftAm || '').localeCompare(a.geprueftAm || ''));
+  const open = reviews.filter((r) => r.status !== 'ausgefuehrt');
+  const done = reviews.filter((r) => r.status === 'ausgefuehrt').slice(0, 10);
+  const item = (r) => h('div', { class: 'card list' }, h('a', { href: `?id=${r.newsId}-v${r.version}` },
+    h('div', {}, statusBadge(r)), h('strong', {}, r.artikel.titel), h('div', { class: 'muted' }, `${r.autor.name} · Runde ${r.version} · ${new Date(r.geprueftAm).toLocaleString('de-AT')}`)));
+  view.replaceChildren(
+    h('h2', {}, `Wartet auf Freigabe (${open.length})`), ...(open.length ? open.map(item) : [h('p', { class: 'muted' }, 'Nichts offen.')]),
+    done.length ? h('h2', {}, 'Zuletzt erledigt') : null, ...done.map(item));
+}
+
+async function showReview(id) {
+  const view = $('#view');
+  view.replaceChildren(h('p', { class: 'muted' }, 'Lade Prüfung …'));
+  const r = await loadReview(id);
+  const e = r.ergebnis;
+  const done = r.status === 'ausgefuehrt';
+  const fb = h('textarea', { id: 'fb' });
+  fb.value = done && r.ausgefuehrt ? r.ausgefuehrt.feedback : e.feedback;
+  const korr = (e.kleine_korrekturen || []).map((k, i) => h('label', { class: 'k' }, h('input', { type: 'checkbox', checked: true, 'data-i': i }),
+    h('span', {}, h('span', { class: 'muted' }, k.stelle), h('br'), h('span', { class: 'alt' }, k.alt || '–'), ' → ', h('span', {}, k.neu || '(löschen)'))));
+  const msg = h('div', { id: 'msg', hidden: true, class: 'msg' });
+  const buttons = h('div', { class: 'row' },
+    h('button', { class: 'btn-rej', onclick: () => go('zurueckweisen', false) }, '↩️ Zurückweisen'),
+    h('button', { class: 'btn-pub', onclick: () => go('veroeffentlichen', false) }, '✅ Veröffentlichen'),
+    h('button', { class: 'btn-test', onclick: () => go(e.entscheidung === 'VEROEFFENTLICHEN' ? 'veroeffentlichen' : 'zurueckweisen', true) }, '🧪 Probelauf'));
+  if (done) [...buttons.querySelectorAll('button')].forEach((b) => (b.disabled = true));
+
+  async function go(aktion, probelauf) {
+    const sel = [...document.querySelectorAll('input[data-i]')].filter((x) => x.checked).map((x) => x.dataset.i);
+    const korrekturen = !(e.kleine_korrekturen || []).length || sel.length === e.kleine_korrekturen.length ? 'alle' : sel.length ? sel.join(',') : 'keine';
+    const text = fb.value.trim();
+    if (!text) return show('Das Feedback ist leer.', 'err');
+    if (!probelauf && !confirm(`Wirklich ${aktion === 'veroeffentlichen' ? 'VERÖFFENTLICHEN' : 'ZURÜCKWEISEN'}?\n\n„${r.artikel.titel}“`)) return;
+    [...buttons.querySelectorAll('button')].forEach((b) => (b.disabled = true));
+    try {
+      await gh('/actions/workflows/freigabe.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: {
+        artikel: id, aktion, feedback: text === e.feedback.trim() ? '' : text, korrekturen, probelauf: probelauf ? 'true' : 'false' } }) });
+      show(`${probelauf ? 'Probelauf' : 'Freigabe'} gestartet. Das Ergebnis kommt in 1–3 Minuten per ntfy und erscheint hier.`, '');
+      poll(Date.now(), probelauf);
+    } catch (err) {
+      show(err.message, 'err');
+      [...buttons.querySelectorAll('button')].forEach((b) => (b.disabled = false));
+    }
+  }
+  function show(text, kind) { msg.hidden = false; msg.className = 'msg ' + kind; msg.textContent = text; }
+  async function poll(since, probelauf) {
+    for (let i = 0; i < 24; i++) {
+      await new Promise((ok) => setTimeout(ok, 15000));
+      const cur = await loadReview(id).catch(() => null);
+      if (!cur) continue;
+      if (cur.status === 'ausgefuehrt') return show(`Erledigt: ${cur.ausgefuehrt.aktion === 'veroeffentlichen' ? 'veröffentlicht' : 'zurückgewiesen'}.\n${(cur.ausgefuehrt.aenderungen || []).join('\n')}`, 'ok');
+      if (cur.letzterVersuch && Date.parse(cur.letzterVersuch.am) > since - 5000) {
+        [...buttons.querySelectorAll('button')].forEach((b) => (b.disabled = false));
+        return show(`Nicht ausgeführt${cur.letzterVersuch.probelauf ? ' (Probelauf)' : ''}: ${cur.letzterVersuch.fehler}`, 'err');
+      }
+      if (probelauf && i >= 6) break;
+    }
+    [...buttons.querySelectorAll('button')].forEach((b) => (b.disabled = false));
+    if (probelauf) show('Probelauf fertig – das Ergebnis steht in der ntfy-Nachricht (bei einem Fehler auch hier).', '');
+  }
+
+  view.replaceChildren(
+    h('p', {}, h('a', { href: '?seite=freigabe' }, '← alle Prüfungen')),
+    h('div', { class: 'card' },
+      h('div', {}, statusBadge(r)),
+      h('h2', { style: 'margin-top:6px' }, r.artikel.titel),
+      h('div', { class: 'muted' }, `${r.autor.name} · ${r.autor.rang || ''} · ${r.autor.sterne ?? '?'} Sterne · ${r.autor.goldsterne ?? '?'} Goldsterne`),
+      h('div', { class: 'muted' }, `${r.artikel.kategorie} · ${r.artikel.typ} · Runde ${r.version} · `, h('a', { href: r.editLink, target: '_blank', rel: 'noopener' }, 'Text öffnen'))),
+    h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Begründung für dich'), h('div', { class: 'pre' }, e.begruendung_fuer_mich)),
+    r.hinweise && r.hinweise.length ? h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Hinweise des Bots'), h('ul', {}, r.hinweise.map((x) => h('li', {}, x)))) : null,
+    h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Feedback (änderbar)'), fb,
+      korr.length ? h('div', {}, h('h2', {}, 'Kleine Korrekturen (nur beim Veröffentlichen)'), korr) : null,
+      e.notizen_am_textende && e.notizen_am_textende.length ? h('p', { class: 'muted' }, `Wird beim Veröffentlichen gelöscht: ${e.notizen_am_textende.map((n) => `„${n}“`).join(' · ')}`) : null,
+      e.tag_best_of ? h('p', { class: 'muted' }, 'Beim Veröffentlichen wird der Tag „Best of campus a college“ gesetzt.') : null,
+      e.co_autoren && e.co_autoren.length ? h('p', { class: 'muted' }, `Co-Autor*innen: ${e.co_autoren.join(', ')} – bitte vor dem Veröffentlichen selbst eintragen.`) : null,
+      buttons, msg,
+      r.letzterVersuch && !done ? h('p', { class: 'muted' }, `Letzter Versuch ${new Date(r.letzterVersuch.am).toLocaleString('de-AT')}: ${r.letzterVersuch.fehler}`) : null),
+    h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Faktencheck'),
+      h('ul', {}, (e.faktencheck || []).map((f) => h('li', {}, `${f.aussage} → `, h('strong', {}, f.ergebnis), ' ', f.quelle && /^https?:\/\//.test(f.quelle) ? h('a', { href: f.quelle, target: '_blank', rel: 'noopener noreferrer' }, 'Quelle') : null)))));
+}
+
+function setup() {
+  $('#repoName').textContent = `${OWNER}/${REPO}`;
+  $('#setup').hidden = false;
+  $('#saveToken').onclick = () => {
+    token = $('#token').value.trim();
+    try { localStorage.setItem('gh-token', token); } catch {}
+    $('#setup').hidden = true;
+    route();
+  };
+}
+async function route() {
+  if (!token) return setup();
+  const q = new URLSearchParams(location.search);
+  const id = q.get('id');
+  const seite = id ? 'freigabe' : q.get('seite') || 'uebersicht';
+  for (const a of document.querySelectorAll('#nav a')) a.classList.toggle('on', a.dataset.p === seite);
+  try {
+    if (id && /^\d+-v\d+$/.test(id)) await showReview(id);
+    else if (seite === 'freigabe') await showList();
+    else if (seite === 'honorar') await showHonorar();
+    else await showOverview();
+  } catch (err) {
+    $('#view').replaceChildren(h('div', { class: 'msg err' }, err.message));
+    if (/Token/.test(err.message)) setup();
+  }
+}
+$('#foot').append(h('a', { href: '#', onclick: (ev) => { ev.preventDefault(); try { localStorage.removeItem('gh-token'); } catch {} token = ''; setup(); } }, 'Token entfernen'));
+route();
+</script>
+</body>
+</html>

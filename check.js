@@ -13,6 +13,7 @@ const admin = require('./lib/admin');
 const honorarnote = require('./lib/honorarnote');
 const article = require('./lib/article');
 const history = require('./lib/history');
+const budget = require('./lib/budget');
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const STATE_FILE = path.join(STATE_DIR, 'check-state.json');
@@ -181,12 +182,30 @@ function remember(r, res, problems) {
 }
 
 /** Gibt es Texte, die die Textkontrolle prüfen soll? → Ausgabe für den nächsten Job im Workflow. */
-function signalReview() {
+async function signalReview() {
   // Alte Versionen (Texte von Schüler*innen) nach 180 Tagen löschen – bei jedem Lauf, auch ohne Textkontrolle.
   const removed = history.prune(STATE_DIR);
   if (removed) console.log(`${removed} alte Textversion(en) gelöscht (älter als 180 Tage)`);
   if (!KORRIGIEREN || !process.env.GITHUB_OUTPUT || process.env.HAS_REVIEW_KEY !== 'true') return;
-  if (history.queue(STATE_DIR).length) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'zu_pruefen=true\n');
+  if (!history.queue(STATE_DIR).length) return;
+  const TK = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8')).textkontrolle;
+  const limit = budget.limitReached(STATE_DIR, TK);
+  if (limit) {
+    // Monatslimit: nur noch claimen. Einmal pro Monat Bescheid geben.
+    console.log(`Textkontrolle pausiert – Monatslimit erreicht (${limit})`);
+    let first = false;
+    budget.update(STATE_DIR, (m) => {
+      first = !m.limitGemeldet;
+      m.limitGemeldet = true;
+    });
+    if (first)
+      await notify(
+        { title: '⏸️ Textkontrolle pausiert (Monatslimit)', message: `${limit}. Bis Monatsende wird nur noch geclaimt. Limits in config.json (maxDollarProMonat, maxMinutenProMonat).`, tags: ['pause_button'], priority: 3 },
+        []
+      );
+    return;
+  }
+  fs.appendFileSync(process.env.GITHUB_OUTPUT, 'zu_pruefen=true\n');
 }
 
 /** Nachricht nach einem Claim-Versuch. */

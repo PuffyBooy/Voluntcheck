@@ -9,6 +9,7 @@ const history = require('./lib/history');
 const profile = require('./lib/profile');
 const ntfy = require('./lib/ntfy');
 const { review } = require('./lib/review');
+const budget = require('./lib/budget');
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
@@ -17,6 +18,8 @@ const OUT = path.join(STATE_DIR, 'pruefungen');
 const MAX_AGE_H = 24; // ältere Einträge in der Warteschlange werden nicht mehr geprüft (Text ist längst weiter)
 const REPO = process.env.GITHUB_REPOSITORY || 'PuffyBooy/Voluntcheck';
 const stateLink = (rel) => `https://github.com/${REPO}/blob/state/${rel}`;
+// Freigabe-Seite (GitHub Pages aus docs/): https://<owner>.github.io/<repo>/?id=<artikel>-v<n>
+const freigabeLink = (id) => `https://${REPO.split('/')[0].toLowerCase()}.github.io/${REPO.split('/')[1]}/?id=${id}`;
 
 const vorname = (name) => String(name || '').trim().split(/\s+/)[0] || '';
 
@@ -76,20 +79,13 @@ function markdown(p) {
 
 /** Kosten pro Monat mitschreiben (pruefungen/kosten.json). */
 function logCost(p) {
-  const file = path.join(OUT, 'kosten.json');
-  let k = {};
-  try {
-    k = JSON.parse(fs.readFileSync(file, 'utf8'));
-  } catch {}
-  const m = p.geprueftAm.slice(0, 7);
-  k[m] = k[m] || { texte: 0, dollar: 0, suchen: 0, tokensIn: 0, tokensOut: 0 };
-  k[m].texte++;
-  k[m].dollar = +(k[m].dollar + p.kosten).toFixed(4);
-  k[m].suchen += p.usage.searches;
-  k[m].tokensIn += p.usage.input + p.usage.cacheWrite + p.usage.cacheRead;
-  k[m].tokensOut += p.usage.output;
-  fs.writeFileSync(file, JSON.stringify(k, null, 1) + '\n');
-  return k[m];
+  return budget.update(STATE_DIR, (m) => {
+    m.texte++;
+    m.dollar = +(m.dollar + p.kosten).toFixed(4);
+    m.suchen += p.usage.searches;
+    m.tokensIn += p.usage.input + p.usage.cacheWrite + p.usage.cacheRead;
+    m.tokensOut += p.usage.output;
+  });
 }
 
 async function pruefe(item) {
@@ -168,10 +164,11 @@ async function pruefe(item) {
         title: `📝 Dry-Run: ${r.entscheidung === 'VEROEFFENTLICHEN' ? 'Veröffentlichen' : 'Zurückweisen'} – ${a.titel}`.slice(0, 200),
         // Keine Inhalte/Bewertung über ntfy.sh (fremder Server) – die stehen nur im privaten Repo hinter dem Link.
         message: `${autor.name} · ${autor.rang} · Runde ${snap.version} · ${r.textsorte}${hinweise.length ? '\n⚠️ ' + hinweise.length + ' Hinweis(e) des Bots' : ''}`,
-        click: link,
+        click: freigabeLink(base),
         tags: ['memo'],
         priority: 3,
         actions: [
+          { action: 'view', label: 'Freigeben', url: freigabeLink(base) },
           { action: 'view', label: 'Prüfung ansehen', url: link },
           { action: 'view', label: 'Text öffnen', url: snap.editLink },
         ],
@@ -194,6 +191,27 @@ async function main() {
     console.log('ANTHROPIC_API_KEY fehlt – keine Prüfung. Gelesene Versionen bleiben gespeichert.');
     return;
   }
+  // Verbrauchte Actions-Minuten laufend mitzählen (aufgerundet, plus 1 Minute für Node/npm-Installation). Laufend statt
+  // erst am Ende: wird der Schritt abgebrochen (Job-Zeitlimit), stehen die Minuten trotzdem in kosten.json.
+  const start = Date.now();
+  let charged = 0;
+  const charge = () => {
+    const due = Math.ceil((Date.now() - start) / 60000) + 1;
+    if (due > charged) {
+      budget.update(STATE_DIR, (m) => {
+        m.minuten += due - charged;
+      });
+      charged = due;
+    }
+  };
+  charge();
+  setInterval(charge, 30000).unref();
+  process.on('exit', charge);
+  const limit = budget.limitReached(STATE_DIR, TK);
+  if (limit && !process.env.ARTIKEL) {
+    console.log(`Monatslimit erreicht (${limit}) – keine Prüfung. Limits in config.json.`);
+    return;
+  }
   let q = history.queue(STATE_DIR);
   if (process.env.ARTIKEL) {
     // Von Hand: einen bestimmten Artikel (neueste gespeicherte Version) prüfen, auch wenn er schon geprüft wurde.
@@ -212,6 +230,17 @@ async function main() {
   const clean = (list) => list.map(({ vonHand, ...x }) => x);
   history.setQueue(STATE_DIR, clean(q));
   for (const item of batch) {
+    const l = budget.limitReached(STATE_DIR, TK);
+    if (l && !item.vonHand) {
+      console.log(`Monatslimit erreicht (${l}) – Rest bleibt in der Warteschlange.`);
+      break;
+    }
+    // Zeitrahmen: nach 10 Min. keine neue Prüfung mehr anfangen (je Prüfung max. 12 Min.) – passt mit 20 Min. Turbo
+    // ins Job-Zeitlimit von 45 Min. Der Rest kommt im nächsten Lauf dran.
+    if (Date.now() - start > 10 * 60000) {
+      console.log('Zeitrahmen dieses Laufs erreicht – Rest bleibt in der Warteschlange.');
+      break;
+    }
     // Vor jeder Prüfung den Versuch zählen und die Warteschlange speichern: bricht der Job mitten drin ab
     // (Zeitlimit), wird derselbe Text nicht endlos neu geprüft.
     item.versuche = (item.versuche || 0) + 1;

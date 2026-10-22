@@ -66,13 +66,54 @@ nur ausgelesen und gespeichert, nicht geprüft. Ein- und ausschalten über den *
 - **Einstellungen** in `config.json`: Modell (`claude-opus-5-5`), Aufwand, max. Texte pro Lauf (3), Med-Uni-Themen.
   Die Aufgabe für Claude steht in `prompts/aufgabe-textkontrolle.md`, die Richtlinien daneben – Änderungen dort wirken
   ab dem nächsten Lauf. Blockliste bleibt `ignored-authors.txt`.
-- **Kosten** pro Monat: `pruefungen/kosten.json` im Branch `state` (Texte, Dollar, Suchen, Tokens).
+- **Kosten** pro Monat: `pruefungen/kosten.json` im Branch `state` (Texte, Dollar, Suchen, Tokens, Actions-Minuten).
+- **Monatslimit** in `config.json`: `maxDollarProMonat` (Standard 50 $) und `maxMinutenProMonat` (Standard 300
+  Actions-Minuten für die Prüfungen). Ist eines erreicht, wird bis Monatsende nur noch geclaimt (Nachricht „⏸️
+  Textkontrolle pausiert“) – so bleibt das Actions-Kontingent für das Claimen. Von Hand mit Artikel-ID geht trotzdem.
 - **Med Uni Innsbruck:** Bundesland über die Postleitzahl der Schule (Tirol 6000–6699 + 99xx, Vorarlberg 6700–6999).
   Nicht teilnahmeberechtigt → eigene Nachricht „🚫 Med Uni …“, nichts wird gelöscht.
 - **Goldstern-Kandidaten** (nie bei Honorartexten): eigene Nachricht „⭐ …“ mit Link und Empfehlungstext.
 - **Fehlt etwas auf der Seite** (Seite geändert), wird der Text nicht geprüft; die Meldung nennt das fehlende Element.
   Alle Stellen, an denen gelesen wird, stehen in `lib/selectors.js`.
 - Texte werden nach 180 Tagen aus `texte/` gelöscht. Erstversionen werden vor Folgeversionen geclaimt.
+
+### 📱 Steuerzentrale (GitHub Pages)
+
+`https://puffybooy.github.io/Voluntcheck/` (Einrichtung unten bei „Einmal einrichten“). Drei Reiter:
+
+- **Übersicht** – Bot-Modus umschalten (korrigieren / claimen / benachrichtigen / aus), **⚡ Turbo** (5–20 Min.),
+  **▶️ Jetzt prüfen**, **🧪 Test-Lauf**, **📝 Wartende prüfen**, **📄 Seite erfassen**; dazu Status: reservierte Texte
+  mit Restzeit, Warteschlange, Kosten und Actions-Minuten im Monat, was gerade läuft, letzte Läufe mit Log-Link und
+  die zuletzt gefundenen Texte.
+- **Freigabe** – alle Prüfungen, offene zuerst (siehe unten).
+- **Honorarnote** – die Monatstabellen aus `honorarnote/honorarnote-textbearbeitung.md`.
+
+### ✅ Freigabe per Knopf (Zurückweisen / Veröffentlichen)
+
+Jede ntfy-Nachricht „📝 Dry-Run …“ hat einen Knopf **Freigeben**. Er öffnet die Freigabe-Seite mit der Prüfung:
+Begründung, Feedback (änderbar), kleine Korrekturen (abwählbar), Faktencheck – und drei Knöpfe:
+
+- **↩️ Zurückweisen** – trägt das Feedback als Zurückweisungsgrund ein und weist zurück.
+- **✅ Veröffentlichen** – baut die angehakten kleinen Korrekturen ein, löscht Notizen am Textende, setzt bei
+  herausragenden Texten den Tag „Best of campus a college“, trägt das Feedback als Kommentar ein und veröffentlicht.
+- **🧪 Probelauf** – macht alles bis kurz vor dem Absenden, schickt aber nichts ab. Für das erste Mal empfohlen.
+
+Der Bot bedient dafür die echte Bearbeiten-Seite in einem unsichtbaren Browser (wie ein Klick von dir). Er **bricht
+ab und meldet es**, statt zu raten, wenn: der Text seit der Prüfung geändert wurde, jemand anders ihn gerade
+bearbeitet, eine Korrektur nicht eindeutig im Text steht, Co-Autor*innen noch eingetragen werden müssen, oder die Seite
+das Formular nicht annimmt. Kategorie und Goldsterne fasst er nie an, das Feld „Alternativer Titel“ bleibt leer.
+Nach jedem Klick kommt eine Zeile in `honorarnote/honorarnote-textbearbeitung.md` (Branch `state`), und eine
+Nachricht „✅ Veröffentlicht …“ bzw. „↩️ Zurückgewiesen …“ aufs Handy.
+
+**Einmal einrichten:**
+1. GitHub → Repo → **Settings → Pages** → Source „Deploy from a branch“ → Branch `main`, Ordner `/docs` → Save.
+   Die Seite liegt dann unter `https://puffybooy.github.io/Voluntcheck/` (enthält keine Daten, nur die Knöpfe).
+2. github.com → Settings → Developer settings → **Fine-grained tokens** → Generate: nur Repository `Voluntcheck`,
+   Rechte **Contents: Read** und **Actions: Read and write**. Den Token beim ersten Öffnen der Seite einfügen – er
+   bleibt nur in deinem Browser gespeichert.
+
+Ohne Seite geht es auch in der GitHub-App: **Actions → Freigabe → Run workflow** (Artikel-ID wie `18182-v1`, Aktion,
+optional eigenes Feedback, Probelauf).
 
 **Seite erfassen** (für Anpassungen am Auslesen): Actions → **Seite erfassen** → Run workflow. Ohne Link nimmt er die
 Texte, die der Bot gerade reserviert hat; Download unter **Artifacts** (1 Tag). Sicherheits-Token sind entfernt, der
