@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-10-22T16:50:50.040Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-3557",
+ "liste": {
+  "author": "Ibra Alejna",
+  "listRole": "Volontärin",
+  "profile": "https://www.campus-a-college.at/profil/c718a8281a2ab7effb48",
+  "submitted": "22.10.2026 18:47",
+  "school": "Bildungscampus Sonnwendviertel"
+ },
+ "artikel": {
+  "newsId": "17999",
+  "url": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-3557",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend Honorar-Artikel \"Erzähle von einer Beobachtungen, die du gemacht hast\"",
+  "titel": "Warum nicht jeder Baum gleich ist!",
+  "vorspann": "Am Waldrand stehen eine Birke und eine Eiche direkt nebeneinander. Als ein starker Windstoß kam, ist mir etwas aufgefallen, worüber ich früher nie nachgedacht habe – obwohl ich schon oft daran vorbeigelaufen bin.",
+  "fliesstext": "## Der Wind und die Bäume am Waldrand\n\nDer Wind wehte unregelmäßig über das Feld, und wir blieben am Waldrand kurz stehen. Direkt vor uns standen zwei Bäume nebeneinander, eine dünne Birke mit hellen Blättern und eine dicke, alte Eiche.\n\n## Wie die Bäume auf den Wind reagieren\n\nAls der Wind durch die Kronen blies, sahen die beiden Bäume nicht nur unterschiedlich aus, sie klangen auch verschieden.\n\nDie Birke wirkte hektisch. Ihre Blätter drehten sich im Licht schnell, wie kleine Spiegel. Das Geräusch dazu war ein hohes, schnelles Rascheln, ähnlich starkem Regen auf einem Zeltdach.\n\nDie Eiche daneben bewegte sich kaum. Nur einige dicke Äste wackelten langsam. Ihr Geräusch war tiefer und dumpfer, fast wie fernes Meeresrauschen.\n\n## Was der Wind mit den Bäumen macht\n\nDa wurde uns klar, der Wind war für beide Bäume derselbe. Doch jeder Baum reagierte anders darauf. Die Birke reagierte auf jeden kleinen Luftzug und wirkte unruhig. Die Eiche brauchte mehr Wind, um überhaupt zu wackeln. Sie blieb aber ruhig.\n\nWir fragten uns dann, ob wir Menschen nicht manchmal genauso sind. Wenn etwas Stressiges passiert, reagieren manche von uns wie die Birke, werden hektisch und machen laut auf sich aufmerksam. Andere sind eher wie die Eiche, lassen sich nicht leicht aus der Ruhe bringen und bleiben gelassen.\n\n## Was wir aus dem Wald lernen können\n\nSeit diesem Nachmittag hören wir im Wald nicht nur den Wind. Wir achten darauf, welcher Baum wie klingt.",
+  "fliesstextHtml": "<h2>Der Wind und die Bäume am Waldrand</h2><p>Der Wind wehte unregelmäßig über das Feld, und wir blieben am Waldrand kurz stehen. Direkt vor uns standen zwei Bäume nebeneinander, eine dünne Birke mit hellen Blättern und eine dicke, alte Eiche.</p><h2>Wie die Bäume auf den Wind reagieren</h2><p>Als der Wind durch die Kronen blies, sahen die beiden Bäume nicht nur unterschiedlich aus, sie klangen auch verschieden.</p><p>Die Birke wirkte hektisch. Ihre Blätter drehten sich im Licht schnell, wie kleine Spiegel. Das Geräusch dazu war ein hohes, schnelles Rascheln, ähnlich starkem Regen auf einem Zeltdach.</p><p>Die Eiche daneben bewegte sich kaum. Nur einige dicke Äste wackelten langsam. Ihr Geräusch war tiefer und dumpfer, fast wie fernes Meeresrauschen.</p><h2>Was der Wind mit den Bäumen macht</h2><p>Da wurde uns klar, der Wind war für beide Bäume derselbe. Doch jeder Baum reagierte anders darauf. Die Birke reagierte auf jeden kleinen Luftzug und wirkte unruhig. Die Eiche brauchte mehr Wind, um überhaupt zu wackeln. Sie blieb aber ruhig.</p><p>Wir fragten uns dann, ob wir Menschen nicht manchmal genauso sind. Wenn etwas Stressiges passiert, reagieren manche von uns wie die Birke, werden hektisch und machen laut auf sich aufmerksam. Andere sind eher wie die Eiche, lassen sich nicht leicht aus der Ruhe bringen und bleiben gelassen.</p><h2>Was wir aus dem Wald lernen können</h2><p>Seit diesem Nachmittag hören wir im Wald nicht nur den Wind. Wir achten darauf, welcher Baum wie klingt.</p><p><br></p>",
+  "zeichen": 1431,
+  "kategorie": "Meinung",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "Honorar",
+  "kampagne": "Erzähle von einer Beobachtungen, die du gemacht hast",
+  "medUni": false,
+  "honorar": true,
+  "ressort": "Panorama",
+  "region": "Wien",
+  "tags": [
+   "Herbst"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/3557/pexels-lorenzo-manera-686693293-35302341.jpg",
+    "breite": 6192,
+    "hoehe": 4128,
+    "bildtitel": "Es zeigt einem großen Baum auf einer freien Fläche und im Hintergrund sieht was einen Wald.",
+    "bildtext": "Freistehender Baum auf einer Wiese an einem bewölkten Tag.",
+    "copyright": "Lorenzo Manera"
+   }
+  ],
+  "coAutorenVorschlag": "Alejna Ibra",
+  "coAutoren": [],
+  "autorUid": "3557",
+  "schule": {
+   "name": "Bildungscampus Sonnwendviertel",
+   "adresse": "1100 Wien, Gudrunstraße 110",
+   "plz": "1100",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}
