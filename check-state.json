@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:ce4a91723afde6c1#v1","rowId":"t:ce4a91723afde6c1","at":1792677677976,"href":"/artikel/edit/schuelerproteste-in-frankreich-es-geht-laengst-um-mehr-als-schule-734","title":"Schülerproteste in Frankreich: Es geht längst um mehr als Schule"},{"key":"t:ddbedcdad9348994#v1","rowId":"t:ddbedcdad9348994","at":1792678248981,"href":"/artikel/edit/macht-tiktok-uns-wirklich-gluecklich-734","title":"Macht TikTok uns wirklich glücklich?"}],
+"active": [{"key":"t:ce4a91723afde6c1#v1","rowId":"t:ce4a91723afde6c1","at":1792677677976,"href":"/artikel/edit/schuelerproteste-in-frankreich-es-geht-laengst-um-mehr-als-schule-734","title":"Schülerproteste in Frankreich: Es geht längst um mehr als Schule"},{"key":"t:ddbedcdad9348994#v1","rowId":"t:ddbedcdad9348994","at":1792678248981,"href":"/artikel/edit/macht-tiktok-uns-wirklich-gluecklich-734","title":"Macht TikTok uns wirklich glücklich?"},{"key":"t:b3bf668bad619f3d#v3","rowId":"t:b3bf668bad619f3d","at":1792680048632,"href":"/artikel/edit/fuehrt-unzufriedenheit-nach-rechts-4593","title":"Führt Unzufriedenheit nach rechts?"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T14:40:48.676Z","claimed":true,"reason":"geclaimt","title":"Führt Unzufriedenheit nach rechts?","author":"Robausch Mia","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:b3bf668bad619f3d#v3"},
   {"foundAt":"2026-10-22T14:10:49.024Z","claimed":true,"reason":"geclaimt","title":"Macht TikTok uns wirklich glücklich?","author":"Scheiber Elias","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:ddbedcdad9348994#v1"},
   {"foundAt":"2026-10-22T14:01:18.031Z","claimed":true,"reason":"geclaimt","title":"Schülerproteste in Frankreich: Es geht längst um mehr als Schule","author":"Scheiber Elias","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:ce4a91723afde6c1#v1"},
   {"foundAt":"2026-10-22T13:50:49.528Z","claimed":true,"reason":"geclaimt","title":"Smartphones im Schließfach: Der digitale Handy-Locker am Sacré Cœur im Praxis-Check","author":"Lu Leon","role":"Volontär","version":3,"typ":"Honorar","id":"t:0601c0ca7aa52c0d#v3"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-14T07:01:14.581Z","notify":false,"reason":"Honorar","title":"Nach der Schule abschalten: Warum Scrollen keine echte Pause ist","author":"Martin Chris","role":"","typ":"schulstress und freizeit was tut mir wirklich gut honorar 17430 special type","id":"t:49d31ac827f4f6c9"},
   {"foundAt":"2026-10-14T06:01:14.879Z","notify":false,"reason":"Honorar","title":"Wir wissen, was uns guttut. Warum machen wir es dann nicht?","author":"Haindl Florentina","role":"","typ":"wie gesund ist mein alltag wirklich honorar 16128 special type","id":"t:b4e1dd59e6f2555e"},
   {"foundAt":"2026-10-13T19:20:44.466Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"#Booktok - Kein Buch mehr ohne Romance","author":"Burtscher Tanja","role":"Volontärin","typ":"","id":"t:b4fc1d67140900a7"},
-  {"foundAt":"2026-10-13T19:01:14.452Z","notify":false,"reason":"Honorar","title":"Samstagvormittag an der Straßenbahnhaltestelle.","author":"Vamberger Maximilian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17413 special type","id":"t:13195103ab4ca5f2"},
-  {"foundAt":"2026-10-13T18:40:46.550Z","notify":false,"reason":"Honorar","title":"Benoten Lehrer wirklich unfair? Oder ist das nur eine Einbildung .","author":"Suppan Elena","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17411 special type","id":"t:62d3e40d7bcb73c9"}
+  {"foundAt":"2026-10-13T19:01:14.452Z","notify":false,"reason":"Honorar","title":"Samstagvormittag an der Straßenbahnhaltestelle.","author":"Vamberger Maximilian","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17413 special type","id":"t:13195103ab4ca5f2"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -735,6 +735,7 @@
   "t:95179b1bf2a823d1#v1",
   "t:0601c0ca7aa52c0d#v3",
   "t:ce4a91723afde6c1#v1",
-  "t:ddbedcdad9348994#v1"
+  "t:ddbedcdad9348994#v1",
+  "t:b3bf668bad619f3d#v3"
 ]
 }
