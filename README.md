@@ -66,7 +66,10 @@ nur ausgelesen und gespeichert, nicht geprüft. Ein- und ausschalten über den *
 - **Einstellungen** in `config.json`: Modell (`claude-opus-5-5`), Aufwand, max. Texte pro Lauf (3), Med-Uni-Themen.
   Die Aufgabe für Claude steht in `prompts/aufgabe-textkontrolle.md`, die Richtlinien daneben – Änderungen dort wirken
   ab dem nächsten Lauf. Blockliste bleibt `ignored-authors.txt`.
-- **Kosten** pro Monat: `pruefungen/kosten.json` im Branch `state` (Texte, Dollar, Suchen, Tokens).
+- **Kosten** pro Monat: `pruefungen/kosten.json` im Branch `state` (Texte, Dollar, Suchen, Tokens, Actions-Minuten).
+- **Monatslimit** in `config.json`: `maxDollarProMonat` (Standard 50 $) und `maxMinutenProMonat` (Standard 300
+  Actions-Minuten für die Prüfungen). Ist eines erreicht, wird bis Monatsende nur noch geclaimt (Nachricht „⏸️
+  Textkontrolle pausiert“) – so bleibt das Actions-Kontingent für das Claimen. Von Hand mit Artikel-ID geht trotzdem.
 - **Med Uni Innsbruck:** Bundesland über die Postleitzahl der Schule (Tirol 6000–6699 + 99xx, Vorarlberg 6700–6999).
   Nicht teilnahmeberechtigt → eigene Nachricht „🚫 Med Uni …“, nichts wird gelöscht.
 - **Goldstern-Kandidaten** (nie bei Honorartexten): eigene Nachricht „⭐ …“ mit Link und Empfehlungstext.

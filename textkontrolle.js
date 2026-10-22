@@ -9,6 +9,7 @@ const history = require('./lib/history');
 const profile = require('./lib/profile');
 const ntfy = require('./lib/ntfy');
 const { review } = require('./lib/review');
+const budget = require('./lib/budget');
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
@@ -76,20 +77,13 @@ function markdown(p) {
 
 /** Kosten pro Monat mitschreiben (pruefungen/kosten.json). */
 function logCost(p) {
-  const file = path.join(OUT, 'kosten.json');
-  let k = {};
-  try {
-    k = JSON.parse(fs.readFileSync(file, 'utf8'));
-  } catch {}
-  const m = p.geprueftAm.slice(0, 7);
-  k[m] = k[m] || { texte: 0, dollar: 0, suchen: 0, tokensIn: 0, tokensOut: 0 };
-  k[m].texte++;
-  k[m].dollar = +(k[m].dollar + p.kosten).toFixed(4);
-  k[m].suchen += p.usage.searches;
-  k[m].tokensIn += p.usage.input + p.usage.cacheWrite + p.usage.cacheRead;
-  k[m].tokensOut += p.usage.output;
-  fs.writeFileSync(file, JSON.stringify(k, null, 1) + '\n');
-  return k[m];
+  return budget.update(STATE_DIR, (m) => {
+    m.texte++;
+    m.dollar = +(m.dollar + p.kosten).toFixed(4);
+    m.suchen += p.usage.searches;
+    m.tokensIn += p.usage.input + p.usage.cacheWrite + p.usage.cacheRead;
+    m.tokensOut += p.usage.output;
+  });
 }
 
 async function pruefe(item) {
@@ -194,6 +188,18 @@ async function main() {
     console.log('ANTHROPIC_API_KEY fehlt – keine Prüfung. Gelesene Versionen bleiben gespeichert.');
     return;
   }
+  const start = Date.now();
+  // Verbrauchte Actions-Minuten mitzählen (aufgerundet, plus 1 Minute für Node/npm-Installation)
+  process.on('exit', () => {
+    budget.update(STATE_DIR, (m) => {
+      m.minuten += Math.ceil((Date.now() - start) / 60000) + 1;
+    });
+  });
+  const limit = budget.limitReached(STATE_DIR, TK);
+  if (limit && !process.env.ARTIKEL) {
+    console.log(`Monatslimit erreicht (${limit}) – keine Prüfung. Limits in config.json.`);
+    return;
+  }
   let q = history.queue(STATE_DIR);
   if (process.env.ARTIKEL) {
     // Von Hand: einen bestimmten Artikel (neueste gespeicherte Version) prüfen, auch wenn er schon geprüft wurde.
@@ -212,6 +218,11 @@ async function main() {
   const clean = (list) => list.map(({ vonHand, ...x }) => x);
   history.setQueue(STATE_DIR, clean(q));
   for (const item of batch) {
+    const l = budget.limitReached(STATE_DIR, TK);
+    if (l && !item.vonHand) {
+      console.log(`Monatslimit erreicht (${l}) – Rest bleibt in der Warteschlange.`);
+      break;
+    }
     // Vor jeder Prüfung den Versuch zählen und die Warteschlange speichern: bricht der Job mitten drin ab
     // (Zeitlimit), wird derselbe Text nicht endlos neu geprüft.
     item.versuche = (item.versuche || 0) + 1;
