@@ -1,9 +1,10 @@
 name: Bot-Schalter
 
-# Bot an/aus schalten: Actions → Bot-Schalter → Run workflow → Modus wählen → Run.
-#   an          – prüfen und claimen (normal)
-#   nur-melden  – nur Benachrichtigungen, nichts claimen
-#   aus         – nichts tun (Test und Turbo laufen trotzdem, wenn du sie von Hand startest)
+# Bot-Modus wählen: Actions → Bot-Schalter → Run workflow → Modus wählen → Run.
+#   korrigieren     – claimen und die Texte von Claude prüfen lassen (Textkontrolle, derzeit Dry-Run)
+#   claimen         – nur claimen und melden, keine Textkontrolle
+#   benachrichtigen – nur Benachrichtigungen, nichts claimen
+#   aus             – nichts tun (Test, Turbo und Textkontrolle von Hand laufen trotzdem)
 # Der Modus wird als mode.json im Branch "state" gespeichert und gilt ab dem nächsten Lauf.
 on:
   workflow_dispatch:
@@ -11,8 +12,8 @@ on:
       modus:
         description: 'Bot-Modus'
         type: choice
-        options: [an, nur-melden, aus]
-        default: an
+        options: [korrigieren, claimen, benachrichtigen, aus]
+        default: korrigieren
 
 permissions:
   contents: write
@@ -54,11 +55,14 @@ jobs:
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
           NTFY_SERVER: ${{ vars.NTFY_SERVER }}
           MODUS: ${{ inputs.modus }}
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
         run: |
           [ -n "$NTFY_TOPIC" ] || exit 0
           case "$MODUS" in
-            an) text="Bot ist AN – prüft und claimt wieder." ;;
-            nur-melden) text="Bot meldet nur noch, claimt nichts." ;;
+            korrigieren) text="Bot claimt und lässt die Texte von Claude prüfen (Dry-Run)."
+                         [ "$HAS_KEY" = "true" ] || text="$text ACHTUNG: Secret ANTHROPIC_API_KEY fehlt – es wird nur geclaimt." ;;
+            claimen) text="Bot claimt und meldet, aber ohne Textkontrolle." ;;
+            benachrichtigen) text="Bot meldet nur noch, claimt nichts." ;;
             aus) text="Bot ist AUS – prüft nichts mehr (Test/Turbo gehen trotzdem)." ;;
           esac
           topic=$(printf '%s' "$NTFY_TOPIC" | sed -E 's#^ *https?://[^/]+/##; s#/+$##; s# ##g')

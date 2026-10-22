@@ -57,7 +57,8 @@ eine ntfy-Nachricht „📝 Dry-Run: Zurückweisen/Veröffentlichen – <Titel>�
 **Im Dry-Run wird nichts eingetragen und nichts geklickt.** Freigeben und Ausführen kommt im nächsten Schritt.
 
 **Einrichten:** GitHub → Settings → Secrets and variables → Actions → Secret `ANTHROPIC_API_KEY` anlegen. Ohne Key wird
-nur ausgelesen und gespeichert, nicht geprüft. Ausschalten trotz Key: Variable `TEXTKONTROLLE` = `aus`.
+nur ausgelesen und gespeichert, nicht geprüft. Ein- und ausschalten über den **Bot-Schalter** (Modus `korrigieren` bzw.
+`claimen`, siehe unten).
 
 **Von Hand prüfen:** Actions → **Textkontrolle** → Run workflow. Leer = wartende Texte; mit Artikel-ID = diesen Text
 (neueste gespeicherte Version) noch einmal prüfen, z. B. nachdem du die Richtlinien geändert hast.
@@ -153,13 +154,15 @@ cron-job.org drückt per Internet-Aufruf den „Run workflow“-Knopf – alle 2
 - **404** – URL vertippt, oder das Token hat keinen Zugriff auf das Repo.
 - **422** – Request body fehlerhaft, oder der Workflow ist in GitHub deaktiviert (Actions → Volontärs-Check → Enable).
 
-### Bot an/aus (Bot-Schalter)
+### Bot-Modus (Bot-Schalter)
 
 In der GitHub-App (oder im Browser): **Actions → Bot-Schalter → Run workflow** und den Modus wählen:
 
-- **an** – normal: passende Texte werden geclaimt und gemeldet.
-- **nur-melden** – nichts wird geclaimt, du bekommst nur Benachrichtigungen über passende Texte.
-- **aus** – der Bot macht gar nichts mehr (Test-Läufe und Turbo funktionieren trotzdem).
+- **korrigieren** – passende Texte werden geclaimt, gemeldet und von Claude geprüft (Textkontrolle, derzeit Dry-Run:
+  nichts wird eingetragen oder geklickt). Braucht das Secret `ANTHROPIC_API_KEY` – fehlt es, wird nur geclaimt.
+- **claimen** – passende Texte werden geclaimt und gemeldet, ohne Textkontrolle (kostet keine API-Gebühren).
+- **benachrichtigen** – nichts wird geclaimt, du bekommst nur Benachrichtigungen über passende Texte.
+- **aus** – der Bot macht gar nichts mehr (Test-Läufe, Turbo und Textkontrolle von Hand funktionieren trotzdem).
 
 Der Modus wird als `mode.json` im Branch `state` gespeichert und gilt ab dem nächsten Lauf; du bekommst
 eine Bestätigung aufs Handy. Hinweis: Auch bei „aus“ startet cron-job.org weiter Läufe (je ca. 1 Actions-Minute).
