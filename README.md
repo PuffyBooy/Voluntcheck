@@ -86,7 +86,9 @@ nur ausgelesen und gespeichert, nicht geprüft. Ein- und ausschalten über den *
   mit Restzeit, Warteschlange, Kosten und Actions-Minuten im Monat, was gerade läuft, letzte Läufe mit Log-Link und
   die zuletzt gefundenen Texte.
 - **Freigabe** – alle Prüfungen, offene zuerst (siehe unten).
-- **Honorarnote** – die Monatstabellen aus `honorarnote/honorarnote-textbearbeitung.md`.
+- **Honorarnote** – die Monatstabellen aus `honorarnote/honorarnote-textbearbeitung.md`, mit **Export**: pro Monat
+  „📄 PDF“ (Druckansicht mit Summe, im Druckdialog „Als PDF sichern“; optional mit deinem Namen) und „📊 Excel“ (CSV, öffnet
+  sich in Excel mit Umlauten richtig), oder alle Monate auf einmal als CSV.
 
 ### ✅ Freigabe per Knopf (Zurückweisen / Veröffentlichen)
 

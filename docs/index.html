@@ -53,6 +53,19 @@
   table { border-collapse: collapse; width: 100%; font-size: .9rem; }
   th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .ok { color: var(--ok); } .bad { color: var(--warn); } .run { color: var(--back); }
+  .btn-sm { flex: 0 0 auto; padding: 8px 12px; font-size: .9rem; }
+  .cardhead { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  #print { display: none; }
+  @media print {
+    body { background: #fff; color: #000; }
+    main > *:not(#print) { display: none !important; }
+    #print { display: block; font: 11pt/1.4 system-ui, sans-serif; color: #000; }
+    #print h1 { font-size: 16pt; margin: 0 0 4pt; }
+    #print table { font-size: 10pt; }
+    #print th, #print td { border-bottom: 1px solid #999; padding: 4pt 3pt; }
+    #print .sum { margin: 10pt 0; }
+    @page { margin: 15mm; }
+  }
 </style>
 </head>
 <body>
@@ -71,6 +84,7 @@
     <div class="row"><button class="btn-plain" id="saveToken">Speichern</button></div>
   </div>
   <div id="view"></div>
+  <div id="print"></div>
   <p class="muted" id="foot"></p>
 </main>
 <script>
@@ -204,19 +218,74 @@ async function showOverview() {
   );
 }
 
-/** Honorarnote (Markdown-Tabellen) als Text anzeigen. */
+/** Honorarnote: Monatsabschnitte aus der Markdown-Datei lesen. */
+function parseHonorar(md) {
+  return String(md || '').split(/^## /m).slice(1).map((sec) => {
+    const [head, ...lines] = sec.split('\n');
+    const monat = head.replace(/\s+–\s+gesamt:.*$/, '').trim();
+    const rows = lines
+      .filter((l) => /^\|/.test(l) && !/^\|\s*Datum\s*\|/.test(l) && !/^\|[-\s|:]+\|\s*$/.test(l))
+      .map((l) => l.replace(/^\||\|\s*$/g, '').split('|').map((c) => c.trim()))
+      .map(([datum = '', titelCell = '', autor = '', aktion = '']) => {
+        const m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(titelCell);
+        return { datum, titel: m ? m[1] : titelCell, details: m ? m[2] : '', autor, aktion };
+      });
+    return { monat, rows };
+  });
+}
+
+const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+function downloadCsv(sections, name) {
+  const lines = [['Monat', 'Datum', 'Titel', 'Details', 'Autor*in', 'Aktion'].map(csvCell).join(';')];
+  for (const s of sections) for (const r of s.rows) lines.push([s.monat, r.datum, r.titel, r.details, r.autor, r.aktion].map(csvCell).join(';'));
+  // Semikolon + BOM: öffnet sich in Excel (deutsch) direkt richtig, Umlaute inklusive
+  const blob = new Blob(['\ufeff' + lines.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: name });
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+/** Druckansicht eines Monats (→ „Als PDF sichern“ im Druckdialog). */
+function printMonth(sec, person) {
+  const pub = sec.rows.filter((r) => /veröffentlicht/i.test(r.aktion)).length;
+  const rej = sec.rows.filter((r) => /zurückgewiesen/i.test(r.aktion)).length;
+  $('#print').replaceChildren(
+    h('h1', {}, `Honorarnote Textbearbeitung – ${sec.monat}`),
+    person ? h('div', {}, person) : null,
+    h('div', {}, 'campus a college · Textkontrolle'),
+    h('div', { class: 'sum' }, h('strong', {}, `Bearbeitete Texte: ${sec.rows.length}`), ` (davon ${pub} veröffentlicht, ${rej} zurückgewiesen)`),
+    h('table', {}, h('thead', {}, h('tr', {}, ['#', 'Datum', 'Titel', 'Autor*in', 'Aktion'].map((t) => h('th', {}, t)))),
+      h('tbody', {}, sec.rows.map((r, i) => h('tr', {}, h('td', {}, i + 1), h('td', {}, r.datum), h('td', {}, r.titel, r.details ? h('div', { style: 'color:#555;font-size:9pt' }, r.details) : null), h('td', {}, r.autor), h('td', {}, r.aktion))))),
+    h('p', { style: 'margin-top:14pt;color:#555;font-size:9pt' }, `Erstellt am ${new Date().toLocaleDateString('de-AT')}`));
+  const old = document.title;
+  document.title = `Honorarnote ${sec.monat}`; // Dateiname beim Speichern als PDF
+  window.print();
+  setTimeout(() => (document.title = old), 1000);
+}
+
+/** Honorarnote anzeigen und exportieren (PDF über den Druckdialog, Excel als CSV). */
 async function showHonorar() {
   const view = $('#view');
   view.replaceChildren(h('p', { class: 'muted' }, 'Lade Honorarnote …'));
-  const md = await loadState('honorarnote/honorarnote-textbearbeitung.md').catch(() => '');
-  const sections = md.split(/^## /m).slice(1);
+  const sections = parseHonorar(await loadState('honorarnote/honorarnote-textbearbeitung.md').catch(() => ''));
   if (!sections.length) return view.replaceChildren(h('div', { class: 'card' }, h('p', {}, 'Noch keine Einträge – jede Freigabe (Zurückweisen/Veröffentlichen) kommt hier dazu.')));
-  view.replaceChildren(...sections.map((sec) => {
-    const [head, ...lines] = sec.split('\n');
-    const rows = lines.filter((l) => /^\|/.test(l) && !/^\|\s*Datum\s*\|/.test(l) && !/^\|[-\s|]+\|$/.test(l)).map((l) => l.replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
-    return h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, head.trim()),
-      h('table', {}, h('thead', {}, h('tr', {}, ['Datum', 'Titel', 'Autor*in', 'Aktion'].map((t) => h('th', {}, t)))), h('tbody', {}, rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c)))))));
-  }));
+  let saved = '';
+  try { saved = localStorage.getItem('hn-name') || ''; } catch {}
+  const person = h('input', { type: 'text', placeholder: 'Dein Name für die PDF (optional)', value: saved });
+  person.addEventListener('change', () => { try { localStorage.setItem('hn-name', person.value.trim()); } catch {} });
+  const slug = (m) => m.toLowerCase().replace(/ä/g, 'ae').replace(/[^a-z0-9]+/g, '-');
+  view.replaceChildren(
+    h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Exportieren'), person,
+      h('div', { class: 'row' }, h('button', { class: 'btn-sec', onclick: () => downloadCsv(sections, 'honorarnote-alle-monate.csv') }, '📊 Alle Monate als Excel (CSV)')),
+      h('p', { class: 'muted' }, 'PDF: beim Monat auf „PDF“ tippen und im Druckdialog „Als PDF sichern“ wählen.')),
+    ...sections.map((sec) => h('div', { class: 'card' },
+      h('div', { class: 'cardhead' }, h('h2', { style: 'margin:0' }, `${sec.monat} – ${sec.rows.length} ${sec.rows.length === 1 ? 'Text' : 'Texte'}`),
+        h('div', { class: 'row', style: 'margin:0' },
+          h('button', { class: 'btn-go btn-sm', onclick: () => printMonth(sec, person.value.trim()) }, '📄 PDF'),
+          h('button', { class: 'btn-sec btn-sm', onclick: () => downloadCsv([sec], `honorarnote-${slug(sec.monat)}.csv`) }, '📊 Excel'))),
+      h('table', {}, h('thead', {}, h('tr', {}, ['Datum', 'Titel', 'Autor*in', 'Aktion'].map((t) => h('th', {}, t)))),
+        h('tbody', {}, sec.rows.map((r) => h('tr', {}, h('td', {}, r.datum), h('td', {}, r.titel, r.details ? h('div', { class: 'muted' }, r.details) : null), h('td', {}, r.autor), h('td', {}, r.aktion))))))));
 }
 
 async function showList() {
