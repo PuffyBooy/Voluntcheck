@@ -128,5 +128,17 @@
  },
  "kosten": 0.5676,
  "repariert": false,
- "status": "wartet-auf-freigabe"
+ "status": "ausgefuehrt",
+ "ausgefuehrt": {
+  "aktion": "veroeffentlichen",
+  "am": "2026-10-22T12:07:50.618Z",
+  "feedback": "Hallo Nicole, super, du hast das Feedback richtig gut umgesetzt! Der neue Einstieg mit deiner Mama am Stand auf der Baustelle und dem „Danke“ auf dem Heimweg holt mich mitten in die Situation, deine Freundin kommt jetzt selbst zu Wort, die Erhebung von Statistik Austria ist sauber genannt und der Standort stimmt. Auch die Kursivsetzung passt jetzt überall, und die Frage am Schluss, ob du das Abo auch selbst zahlen würdest, wirkt richtig nach. Ein paar Kleinigkeiten habe ich selbst ausgebessert: Im Zitat deiner Freundin heißt es „das wert“, klein geschrieben. Und Zitate, die du selbst einholst, kennzeichnen wir immer mit „…, sagte sie gegenüber campus a college“. Das habe ich so eingetragen, merk es dir gern fürs nächste Mal, Nicole. Den Satz mit Tabelle 9 auf Seite 12 habe ich herausgenommen, danke dir aber für die Info! Solche Hinweise an die Redaktion schreibst du am besten als Notiz ans Textende, dann bleibt der Text selbst schön flüssig. Ich veröffentliche deinen Text jetzt. Du hast dir richtig Mühe gegeben, und das ist beim Lesen spürbar. Weiter so!",
+  "aenderungen": [
+   "Fließtext: „\"Ich liebe es zu tanzen, deshalb ist es mir das We“ → „„Ich liebe es zu tanzen, deshalb ist es mir das we“",
+   "Fließtext: „Der Wert steht in Tabelle 9 auf Seite 12 des Beric“ → „(gelöscht)“",
+   "Bildtext: „Reformer Pilates für 30€“ → „Reformer Pilates für 30 Euro“",
+   "Feedback eingetragen (1070 Zeichen)"
+  ],
+  "feedbackGeaendert": false
+ }
 }
