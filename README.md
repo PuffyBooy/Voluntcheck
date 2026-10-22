@@ -93,29 +93,40 @@ nur ausgelesen und gespeichert, nicht geprüft. Ein- und ausschalten über den *
 ### ✅ Freigabe per Knopf (Zurückweisen / Veröffentlichen)
 
 Jede ntfy-Nachricht „📝 Dry-Run …“ hat einen Knopf **Freigeben**. Er öffnet die Freigabe-Seite mit der Prüfung:
-Begründung, Feedback (änderbar), kleine Korrekturen (abwählbar), Faktencheck – und drei Knöpfe:
+Begründung, Feedback (änderbar), kleine Korrekturen (abwählbar), Faktencheck – und nur die Knöpfe, die zum
+Vorschlag der Prüfung passen (jeder mit seinem eigenen Feedback darüber):
 
-- **↩️ Zurückweisen** – trägt das Feedback als Zurückweisungsgrund ein und weist zurück.
-- **✅ Veröffentlichen** – baut die angehakten kleinen Korrekturen ein, löscht Notizen am Textende, setzt bei
+| Vorschlag der Prüfung | Knöpfe |
+|---|---|
+| Zurückweisen | **↩️ Zurückweisen** |
+| Veröffentlichen | **✅ Veröffentlichen** |
+| Veröffentlichen, aber mit Goldstern-Potenzial | **✅ Veröffentlichen** oder **☆ Zurückweisen mit Goldstern-Tipps** |
+| Goldstern-Kandidat | **⭐ Veröffentlichen + Goldstern** |
+
+- **Zurückweisen** trägt das Feedback als Zurückweisungsgrund ein und weist zurück.
+- **Veröffentlichen** baut die angehakten kleinen Korrekturen ein, löscht Notizen am Textende, setzt bei
   herausragenden Texten den Tag „Best of campus a college“, trägt das Feedback als Kommentar ein und veröffentlicht.
-- **🧪 Probelauf** – macht alles bis kurz vor dem Absenden, schickt aber nichts ab. Für das erste Mal empfohlen.
+- Neben jedem Knopf: **🧪 Probelauf** – macht alles bis kurz vor dem Absenden, schickt aber nichts ab.
 
-**Goldstern:** Der Bot vergibt nie selbst einen Goldstern. Hält Claude einen Text für einen **Goldstern-Kandidaten**,
-steht oben eine goldene Karte mit der Checkliste (sieben Kriterien aus „Der perfekte Text“, je ✓/✗ mit Beleg aus dem
-Text), dem Empfehlungstext an die Redaktion (Knopf „Empfehlung kopieren“) – und du wählst zwischen **zwei Feedbacks**:
-„Normal“ (Vorschlag der Prüfung) oder „⭐ Veröffentlichen + Goldstern“ (Feedback, das den Text lobt und sagt, dass er
-für einen Goldstern empfohlen wurde). Die Goldstern-Variante geht nur mit Veröffentlichen; danach kommt die Empfehlung
-mit Link aufs Handy, damit du sie an die Redaktion schicken kannst, und in der Honorarnote steht „Goldstern-Empfehlung“.
-Fehlt nur noch etwas (z. B. eigenes Foto), zeigt die Seite „☆ Goldstern-Potenzial“ mit dem, was fehlt. Schlägt
-Claude trotzdem **Veröffentlichen** vor (weil der Text gut genug ist), gibt es zusätzlich die Variante **„☆ Zurückweisen
-mit Goldstern-Tipps“**: Feedback, das sagt, dass der Text schon gut ist, und konkret nennt, womit er einen Goldstern
-bekommen könnte (geht nur mit Zurückweisen; in der Honorarnote steht „mit Goldstern-Tipps“). Honorartexte
-bekommen nie einen Goldstern-Vorschlag.
+Willst du einmal anders entscheiden als vorgeschlagen, geht das auf der Plattform selbst oder unter
+Actions → Freigabe → Run workflow (Aktion frei wählbar).
+
+**Goldstern:** Der Bot vergibt nie selbst einen Goldstern. Bei einem **Goldstern-Kandidaten** steht oben eine goldene
+Karte mit der Checkliste (sieben Kriterien aus „Der perfekte Text“, je ✓/✗ mit Beleg aus dem Text) und dem
+Empfehlungstext an die Redaktion (Knopf „Empfehlung kopieren“). „⭐ Veröffentlichen + Goldstern“ trägt ein Feedback ein,
+das den Text lobt und sagt, dass er für einen Goldstern empfohlen wurde; danach kommt die Empfehlung mit Link aufs
+Handy, damit du sie an die Redaktion schicken kannst, und in der Honorarnote steht „Goldstern-Empfehlung“.
+Hat ein Text **Goldstern-Potenzial**, zeigt die Seite „☆ Goldstern-Potenzial“ mit dem, was fehlt. Ist er trotzdem
+schon veröffentlichungsreif, gibt es zwei Knöpfe: veröffentlichen – oder **„☆ Zurückweisen mit Goldstern-Tipps“**:
+Feedback, das sagt, dass der Text schon gut ist, und konkret nennt, womit er einen Goldstern bekommen könnte (in der
+Honorarnote steht „mit Goldstern-Tipps“). Honorartexte bekommen nie einen Goldstern-Vorschlag.
 
 Der Bot bedient dafür die echte Bearbeiten-Seite in einem unsichtbaren Browser (wie ein Klick von dir). Er **bricht
-ab und meldet es**, statt zu raten, wenn: der Text seit der Prüfung geändert wurde, jemand anders ihn gerade
-bearbeitet, eine Korrektur nicht eindeutig im Text steht, Co-Autor*innen noch eingetragen werden müssen, oder die Seite
-das Formular nicht annimmt. Kategorie und Goldsterne fasst er nie an, das Feld „Alternativer Titel“ bleibt leer.
+ab und meldet es**, statt zu raten, wenn: der Text nicht mehr „Ausstehend“ ist (schon veröffentlicht oder
+zurückgewiesen), seit der Prüfung geändert wurde, jemand anders ihn gerade bearbeitet, der Editor den Text nicht richtig
+geladen hat, eine Korrektur nicht eindeutig im Text steht, Co-Autor*innen noch eingetragen werden müssen, oder die Seite
+das Formular nicht annimmt. Klappt nach dem Abschicken die Kontrolle nicht, heißt es „Abgeschickt, aber nicht
+bestätigt – bitte nachsehen“; ein zweiter Klick schickt nichts doppelt. Kategorie und Goldsterne fasst er nie an, das Feld „Alternativer Titel“ bleibt leer.
 Nach jedem Klick kommt eine Zeile in `honorarnote/honorarnote-textbearbeitung.md` (Branch `state`), und eine
 Nachricht „✅ Veröffentlicht …“ bzw. „↩️ Zurückgewiesen …“ aufs Handy.
 

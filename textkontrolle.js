@@ -41,7 +41,7 @@ function markdown(p) {
   const r = p.ergebnis;
   const a = p.artikel;
   const lines = [
-    `# ${r.entscheidung === 'VEROEFFENTLICHEN' ? '✅ Veröffentlichen' : '↩️ Zurückweisen'}: ${a.titel}`,
+    `# ${r.goldstern_kandidat ? '⭐ Veröffentlichen + Goldstern' : r.entscheidung === 'VEROEFFENTLICHEN' ? '✅ Veröffentlichen' : '↩️ Zurückweisen'}: ${a.titel}`,
     '',
     `**${p.autor.name || '?'}** · ${p.autor.rang || '?'} · ${p.autor.sterne ?? '?'} Sterne · ${p.autor.goldsterne ?? '?'} Goldsterne · ${a.schule ? a.schule.name + ', ' + (a.schule.bundesland || '?') : 'Schule ?'}`,
     `${a.kategorie} · ${a.typ}${a.kampagne ? ' „' + a.kampagne + '“' : ''} · Runde ${p.version} · ${a.zeichen} Zeichen · [Bearbeiten](${p.editLink})`,
@@ -52,9 +52,9 @@ function markdown(p) {
     '',
     r.begruendung_fuer_mich,
     '',
-    '## Feedback für ' + (vorname(p.autor.name) || 'die Autorin/den Autor'),
+    '## Feedback für ' + (vorname(p.autor.name) || 'die Autorin/den Autor') + (r.goldstern_kandidat ? ' (Veröffentlichen + Goldstern-Empfehlung)' : ''),
     '',
-    r.feedback,
+    r.goldstern_kandidat ? r.goldstern_feedback : r.feedback,
     '',
   ];
   // Goldstern gut sichtbar gleich nach dem Kopf
@@ -62,13 +62,13 @@ function markdown(p) {
   if (r.goldstern_kandidat) {
     gold.push('## ⭐ Goldstern-Kandidat', '', `> ${r.goldstern_empfehlung || ''}`, '');
     for (const c of r.goldstern_check || []) gold.push(`- ${c.erfuellt ? '✅' : '❌'} **${c.kriterium}** – ${c.beleg}`);
-    gold.push('', '**Zweites Feedback (Veröffentlichen + Goldstern-Empfehlung):**', '', r.goldstern_feedback || '', '');
+    gold.push('');
   } else if (r.goldstern_einschaetzung === 'POTENZIAL') {
     gold.push('## ☆ Goldstern-Potenzial (noch nicht)', '');
     for (const c of r.goldstern_check || []) gold.push(`- ${c.erfuellt ? '✅' : '❌'} **${c.kriterium}** – ${c.beleg}`);
     gold.push('');
   }
-  if (r.goldstern_tipps_feedback) gold.push('**Alternative: Zurückweisen mit Goldstern-Tipps:**', '', r.goldstern_tipps_feedback, '');
+  if (r.goldstern_tipps_feedback) gold.push('**Zweiter Knopf – Zurückweisen mit Goldstern-Tipps:**', '', r.goldstern_tipps_feedback, '');
   lines.splice(lines.indexOf('## Begründung für dich'), 0, ...gold);
   if (p.medUni) lines.push('## Med Uni Innsbruck', '', `Bundesland: ${p.medUni.bundesland} → ${p.medUni.teilnahmeberechtigt === false ? '**nicht teilnahmeberechtigt**' : p.medUni.teilnahmeberechtigt ? 'teilnahmeberechtigt' : 'unklar'}`, r.med_uni ? `Expert*in: ${r.med_uni.expertin} · ${r.med_uni.zitate_gefunden} Zitat(e)` : '', '');
   if (r.kleine_korrekturen.length) {
@@ -178,11 +178,11 @@ async function pruefe(item) {
   if (ntfy.enabled()) {
     await ntfy
       .send({
-        title: `📝 Dry-Run: ${r.entscheidung === 'VEROEFFENTLICHEN' ? 'Veröffentlichen' : 'Zurückweisen'} – ${a.titel}`.slice(0, 200),
+        title: `📝 Dry-Run: ${r.goldstern_kandidat ? 'Veröffentlichen + Goldstern' : r.entscheidung === 'VEROEFFENTLICHEN' ? 'Veröffentlichen' : 'Zurückweisen'} – ${a.titel}`.slice(0, 200),
         // Keine Inhalte/Bewertung über ntfy.sh (fremder Server) – die stehen nur im privaten Repo hinter dem Link.
         message:
           `${autor.name} · ${autor.rang} · Runde ${snap.version} · ${r.textsorte}` +
-          (r.goldstern_tipps_feedback ? '\n☆ Goldstern-Potenzial: auch „Zurückweisen mit Goldstern-Tipps“ möglich' : '') +
+          (r.goldstern_tipps_feedback ? '\n☆ Goldstern-Potenzial: zwei Knöpfe – Veröffentlichen oder Zurückweisen mit Goldstern-Tipps' : '') +
           (hinweise.length ? '\n⚠️ ' + hinweise.length + ' Hinweis(e) des Bots' : ''),
         click: freigabeLink(base),
         tags: ['memo'],
@@ -200,7 +200,7 @@ async function pruefe(item) {
         .catch((e) => console.error('ntfy:', e.message));
     if (r.goldstern_kandidat && !(a.honorar ?? /Honorar/.test(a.typ)))
       await ntfy
-        .send({ title: `⭐ Goldstern-Kandidat: ${a.titel}`.slice(0, 200), message: `${autor.name} – zwei Feedback-Varianten zur Auswahl (normal / Goldstern)`, click: freigabeLink(base), tags: ['star'], priority: 4, actions: [{ action: 'view', label: 'Ansehen & freigeben', url: freigabeLink(base) }, { action: 'view', label: 'Text öffnen', url: snap.editLink }] })
+        .send({ title: `⭐ Goldstern-Kandidat: ${a.titel}`.slice(0, 200), message: `${autor.name} – Vorschlag: Veröffentlichen + Goldstern-Empfehlung`, click: freigabeLink(base), tags: ['star'], priority: 4, actions: [{ action: 'view', label: 'Ansehen & freigeben', url: freigabeLink(base) }, { action: 'view', label: 'Text öffnen', url: snap.editLink }] })
         .catch((e) => console.error('ntfy:', e.message));
   }
   return p;
