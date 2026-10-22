@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:9b5c92acd6729d07#v1","rowId":"t:9b5c92acd6729d07","at":1792684878884,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-was-erfaehrt-man-bei-einem-besuch-in-einer-synagoge-ueber-juedisches-leben-heute-3729","title":"Mehr als Vorurteile: Was ein Besuch in einer Synagoge über jüdisches Leben heute zeigt"},{"key":"t:7fe4ab7ad66fa960#v1","rowId":"t:7fe4ab7ad66fa960","at":1792685446911,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4549","title":"Wie Gesund ist mein Alltag wirklich?"}],
-"queue": {},
+"active": [{"key":"t:9b5c92acd6729d07#v1","rowId":"t:9b5c92acd6729d07","at":1792684878884,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-was-erfaehrt-man-bei-einem-besuch-in-einer-synagoge-ueber-juedisches-leben-heute-3729","title":"Mehr als Vorurteile: Was ein Besuch in einer Synagoge über jüdisches Leben heute zeigt"},{"key":"t:7fe4ab7ad66fa960#v1","rowId":"t:7fe4ab7ad66fa960","at":1792685446911,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4549","title":"Wie Gesund ist mein Alltag wirklich?"},{"key":"t:21b519b9342c9899#v1","rowId":"t:21b519b9342c9899","at":1792686664629,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4523","title":"Sport und mentale Gesundheit"}],
+"queue": {"t:2421c5c978a11941#v1":{"after":1792686662518,"waitNotified":true}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-22T16:31:04.670Z","claimed":true,"reason":"geclaimt","title":"Sport und mentale Gesundheit","author":"Suppan Elena","role":"Volontärin","version":1,"typ":"Honorar","id":"t:21b519b9342c9899#v1"},
   {"foundAt":"2026-10-22T16:10:47.645Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Warum Moodle plötzlich offline war","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:a7cacbaa80716e2b#v1"},
   {"foundAt":"2026-10-22T16:10:46.949Z","claimed":true,"reason":"geclaimt","title":"Wie Gesund ist mein Alltag wirklich?","author":"Khalaf Yosef","role":"Volontär","version":1,"typ":"Honorar","id":"t:7fe4ab7ad66fa960#v1"},
   {"foundAt":"2026-10-22T16:01:19.863Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Fünf starke Minuten bringen dem LASK den ersten Champions-League-Sieg","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:8ca83b4ecc6b8df9#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-14T12:20:44.158Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"32 Cent pro Liter: Deutschland bekommt eine Zuckersteuer, und wir?","author":"Vamberger Maximilian","role":"Volontär","typ":"","id":"t:0bebce5af40b50da"},
   {"foundAt":"2026-10-14T11:01:15.697Z","notify":false,"reason":"Honorar","title":"Wie viel Bewegung steckt in meinem Alltag?","author":"Peter Philipp","role":"","typ":"wie viel bewegung steckt in meinem leben honorar 17473 special type","id":"t:816ac96b214a7504"},
   {"foundAt":"2026-10-14T10:40:42.672Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Immer beschäftigt – aber wann lebt man eigentlich?","author":"Suppan Amelie","role":"Volontärin","typ":"","id":"t:d5dcfbcdba73fed4"},
-  {"foundAt":"2026-10-14T09:01:18.365Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"„Noch 5 Minuten“ - und plötzlich ist es Mitternacht","author":"Maderbacher Ella","role":"Volontärin","typ":"","id":"t:472b085c6fdf0e0f"},
-  {"foundAt":"2026-10-14T07:40:46.262Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"Training bis 21 Uhr, Schularbeit um 8 Uhr","author":"Suppan Amelie","role":"Volontärin","typ":"","id":"t:7fa2b9f56427dfe0"}
+  {"foundAt":"2026-10-14T09:01:18.365Z","notify":true,"reason":"Volontär*in, kein Honorar/Sachpreis","title":"„Noch 5 Minuten“ - und plötzlich ist es Mitternacht","author":"Maderbacher Ella","role":"Volontärin","typ":"","id":"t:472b085c6fdf0e0f"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -649,7 +649,9 @@
   "t:9b5c92acd6729d07",
   "t:8ca83b4ecc6b8df9",
   "t:7fe4ab7ad66fa960",
-  "t:a7cacbaa80716e2b"
+  "t:a7cacbaa80716e2b",
+  "t:2421c5c978a11941",
+  "t:21b519b9342c9899"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -744,6 +746,7 @@
   "t:ddbedcdad9348994#v1",
   "t:b3bf668bad619f3d#v3",
   "t:9b5c92acd6729d07#v1",
-  "t:7fe4ab7ad66fa960#v1"
+  "t:7fe4ab7ad66fa960#v1",
+  "t:21b519b9342c9899#v1"
 ]
 }
