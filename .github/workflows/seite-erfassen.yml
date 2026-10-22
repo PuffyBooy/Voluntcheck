@@ -1,0 +1,46 @@
+name: Seite erfassen
+
+# Speichert Bearbeiten-Seiten (ohne Sicherheits-Token) als Download, damit das Auslesen an der echten Seite gebaut
+# werden kann. Ohne Link: Texte, die der Bot gerade selbst reserviert hat (sperrt also nichts zusätzlich).
+# Die Datei liegt danach im Lauf unter „Artifacts“ und wird nach 1 Tag automatisch gelöscht.
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: 'Optional: Link(s) zur Bearbeiten-Seite (/artikel/edit/…), mehrere mit Leerzeichen. Leer = vom Bot reservierte Texte'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: volontaers-check
+  cancel-in-progress: false
+
+jobs:
+  erfassen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Zustand aus Branch "state" holen
+        run: |
+          git fetch --depth=1 origin state
+          git worktree add --detach state-dir FETCH_HEAD
+
+      - name: Erfassen
+        env:
+          CAC_USER: ${{ secrets.CAC_USER }}
+          CAC_PASSWORD: ${{ secrets.CAC_PASSWORD }}
+          STATE_DIR: ${{ github.workspace }}/state-dir
+          OUT_DIR: ${{ github.workspace }}/erfassung
+          LINK: ${{ inputs.link }}
+        run: node capture.js
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bearbeiten-seiten
+          path: erfassung/
+          retention-days: 1

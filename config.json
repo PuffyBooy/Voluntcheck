@@ -1,0 +1,32 @@
+{
+  "textkontrolle": {
+    "modus": "freigabe",
+    "dryRun": true,
+    "maxTexteProLauf": 3,
+    "modell": "claude-opus-5-5",
+    "aufwand": "high",
+    "richtlinien": [
+      "prompts/ki-textkorrektur-richtlinien.md",
+      "prompts/perfekter-text-campus-a-college.md",
+      "prompts/campus-a-college-textabarbeitung.md"
+    ]
+  },
+  "medUni": {
+    "bundeslaender": ["Tirol", "Vorarlberg"],
+    "zitateNoetig": 2,
+    "themen": [
+      { "thema": "Ernährungstrends (Fasten, Protein, Superfood)", "expertinnen": ["Susanne Kaser"] },
+      { "thema": "KI und Denken/Fühlen", "expertinnen": ["Stefan Höfer"] },
+      { "thema": "Schlaf und Gesundheit", "expertinnen": ["Birgit Högl", "Matteo Cesari"] },
+      { "thema": "Resilienz bei Kindern", "expertinnen": ["Silvia Exenberger"] },
+      { "thema": "Tropenviren in Europa", "expertinnen": ["Gisa Gerold"] },
+      { "thema": "Organtransplantation", "expertinnen": ["Gerald Brandacher"] },
+      { "thema": "Demenz und Alzheimer", "expertinnen": ["Atbin Djamshidian"] },
+      { "thema": "Masern", "expertinnen": ["Jürgen Brunner"] },
+      { "thema": "Bienen- und Wespenstiche", "expertinnen": ["Raffaella Fantin"] },
+      { "thema": "KI und Hirntumore", "expertinnen": ["Adelheid Wöhrer"] },
+      { "thema": "Migräne", "expertinnen": ["Gregor Brössner"] },
+      { "thema": "Nikotin (Vapes, Nikotinbeutel)", "expertinnen": ["Ivan Tancevski"] }
+    ]
+  }
+}

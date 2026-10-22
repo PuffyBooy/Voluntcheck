@@ -2,4 +2,5 @@
 # Ein Name pro Zeile. Reihenfolge von Vor- und Nachname ist egal, Groß-/Kleinschreibung auch.
 # Zeilen mit # werden ignoriert.
 
+# Michelle Schuh – steht auf der Plattform als „Chu Michelle“
 Chu Michelle

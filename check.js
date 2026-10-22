@@ -10,6 +10,7 @@ const crypto = require('crypto');
 const scraper = require('./lib/scraper');
 const ntfy = require('./lib/ntfy');
 const admin = require('./lib/admin');
+const honorarnote = require('./lib/honorarnote');
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const STATE_FILE = path.join(STATE_DIR, 'check-state.json');
@@ -283,11 +284,12 @@ async function main(session = admin.createSession(), { keepSession = false } = {
       const ready = due.filter((r) => !DELAY_MAX_MIN || state.queue[claimKey(r)].after <= now); // Wartezeit aus → sofort
       const waiting = due.length - ready.length;
       if (waiting) console.log(`${waiting} Text(e) warten noch auf ihre zufällige Wartezeit`);
-      // Punkt 5: zufällige Reihenfolge statt immer der neueste zuerst.
+      // Punkt 5: zufällige Reihenfolge statt immer der neueste zuerst – aber Erstversionen vor Folgeversionen.
       for (let i = ready.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [ready[i], ready[j]] = [ready[j], ready[i]];
       }
+      ready.sort((a, b) => (a.version || 0) - (b.version || 0));
       const slots = turboActive ? turboLeft : Math.max(0, MAX_ACTIVE - state.active.length);
       const batch = ready.slice(0, slots);
       console.log(`Aktive Reservierungen: ${state.active.length}/${MAX_ACTIVE} · bereit: ${ready.length} · jetzt: ${batch.length}`);
@@ -320,7 +322,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
         delete state.queue[claimKey(r)];
         if (res.ok) {
           claimedNow++;
-          state.active.push({ key: claimKey(r), rowId: rowId(r), at: Date.now() });
+          state.active.push({ key: claimKey(r), rowId: rowId(r), at: Date.now(), href: editHref(r), title: r.title });
         }
         console.log(`${res.ok ? '✅ geclaimt' : '⚠️ nicht geclaimt'}: ${r.title} – ${JSON.stringify({ status: res.status, path: res.finalPath, title: res.title, notice: res.notice, locked: res.lockedByOther, form: res.hasForm, error: res.error })}`);
         state.articles.unshift({
@@ -404,6 +406,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
   if (problems.length) await warn(state, problems);
   state.pendingSeen = [...seen];
   save(state);
+  honorarnote.ensure(path.join(STATE_DIR, 'honorarnote', 'honorarnote-textbearbeitung.md'));
   return claimedNow;
 }
 

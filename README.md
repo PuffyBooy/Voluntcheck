@@ -46,6 +46,25 @@ Dann kommen wieder nur Benachrichtigungen (Volontär*innen ohne Honorar/Sachprei
 
 Variante B (eigener Server, unten) arbeitet noch mit veröffentlichten Artikeln und der Tag-Sperrliste `blocked-tags.txt`.
 
+## 📝 Textkontrolle (im Aufbau)
+
+Nach dem Claimen soll der Bot jeden Text auslesen, von Claude nach den Redaktionsrichtlinien (`prompts/`) prüfen lassen
+und dir Feedback + Entscheidung (Zurückweisen/Veröffentlichen) zur Freigabe vorlegen. Einstellungen in `config.json`
+(Modus `freigabe`, Dry-Run an, max. Texte pro Lauf, Modell, Med-Uni-Themen). Die Blockliste bleibt `ignored-authors.txt`.
+
+**Schritt 1 – Bearbeiten-Seiten erfassen** (damit das Auslesen an der echten Seite gebaut wird, nicht geraten):
+Actions → **Seite erfassen** → Run workflow. Ohne Link nimmt er die Texte, die der Bot gerade reserviert hat (sperrt
+also nichts zusätzlich); alternativ den Link zu einer Bearbeiten-Seite eintragen, z. B. eines eigenen Texts. Danach im
+Lauf unten bei **Artifacts** `bearbeiten-seiten` herunterladen (wird nach 1 Tag gelöscht). Sicherheits-Token sind
+entfernt, der Inhalt (Text, Namen) aber nicht – die Datei also nur an Claude weitergeben.
+
+Schon fertig:
+- Erstversionen werden vor Zweit- und Folgeversionen geclaimt.
+- `lib/profile.js`: Sterne, Goldsterne, Rang, Schule und Bundesland (über die Postleitzahl der Schulseite:
+  6000–6699 und 99xx = Tirol, 6700–6999 = Vorarlberg). Test: `node lib/profile.js /profil/<id>`.
+- `lib/honorarnote.js`: führt `honorarnote/honorarnote-textbearbeitung.md` im Branch `state` (pro Monat eine Tabelle,
+  Summe in der Überschrift). Die Datei wird beim nächsten Lauf angelegt.
+
 Es gibt zwei Betriebsarten. **Variante A braucht keinen Server** und ist die einfachste.
 
 ## Variante A: GitHub Actions + ntfy-App (ohne Server)
