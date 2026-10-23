@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:59278379470612c7#v3","rowId":"t:59278379470612c7","at":1792753278287,"href":"/artikel/edit/volksfest-am-heldenplatz-warum-das-bundesheer-wien-wieder-in-ein-uebungsgelaende-verwandelt-4311","title":"Volksfest am Heldenplatz: Warum das Bundesheer Wien wieder in ein Übungsgelände verwandelt"}],
+"active": [{"key":"t:10f22f6c949de89e#v3","rowId":"t:10f22f6c949de89e","at":1792767679462,"href":"/artikel/edit/genauso-viel-aber-weniger-wert-wie-die-generation-z-mit-dem-budget-kaempft-4311","title":"Genauso viel, aber weniger wert: Wie die Generation Z mit dem Budget kämpft"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-23T15:01:19.501Z","claimed":true,"reason":"geclaimt","title":"Genauso viel, aber weniger wert: Wie die Generation Z mit dem Budget kämpft","author":"Peter Philipp","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:10f22f6c949de89e#v3"},
   {"foundAt":"2026-10-23T14:01:15.481Z","notify":false,"reason":"Version 13 (> 3)","title":"Regen? Egal. Eine kurze Geschichte über einen grauen aber perfekten Tag in Pula","author":"varcar adin","role":"Volontär","typ":"der perfekte urlaub eurer verwandten honorar 18362 special type","id":"t:abe9c9ba208176c3"},
   {"foundAt":"2026-10-23T13:40:46.913Z","notify":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"New York schafft Pferdekutschen ab – Wien diskutiert weiter","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:cc4f69ec1a8348b9"},
   {"foundAt":"2026-10-23T13:31:04.504Z","notify":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Öffi-Fahren wird 2027 erneut teurer","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:72f78f119dc58bbc"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-15T13:21:54.260Z","claimed":true,"reason":"geclaimt","title":"Vom Sportplatz aufs Sofa: Der erschreckende Wandel der österreichischen Jugend","author":"Kappel Julian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:c9b0961a98c384a9#v1"},
   {"foundAt":"2026-10-15T13:10:48.881Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Ein Verbot macht das Internet nicht automatisch sicher","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:95a62fed30289c84#v1"},
   {"foundAt":"2026-10-15T13:10:48.081Z","claimed":true,"reason":"geclaimt","title":"Armenisch zu Hause, österreichisch im Alltag: Verliert meine Generation ihre Wurzeln?","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:16c01b77eeba99cb#v3"},
-  {"foundAt":"2026-10-15T13:01:26.301Z","claimed":true,"reason":"geclaimt","title":"Eine schlechte Note macht nicht dumm","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8d9e29d7fdc5caee#v1"},
-  {"foundAt":"2026-10-15T12:50:50.301Z","claimed":true,"reason":"geclaimt","title":"Der Mann, der dir das Obst verbieten will","author":"Sobielarski Chris Martin","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:0917ded40a76c467#v3"}
+  {"foundAt":"2026-10-15T13:01:26.301Z","claimed":true,"reason":"geclaimt","title":"Eine schlechte Note macht nicht dumm","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8d9e29d7fdc5caee#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -682,7 +682,8 @@
   "t:6e225a20fcc7fe8d",
   "t:72f78f119dc58bbc",
   "t:cc4f69ec1a8348b9",
-  "t:abe9c9ba208176c3"
+  "t:abe9c9ba208176c3",
+  "t:10f22f6c949de89e"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -795,6 +796,7 @@
   "t:56f83e3badf8b9b5#v1",
   "t:122daf2688071dc5#v3",
   "t:dd9b890add6eb72d#v3",
-  "t:59278379470612c7#v3"
+  "t:59278379470612c7#v3",
+  "t:10f22f6c949de89e#v3"
 ]
 }
