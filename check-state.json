@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:d2867254e8ac5a28#v3","rowId":"t:d2867254e8ac5a28","at":1792740046152,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4545","title":"Mealprep statt Supermarkt-Slops: Mein Alltag zwischen Kalorienzählen und Schlaftracking"}],
+"active": [{"key":"t:d2867254e8ac5a28#v3","rowId":"t:d2867254e8ac5a28","at":1792740046152,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4545","title":"Mealprep statt Supermarkt-Slops: Mein Alltag zwischen Kalorienzählen und Schlaftracking"},{"key":"t:f387f2fcb08dab6f#v3","rowId":"t:f387f2fcb08dab6f","at":1792742477461,"href":"/artikel/edit/warum-fuehlen-sich-immer-mehr-jugendliche-trotz-vieler-menschen-einsam-4601","title":"Warum fühlen sich immer mehr Jugendliche trotz vieler Menschen einsam?"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-23T08:01:17.499Z","claimed":true,"reason":"geclaimt","title":"Warum fühlen sich immer mehr Jugendliche trotz vieler Menschen einsam?","author":"Reci Arti","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:f387f2fcb08dab6f#v3"},
   {"foundAt":"2026-10-23T07:20:46.198Z","claimed":true,"reason":"geclaimt","title":"Mealprep statt Supermarkt-Slops: Mein Alltag zwischen Kalorienzählen und Schlaftracking","author":"Hossain Nihad","role":"Volontär","version":3,"typ":"Honorar","id":"t:d2867254e8ac5a28#v3"},
   {"foundAt":"2026-10-23T06:01:15.953Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Volksfest am Heldenplatz: Warum das Bundesheer Wien wieder in ein Übungsgelände verwandelt","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:59278379470612c7#v1"},
   {"foundAt":"2026-10-22T18:50:49.848Z","claimed":true,"reason":"geclaimt","title":"Blutgruppen, Kernspaltung, Bluetooth: Was die Welt jüdischen Forscher:innen aus Österreich verdankt","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Honorar","id":"t:d51d51618a5adc07#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-15T06:01:19.502Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wieso wurde der Amokläufer Elliot Rodger in der Incel-Szene verherrlicht?","author":"Hasan Ela","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8efe0d356ecbed1f#v1"},
   {"foundAt":"2026-10-15T06:01:19.502Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Der Mann, der dir das Obst verbieten will","author":"Martin Chris","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:12580d2d84d8b092#v1"},
   {"foundAt":"2026-10-15T06:01:19.502Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Ich gebe alles was ich kann, aber fühle mich dennoch nicht gut genug. Woher kommt das?","author":"Callo Kristina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:76554c91b7fa7faf#v1"},
-  {"foundAt":"2026-10-15T06:01:19.453Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Finanzinfluencer: Reich werden mit ein paar Klicks?","author":"Angerer Lorenz","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:d9c3b6cd35921d54#v1"},
-  {"foundAt":"2026-10-14T19:31:02.263Z","claimed":true,"reason":"geclaimt","title":"Griechenland: So schön wie auf TikTok?","author":"Miftari Semra","role":"Volontärin","version":1,"typ":"Honorar","id":"t:1050237f1d0fbf02#v1"}
+  {"foundAt":"2026-10-15T06:01:19.453Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Finanzinfluencer: Reich werden mit ein paar Klicks?","author":"Angerer Lorenz","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:d9c3b6cd35921d54#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -663,7 +663,8 @@
   "t:b15e9d5fe658eb4e",
   "t:d51d51618a5adc07",
   "t:59278379470612c7",
-  "t:d2867254e8ac5a28"
+  "t:d2867254e8ac5a28",
+  "t:f387f2fcb08dab6f"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -770,6 +771,7 @@
   "t:c0cb78cfadf1ec35#v1",
   "t:7fe4ab7ad66fa960#v3",
   "t:d51d51618a5adc07#v1",
-  "t:d2867254e8ac5a28#v3"
+  "t:d2867254e8ac5a28#v3",
+  "t:f387f2fcb08dab6f#v3"
 ]
 }
