@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:c0cb78cfadf1ec35#v1","rowId":"t:c0cb78cfadf1ec35","at":1792693248371,"href":"/artikel/edit/laut-wuetend-vereint-der-protest-gegen-das-uni-budget-4545","title":"Laut, wütend, vereint: Der Protest gegen das Uni-Budget"},{"key":"t:7fe4ab7ad66fa960#v3","rowId":"t:7fe4ab7ad66fa960","at":1792693250868,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4549","title":"Wie Gesund ist mein Alltag wirklich?"},{"key":"t:d51d51618a5adc07#v1","rowId":"t:d51d51618a5adc07","at":1792695049794,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-welche-juedischen-wissenschafterinnen-aus-oesterreich-haben-die-welt-veraendert-4416","title":"Blutgruppen, Kernspaltung, Bluetooth: Was die Welt jüdischen Forscher:innen aus Österreich verdankt"}],
-"queue": {"t:ddbedcdad9348994#v3":{"after":1792690261830,"waitNotified":true}},
+"active": [],
+"queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-23T06:01:15.953Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Volksfest am Heldenplatz: Warum das Bundesheer Wien wieder in ein Übungsgelände verwandelt","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:59278379470612c7#v1"},
   {"foundAt":"2026-10-22T18:50:49.848Z","claimed":true,"reason":"geclaimt","title":"Blutgruppen, Kernspaltung, Bluetooth: Was die Welt jüdischen Forscher:innen aus Österreich verdankt","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Honorar","id":"t:d51d51618a5adc07#v1"},
   {"foundAt":"2026-10-22T18:20:50.903Z","claimed":true,"reason":"geclaimt","title":"Wie Gesund ist mein Alltag wirklich?","author":"Khalaf Yosef","role":"Volontär","version":3,"typ":"Honorar","id":"t:7fe4ab7ad66fa960#v3"},
   {"foundAt":"2026-10-22T18:20:48.414Z","claimed":true,"reason":"geclaimt","title":"Laut, wütend, vereint: Der Protest gegen das Uni-Budget","author":"Hossain Nihad","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:c0cb78cfadf1ec35#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-15T06:01:19.502Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Ich gebe alles was ich kann, aber fühle mich dennoch nicht gut genug. Woher kommt das?","author":"Callo Kristina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:76554c91b7fa7faf#v1"},
   {"foundAt":"2026-10-15T06:01:19.453Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Finanzinfluencer: Reich werden mit ein paar Klicks?","author":"Angerer Lorenz","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:d9c3b6cd35921d54#v1"},
   {"foundAt":"2026-10-14T19:31:02.263Z","claimed":true,"reason":"geclaimt","title":"Griechenland: So schön wie auf TikTok?","author":"Miftari Semra","role":"Volontärin","version":1,"typ":"Honorar","id":"t:1050237f1d0fbf02#v1"},
-  {"foundAt":"2026-10-14T17:40:43.801Z","notify":false,"reason":"Honorar","title":"mein letzter erster Schultag","author":"Callo Kristina","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17519 special type","id":"t:229783493865d6f1"},
-  {"foundAt":"2026-10-14T17:20:55.754Z","notify":false,"reason":"Honorar","title":"Was mich alles aus der Bahn werfen kann","author":"Eccher Carina","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17516 special type","id":"t:c177e8d4e33708bc"}
+  {"foundAt":"2026-10-14T17:40:43.801Z","notify":false,"reason":"Honorar","title":"mein letzter erster Schultag","author":"Callo Kristina","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17519 special type","id":"t:229783493865d6f1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -661,7 +661,8 @@
   "t:4a9a636ed2df37a0",
   "t:c0cb78cfadf1ec35",
   "t:b15e9d5fe658eb4e",
-  "t:d51d51618a5adc07"
+  "t:d51d51618a5adc07",
+  "t:59278379470612c7"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
