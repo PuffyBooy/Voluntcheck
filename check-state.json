@@ -6,6 +6,8 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-23T13:01:19.102Z","notify":true,"reason":"Volontär*in, Version 3","title":"Universitätsbudget: Laut ÖH 50.000 Menschen bei Protest in Wien","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:6e225a20fcc7fe8d"},
+  {"foundAt":"2026-10-23T13:01:19.097Z","notify":false,"reason":"Version 5 (> 3)","title":"Hakoah Wien: Sie nahmen ihnen den Sportplatz, nicht ihre Geschichte","author":"Nalbandian Arsen","role":"Volontär","typ":"antisemitismus unter jugendlichen wofür steht der jüdische sportverein hakoah wien heute honorar 18356 special type","id":"t:770f6731bbd81483"},
   {"foundAt":"2026-10-23T12:20:47.773Z","notify":true,"reason":"Volontär*in, Version 1","title":"„Die Kürzungen von heute sind die Krisen von morgen.“ Diese Warnung steht auf einem großen Transparent, das Demonstrierende durch","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:d1ee68563a1baaab"},
   {"foundAt":"2026-10-23T12:01:15.176Z","notify":false,"reason":"Version 7 (> 3)","title":"Nicht immer gesund: Was ich so an einem Tag esse","author":"Khalaf Yosef","role":"Volontär","typ":"wie gesund ist mein alltag wirklich honorar 18347 special type","id":"t:6b8c910bef8c12af"},
   {"foundAt":"2026-10-23T11:31:00.744Z","claimed":false,"reason":"Version 5 (> 3)","title":"Mein Auffangnetz gegen den Schulstress: Warum ich meine Freundinnen brauche","author":"Ayyürek Melis","role":"Volontärin","version":5,"typ":"Honorar","id":"t:de4b90bf15329553#v5"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-15T12:50:50.301Z","claimed":true,"reason":"geclaimt","title":"Der Mann, der dir das Obst verbieten will","author":"Sobielarski Chris Martin","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:0917ded40a76c467#v3"},
   {"foundAt":"2026-10-15T12:40:52.252Z","claimed":true,"reason":"geclaimt","title":"Drei Wochen ohne Handy: Warum Alex wieder scrollt und Philip nicht","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:42861dcfc15cb985#v1"},
   {"foundAt":"2026-10-15T12:40:47.192Z","claimed":true,"reason":"geclaimt","title":"Der Mann, der dir das Obst verbieten will","author":"Martin Chris","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:12580d2d84d8b092#v3"},
-  {"foundAt":"2026-10-15T12:10:44.785Z","claimed":true,"reason":"geclaimt","title":"Armenisch zu Hause, österreichisch im Alltag: Verliert meine Generation ihre Wurzeln?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:16c01b77eeba99cb#v1"},
-  {"foundAt":"2026-10-15T11:10:43.056Z","claimed":true,"reason":"geclaimt","title":"Wie wirkt sich der schulische Leistungsdruck auf die mentale Gesundheit aus?","author":"Bachner Loreen","role":"Volontärin","version":1,"typ":"Honorar","id":"t:7e78654dae8c97d1#v1"},
-  {"foundAt":"2026-10-15T10:31:02.077Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Immer erreichbar, nie wirklich frei: Müssen wir ständig antworten?","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:abcc293a957229e2#v1"}
+  {"foundAt":"2026-10-15T12:10:44.785Z","claimed":true,"reason":"geclaimt","title":"Armenisch zu Hause, österreichisch im Alltag: Verliert meine Generation ihre Wurzeln?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:16c01b77eeba99cb#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -677,7 +677,9 @@
   "t:7455464aae515759",
   "t:de4b90bf15329553",
   "t:6b8c910bef8c12af",
-  "t:d1ee68563a1baaab"
+  "t:d1ee68563a1baaab",
+  "t:770f6731bbd81483",
+  "t:6e225a20fcc7fe8d"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
