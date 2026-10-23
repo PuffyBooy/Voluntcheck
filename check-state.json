@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:56f83e3badf8b9b5#v1","rowId":"t:56f83e3badf8b9b5","at":1792746644336,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-wofuer-steht-der-juedische-sportverein-hakoah-wien-heute-4530","title":"Hakoah Wien: Ein Meistertitel, eine Enteignung und ein Neuanfang"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-23T09:10:44.515Z","claimed":true,"reason":"geclaimt","title":"Hakoah Wien: Ein Meistertitel, eine Enteignung und ein Neuanfang","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Honorar","id":"t:56f83e3badf8b9b5#v1"},
   {"foundAt":"2026-10-23T08:50:45.879Z","claimed":true,"reason":"geclaimt","title":"Zwei Freunde, zwei Schlafrhythmen: Wie viel Schlaf brauchen Jugendliche?","author":"Böjtös David","role":"Volontär","version":3,"typ":"Honorar","id":"t:895c5bc288aa0ebc#v3"},
   {"foundAt":"2026-10-23T08:20:46.932Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Alarmstufe Rot am Ring: Die Unis, an denen wir 2028 studieren wollen","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:01e0c1c45e78b408#v1"},
   {"foundAt":"2026-10-23T08:20:46.926Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Acht Stunden Mathe lernen: Wie viel Freizeit bleibt neben der Schule?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Honorar","id":"t:5fa3e09e37d2b448#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-15T08:50:43.114Z","claimed":true,"reason":"geclaimt","title":"Aus den Augen, aus dem Sinn: Die Gefahren des kontaktlosen Zahlens.","author":"Blacha Nicole","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:59c5734599ad5cdd#v3"},
   {"foundAt":"2026-10-15T08:10:44.659Z","claimed":true,"reason":"geclaimt","title":"This is what women in sports look like — Sydney Sweeney vs. Frauenwelt","author":"Winterheller Johanna","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:adc2aa3f5e162bf1#v3"},
   {"foundAt":"2026-10-15T07:10:44.882Z","claimed":true,"reason":"geclaimt","title":"Schule oder Sport? Warum ich beides nicht perfekt machen kann","author":"Brandstetter Gabriel","role":"Volontär","version":3,"typ":"Honorar","id":"t:c0dd1234787db6f0#v3"},
-  {"foundAt":"2026-10-15T06:50:44.501Z","claimed":true,"reason":"geclaimt","title":"This is what women in sports look like- Sydney Sweeney vs. Frauenwelt","author":"Winterheller Johanna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:71ab04ad17c76c40#v1"},
-  {"foundAt":"2026-10-15T06:50:42.625Z","claimed":true,"reason":"geclaimt","title":"Aus den Augen aus dem Sinn: Die Gefahren des kontaktlosen Zahlens.","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:7151bc21ce0cdb18#v1"}
+  {"foundAt":"2026-10-15T06:50:44.501Z","claimed":true,"reason":"geclaimt","title":"This is what women in sports look like- Sydney Sweeney vs. Frauenwelt","author":"Winterheller Johanna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:71ab04ad17c76c40#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -669,7 +669,8 @@
   "t:ca8b213c8e358ddc",
   "t:5fa3e09e37d2b448",
   "t:01e0c1c45e78b408",
-  "t:895c5bc288aa0ebc"
+  "t:895c5bc288aa0ebc",
+  "t:56f83e3badf8b9b5"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -778,6 +779,7 @@
   "t:d51d51618a5adc07#v1",
   "t:d2867254e8ac5a28#v3",
   "t:f387f2fcb08dab6f#v3",
-  "t:895c5bc288aa0ebc#v3"
+  "t:895c5bc288aa0ebc#v3",
+  "t:56f83e3badf8b9b5#v1"
 ]
 }
