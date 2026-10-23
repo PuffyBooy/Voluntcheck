@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-23T14:01:15.481Z","notify":false,"reason":"Version 13 (> 3)","title":"Regen? Egal. Eine kurze Geschichte über einen grauen aber perfekten Tag in Pula","author":"varcar adin","role":"Volontär","typ":"der perfekte urlaub eurer verwandten honorar 18362 special type","id":"t:abe9c9ba208176c3"},
   {"foundAt":"2026-10-23T13:40:46.913Z","notify":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"New York schafft Pferdekutschen ab – Wien diskutiert weiter","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:cc4f69ec1a8348b9"},
   {"foundAt":"2026-10-23T13:31:04.504Z","notify":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Öffi-Fahren wird 2027 erneut teurer","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:72f78f119dc58bbc"},
   {"foundAt":"2026-10-23T13:01:19.102Z","notify":true,"reason":"Volontär*in, Version 3","title":"Universitätsbudget: Laut ÖH 50.000 Menschen bei Protest in Wien","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:6e225a20fcc7fe8d"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-15T13:10:48.881Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Ein Verbot macht das Internet nicht automatisch sicher","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:95a62fed30289c84#v1"},
   {"foundAt":"2026-10-15T13:10:48.081Z","claimed":true,"reason":"geclaimt","title":"Armenisch zu Hause, österreichisch im Alltag: Verliert meine Generation ihre Wurzeln?","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:16c01b77eeba99cb#v3"},
   {"foundAt":"2026-10-15T13:01:26.301Z","claimed":true,"reason":"geclaimt","title":"Eine schlechte Note macht nicht dumm","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8d9e29d7fdc5caee#v1"},
-  {"foundAt":"2026-10-15T12:50:50.301Z","claimed":true,"reason":"geclaimt","title":"Der Mann, der dir das Obst verbieten will","author":"Sobielarski Chris Martin","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:0917ded40a76c467#v3"},
-  {"foundAt":"2026-10-15T12:40:52.252Z","claimed":true,"reason":"geclaimt","title":"Drei Wochen ohne Handy: Warum Alex wieder scrollt und Philip nicht","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:42861dcfc15cb985#v1"}
+  {"foundAt":"2026-10-15T12:50:50.301Z","claimed":true,"reason":"geclaimt","title":"Der Mann, der dir das Obst verbieten will","author":"Sobielarski Chris Martin","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:0917ded40a76c467#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -681,7 +681,8 @@
   "t:770f6731bbd81483",
   "t:6e225a20fcc7fe8d",
   "t:72f78f119dc58bbc",
-  "t:cc4f69ec1a8348b9"
+  "t:cc4f69ec1a8348b9",
+  "t:abe9c9ba208176c3"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
