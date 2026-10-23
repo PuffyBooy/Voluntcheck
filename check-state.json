@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:122daf2688071dc5#v3","rowId":"t:122daf2688071dc5","at":1792749679333,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-wofuer-steht-der-juedische-sportverein-hakoah-wien-heute-4530","title":"Hakoah Wien: Sie nahmen ihnen den Sportplatz. Nicht ihre Geschichte."}],
+"active": [{"key":"t:122daf2688071dc5#v3","rowId":"t:122daf2688071dc5","at":1792749679333,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-wofuer-steht-der-juedische-sportverein-hakoah-wien-heute-4530","title":"Hakoah Wien: Sie nahmen ihnen den Sportplatz. Nicht ihre Geschichte."},{"key":"t:dd9b890add6eb72d#v3","rowId":"t:dd9b890add6eb72d","at":1792751463043,"href":"/artikel/edit/proteste-am-31-oktober-droht-oesterreich-ein-szenario-wie-in-frankreich-3569","title":"Jugendliche verabreden sich zu Protesten am 31. Oktober: Droht Österreich ein Szenario wie in Frankreich?"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-23T10:31:03.094Z","claimed":true,"reason":"geclaimt","title":"Jugendliche verabreden sich zu Protesten am 31. Oktober: Droht Österreich ein Szenario wie in Frankreich?","author":"Hetemaj Leart","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:dd9b890add6eb72d#v3"},
   {"foundAt":"2026-10-23T10:10:46.508Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Proteste am 31. Oktober: Droht Österreich ein Szenario wie in Frankreich?","author":"Hetemaj Leart","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:b47fc0cf5119056f#v1"},
   {"foundAt":"2026-10-23T10:01:19.432Z","claimed":true,"reason":"geclaimt","title":"Hakoah Wien: Sie nahmen ihnen den Sportplatz. Nicht ihre Geschichte.","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Honorar","id":"t:122daf2688071dc5#v3"},
   {"foundAt":"2026-10-23T09:10:44.515Z","claimed":true,"reason":"geclaimt","title":"Hakoah Wien: Ein Meistertitel, eine Enteignung und ein Neuanfang","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Honorar","id":"t:56f83e3badf8b9b5#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-15T09:40:44.741Z","claimed":true,"reason":"geclaimt","title":"ChatGPT statt selbst denken – macht KI die Schule leichter?","author":"Suppan Amelie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:a16773515443f990#v3"},
   {"foundAt":"2026-10-15T09:20:45.339Z","claimed":true,"reason":"geclaimt","title":"ChatGPT statt selbst denken – macht KI die Schule leichter?","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:a16773515443f990#v1"},
   {"foundAt":"2026-10-15T09:10:43.854Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Krümel: Ein Abschied, der bis heute wehtut","author":"Kreuzer Enya","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:bfd4b45a3ab0a9b4#v1"},
-  {"foundAt":"2026-10-15T08:50:43.114Z","claimed":true,"reason":"geclaimt","title":"Aus den Augen, aus dem Sinn: Die Gefahren des kontaktlosen Zahlens.","author":"Blacha Nicole","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:59c5734599ad5cdd#v3"},
-  {"foundAt":"2026-10-15T08:10:44.659Z","claimed":true,"reason":"geclaimt","title":"This is what women in sports look like — Sydney Sweeney vs. Frauenwelt","author":"Winterheller Johanna","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:adc2aa3f5e162bf1#v3"}
+  {"foundAt":"2026-10-15T08:50:43.114Z","claimed":true,"reason":"geclaimt","title":"Aus den Augen, aus dem Sinn: Die Gefahren des kontaktlosen Zahlens.","author":"Blacha Nicole","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:59c5734599ad5cdd#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -672,7 +672,8 @@
   "t:895c5bc288aa0ebc",
   "t:56f83e3badf8b9b5",
   "t:122daf2688071dc5",
-  "t:b47fc0cf5119056f"
+  "t:b47fc0cf5119056f",
+  "t:dd9b890add6eb72d"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -783,6 +784,7 @@
   "t:f387f2fcb08dab6f#v3",
   "t:895c5bc288aa0ebc#v3",
   "t:56f83e3badf8b9b5#v1",
-  "t:122daf2688071dc5#v3"
+  "t:122daf2688071dc5#v3",
+  "t:dd9b890add6eb72d#v3"
 ]
 }
