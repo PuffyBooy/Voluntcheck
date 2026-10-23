@@ -102,5 +102,10 @@
  },
  "kosten": 0.3201,
  "repariert": false,
- "status": "wartet-auf-freigabe"
+ "status": "wartet-auf-freigabe",
+ "letzterVersuch": {
+  "am": "2026-10-23T21:09:38.419Z",
+  "probelauf": false,
+  "fehler": "Bearbeiten-Seite nicht erkannt (Formular fehlt) – Login abgelaufen oder Seite geändert"
+ }
 }
