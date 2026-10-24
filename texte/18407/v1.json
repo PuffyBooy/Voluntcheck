@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-10-24T08:40:45.015Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-4605",
+ "liste": {
+  "author": "Slekovec Nikola",
+  "listRole": "Volontär",
+  "profile": "https://www.campus-a-college.at/profil/5227b069a356ab2c54a6",
+  "submitted": "24.10.2026 10:39",
+  "school": "Camillo Sitte Bautechnikum"
+ },
+ "artikel": {
+  "newsId": "18407",
+  "url": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-4605",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend Honorar-Artikel \"Wie viel Bewegung steckt in meinem Leben?\"",
+  "titel": "Wie viel Bewegung steckt in meinem Leben?",
+  "vorspann": "Eine Woche lang verzichte ich auf Lift und Rolltreppe. Statt bequem nach oben oder unten zu fahren, nehme ich die Treppe. Ich möchte herausfinden, wie anstrengend mein Alltag wirklich ist und ob ich mich dadurch mehr bewege.",
+  "fliesstext": "## Bewusst auf die Treppe setzen\n\nWir nehmen die Treppe statt des Aufzugs, und am ersten Tag fällt uns das noch leicht. Sieben Tage ohne Aufzug erscheinen uns kein Problem. Doch schon nach einigen Tagen merken wir, dass es manchmal anstrengend ist. Besonders wenn Müdigkeit einsetzt oder wir es eilig haben, wünschen wir uns, einfach mit dem Aufzug fahren zu können.\n\n## Bewusstsein für den eigenen Bewegungsalltag\n\nDie Idee finden wir trotzdem gut. Es wird uns bewusst, wie oft wir normalerweise Aufzug und Rolltreppe benutzen, obwohl die Treppe eine Alternative ist. Viele von uns bewegen sich im Alltag zu wenig, weil wir häufig den bequemsten Weg wählen.\n\n## Fazit: Mehr Bewegung durch kleine Veränderungen\n\nNach sieben Tagen lautet unser Fazit, dass es zwar manchmal anstrengend war, aber auch Vorteile brachte. Meiner Meinung nach ist ein Fitnessstudio nicht unbedingt nötig, um sich mehr zu bewegen. Kleine Veränderungen im Alltag können bereits helfen.\n\nDeshalb möchten wir in Zukunft öfter die Treppe nehmen, wenn es möglich ist.",
+  "fliesstextHtml": "<h2>Bewusst auf die Treppe setzen</h2><p>Wir nehmen die Treppe statt des Aufzugs, und am ersten Tag fällt uns das noch leicht. Sieben Tage ohne Aufzug erscheinen uns kein Problem. Doch schon nach einigen Tagen merken wir, dass es manchmal anstrengend ist. Besonders wenn Müdigkeit einsetzt oder wir es eilig haben, wünschen wir uns, einfach mit dem Aufzug fahren zu können.</p><h2>Bewusstsein für den eigenen Bewegungsalltag</h2><p>Die Idee finden wir trotzdem gut. Es wird uns bewusst, wie oft wir normalerweise Aufzug und Rolltreppe benutzen, obwohl die Treppe eine Alternative ist. Viele von uns bewegen sich im Alltag zu wenig, weil wir häufig den bequemsten Weg wählen.</p><h2>Fazit: Mehr Bewegung durch kleine Veränderungen</h2><p>Nach sieben Tagen lautet unser Fazit, dass es zwar manchmal anstrengend war, aber auch Vorteile brachte. Meiner Meinung nach ist ein Fitnessstudio nicht unbedingt nötig, um sich mehr zu bewegen. Kleine Veränderungen im Alltag können bereits helfen.</p><p>Deshalb möchten wir in Zukunft öfter die Treppe nehmen, wenn es möglich ist.</p>",
+  "zeichen": 1023,
+  "kategorie": "Meinung",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "Honorar",
+  "kampagne": "Wie viel Bewegung steckt in meinem Leben?",
+  "medUni": false,
+  "honorar": true,
+  "ressort": "Sport",
+  "region": "Niederösterreich",
+  "tags": [
+   "Sport",
+   "UNIQA"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/4605/18938544_XXL.jpg",
+    "breite": 2048,
+    "hoehe": 1180,
+    "bildtitel": "Ein Bild wie sich eine Person bewegt",
+    "bildtext": "Auf dem Bild sieht man eine Person, die läuft. Laufen bringt Bewegung in den Alltag und hält fit.",
+    "copyright": "meinbezirk.at"
+   }
+  ],
+  "coAutorenVorschlag": "",
+  "coAutoren": [],
+  "autorUid": "4605",
+  "schule": {
+   "name": "Camillo Sitte Bautechnikum",
+   "adresse": "1030 Wien, Leberstraße 4C",
+   "plz": "1030",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}
