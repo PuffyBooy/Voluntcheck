@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-24T11:10:49.109Z","notify":true,"reason":"Volontär*in, Version 1","title":"Bienen- und Wespenstiche: Wann werden sie gefährlich?","author":"Reci Arti","role":"Volontär","typ":"was bei bienen und wespenstichen wirklich hilft honorar 18419 special type","id":"t:85463d8ceb5a751e"},
   {"foundAt":"2026-10-24T09:20:45.791Z","notify":true,"reason":"Volontär*in, Version 1","title":"Panik schieben oder Sofortmaßnahmen to go? Dein Guide für den nächsten Wespensommer!","author":"Pierce Helena","role":"Volontärin","typ":"was bei bienen und wespenstichen wirklich hilft honorar 18293 special type","id":"t:7e73b812526a9926"},
   {"foundAt":"2026-10-24T09:20:45.786Z","notify":true,"reason":"Volontär*in, Version 1","title":"Stadioncheck Blau-Weiß Linz: „4:1 für die Stahlstadt“","author":"Chirkovski Alexander","role":"Volontär","typ":"","id":"t:bbad0ac5e1e6f8ed"},
   {"foundAt":"2026-10-24T09:10:45.788Z","notify":true,"reason":"Volontär*in, Version 3","title":"Tesla und SpaceX prüfen Zusammenschluss: Was bisher bekannt ist","author":"Wiltschnig Julian","role":"Volontär","typ":"","id":"t:8dd549a94d690afd"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-15T17:20:47.599Z","notify":true,"reason":"Volontär*in, Version 1","title":"\"Die FPÖ hat null Interesse an Lösungen\": sie stimmt gegen sich selber.","author":"Chirkovski Alexander","role":"Volontär","typ":"","id":"t:f9e1dd64eb24b629"},
   {"foundAt":"2026-10-15T17:10:46.474Z","notify":false,"reason":"Version 5 (> 3)","title":"Zwischen Algorithmus und Emotion: Was KI verändert","author":"Kallarakkal Navitha","role":"Volontärin","typ":"wie ki unser denken und fühlen beeinflusst honorar 17655 special type","id":"t:d8d29f264359b72f"},
   {"foundAt":"2026-10-15T16:20:47.748Z","notify":true,"reason":"Volontär*in, Version 1","title":"Kleine Beobachtungen im Alltag","author":"Uzsoy Rüya","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17644 special type","id":"t:1b585215bc779c6d"},
-  {"foundAt":"2026-10-15T16:01:17.094Z","notify":false,"reason":"Honorar","title":"Ihr Lachen habe ich gehört, ihre Stimmen kaum","author":"Rubenser Diego","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17640 special type","id":"t:7604d52baa1ce83b"},
-  {"foundAt":"2026-10-15T14:10:50.998Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Drei Abgaben in vier Monaten: Wie das Billig-Paket teurer wird","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:675ff80c475b9287#v1"}
+  {"foundAt":"2026-10-15T16:01:17.094Z","notify":false,"reason":"Honorar","title":"Ihr Lachen habe ich gehört, ihre Stimmen kaum","author":"Rubenser Diego","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17640 special type","id":"t:7604d52baa1ce83b"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -695,7 +695,8 @@
   "t:afd6f90c3078f67e",
   "t:8dd549a94d690afd",
   "t:bbad0ac5e1e6f8ed",
-  "t:7e73b812526a9926"
+  "t:7e73b812526a9926",
+  "t:85463d8ceb5a751e"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
