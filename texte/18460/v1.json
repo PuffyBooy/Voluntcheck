@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-10-24T17:20:52.207Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/das-blitz-phaenomen-3953",
+ "liste": {
+  "author": "varcar adin",
+  "listRole": "Volontär",
+  "profile": "https://www.campus-a-college.at/profil/e589cd385a65805be59c",
+  "submitted": "24.10.2026 19:14",
+  "school": "BRG Oeverseegasse"
+ },
+ "artikel": {
+  "newsId": "18460",
+  "url": "https://www.campus-a-college.at/artikel/edit/das-blitz-phaenomen-3953",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend",
+  "titel": "Das Blitz-Phänomen",
+  "vorspann": "Blitze gehören zu den beeindruckendsten Naturphänomenen der Welt. Sie können ganze Landschaften erhellen und enorme Temperaturen erreichen. Doch wie entstehen Blitze eigentlich, warum hören wir nach dem Licht einen Donner und können Blitze wirklich heißer als die Sonnenoberfläche werden?",
+  "fliesstext": "Heißer als die Sonne!\n\nEin Blitz kann die Luft in seinem Kanal auf ungefähr 30.000 Grad Celsius erhitzen. Das ist etwa fünfmal so heiß wie die Oberfläche der Sonne. Durch die extreme Hitze dehnt sich die Luft explosionsartig aus. Dadurch entsteht der Donner, den wir nach einem Blitz hören.\n\nWarum sehen wir den Blitz zuerst?\n\nLicht ist viel schneller als Schall. Deshalb sehen wir den Blitz fast sofort, während der Donner erst später bei uns ankommt. Zählt man die Sekunden zwischen Blitz und Donner und teilt sie durch drei, erhält man ungefähr die Entfernung des Gewitters in Kilometern.\n\nEine Gefahr, die man ernst nehmen sollte.\n\nBlitze können Menschen verletzen, Brände auslösen und Gebäude beschädigen. Bei einem Gewitter sollte man deshalb möglichst in einem festen Gebäude oder einem geschlossenen Auto Schutz suchen. Offene Flächen, einzelne Bäume und Gewässer sind besonders gefährliche Orte.\n\nBlitze sind also nicht nur faszinierend, sondern zeigen auch, wie gewaltig die Kräfte der Natur sein können.",
+  "fliesstextHtml": "<p>Heißer als die Sonne!</p><p>Ein Blitz kann die Luft in seinem Kanal auf ungefähr 30.000 Grad Celsius erhitzen. Das ist etwa fünfmal so heiß wie die Oberfläche der Sonne. Durch die extreme Hitze dehnt sich die Luft explosionsartig aus. Dadurch entsteht der Donner, den wir nach einem Blitz hören.</p><p>Warum sehen wir den Blitz zuerst?</p><p>Licht ist viel schneller als Schall. Deshalb sehen wir den Blitz fast sofort, während der Donner erst später bei uns ankommt. Zählt man die Sekunden zwischen Blitz und Donner und teilt sie durch drei, erhält man ungefähr die Entfernung des Gewitters in Kilometern.</p><p>Eine Gefahr, die man ernst nehmen sollte.</p><p>Blitze können Menschen verletzen, Brände auslösen und Gebäude beschädigen. Bei einem Gewitter sollte man deshalb möglichst in einem festen Gebäude oder einem geschlossenen Auto Schutz suchen. Offene Flächen, einzelne Bäume und Gewässer sind besonders gefährliche Orte.</p><p>Blitze sind also nicht nur faszinierend, sondern zeigen auch, wie gewaltig die Kräfte der Natur sein können.</p><p><br></p>",
+  "zeichen": 1008,
+  "kategorie": "Fakten",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "normal",
+  "kampagne": "",
+  "medUni": false,
+  "honorar": false,
+  "ressort": "Panorama",
+  "region": "Steiermark",
+  "tags": [
+   "Umwelt"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/3953/IMG_8193.jpeg",
+    "breite": 1022,
+    "hoehe": 647,
+    "bildtitel": "Blitzbild aus dem Internet",
+    "bildtext": "mehrere Blitze die einschlagen.",
+    "copyright": "Pixabay"
+   }
+  ],
+  "coAutorenVorschlag": "Adin Varcar,Oeversee",
+  "coAutoren": [],
+  "autorUid": "3953",
+  "schule": {
+   "name": "BRG Oeverseegasse",
+   "adresse": "8020 Graz, Oeverseegasse 28",
+   "plz": "8020",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}

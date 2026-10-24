@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:c9ac45e8779a4890#v1","rowId":"t:c9ac45e8779a4890","at":1792862452161,"href":"/artikel/edit/das-blitz-phaenomen-3953","title":"Das Blitz-Phänomen"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-24T17:20:52.212Z","claimed":true,"reason":"geclaimt","title":"Das Blitz-Phänomen","author":"varcar adin","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:c9ac45e8779a4890#v1"},
   {"foundAt":"2026-10-24T16:10:49.250Z","claimed":true,"reason":"geclaimt","title":"Finanzinfluencer: Reich werden mit ein paar Klicks?","author":"Angerer Lorenz","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:d9c3b6cd35921d54#v3"},
   {"foundAt":"2026-10-24T12:50:48.407Z","notify":true,"reason":"Volontär*in, Version 1","title":"Bin ich gut genug? – Wie Noten unser Selbstwertgefühl beeinflussen","author":"Kiani Armin","role":"Volontär","typ":"","id":"t:f176ba94717b42ee"},
   {"foundAt":"2026-10-24T11:20:47.516Z","notify":true,"reason":"Volontär*in, Version 3","title":"Nikotin ohne Rauch: Warum neue Produkte Jugendliche abhängig machen können","author":"Reci Arti","role":"Volontär","typ":"","id":"t:dedaa3440c7314d2"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-16T06:31:01.428Z","notify":true,"reason":"Volontär*in, Version 3","title":"Rechts oder links: Wie wir Treppen wählen","author":"Filipov Kristian","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17672 special type","id":"t:6b50ffe961d63733"},
   {"foundAt":"2026-10-16T06:01:16.508Z","notify":false,"reason":"Version 5 (> 3)","title":"„Noch 5 Minuten“ – und plötzlich ist es Mitternacht","author":"Maderbacher Ella","role":"Volontärin","typ":"","id":"t:802e11d71e64d8e5"},
   {"foundAt":"2026-10-16T06:01:16.469Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wenn die Tropen vor der Haustür liegen","author":"Haindl Florentina","role":"Volontärin","typ":"wie gefährlich sind tropenviren in europa honorar 17575 special type","id":"t:88d01e01c8c76a01"},
-  {"foundAt":"2026-10-15T17:31:01.558Z","notify":true,"reason":"Volontär*in, Version 1","title":"Das unsichtbare Regelbuch der vollen Tram","author":"Geck Christian","role":"Volontär","typ":"","id":"t:7794f6bb0ce6944d"},
-  {"foundAt":"2026-10-15T17:20:47.599Z","notify":true,"reason":"Volontär*in, Version 1","title":"\"Die FPÖ hat null Interesse an Lösungen\": sie stimmt gegen sich selber.","author":"Chirkovski Alexander","role":"Volontär","typ":"","id":"t:f9e1dd64eb24b629"}
+  {"foundAt":"2026-10-15T17:31:01.558Z","notify":true,"reason":"Volontär*in, Version 1","title":"Das unsichtbare Regelbuch der vollen Tram","author":"Geck Christian","role":"Volontär","typ":"","id":"t:7794f6bb0ce6944d"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -698,7 +698,8 @@
   "t:7e73b812526a9926",
   "t:85463d8ceb5a751e",
   "t:dedaa3440c7314d2",
-  "t:f176ba94717b42ee"
+  "t:f176ba94717b42ee",
+  "t:c9ac45e8779a4890"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -820,6 +821,7 @@
   "t:f4dbb8dd1d6b9650#v1",
   "t:7b1cebedeef4af22#v3",
   "t:afd6f90c3078f67e#v1",
-  "t:d9c3b6cd35921d54#v3"
+  "t:d9c3b6cd35921d54#v3",
+  "t:c9ac45e8779a4890#v1"
 ]
 }
