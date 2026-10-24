@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-24T09:10:45.788Z","notify":true,"reason":"Volontär*in, Version 3","title":"Tesla und SpaceX prüfen Zusammenschluss: Was bisher bekannt ist","author":"Wiltschnig Julian","role":"Volontär","typ":"","id":"t:8dd549a94d690afd"},
   {"foundAt":"2026-10-24T08:40:45.021Z","claimed":true,"reason":"geclaimt","title":"Wie viel Bewegung steckt in meinem Leben?","author":"Slekovec Nikola","role":"Volontär","version":1,"typ":"Honorar","id":"t:afd6f90c3078f67e#v1"},
   {"foundAt":"2026-10-24T06:31:00.298Z","claimed":false,"reason":"Version 5 (> 3)","title":"Entspannt das Handy nach einem langen Tag wirklich?","author":"Szepvölgyi Barnabas","role":"Volontär","version":5,"typ":"Honorar","id":"t:ac16e5e1991115b5#v5"},
   {"foundAt":"2026-10-24T06:01:14.737Z","claimed":false,"reason":"Version 7 (> 3)","title":"Hakoah Wien: Warum ein Sportverein eine Sicherheitsschleuse braucht","author":"Nalbandian Arsen","role":"Volontär","version":7,"typ":"Honorar","id":"t:ff089004215334a8#v7"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-15T16:01:17.094Z","notify":false,"reason":"Honorar","title":"Ihr Lachen habe ich gehört, ihre Stimmen kaum","author":"Rubenser Diego","role":"","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17640 special type","id":"t:7604d52baa1ce83b"},
   {"foundAt":"2026-10-15T14:10:50.998Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Drei Abgaben in vier Monaten: Wie das Billig-Paket teurer wird","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:675ff80c475b9287#v1"},
   {"foundAt":"2026-10-15T14:10:50.470Z","claimed":true,"reason":"geclaimt","title":"Stand 2020, Stand heute: Wie weit E-Autos gekommen sind","author":"Filipov Kristian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:1a0f98b2c1bc1690#v3"},
-  {"foundAt":"2026-10-15T14:10:47.638Z","claimed":true,"reason":"geclaimt","title":"Das Römische Reich als Fitness-Deko","author":"Sobielarski Chris Martin","role":"Volontär","version":1,"typ":"Honorar","id":"t:ef9c3128dfb097a1#v1"},
-  {"foundAt":"2026-10-15T13:55:04.560Z","claimed":true,"reason":"geclaimt","title":"Stand 2020, Stand heute: Wie weit E-Autos gekommen sind","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:1a0f98b2c1bc1690#v1"}
+  {"foundAt":"2026-10-15T14:10:47.638Z","claimed":true,"reason":"geclaimt","title":"Das Römische Reich als Fitness-Deko","author":"Sobielarski Chris Martin","role":"Volontär","version":1,"typ":"Honorar","id":"t:ef9c3128dfb097a1#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -692,7 +692,8 @@
   "t:ff089004215334a8",
   "t:7b1cebedeef4af22",
   "t:ac16e5e1991115b5",
-  "t:afd6f90c3078f67e"
+  "t:afd6f90c3078f67e",
+  "t:8dd549a94d690afd"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
