@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:f4dbb8dd1d6b9650#v1","rowId":"t:f4dbb8dd1d6b9650","at":1792788528383,"href":"/artikel/edit/trage-hier-einen-titel-ein-was-bei-bienen-und-wespenstichen-wirklich-hilft-4601","title":"Bienen- und Wespenstiche: Wann wird es gefährlich?"}],
+"active": [{"key":"t:7b1cebedeef4af22#v3","rowId":"t:7b1cebedeef4af22","at":1792821674095,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4566","title":"Eine Woche nur Wasser statt Spaßgetränken: bringt das überhaupt was?"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-24T06:01:14.737Z","claimed":false,"reason":"Version 7 (> 3)","title":"Hakoah Wien: Warum ein Sportverein eine Sicherheitsschleuse braucht","author":"Nalbandian Arsen","role":"Volontär","version":7,"typ":"Honorar","id":"t:ff089004215334a8#v7"},
+  {"foundAt":"2026-10-24T06:01:14.152Z","claimed":true,"reason":"geclaimt","title":"Eine Woche nur Wasser statt Spaßgetränken: bringt das überhaupt was?","author":"Luhova Alexandra","role":"Volontärin","version":3,"typ":"Honorar","id":"t:7b1cebedeef4af22#v3"},
   {"foundAt":"2026-10-23T20:48:48.424Z","claimed":true,"reason":"geclaimt","title":"Bienen- und Wespenstiche: Wann wird es gefährlich?","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:f4dbb8dd1d6b9650#v1"},
   {"foundAt":"2026-10-23T18:10:46.520Z","claimed":true,"reason":"geclaimt","title":"Wie KI unser Denken und Fühlen beeinflusst","author":"Slekovec Nikola","role":"Volontär","version":1,"typ":"Honorar","id":"t:644e880f484b9a26#v1"},
   {"foundAt":"2026-10-23T18:01:20.909Z","claimed":true,"reason":"geclaimt","title":"Von Mrs.Krabs zum Ingenieur: Wie habe ich das geschafft?","author":"Slekovec Nikola","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:ef716171170b35e8#v1"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-15T14:10:47.638Z","claimed":true,"reason":"geclaimt","title":"Das Römische Reich als Fitness-Deko","author":"Sobielarski Chris Martin","role":"Volontär","version":1,"typ":"Honorar","id":"t:ef9c3128dfb097a1#v1"},
   {"foundAt":"2026-10-15T13:55:04.560Z","claimed":true,"reason":"geclaimt","title":"Stand 2020, Stand heute: Wie weit E-Autos gekommen sind","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:1a0f98b2c1bc1690#v1"},
   {"foundAt":"2026-10-15T13:53:58.213Z","claimed":true,"reason":"geclaimt","title":"Valves unfertiges Spiel überholt den eigenen Klassiker","author":"Sobielarski Chris Martin","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:cbd96cb50851b1be#v3"},
-  {"foundAt":"2026-10-15T13:47:12.157Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Papst Leo XIV. hat Lungenkrebs: Wie geht es mit seinem Pontifikat weiter?","author":"Kappel Julian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:dfd32619a5b05402#v1"},
-  {"foundAt":"2026-10-15T13:40:50.664Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Proteinshake und Gegenwind: Warum ich bei More beide Seiten sehe","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:46a3479392690cc9#v1"},
-  {"foundAt":"2026-10-15T13:40:49.896Z","claimed":true,"reason":"geclaimt","title":"Ukrainische Angriffe auf Yandex: Was der Einbruch beim Bot-Verkehr tatsächlich misst","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:d091c76a6303b1b3#v1"}
+  {"foundAt":"2026-10-15T13:47:12.157Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Papst Leo XIV. hat Lungenkrebs: Wie geht es mit seinem Pontifikat weiter?","author":"Kappel Julian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:dfd32619a5b05402#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -688,7 +688,9 @@
   "t:19302adaa5c22002",
   "t:ef716171170b35e8",
   "t:644e880f484b9a26",
-  "t:f4dbb8dd1d6b9650"
+  "t:f4dbb8dd1d6b9650",
+  "t:ff089004215334a8",
+  "t:7b1cebedeef4af22"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -807,6 +809,7 @@
   "t:19302adaa5c22002#v1",
   "t:ef716171170b35e8#v1",
   "t:644e880f484b9a26#v1",
-  "t:f4dbb8dd1d6b9650#v1"
+  "t:f4dbb8dd1d6b9650#v1",
+  "t:7b1cebedeef4af22#v3"
 ]
 }
