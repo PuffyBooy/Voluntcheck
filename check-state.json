@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:d988a3c9240fc73b#v1","rowId":"t:d988a3c9240fc73b","at":1792864250062,"href":"/artikel/edit/fliegen-wie-flugzeuge-uns-mit-der-welt-verbinden-4607","title":"Fliegen: Wie Flugzeuge uns mit der Welt verbinden"}],
+"active": [],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-24T20:28:52.343Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wie können Jugendliche bei antisemitischen Aussagen Zivilcourage zeigen?","author":"Berezovskaya Polina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:0edb4625f5f2a6be#v1"},
   {"foundAt":"2026-10-24T17:50:50.108Z","claimed":true,"reason":"geclaimt","title":"Fliegen: Wie Flugzeuge uns mit der Welt verbinden","author":"Dittrich Louis","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:d988a3c9240fc73b#v1"},
   {"foundAt":"2026-10-24T17:40:48.853Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Das Blatt, das niemand wegnehmen wollte","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:d679365a10deeff1#v1"},
   {"foundAt":"2026-10-24T17:31:04.861Z","claimed":true,"reason":"geclaimt","title":"Remigration: Die Wahrheit hinter dem Unwort des Jahres 2023","author":"Los Maximilian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:951c9698faf1fa51#v3"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-16T09:10:50.249Z","notify":true,"reason":"Volontär*in, Version 1","title":"30 Euro für eine Stunde Nachhilfe – entscheidet Geld über gute Noten?","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:06cdcc013c1f6140"},
   {"foundAt":"2026-10-16T08:50:46.257Z","notify":true,"reason":"Volontär*in, Version 1","title":"Was alle über Eishockey wissen sollten!","author":"Schall Nicolas","role":"Volontär","typ":"was alle in deiner klasse wissen sollten perfect words sachpreis 17699 special type","id":"t:0e46913d3f26becf"},
   {"foundAt":"2026-10-16T08:20:48.292Z","notify":true,"reason":"Volontär*in, Version 1","title":"Früher habe ich Fußball geliebt. Heute denke ich ans Aufhören.","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:8604756ce2fb74ba"},
-  {"foundAt":"2026-10-16T07:10:44.114Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wenn „Alles gut“ nicht alles bedeutet","author":"Sahingöz Nehir","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17673 special type","id":"t:7b4c40cd8d740c4a"},
-  {"foundAt":"2026-10-16T06:31:01.428Z","notify":true,"reason":"Volontär*in, Version 3","title":"Rechts oder links: Wie wir Treppen wählen","author":"Filipov Kristian","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17672 special type","id":"t:6b50ffe961d63733"}
+  {"foundAt":"2026-10-16T07:10:44.114Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wenn „Alles gut“ nicht alles bedeutet","author":"Sahingöz Nehir","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17673 special type","id":"t:7b4c40cd8d740c4a"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -702,7 +702,8 @@
   "t:c9ac45e8779a4890",
   "t:951c9698faf1fa51",
   "t:d679365a10deeff1",
-  "t:d988a3c9240fc73b"
+  "t:d988a3c9240fc73b",
+  "t:0edb4625f5f2a6be"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
