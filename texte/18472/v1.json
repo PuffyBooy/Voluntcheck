@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-10-25T07:31:15.600Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/der-eiffelturm-waechst-im-sommer-3953",
+ "liste": {
+  "author": "varcar adin",
+  "listRole": "Volontär",
+  "profile": "https://www.campus-a-college.at/profil/e589cd385a65805be59c",
+  "submitted": "25.10.2026 08:25",
+  "school": "BRG Oeverseegasse"
+ },
+ "artikel": {
+  "newsId": "18472",
+  "url": "https://www.campus-a-college.at/artikel/edit/der-eiffelturm-waechst-im-sommer-3953",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend",
+  "titel": "Der Eiffelturm wächst im Sommer?",
+  "vorspann": "Der Eiffelturm in Paris ist eines der bekanntesten Bauwerke der Welt. Millionen Menschen besuchen ihn jedes Jahr. Doch nur wenige wissen, dass er im Sommer größer wird, nachts manchmal funkelt und ursprünglich gar nicht dauerhaft stehen bleiben sollte.\r\n\r\nDer Eiffelturm ist 1889 für die Weltausstellung in Paris gebaut worden. Damals war er mit ungefähr 300 Metern das höchste Bauwerk der Welt. Heute ist er mit seiner Antenne rund 330 Meter hoch.",
+  "fliesstext": "**1. Im Sommer wird er größer**   ⟵ [nur fett formatiert, nicht als Zwischenüberschrift]\n\nWenn es heiß wird, dehnt sich das Metall des Eiffelturms aus. Dadurch kann er im Sommer ungefähr 15 Zentimeter höher sein als bei kalten Temperaturen. Wenn es wieder kühler wird, zieht sich das Metall zusammen.\n\n**2. Er funkelt jede Nacht**   ⟵ [nur fett formatiert, nicht als Zwischenüberschrift]\n\nNach Einbruch der Dunkelheit wird der Eiffelturm zu bestimmten Zeiten von Tausenden Lichtern zum Funkeln gebracht. Die Lichtshow dauert jeweils fünf Minuten und beginnt nach Einbruch der Dunkelheit zu jeder vollen Stunde.\n\n**3. Eigentlich sollte er wieder verschwinden**   ⟵ [nur fett formatiert, nicht als Zwischenüberschrift]\n\nDer Eiffelturm war ursprünglich nur für eine begrenzte Zeit geplant. Viele Menschen fanden ihn damals sogar hässlich. Später wurde er aber für wissenschaftliche Experimente und Funkübertragungen genutzt. Dadurch blieb er erhalten und entwickelte sich zu einem Wahrzeichen von Paris.\n\nHeute ist der Eiffelturm eine der bekanntesten Sehenswürdigkeiten der Welt. Was zunächst nur ein Bauwerk für eine Ausstellung war, ist inzwischen aus Paris kaum noch wegzudenken.",
+  "fliesstextHtml": "<p><strong>1. Im Sommer wird er größer</strong></p><p>Wenn es heiß wird, dehnt sich das Metall des Eiffelturms aus. Dadurch kann er im Sommer ungefähr 15 Zentimeter höher sein als bei kalten Temperaturen. Wenn es wieder kühler wird, zieht sich das Metall zusammen.</p><p><strong>2. Er funkelt jede Nacht</strong></p><p>Nach Einbruch der Dunkelheit wird der Eiffelturm zu bestimmten Zeiten von Tausenden Lichtern zum Funkeln gebracht. Die Lichtshow dauert jeweils fünf Minuten und beginnt nach Einbruch der Dunkelheit zu jeder vollen Stunde.</p><p><strong>3. Eigentlich sollte er wieder verschwinden</strong></p><p>Der Eiffelturm war ursprünglich nur für eine begrenzte Zeit geplant. Viele Menschen fanden ihn damals sogar hässlich. Später wurde er aber für wissenschaftliche Experimente und Funkübertragungen genutzt. Dadurch blieb er erhalten und entwickelte sich zu einem Wahrzeichen von Paris.</p><p>Heute ist der Eiffelturm eine der bekanntesten Sehenswürdigkeiten der Welt. Was zunächst nur ein Bauwerk für eine Ausstellung war, ist inzwischen aus Paris kaum noch wegzudenken.</p><p><br></p>",
+  "zeichen": 991,
+  "kategorie": "Fakten",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "normal",
+  "kampagne": "",
+  "medUni": false,
+  "honorar": false,
+  "ressort": "Panorama",
+  "region": "Steiermark",
+  "tags": [
+   "Forschung"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/3953/IMG_8194.jpeg",
+    "breite": 1057,
+    "hoehe": 705,
+    "bildtitel": "Eiffelturm-Bild aus dem Internet",
+    "bildtext": "Eiffelturm bei Sommer und schönem Wetter.",
+    "copyright": "Pixabay"
+   }
+  ],
+  "coAutorenVorschlag": "Adin Varcar, oeversee",
+  "coAutoren": [],
+  "autorUid": "3953",
+  "schule": {
+   "name": "BRG Oeverseegasse",
+   "adresse": "8020 Graz, Oeverseegasse 28",
+   "plz": "8020",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}
