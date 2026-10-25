@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-25T16:50:42.408Z","claimed":false,"reason":"Version 5 (> 3)","title":"Remigration, Eine Fantasie der Populisten: Die Wahrheit hinter dem Unwort des Jahres 2023","author":"Los Maximilian","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:a91ed4c29a55723e#v5"},
   {"foundAt":"2026-10-25T16:10:47.150Z","claimed":true,"reason":"geclaimt","title":"Was wirklich gegen Migräne hilft","author":"Reci Arti","role":"Volontär","version":3,"typ":"Honorar","id":"t:821762e3ca15f735#v3"},
   {"foundAt":"2026-10-25T14:40:48.136Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"99 Cent für die Freundschaft: Was Snapchat-Streaks mit uns anstellen","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:e729df74f6d1315c#v1"},
   {"foundAt":"2026-10-25T14:40:47.340Z","claimed":true,"reason":"geclaimt","title":"Nicht alles ist Beef","author":"Al Mashhadani Daniah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:53b8a6e8c28d755e#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-17T06:01:13.506Z","claimed":true,"reason":"geclaimt","title":"Neuer Bildungskompass: Erstmals sind Leistungsdaten einzelner Schulen öffentlich","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:44a88d459f8d4a2f#v1"},
   {"foundAt":"2026-10-16T17:40:51.909Z","claimed":true,"reason":"geclaimt","title":"Der High-Protein bei den Discountern","author":"Huber Moritz","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:d9711c39d23db5a6#v1"},
   {"foundAt":"2026-10-16T17:31:10.875Z","claimed":true,"reason":"geclaimt","title":"Panik schieben oder Sofortmaßnahmen to go? Dein Guide für den nächsten Wespensommer!","author":"Mairhofer Melanie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:a8c93eec4b354950#v3"},
-  {"foundAt":"2026-10-16T16:31:01.424Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Vier Freunde, vier Handys und kein einziges Wort","author":"Rubenser Diego","role":"Redakteur","version":3,"typ":"Honorar","id":"t:cd8bbfd3cae47ec2#v3"},
-  {"foundAt":"2026-10-16T16:10:44.790Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Online ein Ass, bei der Schularbeit blank: Was KI mit unserem Lernen macht","author":"Hoebe Alexander","role":"Redakteur","typ":"","id":"t:57e498c126020848"}
+  {"foundAt":"2026-10-16T16:31:01.424Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Vier Freunde, vier Handys und kein einziges Wort","author":"Rubenser Diego","role":"Redakteur","version":3,"typ":"Honorar","id":"t:cd8bbfd3cae47ec2#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -717,7 +717,8 @@
   "t:10d9cdcd0a53e32d",
   "t:accd035d59a84899",
   "t:e729df74f6d1315c",
-  "t:53b8a6e8c28d755e"
+  "t:53b8a6e8c28d755e",
+  "t:a91ed4c29a55723e"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
