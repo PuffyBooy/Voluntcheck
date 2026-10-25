@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:16d97a0557a71c8e#v3","rowId":"t:16d97a0557a71c8e","at":1792927247410,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-wie-vielfaeltig-sind-juedische-figuren-in-jugendbuechern-1212","title":"Antisemitismus unter Jugendlichen: Wie vielfältig sind jüdische Figuren in Jugendbüchern?"}],
+"active": [{"key":"t:16d97a0557a71c8e#v3","rowId":"t:16d97a0557a71c8e","at":1792927247410,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-wie-vielfaeltig-sind-juedische-figuren-in-jugendbuechern-1212","title":"Antisemitismus unter Jugendlichen: Wie vielfältig sind jüdische Figuren in Jugendbüchern?"},{"key":"t:e50abfb56577911b#v1","rowId":"t:e50abfb56577911b","at":1792929047121,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-was-erleben-junge-oesterreicherinnen-im-gedenkdienst-666","title":"Zwischen Erinnerung und Ausgrenzung: Junge Österreicher:innen im Gedenkdienst"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-25T11:50:47.174Z","claimed":true,"reason":"geclaimt","title":"Zwischen Erinnerung und Ausgrenzung: Junge Österreicher:innen im Gedenkdienst","author":"Kreuzer Enya","role":"Volontärin","version":1,"typ":"Honorar","id":"t:e50abfb56577911b#v1"},
   {"foundAt":"2026-10-25T11:20:47.463Z","claimed":true,"reason":"geclaimt","title":"Antisemitismus unter Jugendlichen: Wie vielfältig sind jüdische Figuren in Jugendbüchern?","author":"Wiltschnig Julian","role":"Volontär","version":3,"typ":"Honorar","id":"t:16d97a0557a71c8e#v3"},
   {"foundAt":"2026-10-25T11:10:46.711Z","claimed":true,"reason":"geclaimt","title":"DER EIFFELTURM HAT EIN GEHEIMNIS!","author":"varcar adin","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:002c9320a91fdfe0#v3"},
   {"foundAt":"2026-10-25T10:40:43.058Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Warum ein zusätzlicher Monat Elias’ Studienstart gefährdet","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:6e4d525ab86eb9b3#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-16T15:40:42.823Z","notify":true,"reason":"Volontär*in, Version 1","title":"Sekunden nach dem Stich: Was im Körper passiert, wenn die Wespe zuckt","author":"Saeed Bahar","role":"Volontärin","typ":"was bei bienen und wespenstichen wirklich hilft honorar 17322 special type","id":"t:1ff1088c96e4bf68"},
   {"foundAt":"2026-10-16T13:01:21.647Z","notify":true,"reason":"Volontär*in, Version 1","title":"Teure Mittagspause: Warum die Preise uns das Geld aus der Tasche ziehen","author":"Lu Leon","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17677 special type","id":"t:78895e84c422a7fe"},
   {"foundAt":"2026-10-16T13:01:21.641Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein Traum-Lieblingurlaub","author":"Khalaf Yosef","role":"Volontär","typ":"euer lieblingsurlaub honorar 17453 special type","id":"t:5f0894789debea88"},
-  {"foundAt":"2026-10-16T12:40:50.077Z","notify":true,"reason":"Volontär*in, Version 3","title":"Zwischen Schutz und Selbstständigkeit: Was Kinder wirklich stark macht","author":"Eberle Elena","role":"Volontärin","typ":"stark durch krisen was kinder resilient macht honorar 17716 special type","id":"t:5171ba0e4d03fe8d"},
-  {"foundAt":"2026-10-16T12:40:50.071Z","notify":true,"reason":"Volontär*in, Version 1","title":"Von Silber zu Gold: Eine Analyse verändert alles","author":"Pavlov Mathilda","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17311 special type","id":"t:7d5762b40a71e0ee"}
+  {"foundAt":"2026-10-16T12:40:50.077Z","notify":true,"reason":"Volontär*in, Version 3","title":"Zwischen Schutz und Selbstständigkeit: Was Kinder wirklich stark macht","author":"Eberle Elena","role":"Volontärin","typ":"stark durch krisen was kinder resilient macht honorar 17716 special type","id":"t:5171ba0e4d03fe8d"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -710,7 +710,8 @@
   "t:35846b6825d3a53d",
   "t:821762e3ca15f735",
   "t:6e4d525ab86eb9b3",
-  "t:002c9320a91fdfe0"
+  "t:002c9320a91fdfe0",
+  "t:e50abfb56577911b"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -841,6 +842,7 @@
   "t:35846b6825d3a53d#v1",
   "t:16d97a0557a71c8e#v1",
   "t:002c9320a91fdfe0#v3",
-  "t:16d97a0557a71c8e#v3"
+  "t:16d97a0557a71c8e#v3",
+  "t:e50abfb56577911b#v1"
 ]
 }
