@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-25T10:01:14.950Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Was wirklich gegen Migräne hilft","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:821762e3ca15f735#v1"},
   {"foundAt":"2026-10-25T09:50:48.954Z","claimed":true,"reason":"geclaimt","title":"Antisemitismus unter Jugendlichen: Wie vielfältig sind jüdische Figuren in Jugendbüchern?","author":"Wiltschnig Julian","role":"Volontär","version":1,"typ":"Honorar","id":"t:16d97a0557a71c8e#v1"},
   {"foundAt":"2026-10-25T09:50:44.977Z","claimed":true,"reason":"geclaimt","title":"Zwei Wochen Kalifornien: ein Sommer voller unvergesslicher Momente","author":"Angerer Lorenz","role":"Volontär","version":1,"typ":"Honorar","id":"t:35846b6825d3a53d#v1"},
   {"foundAt":"2026-10-25T07:50:46.636Z","claimed":true,"reason":"geclaimt","title":"Political Correctness - übertrieben oder notwendig?","author":"Pill Anja","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8551238f9bfcfb1c#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-16T12:40:50.071Z","notify":true,"reason":"Volontär*in, Version 1","title":"Von Silber zu Gold: Eine Analyse verändert alles","author":"Pavlov Mathilda","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17311 special type","id":"t:7d5762b40a71e0ee"},
   {"foundAt":"2026-10-16T12:31:04.519Z","notify":false,"reason":"Version 5 (> 3)","title":"Der Blick im Tunnel","author":"Uzsoy Rüya","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17714 special type","id":"t:c1b1ea39c740f198"},
   {"foundAt":"2026-10-16T12:20:44.768Z","notify":true,"reason":"Volontär*in, Version 3","title":"21,1 Kilometer und noch immer nicht angekommen","author":"Callo Kristina","role":"Volontärin","typ":"","id":"t:9a126ccb2dd14bfc"},
-  {"foundAt":"2026-10-16T11:31:02.785Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ehrlich sein? Lieber nicht zu ehrlich.","author":"Haindl Florentina","role":"Volontärin","typ":"","id":"t:433579d626207abd"},
-  {"foundAt":"2026-10-16T10:10:48.988Z","notify":true,"reason":"Volontär*in, Version 1","title":"Jeder verdient eine Chance, egal wie gut man ist","author":"Teodosievski Vilim","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17702 special type","id":"t:725dcea494e940ce"}
+  {"foundAt":"2026-10-16T11:31:02.785Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ehrlich sein? Lieber nicht zu ehrlich.","author":"Haindl Florentina","role":"Volontärin","typ":"","id":"t:433579d626207abd"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -707,7 +707,8 @@
   "t:11d3ed3676d62aff",
   "t:8551238f9bfcfb1c",
   "t:16d97a0557a71c8e",
-  "t:35846b6825d3a53d"
+  "t:35846b6825d3a53d",
+  "t:821762e3ca15f735"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
