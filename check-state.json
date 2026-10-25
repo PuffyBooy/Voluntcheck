@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:10d9cdcd0a53e32d#v1","rowId":"t:10d9cdcd0a53e32d","at":1792938047230,"href":"/artikel/edit/techno-faschismus-die-ansichten-des-peter-thiel-122","title":"Techno-Faschismus: Die Ansichten des Peter Thiel"},{"key":"t:accd035d59a84899#v3","rowId":"t:accd035d59a84899","at":1792938051049,"href":"/artikel/edit/trage-hier-einen-titel-ein-euer-lieblingsurlaub-4305","title":"Zwei Wochen Kalifornien: Zwischen Muscle Beach und Grand Canyon"}],
+"active": [{"key":"t:accd035d59a84899#v3","rowId":"t:accd035d59a84899","at":1792938051049,"href":"/artikel/edit/trage-hier-einen-titel-ein-euer-lieblingsurlaub-4305","title":"Zwei Wochen Kalifornien: Zwischen Muscle Beach und Grand Canyon"},{"key":"t:53b8a6e8c28d755e#v1","rowId":"t:53b8a6e8c28d755e","at":1792939247243,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-957","title":"Nicht alles ist Beef"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-25T14:40:48.136Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"99 Cent für die Freundschaft: Was Snapchat-Streaks mit uns anstellen","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:e729df74f6d1315c#v1"},
+  {"foundAt":"2026-10-25T14:40:47.340Z","claimed":true,"reason":"geclaimt","title":"Nicht alles ist Beef","author":"Al Mashhadani Daniah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:53b8a6e8c28d755e#v1"},
   {"foundAt":"2026-10-25T14:20:51.096Z","claimed":true,"reason":"geclaimt","title":"Zwei Wochen Kalifornien: Zwischen Muscle Beach und Grand Canyon","author":"Angerer Lorenz","role":"Volontär","version":3,"typ":"Honorar","id":"t:accd035d59a84899#v3"},
   {"foundAt":"2026-10-25T14:20:47.282Z","claimed":true,"reason":"geclaimt","title":"Techno-Faschismus: Die Ansichten des Peter Thiel","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:10d9cdcd0a53e32d#v1"},
   {"foundAt":"2026-10-25T12:20:49.208Z","claimed":true,"reason":"geclaimt","title":"Energy Drinks: Wach durch den Schultag - aber zu welchem Preis?","author":"Brückl Sophie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:237a29b819b3e89e#v1"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-16T17:31:10.875Z","claimed":true,"reason":"geclaimt","title":"Panik schieben oder Sofortmaßnahmen to go? Dein Guide für den nächsten Wespensommer!","author":"Mairhofer Melanie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:a8c93eec4b354950#v3"},
   {"foundAt":"2026-10-16T16:31:01.424Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Vier Freunde, vier Handys und kein einziges Wort","author":"Rubenser Diego","role":"Redakteur","version":3,"typ":"Honorar","id":"t:cd8bbfd3cae47ec2#v3"},
   {"foundAt":"2026-10-16T16:10:44.790Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Online ein Ass, bei der Schularbeit blank: Was KI mit unserem Lernen macht","author":"Hoebe Alexander","role":"Redakteur","typ":"","id":"t:57e498c126020848"},
-  {"foundAt":"2026-10-16T16:01:18.675Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein perfekter Urlaub ist nicht der meiner Eltern: Der perfekte Urlaub eurer Verwandten","author":"Teodosievski Maksim","role":"Volontär","typ":"der perfekte urlaub eurer verwandten honorar 17725 special type","id":"t:0327ad65e20bbefa"},
-  {"foundAt":"2026-10-16T16:01:18.670Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wie gefährlich Social Media wirklich ist","author":"Marhold Franz","role":"Volontär","typ":"","id":"t:15649c8e57044709"},
-  {"foundAt":"2026-10-16T15:40:42.828Z","notify":true,"reason":"Volontär*in, Version 1","title":"Zwischen Traumurlaub und Instagram-Realität","author":"Piackova Alexandra","role":"Volontärin","typ":"urlaub für tiktok honorar 17726 special type","id":"t:ce767649d28e68b1"}
+  {"foundAt":"2026-10-16T16:01:18.675Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein perfekter Urlaub ist nicht der meiner Eltern: Der perfekte Urlaub eurer Verwandten","author":"Teodosievski Maksim","role":"Volontär","typ":"der perfekte urlaub eurer verwandten honorar 17725 special type","id":"t:0327ad65e20bbefa"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -715,7 +715,9 @@
   "t:56b90433ae230070",
   "t:237a29b819b3e89e",
   "t:10d9cdcd0a53e32d",
-  "t:accd035d59a84899"
+  "t:accd035d59a84899",
+  "t:e729df74f6d1315c",
+  "t:53b8a6e8c28d755e"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -851,6 +853,7 @@
   "t:56b90433ae230070#v1",
   "t:237a29b819b3e89e#v1",
   "t:10d9cdcd0a53e32d#v1",
-  "t:accd035d59a84899#v3"
+  "t:accd035d59a84899#v3",
+  "t:53b8a6e8c28d755e#v1"
 ]
 }
