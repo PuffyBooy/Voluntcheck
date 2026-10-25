@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:11d3ed3676d62aff#v1","rowId":"t:11d3ed3676d62aff","at":1792913475555,"href":"/artikel/edit/der-eiffelturm-waechst-im-sommer-3953","title":"Der Eiffelturm wächst im Sommer?"}],
+"active": [{"key":"t:11d3ed3676d62aff#v1","rowId":"t:11d3ed3676d62aff","at":1792913475555,"href":"/artikel/edit/der-eiffelturm-waechst-im-sommer-3953","title":"Der Eiffelturm wächst im Sommer?"},{"key":"t:8551238f9bfcfb1c#v1","rowId":"t:8551238f9bfcfb1c","at":1792914646594,"href":"/artikel/edit/political-correctness-uebertrieben-oder-notwendig-887","title":"Political Correctness - übertrieben oder notwendig?"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-25T07:50:46.636Z","claimed":true,"reason":"geclaimt","title":"Political Correctness - übertrieben oder notwendig?","author":"Pill Anja","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8551238f9bfcfb1c#v1"},
   {"foundAt":"2026-10-25T07:31:15.605Z","claimed":true,"reason":"geclaimt","title":"Der Eiffelturm wächst im Sommer?","author":"varcar adin","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:11d3ed3676d62aff#v1"},
   {"foundAt":"2026-10-24T20:28:52.343Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wie können Jugendliche bei antisemitischen Aussagen Zivilcourage zeigen?","author":"Berezovskaya Polina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:0edb4625f5f2a6be#v1"},
   {"foundAt":"2026-10-24T17:50:50.108Z","claimed":true,"reason":"geclaimt","title":"Fliegen: Wie Flugzeuge uns mit der Welt verbinden","author":"Dittrich Louis","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:d988a3c9240fc73b#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-16T11:31:02.785Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ehrlich sein? Lieber nicht zu ehrlich.","author":"Haindl Florentina","role":"Volontärin","typ":"","id":"t:433579d626207abd"},
   {"foundAt":"2026-10-16T10:10:48.988Z","notify":true,"reason":"Volontär*in, Version 1","title":"Jeder verdient eine Chance, egal wie gut man ist","author":"Teodosievski Vilim","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17702 special type","id":"t:725dcea494e940ce"},
   {"foundAt":"2026-10-16T09:10:50.249Z","notify":true,"reason":"Volontär*in, Version 1","title":"30 Euro für eine Stunde Nachhilfe – entscheidet Geld über gute Noten?","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:06cdcc013c1f6140"},
-  {"foundAt":"2026-10-16T08:50:46.257Z","notify":true,"reason":"Volontär*in, Version 1","title":"Was alle über Eishockey wissen sollten!","author":"Schall Nicolas","role":"Volontär","typ":"was alle in deiner klasse wissen sollten perfect words sachpreis 17699 special type","id":"t:0e46913d3f26becf"},
-  {"foundAt":"2026-10-16T08:20:48.292Z","notify":true,"reason":"Volontär*in, Version 1","title":"Früher habe ich Fußball geliebt. Heute denke ich ans Aufhören.","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:8604756ce2fb74ba"}
+  {"foundAt":"2026-10-16T08:50:46.257Z","notify":true,"reason":"Volontär*in, Version 1","title":"Was alle über Eishockey wissen sollten!","author":"Schall Nicolas","role":"Volontär","typ":"was alle in deiner klasse wissen sollten perfect words sachpreis 17699 special type","id":"t:0e46913d3f26becf"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -704,7 +704,8 @@
   "t:d679365a10deeff1",
   "t:d988a3c9240fc73b",
   "t:0edb4625f5f2a6be",
-  "t:11d3ed3676d62aff"
+  "t:11d3ed3676d62aff",
+  "t:8551238f9bfcfb1c"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -830,6 +831,7 @@
   "t:c9ac45e8779a4890#v1",
   "t:951c9698faf1fa51#v3",
   "t:d988a3c9240fc73b#v1",
-  "t:11d3ed3676d62aff#v1"
+  "t:11d3ed3676d62aff#v1",
+  "t:8551238f9bfcfb1c#v1"
 ]
 }
