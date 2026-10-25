@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:29ddb01d47428085#v1","rowId":"t:29ddb01d47428085","at":1792948245855,"href":"/artikel/edit/finanziell-frei-und-ohne-kompromisse-warum-housewife-die-hymne-der-neuen-generation-ist-432","title":"Finanziell frei und ohne Kompromisse: Warum „Housewife“ die Hymne der neuen Generation ist"}],
+"active": [{"key":"t:29ddb01d47428085#v1","rowId":"t:29ddb01d47428085","at":1792948245855,"href":"/artikel/edit/finanziell-frei-und-ohne-kompromisse-warum-housewife-die-hymne-der-neuen-generation-ist-432","title":"Finanziell frei und ohne Kompromisse: Warum „Housewife“ die Hymne der neuen Generation ist"},{"key":"t:e50abfb56577911b#v3","rowId":"t:e50abfb56577911b","at":1792949462393,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-was-erleben-junge-oesterreicherinnen-im-gedenkdienst-666","title":"Zwischen Erinnerung und Ausgrenzung: Junge Österreicher:innen im Gedenkdienst"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-25T17:31:03.066Z","claimed":false,"reason":"Version 5 (> 3)","title":"Der Eiffelturm hat ein Geheimnis: Im Sommer bewegt er sich?","author":"varcar adin","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:817e05f666754c94#v5"},
+  {"foundAt":"2026-10-25T17:31:02.445Z","claimed":true,"reason":"geclaimt","title":"Zwischen Erinnerung und Ausgrenzung: Junge Österreicher:innen im Gedenkdienst","author":"Kreuzer Enya","role":"Volontärin","version":3,"typ":"Honorar","id":"t:e50abfb56577911b#v3"},
   {"foundAt":"2026-10-25T17:10:45.910Z","claimed":true,"reason":"geclaimt","title":"Finanziell frei und ohne Kompromisse: Warum „Housewife“ die Hymne der neuen Generation ist","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:29ddb01d47428085#v1"},
   {"foundAt":"2026-10-25T16:50:42.408Z","claimed":false,"reason":"Version 5 (> 3)","title":"Remigration, Eine Fantasie der Populisten: Die Wahrheit hinter dem Unwort des Jahres 2023","author":"Los Maximilian","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:a91ed4c29a55723e#v5"},
   {"foundAt":"2026-10-25T16:10:47.150Z","claimed":true,"reason":"geclaimt","title":"Was wirklich gegen Migräne hilft","author":"Reci Arti","role":"Volontär","version":3,"typ":"Honorar","id":"t:821762e3ca15f735#v3"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-17T12:20:45.385Z","claimed":true,"reason":"geclaimt","title":"Der perfekte Urlaub eurer Verwandten","author":"Karaköse Azra","role":"Volontär","version":1,"typ":"Honorar","id":"t:7f78f9c93e8487ce#v1"},
   {"foundAt":"2026-10-17T12:10:46.027Z","claimed":true,"reason":"geclaimt","title":"Wenn Schweigen plötzlich nicht mehr peinlich ist","author":"Grujic Elena","role":"Volontärin","version":1,"typ":"Honorar","id":"t:addaf49af511eda2#v1"},
   {"foundAt":"2026-10-17T10:01:13.832Z","claimed":true,"reason":"geclaimt","title":"Ein neues Organ, ein neues Leben: Organtransplantation","author":"Karaköse Azra","role":"Volontär","version":1,"typ":"Honorar","id":"t:5b7633da64cad344#v1"},
-  {"foundAt":"2026-10-17T06:01:13.506Z","claimed":true,"reason":"geclaimt","title":"Neuer Bildungskompass: Erstmals sind Leistungsdaten einzelner Schulen öffentlich","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:44a88d459f8d4a2f#v1"},
-  {"foundAt":"2026-10-16T17:40:51.909Z","claimed":true,"reason":"geclaimt","title":"Der High-Protein bei den Discountern","author":"Huber Moritz","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:d9711c39d23db5a6#v1"},
-  {"foundAt":"2026-10-16T17:31:10.875Z","claimed":true,"reason":"geclaimt","title":"Panik schieben oder Sofortmaßnahmen to go? Dein Guide für den nächsten Wespensommer!","author":"Mairhofer Melanie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:a8c93eec4b354950#v3"}
+  {"foundAt":"2026-10-17T06:01:13.506Z","claimed":true,"reason":"geclaimt","title":"Neuer Bildungskompass: Erstmals sind Leistungsdaten einzelner Schulen öffentlich","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:44a88d459f8d4a2f#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -719,7 +719,8 @@
   "t:e729df74f6d1315c",
   "t:53b8a6e8c28d755e",
   "t:a91ed4c29a55723e",
-  "t:29ddb01d47428085"
+  "t:29ddb01d47428085",
+  "t:817e05f666754c94"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -858,6 +859,7 @@
   "t:accd035d59a84899#v3",
   "t:53b8a6e8c28d755e#v1",
   "t:821762e3ca15f735#v3",
-  "t:29ddb01d47428085#v1"
+  "t:29ddb01d47428085#v1",
+  "t:e50abfb56577911b#v3"
 ]
 }
