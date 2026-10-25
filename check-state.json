@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:8ffc868536cf163c#v1","rowId":"t:8ffc868536cf163c","at":1792954879491,"href":"/artikel/edit/wie-es-ist-hennen-zu-fotografieren-547","title":"Wie es ist Hennen zu fotografieren"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-25T19:01:19.543Z","claimed":true,"reason":"geclaimt","title":"Wie es ist Hennen zu fotografieren","author":"Gianfrate Francesca","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8ffc868536cf163c#v1"},
   {"foundAt":"2026-10-25T17:40:49.185Z","claimed":true,"reason":"geclaimt","title":"Schluss mit Fast Fashion: Wie die Gen Z den Konsum revolutioniert","author":"Peter Philipp","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:24596cd766c47bb2#v3"},
   {"foundAt":"2026-10-25T17:40:46.894Z","claimed":true,"reason":"geclaimt","title":"Das Wort, das niemand laut korrigiert","author":"Grujic Elena","role":"Volontärin","version":3,"typ":"Honorar","id":"t:16a6027195f0929e#v3"},
   {"foundAt":"2026-10-25T17:31:03.066Z","claimed":false,"reason":"Version 5 (> 3)","title":"Der Eiffelturm hat ein Geheimnis: Im Sommer bewegt er sich?","author":"varcar adin","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:817e05f666754c94#v5"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-17T12:31:02.948Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Coca-Cola macht aus zwei Sorten ein Suchbild","author":"Pell Elias","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:d20e5a29e15e2f08#v1"},
   {"foundAt":"2026-10-17T12:31:01.404Z","claimed":true,"reason":"geclaimt","title":"Mein Traum-Lieblingurlaub","author":"Khalaf Yosef","role":"Volontär","version":3,"typ":"Honorar","id":"t:5f0894789debea88#v3"},
   {"foundAt":"2026-10-17T12:20:47.706Z","claimed":true,"reason":"geclaimt","title":"Urlaub mit Freunden ist das beste!","author":"Milojkovic Maria","role":"Volontärin","version":1,"typ":"Honorar","id":"t:0910ec28907cc5cc#v1"},
-  {"foundAt":"2026-10-17T12:20:45.385Z","claimed":true,"reason":"geclaimt","title":"Der perfekte Urlaub eurer Verwandten","author":"Karaköse Azra","role":"Volontär","version":1,"typ":"Honorar","id":"t:7f78f9c93e8487ce#v1"},
-  {"foundAt":"2026-10-17T12:10:46.027Z","claimed":true,"reason":"geclaimt","title":"Wenn Schweigen plötzlich nicht mehr peinlich ist","author":"Grujic Elena","role":"Volontärin","version":1,"typ":"Honorar","id":"t:addaf49af511eda2#v1"}
+  {"foundAt":"2026-10-17T12:20:45.385Z","claimed":true,"reason":"geclaimt","title":"Der perfekte Urlaub eurer Verwandten","author":"Karaköse Azra","role":"Volontär","version":1,"typ":"Honorar","id":"t:7f78f9c93e8487ce#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -721,7 +721,8 @@
   "t:a91ed4c29a55723e",
   "t:29ddb01d47428085",
   "t:817e05f666754c94",
-  "t:24596cd766c47bb2"
+  "t:24596cd766c47bb2",
+  "t:8ffc868536cf163c"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -863,6 +864,7 @@
   "t:29ddb01d47428085#v1",
   "t:e50abfb56577911b#v3",
   "t:16a6027195f0929e#v3",
-  "t:24596cd766c47bb2#v3"
+  "t:24596cd766c47bb2#v3",
+  "t:8ffc868536cf163c#v1"
 ]
 }
