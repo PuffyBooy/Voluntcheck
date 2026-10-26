@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:bf6aea30fe1b19f9#v1","rowId":"t:bf6aea30fe1b19f9","at":1793037047803,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-4351","title":"Unerwarteter Artikel im Bereich"},{"key":"t:b82779efdd1c435e#v3","rowId":"t:b82779efdd1c435e","at":1793037050027,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gefaehrlich-sind-tropenviren-in-europa-4601","title":"Wie gefährlich sind Tropenviren in Europa?"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-26T17:50:50.069Z","claimed":true,"reason":"geclaimt","title":"Wie gefährlich sind Tropenviren in Europa?","author":"Reci Arti","role":"Volontär","version":3,"typ":"Honorar","id":"t:b82779efdd1c435e#v3"},
+  {"foundAt":"2026-10-26T17:50:47.854Z","claimed":true,"reason":"geclaimt","title":"Unerwarteter Artikel im Bereich","author":"Eccher Carina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:bf6aea30fe1b19f9#v1"},
   {"foundAt":"2026-10-26T17:31:08.322Z","claimed":true,"reason":"geclaimt","title":"Wie gefährlich sind Tropenviren in Europa?","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:b82779efdd1c435e#v1"},
   {"foundAt":"2026-10-26T17:10:53.935Z","claimed":false,"reason":"Version 11 (> 3)","title":"Warum manche Eltern ihre Kinder nicht respektieren.","author":"Reci Arti","role":"Volontär","version":11,"typ":"Thema/kein Typ","id":"t:edec7814eeca2117#v11"},
   {"foundAt":"2026-10-26T17:10:53.390Z","claimed":true,"reason":"geclaimt","title":"Lula bleibt, der Real stürzt: Was die Wahl in Brasilien für die Wirtschaft bedeutet","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:5761288801438d50#v1"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-18T11:50:48.547Z","claimed":true,"reason":"geclaimt","title":"550.000 auf der Straße: Was am Samstag in Paris passiert ist","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:ce9ce04829ea71f3#v1"},
   {"foundAt":"2026-10-18T11:50:44.638Z","claimed":true,"reason":"geclaimt","title":"Ich wollte ausschlafen, meine Eltern wollten die Welt sehen","author":"Haindl Florentina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:0f57f57fbdc1062b#v1"},
   {"foundAt":"2026-10-18T08:31:00.482Z","claimed":true,"reason":"geclaimt","title":"Drei Wochen ohne Handy!","author":"Marhold Franz","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:3695359fd0dd1ff8#v3"},
-  {"foundAt":"2026-10-17T17:50:44.141Z","claimed":true,"reason":"geclaimt","title":"Kopfüber an der Rampe: Was Teslas Raketen-Roadster über die Zukunft sagt","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:77f2281e49de9926#v1"},
-  {"foundAt":"2026-10-17T17:40:45.116Z","claimed":true,"reason":"geclaimt","title":"„Lügen ist schlecht“ - außer wenn Erwachsene es tun?","author":"Al Mashhadani Daniah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9424a040362262be#v1"},
-  {"foundAt":"2026-10-17T17:31:00.708Z","claimed":true,"reason":"geclaimt","title":"Wie spontan ist unser Konsumverhalten wirklich?","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:59ba839974c5732b#v1"}
+  {"foundAt":"2026-10-17T17:50:44.141Z","claimed":true,"reason":"geclaimt","title":"Kopfüber an der Rampe: Was Teslas Raketen-Roadster über die Zukunft sagt","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:77f2281e49de9926#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -732,7 +732,8 @@
   "t:3235fdca48a34447",
   "t:7bfb844e2ca7cb8e",
   "t:edec7814eeca2117",
-  "t:b82779efdd1c435e"
+  "t:b82779efdd1c435e",
+  "t:bf6aea30fe1b19f9"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -885,6 +886,8 @@
   "t:3235fdca48a34447#v1",
   "t:7bfb844e2ca7cb8e#v1",
   "t:5761288801438d50#v1",
-  "t:b82779efdd1c435e#v1"
+  "t:b82779efdd1c435e#v1",
+  "t:bf6aea30fe1b19f9#v1",
+  "t:b82779efdd1c435e#v3"
 ]
 }
