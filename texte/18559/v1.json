@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-10-26T12:50:50.915Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/ufc-mehr-als-nur-ein-kampf-3970",
+ "liste": {
+  "author": "El-Sedoudi Mohamed",
+  "listRole": "Volontär",
+  "profile": "https://www.campus-a-college.at/profil/005571171a32549f2d2e",
+  "submitted": "26.10.2026 13:44",
+  "school": "Mittelschule Graz Algersdorf"
+ },
+ "artikel": {
+  "newsId": "18559",
+  "url": "https://www.campus-a-college.at/artikel/edit/ufc-mehr-als-nur-ein-kampf-3970",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend",
+  "titel": "UFC – Mehr als nur ein Kampf 🥊",
+  "vorspann": "UFC ist eine der bekanntesten Kampfsportorganisationen der Welt. Viele Menschen schauen sich die spannenden Kämpfe an. Auch ich finde UFC sehr interessant, weil die Kämpfer viel trainieren und verschiedene Kampfsportarten beherrschen müssen.",
+  "fliesstext": "UFC steht für Ultimate Fighting Championship. Dort kämpfen Sportler aus verschiedenen Ländern gegeneinander. Die Sportart heißt MMA, also Mixed Martial Arts. Dabei werden verschiedene Kampfsportarten wie Boxen, Ringen und Jiu-Jitsu kombiniert.\n\nBekannte UFC-Kämpfer sind Conor McGregor, Khabib Nurmagomedov und Islam Makhachev. Sie haben durch ihre Kämpfe viele Fans gewonnen.\n\nWas ich an UFC besonders spannend finde, ist, dass jeder Kampf anders ist. Man weiß nie genau, wer gewinnen wird. Die Kämpfer müssen sehr viel trainieren und brauchen Kraft, Ausdauer und eine gute Technik.\n\nFür mich ist UFC nicht nur Kämpfen, sondern auch ein Sport, bei dem Disziplin und Respekt wichtig sind. Deshalb schaue ich mir UFC gerne an.",
+  "fliesstextHtml": "<p>UFC steht für Ultimate Fighting Championship. Dort kämpfen Sportler aus verschiedenen Ländern gegeneinander. Die Sportart heißt MMA, also Mixed Martial Arts. Dabei werden verschiedene Kampfsportarten wie Boxen, Ringen und Jiu-Jitsu kombiniert.</p><p><br></p><p>Bekannte UFC-Kämpfer sind Conor McGregor, Khabib Nurmagomedov und Islam Makhachev. Sie haben durch ihre Kämpfe viele Fans gewonnen.</p><p><br></p><p>Was ich an UFC besonders spannend finde, ist, dass jeder Kampf anders ist. Man weiß nie genau, wer gewinnen wird. Die Kämpfer müssen sehr viel trainieren und brauchen Kraft, Ausdauer und eine gute Technik.</p><p><br></p><p>Für mich ist UFC nicht nur Kämpfen, sondern auch ein Sport, bei dem Disziplin und Respekt wichtig sind. Deshalb schaue ich mir UFC gerne an.<br></p>",
+  "zeichen": 722,
+  "kategorie": "Meinung",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "normal",
+  "kampagne": "",
+  "medUni": false,
+  "honorar": false,
+  "ressort": "Sport",
+  "region": "Steiermark",
+  "tags": [
+   "Boxen",
+   "Sport"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/3970/IMG_1145.jpeg",
+    "breite": 588,
+    "hoehe": 450,
+    "bildtitel": "Fight Card UFC ",
+    "bildtext": "Fight Card UFC",
+    "copyright": "Mohamed El-Sedoudi"
+   }
+  ],
+  "coAutorenVorschlag": "Mohamed El-Sedoudi",
+  "coAutoren": [],
+  "autorUid": "3970",
+  "schule": {
+   "name": "Mittelschule Graz Algersdorf",
+   "adresse": "8020 Graz, Algersdorfer Straße 11",
+   "plz": "8020",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}

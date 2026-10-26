@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:3fa71066456ebe5c#v3","rowId":"t:3fa71066456ebe5c","at":1793017865289,"href":"/artikel/edit/trage-hier-einen-titel-ein-schulstress-und-freizeit-was-tut-mir-wirklich-gut-1400","title":"Handy aus, Schlaf an? Mein Selbstversuch"}],
+"active": [{"key":"t:3fa71066456ebe5c#v3","rowId":"t:3fa71066456ebe5c","at":1793017865289,"href":"/artikel/edit/trage-hier-einen-titel-ein-schulstress-und-freizeit-was-tut-mir-wirklich-gut-1400","title":"Handy aus, Schlaf an? Mein Selbstversuch"},{"key":"t:3b77cfdff81c23d6#v1","rowId":"t:3b77cfdff81c23d6","at":1793019050867,"href":"/artikel/edit/ufc-mehr-als-nur-ein-kampf-3970","title":"UFC – Mehr als nur ein Kampf 🥊"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-26T12:50:50.931Z","claimed":true,"reason":"geclaimt","title":"UFC – Mehr als nur ein Kampf 🥊","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:3b77cfdff81c23d6#v1"},
   {"foundAt":"2026-10-26T12:31:05.399Z","claimed":true,"reason":"geclaimt","title":"Handy aus, Schlaf an? Mein Selbstversuch","author":"Leuthner Yvonne","role":"Volontärin","version":3,"typ":"Honorar","id":"t:3fa71066456ebe5c#v3"},
   {"foundAt":"2026-10-26T10:31:05.187Z","claimed":true,"reason":"geclaimt","title":"Sport, so wichtig und doch keine Zeit dafür","author":"Weiskopf Sarah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:75675a7af8987378#v1"},
   {"foundAt":"2026-10-26T10:10:47.349Z","claimed":true,"reason":"geclaimt","title":"Jüdisches Leben abseits der Großstädte: Eine Geschichte, die viele Jugendliche nicht kennen","author":"Teodosievski Vilim","role":"Volontär","version":3,"typ":"Honorar","id":"t:23c54e8661e64fc0#v3"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-17T16:20:42.881Z","claimed":true,"reason":"geclaimt","title":"Demokratiebildung statt Latein? Warum die Bildungsreform mehr als nur die AHS-Oberstufe betreffen sollte","author":"Berezovskaya Polina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:be0fb1f71413e116#v1"},
   {"foundAt":"2026-10-17T16:10:43.525Z","claimed":false,"reason":"Version 5 (> 3)","title":"Urlaub mit Freunden ist das Beste!","author":"Milojkovic Maria","role":"Volontärin","version":5,"typ":"Honorar","id":"t:e14f5683c9f7165d#v5"},
   {"foundAt":"2026-10-17T16:10:42.405Z","claimed":true,"reason":"geclaimt","title":"Sachsen-Anhalt: Was ist passiert?","author":"Berezovskaya Polina","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:344e8c55bb184ada#v3"},
-  {"foundAt":"2026-10-17T13:40:43.694Z","claimed":true,"reason":"geclaimt","title":"Urlaub mit Freunden ist das beste!","author":"Milojkovic Maria","role":"Volontärin","version":3,"typ":"Honorar","id":"t:0910ec28907cc5cc#v3"},
-  {"foundAt":"2026-10-17T13:30:56.940Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"500 Euro zur Geburt: Was das Zukunftsdepot Kindern wirklich bringt","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:a01a6b0d2e2905f4#v1"}
+  {"foundAt":"2026-10-17T13:40:43.694Z","claimed":true,"reason":"geclaimt","title":"Urlaub mit Freunden ist das beste!","author":"Milojkovic Maria","role":"Volontärin","version":3,"typ":"Honorar","id":"t:0910ec28907cc5cc#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -726,7 +726,8 @@
   "t:23c54e8661e64fc0",
   "t:ee3d782a83b0ccc2",
   "t:d2d2d7d0430cb583",
-  "t:75675a7af8987378"
+  "t:75675a7af8987378",
+  "t:3b77cfdff81c23d6"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -874,6 +875,7 @@
   "t:d2d2d7d0430cb583#v3",
   "t:23c54e8661e64fc0#v3",
   "t:75675a7af8987378#v1",
-  "t:3fa71066456ebe5c#v3"
+  "t:3fa71066456ebe5c#v3",
+  "t:3b77cfdff81c23d6#v1"
 ]
 }
