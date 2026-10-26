@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:bf6aea30fe1b19f9#v1","rowId":"t:bf6aea30fe1b19f9","at":1793037047803,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-4351","title":"Unerwarteter Artikel im Bereich"},{"key":"t:38d2df552e68d559#v1","rowId":"t:38d2df552e68d559","at":1793037679845,"href":"/artikel/edit/eine-neue-phobie-schule-4610","title":"Eine neue Phobie: Schule?"},{"key":"t:57fd71d5c97decbb#v3","rowId":"t:57fd71d5c97decbb","at":1793037682156,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-3953","title":"Kleine Gesten, große Wirkung!"}],
+"active": [{"key":"t:38d2df552e68d559#v1","rowId":"t:38d2df552e68d559","at":1793037679845,"href":"/artikel/edit/eine-neue-phobie-schule-4610","title":"Eine neue Phobie: Schule?"},{"key":"t:40b7e8c9cf383c3b#v1","rowId":"t:40b7e8c9cf383c3b","at":1793038851729,"href":"/artikel/edit/trage-hier-einen-titel-ein-ki-auf-der-suche-nach-hirntumoren-4601","title":"KI auf der Suche nach Hirntumoren"},{"key":"t:a9c8d6ae9474d021#v1","rowId":"t:a9c8d6ae9474d021","at":1793038854882,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-3473","title":"Bargeld ist mein Leichtsinn"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-26T18:20:54.917Z","claimed":true,"reason":"geclaimt","title":"Bargeld ist mein Leichtsinn","author":"Uzsoy Rüya","role":"Volontärin","version":1,"typ":"Honorar","id":"t:a9c8d6ae9474d021#v1"},
+  {"foundAt":"2026-10-26T18:20:51.830Z","claimed":true,"reason":"geclaimt","title":"KI auf der Suche nach Hirntumoren","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:40b7e8c9cf383c3b#v1"},
   {"foundAt":"2026-10-26T18:01:22.201Z","claimed":true,"reason":"geclaimt","title":"Kleine Gesten, große Wirkung!","author":"varcar adin","role":"Volontär","version":3,"typ":"Honorar","id":"t:57fd71d5c97decbb#v3"},
   {"foundAt":"2026-10-26T18:01:19.896Z","claimed":true,"reason":"geclaimt","title":"Eine neue Phobie: Schule?","author":"Alfrih Nour","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:38d2df552e68d559#v1"},
   {"foundAt":"2026-10-26T17:50:50.069Z","claimed":true,"reason":"geclaimt","title":"Wie gefährlich sind Tropenviren in Europa?","author":"Reci Arti","role":"Volontär","version":3,"typ":"Honorar","id":"t:b82779efdd1c435e#v3"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-18T14:50:43.836Z","claimed":true,"reason":"geclaimt","title":"550.000 auf der Straße: Was am Samstag in Paris passiert ist","author":"Vamberger Maximilian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:ce9ce04829ea71f3#v3"},
   {"foundAt":"2026-10-18T14:10:46.404Z","claimed":true,"reason":"geclaimt","title":"Zwei Lizenzen, zwei Welten: Frauen- und Männerfußball bei der Vienna im Vergleich","author":"Maderbacher Ella","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:16d1c88a7561ce77#v1"},
   {"foundAt":"2026-10-18T12:31:04.791Z","claimed":true,"reason":"geclaimt","title":"Entspannung oder Abenteuer: Was im Urlaub wirklich zählt","author":"Maderbacher Ella","role":"Volontärin","version":3,"typ":"Honorar","id":"t:37ab80e09db7000c#v3"},
-  {"foundAt":"2026-10-18T12:20:48.908Z","claimed":true,"reason":"geclaimt","title":"Vandalismus an Schulen: Ein Fall am BG/BRG Schwechat","author":"Luhova Alexandra","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:ccb90a0a66f52fdf#v3"},
-  {"foundAt":"2026-10-18T11:50:48.547Z","claimed":true,"reason":"geclaimt","title":"550.000 auf der Straße: Was am Samstag in Paris passiert ist","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:ce9ce04829ea71f3#v1"},
-  {"foundAt":"2026-10-18T11:50:44.638Z","claimed":true,"reason":"geclaimt","title":"Ich wollte ausschlafen, meine Eltern wollten die Welt sehen","author":"Haindl Florentina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:0f57f57fbdc1062b#v1"}
+  {"foundAt":"2026-10-18T12:20:48.908Z","claimed":true,"reason":"geclaimt","title":"Vandalismus an Schulen: Ein Fall am BG/BRG Schwechat","author":"Luhova Alexandra","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:ccb90a0a66f52fdf#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -735,7 +735,9 @@
   "t:b82779efdd1c435e",
   "t:bf6aea30fe1b19f9",
   "t:38d2df552e68d559",
-  "t:57fd71d5c97decbb"
+  "t:57fd71d5c97decbb",
+  "t:a9c8d6ae9474d021",
+  "t:40b7e8c9cf383c3b"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -892,6 +894,8 @@
   "t:bf6aea30fe1b19f9#v1",
   "t:b82779efdd1c435e#v3",
   "t:38d2df552e68d559#v1",
-  "t:57fd71d5c97decbb#v3"
+  "t:57fd71d5c97decbb#v3",
+  "t:40b7e8c9cf383c3b#v1",
+  "t:a9c8d6ae9474d021#v1"
 ]
 }

@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-10-26T18:20:51.769Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-ki-auf-der-suche-nach-hirntumoren-4601",
+ "liste": {
+  "author": "Reci Arti",
+  "listRole": "Volontär",
+  "profile": "https://www.campus-a-college.at/profil/58c2beafceedb71a0b93",
+  "submitted": "26.10.2026 19:11",
+  "school": "Camillo Sitte Bautechnikum"
+ },
+ "artikel": {
+  "newsId": "18634",
+  "url": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-ki-auf-der-suche-nach-hirntumoren-4601",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend Honorar-Artikel \"KI auf der Suche nach Hirntumoren\"",
+  "titel": "KI auf der Suche nach Hirntumoren",
+  "vorspann": "Jede Minute zählt, wenn es um die Diagnose eines Hirntumors geht. Künstliche Intelligenz eröffnet der Medizin neue Möglichkeiten: Sie kann medizinische Bilder und molekulare Merkmale von Tumoren analysieren und Ärztinnen und Ärzte dabei unterstützen, Krankheiten genauer einzuordnen. Forschende der Medizinischen Universität Wien haben gemeinsam mit internationalen Partnern ein KI-Verfahren entwickelt, das Tumoren anhand winziger DNA-Spuren im Gehirnwasser klassifizieren kann. Die Methode könnte k",
+  "fliesstext": "### Wenn kleinste DNA-Spuren wichtige Hinweise liefern\n\nDie Diagnose eines Hirntumors ist komplex. Um festzustellen, um welche Tumorart es sich handelt, werden häufig Gewebeproben untersucht. Je nach Lage des Tumors kann die Entnahme jedoch mit Risiken verbunden sein. Deshalb suchen Forschende nach Möglichkeiten, zusätzliche Informationen mit weniger belastenden Untersuchungen zu gewinnen.\n\nEin neuer Ansatz setzt dabei auf künstliche Intelligenz und sogenannte zellfreie DNA. Dabei handelt es sich um winzige DNA-Fragmente, die von Zellen freigesetzt werden und unter anderem im Gehirnwasser, dem sogenannten Liquor, vorkommen können. Diese Fragmente enthalten charakteristische molekulare Muster, die Hinweise auf bestimmte Tumorarten geben.\n\n### Wie die künstliche Intelligenz arbeitet\n\nIm Februar 2026 stellte ein internationales Forschungsteam unter maßgeblicher Beteiligung der Medizinischen Universität Wien das KI-Verfahren M-PACT vor. Es analysiert bestimmte chemische Markierungen der DNA, sogenannte Methylierungsmuster. Diese Muster können dabei helfen, verschiedene Tumorarten voneinander zu unterscheiden.\n\nDer Algorithmus wertet die vorhandenen Daten aus und ordnet sie bekannten Mustern zu. Dadurch können selbst geringe Mengen tumorbezogener DNA wichtige Informationen liefern. Die Ergebnisse werden mit etablierten Diagnoseverfahren verglichen, damit Forschende die Zuverlässigkeit der Methode beurteilen können.\n\n### Eine Chance für frühere Diagnosen\n\nBesonders bei schwer zugänglichen Tumoren könnte das Verfahren künftig von Bedeutung sein. Wenn sich ein Tumor anhand einer Liquorprobe genauer bestimmen lässt, könnte dies in bestimmten Fällen zusätzliche Hinweise liefern, bevor eine Gewebeprobe entnommen wird. Außerdem könnte die Methode helfen, Veränderungen während einer Behandlung zu beobachten.\n\nDas bedeutet allerdings nicht, dass Operationen oder andere etablierte Untersuchungen dadurch grundsätzlich überflüssig werden. Die KI liefert zusätzliche Informationen, die medizinische Fachkräfte gemeinsam mit weiteren Untersuchungsergebnissen bewerten müssen.\n\n### Warum Forschung weiterhin notwendig ist\n\nTrotz der vielversprechenden Ergebnisse ist die Methode noch nicht automatisch für den routinemäßigen Einsatz in allen Kliniken geeignet. Weitere Studien müssen zeigen, wie zuverlässig sie bei unterschiedlichen Patientinnen und Patienten und unter realen klinischen Bedingungen funktioniert.\n\nAuch bei der künstlichen Intelligenz bleiben Grenzen bestehen: Die Qualität der Ergebnisse hängt unter anderem von den verfügbaren Daten und der wissenschaftlichen Überprüfung des Systems ab. Eine fehlerhafte Einschätzung darf nicht ungeprüft zur Grundlage einer Behandlung werden.\n\n### Medizin und KI als Team\n\nDie Entwicklung zeigt, wie künstliche Intelligenz die Krebsdiagnostik verändern könnte. Sie kann große Datenmengen analysieren und Muster erkennen, die für eine genauere Einordnung von Krankheiten hilfreich sind. Die medizinische Entscheidung bleibt jedoch Aufgabe qualifizierter Fachkräfte.\n\nOb M-PACT künftig die Diagnose von Hirntumoren wesentlich verbessern wird, müssen weitere Untersuchungen zeigen. Das Ziel ist klar: Tumoren möglichst genau erkennen, Krankheitsverläufe besser überwachen und für Patientinnen und Patienten passende Behandlungen ermöglichen.\n\n**Quellen:**   ⟵ [nur fett formatiert, nicht als Zwischenüberschrift]\n\n1. Medizinische Universität Wien (20. Februar 2026)\n\nNeuer KI-Ansatz ermöglicht Diagnose und Monitoring von Hirntumoren.\n\nErklärt, wie die KI-Methode M-PACT Tumor-DNA aus dem Gehirnwasser analysiert und welche Möglichkeiten sie für Diagnose und Verlaufskontrolle bietet.\n\n[Quelle aufrufen](https://www.meduniwien.ac.at/web/en/about-us/news/2026/news-in-february-2026/neuer-ki-ansatz-ermoeglicht-diagnose-und-monitoring-von-hirntumoren/?utm_source=chatgpt.com)\n\n2. Nature Cancer (17. Februar 2026)\n\nSmith, K. S. et al.: M-PACT leverages cell-free DNA methylomes to achieve robust classification of pediatric brain tumors.\n\nDie wissenschaftliche Originalstudie zur KI-Methode M-PACT.\n\n[Wissenschaftliche Studie lesen](https://www.nature.com/articles/s43018-026-01115-4?utm_source=chatgpt.com)\n\n3. Die Presse (20. April 2026)\n\nKI-Methode diagnostiziert Hirntumore – ohne OP.\n\nEin journalistischer Bericht über die Forschung und ihre mögliche Bedeutung für die Diagnose von Hirntumoren.",
+  "fliesstextHtml": "<h3>Wenn kleinste DNA-Spuren wichtige Hinweise liefern</h3><p>Die Diagnose eines Hirntumors ist komplex. Um festzustellen, um welche Tumorart es sich handelt, werden häufig Gewebeproben untersucht. Je nach Lage des Tumors kann die Entnahme jedoch mit Risiken verbunden sein. Deshalb suchen Forschende nach Möglichkeiten, zusätzliche Informationen mit weniger belastenden Untersuchungen zu gewinnen.</p><p>Ein neuer Ansatz setzt dabei auf künstliche Intelligenz und sogenannte zellfreie DNA. Dabei handelt es sich um winzige DNA-Fragmente, die von Zellen freigesetzt werden und unter anderem im Gehirnwasser, dem sogenannten Liquor, vorkommen können. Diese Fragmente enthalten charakteristische molekulare Muster, die Hinweise auf bestimmte Tumorarten geben.</p><h3>Wie die künstliche Intelligenz arbeitet</h3><p>Im Februar 2026 stellte ein internationales Forschungsteam unter maßgeblicher Beteiligung der Medizinischen Universität Wien das KI-Verfahren M-PACT vor. Es analysiert bestimmte chemische Markierungen der DNA, sogenannte Methylierungsmuster. Diese Muster können dabei helfen, verschiedene Tumorarten voneinander zu unterscheiden.</p><p>Der Algorithmus wertet die vorhandenen Daten aus und ordnet sie bekannten Mustern zu. Dadurch können selbst geringe Mengen tumorbezogener DNA wichtige Informationen liefern. Die Ergebnisse werden mit etablierten Diagnoseverfahren verglichen, damit Forschende die Zuverlässigkeit der Methode beurteilen können.</p><h3>Eine Chance für frühere Diagnosen</h3><p>Besonders bei schwer zugänglichen Tumoren könnte das Verfahren künftig von Bedeutung sein. Wenn sich ein Tumor anhand einer Liquorprobe genauer bestimmen lässt, könnte dies in bestimmten Fällen zusätzliche Hinweise liefern, bevor eine Gewebeprobe entnommen wird. Außerdem könnte die Methode helfen, Veränderungen während einer Behandlung zu beobachten.</p><p>Das bedeutet allerdings nicht, dass Operationen oder andere etablierte Untersuchungen dadurch grundsätzlich überflüssig werden. Die KI liefert zusätzliche Informationen, die medizinische Fachkräfte gemeinsam mit weiteren Untersuchungsergebnissen bewerten müssen.</p><h3>Warum Forschung weiterhin notwendig ist</h3><p>Trotz der vielversprechenden Ergebnisse ist die Methode noch nicht automatisch für den routinemäßigen Einsatz in allen Kliniken geeignet. Weitere Studien müssen zeigen, wie zuverlässig sie bei unterschiedlichen Patientinnen und Patienten und unter realen klinischen Bedingungen funktioniert.</p><p>Auch bei der künstlichen Intelligenz bleiben Grenzen bestehen: Die Qualität der Ergebnisse hängt unter anderem von den verfügbaren Daten und der wissenschaftlichen Überprüfung des Systems ab. Eine fehlerhafte Einschätzung darf nicht ungeprüft zur Grundlage einer Behandlung werden.</p><h3>Medizin und KI als Team</h3><p>Die Entwicklung zeigt, wie künstliche Intelligenz die Krebsdiagnostik verändern könnte. Sie kann große Datenmengen analysieren und Muster erkennen, die für eine genauere Einordnung von Krankheiten hilfreich sind. Die medizinische Entscheidung bleibt jedoch Aufgabe qualifizierter Fachkräfte.</p><p>Ob M-PACT künftig die Diagnose von Hirntumoren wesentlich verbessern wird, müssen weitere Untersuchungen zeigen. Das Ziel ist klar: Tumoren möglichst genau erkennen, Krankheitsverläufe besser überwachen und für Patientinnen und Patienten passende Behandlungen ermöglichen.</p><p><strong>Quellen:</strong><br></p><p>1. Medizinische Universität Wien (20. Februar 2026)</p><p>Neuer KI-Ansatz ermöglicht Diagnose und Monitoring von Hirntumoren.</p><p>Erklärt, wie die KI-Methode M-PACT Tumor-DNA aus dem Gehirnwasser analysiert und welche Möglichkeiten sie für Diagnose und Verlaufskontrolle bietet.</p><p><a href=\"https://www.meduniwien.ac.at/web/en/about-us/news/2026/news-in-february-2026/neuer-ki-ansatz-ermoeglicht-diagnose-und-monitoring-von-hirntumoren/?utm_source=chatgpt.com\" rel=\"noopener noreferrer\" target=\"_self\">Quelle aufrufen</a></p><p>2. Nature Cancer (17. Februar 2026)</p><p>Smith, K. S. et al.: M-PACT leverages cell-free DNA methylomes to achieve robust classification of pediatric brain tumors.</p><p>Die wissenschaftliche Originalstudie zur KI-Methode M-PACT.</p><p><a href=\"https://www.nature.com/articles/s43018-026-01115-4?utm_source=chatgpt.com\" rel=\"noopener noreferrer\" target=\"_self\">Wissenschaftliche Studie lesen</a></p><p>3. Die Presse (20. April 2026)</p><p>KI-Methode diagnostiziert Hirntumore – ohne OP.</p><p>Ein journalistischer Bericht über die Forschung und ihre mögliche Bedeutung für die Diagnose von Hirntumoren.<br></p>",
+  "zeichen": 4006,
+  "kategorie": "Fakten",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "Honorar",
+  "kampagne": "KI auf der Suche nach Hirntumoren",
+  "medUni": false,
+  "honorar": true,
+  "ressort": "Wissenschaft",
+  "region": "Vorarlberg",
+  "tags": [
+   "Hoffnung"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/4601/Screenshot_2026-10-26_190207.png",
+    "breite": 626,
+    "hoehe": 336,
+    "bildtitel": "Leuchtender Hirntumor",
+    "bildtext": "Ein Tumor im Gehirn doch kann künstliche Intelligenz ihn erkennen, bevor es zu spät ist? Neue Forschung zeigt, wie KI die Diagnose revolutionieren könnte.",
+    "copyright": "Shutterstock"
+   }
+  ],
+  "coAutorenVorschlag": "",
+  "coAutoren": [],
+  "autorUid": "4601",
+  "schule": {
+   "name": "Camillo Sitte Bautechnikum",
+   "adresse": "1030 Wien, Leberstraße 4C",
+   "plz": "1030",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}
