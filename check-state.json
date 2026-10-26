@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:40b7e8c9cf383c3b#v1","rowId":"t:40b7e8c9cf383c3b","at":1793038851729,"href":"/artikel/edit/trage-hier-einen-titel-ein-ki-auf-der-suche-nach-hirntumoren-4601","title":"KI auf der Suche nach Hirntumoren"},{"key":"t:54bb3c577d9d4a91#v1","rowId":"t:54bb3c577d9d4a91","at":1793042447927,"href":"/artikel/edit/ein-vierteljahrhundert-im-blindspot-71-jaehriger-fuhr-seit-der-jahrtausendwende-ohne-fuehrerschein-4311","title":"Ein Vierteljahrhundert im Blindspot: 71-Jähriger fuhr seit der Jahrtausendwende ohne Führerschein"},{"key":"t:7c9998cd482b314a#v1","rowId":"t:7c9998cd482b314a","at":1793042451007,"href":"/artikel/edit/echt-oder-doch-nur-ki-warum-wir-unbedingt-eine-kennzeichnung-brauchen-4612","title":"Echt oder doch nur KI? Warum wir unbedingt eine Kennzeichnung brauchen"}],
+"active": [{"key":"t:54bb3c577d9d4a91#v1","rowId":"t:54bb3c577d9d4a91","at":1793042447927,"href":"/artikel/edit/ein-vierteljahrhundert-im-blindspot-71-jaehriger-fuhr-seit-der-jahrtausendwende-ohne-fuehrerschein-4311","title":"Ein Vierteljahrhundert im Blindspot: 71-Jähriger fuhr seit der Jahrtausendwende ohne Führerschein"},{"key":"t:7c9998cd482b314a#v1","rowId":"t:7c9998cd482b314a","at":1793042451007,"href":"/artikel/edit/echt-oder-doch-nur-ki-warum-wir-unbedingt-eine-kennzeichnung-brauchen-4612","title":"Echt oder doch nur KI? Warum wir unbedingt eine Kennzeichnung brauchen"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-26T19:31:07.636Z","claimed":false,"reason":"Version 5 (> 3)","title":"Mein Traumurlaub in Ägypten: Shoppen, Familie und unvergessliche Momente","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Honorar","id":"t:5b5137d1889b3d19#v5"},
   {"foundAt":"2026-10-26T19:20:51.063Z","claimed":true,"reason":"geclaimt","title":"Echt oder doch nur KI? Warum wir unbedingt eine Kennzeichnung brauchen","author":"Moser Carla","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:7c9998cd482b314a#v1"},
   {"foundAt":"2026-10-26T19:20:47.978Z","claimed":true,"reason":"geclaimt","title":"Ein Vierteljahrhundert im Blindspot: 71-Jähriger fuhr seit der Jahrtausendwende ohne Führerschein","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:54bb3c577d9d4a91#v1"},
   {"foundAt":"2026-10-26T18:40:47.099Z","claimed":true,"reason":"geclaimt","title":"Mein Familienurlaub in Ägypten – Shoppen und Familie besuchen","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Honorar","id":"t:feeb7ec2ae343be9#v3"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-19T06:01:20.106Z","claimed":true,"reason":"geclaimt","title":"Handy aus, Schlaf an? Mein Selbstversuch","author":"Leuthner Yvonne","role":"Volontärin","version":1,"typ":"Honorar","id":"t:3fa71066456ebe5c#v1"},
   {"foundAt":"2026-10-19T06:01:18.127Z","claimed":true,"reason":"geclaimt","title":"Schlaf ist wichtiger, als du denkst – Was passiert, wenn wir zu wenig schlafen?","author":"Wiltschnig Julian","role":"Volontär","version":1,"typ":"Honorar","id":"t:cdd6115f544e22ca#v1"},
   {"foundAt":"2026-10-19T06:01:16.140Z","claimed":true,"reason":"geclaimt","title":"Fußball WM 2027, “Kein Traum mehr, sondern eine Motivation”","author":"Schwarz-Kröll Florentina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:d04a26a219a2c2bc#v1"},
-  {"foundAt":"2026-10-18T15:40:44.622Z","claimed":true,"reason":"geclaimt","title":"Hymne der Unabhängigkeit: Der globale Hype um Ashes „Stop The Wedding!“","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:481f0c595f875930#v1"},
-  {"foundAt":"2026-10-18T14:50:43.836Z","claimed":true,"reason":"geclaimt","title":"550.000 auf der Straße: Was am Samstag in Paris passiert ist","author":"Vamberger Maximilian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:ce9ce04829ea71f3#v3"}
+  {"foundAt":"2026-10-18T15:40:44.622Z","claimed":true,"reason":"geclaimt","title":"Hymne der Unabhängigkeit: Der globale Hype um Ashes „Stop The Wedding!“","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:481f0c595f875930#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -740,7 +740,8 @@
   "t:40b7e8c9cf383c3b",
   "t:feeb7ec2ae343be9",
   "t:54bb3c577d9d4a91",
-  "t:7c9998cd482b314a"
+  "t:7c9998cd482b314a",
+  "t:5b5137d1889b3d19"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
