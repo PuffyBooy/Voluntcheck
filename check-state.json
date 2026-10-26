@@ -2,10 +2,14 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:3fa71066456ebe5c#v3","rowId":"t:3fa71066456ebe5c","at":1793017865289,"href":"/artikel/edit/trage-hier-einen-titel-ein-schulstress-und-freizeit-was-tut-mir-wirklich-gut-1400","title":"Handy aus, Schlaf an? Mein Selbstversuch"},{"key":"t:3b77cfdff81c23d6#v1","rowId":"t:3b77cfdff81c23d6","at":1793019050867,"href":"/artikel/edit/ufc-mehr-als-nur-ein-kampf-3970","title":"UFC – Mehr als nur ein Kampf 🥊"}],
+"active": [{"key":"t:3235fdca48a34447#v1","rowId":"t:3235fdca48a34447","at":1793034648337,"href":"/artikel/edit/trage-hier-einen-titel-ein-der-perfekte-urlaub-eurer-verwandten-3970","title":"Mein schöner Familienurlaub in Ägypten 🇪🇬"},{"key":"t:7bfb844e2ca7cb8e#v1","rowId":"t:7bfb844e2ca7cb8e","at":1793034650762,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-3640","title":"Eine Woche lang wandern – mein Selbstversuch"},{"key":"t:5761288801438d50#v1","rowId":"t:5761288801438d50","at":1793034653342,"href":"/artikel/edit/lula-bleibt-der-real-stuerzt-was-die-wahl-in-brasilien-fuer-die-wirtschaft-bedeutet-122","title":"Lula bleibt, der Real stürzt: Was die Wahl in Brasilien für die Wirtschaft bedeutet"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-26T17:10:53.935Z","claimed":false,"reason":"Version 11 (> 3)","title":"Warum manche Eltern ihre Kinder nicht respektieren.","author":"Reci Arti","role":"Volontär","version":11,"typ":"Thema/kein Typ","id":"t:edec7814eeca2117#v11"},
+  {"foundAt":"2026-10-26T17:10:53.390Z","claimed":true,"reason":"geclaimt","title":"Lula bleibt, der Real stürzt: Was die Wahl in Brasilien für die Wirtschaft bedeutet","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:5761288801438d50#v1"},
+  {"foundAt":"2026-10-26T17:10:50.813Z","claimed":true,"reason":"geclaimt","title":"Eine Woche lang wandern – mein Selbstversuch","author":"Piackova Alexandra","role":"Volontärin","version":1,"typ":"Honorar","id":"t:7bfb844e2ca7cb8e#v1"},
+  {"foundAt":"2026-10-26T17:10:48.412Z","claimed":true,"reason":"geclaimt","title":"Mein schöner Familienurlaub in Ägypten 🇪🇬","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Honorar","id":"t:3235fdca48a34447#v1"},
   {"foundAt":"2026-10-26T12:50:50.931Z","claimed":true,"reason":"geclaimt","title":"UFC – Mehr als nur ein Kampf 🥊","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:3b77cfdff81c23d6#v1"},
   {"foundAt":"2026-10-26T12:31:05.399Z","claimed":true,"reason":"geclaimt","title":"Handy aus, Schlaf an? Mein Selbstversuch","author":"Leuthner Yvonne","role":"Volontärin","version":3,"typ":"Honorar","id":"t:3fa71066456ebe5c#v3"},
   {"foundAt":"2026-10-26T10:31:05.187Z","claimed":true,"reason":"geclaimt","title":"Sport, so wichtig und doch keine Zeit dafür","author":"Weiskopf Sarah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:75675a7af8987378#v1"},
@@ -201,11 +205,7 @@
   {"foundAt":"2026-10-17T17:50:44.141Z","claimed":true,"reason":"geclaimt","title":"Kopfüber an der Rampe: Was Teslas Raketen-Roadster über die Zukunft sagt","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:77f2281e49de9926#v1"},
   {"foundAt":"2026-10-17T17:40:45.116Z","claimed":true,"reason":"geclaimt","title":"„Lügen ist schlecht“ - außer wenn Erwachsene es tun?","author":"Al Mashhadani Daniah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9424a040362262be#v1"},
   {"foundAt":"2026-10-17T17:31:00.708Z","claimed":true,"reason":"geclaimt","title":"Wie spontan ist unser Konsumverhalten wirklich?","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:59ba839974c5732b#v1"},
-  {"foundAt":"2026-10-17T16:31:02.462Z","claimed":false,"reason":"Version 5 (> 3)","title":"AfD stärkste Kraft in Sachsen-Anhalt: Was hinter dem Wahlerfolg steckt","author":"Berezovskaya Polina","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:4e24cf6600baf192#v5"},
-  {"foundAt":"2026-10-17T16:20:42.881Z","claimed":true,"reason":"geclaimt","title":"Demokratiebildung statt Latein? Warum die Bildungsreform mehr als nur die AHS-Oberstufe betreffen sollte","author":"Berezovskaya Polina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:be0fb1f71413e116#v1"},
-  {"foundAt":"2026-10-17T16:10:43.525Z","claimed":false,"reason":"Version 5 (> 3)","title":"Urlaub mit Freunden ist das Beste!","author":"Milojkovic Maria","role":"Volontärin","version":5,"typ":"Honorar","id":"t:e14f5683c9f7165d#v5"},
-  {"foundAt":"2026-10-17T16:10:42.405Z","claimed":true,"reason":"geclaimt","title":"Sachsen-Anhalt: Was ist passiert?","author":"Berezovskaya Polina","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:344e8c55bb184ada#v3"},
-  {"foundAt":"2026-10-17T13:40:43.694Z","claimed":true,"reason":"geclaimt","title":"Urlaub mit Freunden ist das beste!","author":"Milojkovic Maria","role":"Volontärin","version":3,"typ":"Honorar","id":"t:0910ec28907cc5cc#v3"}
+  {"foundAt":"2026-10-17T16:31:02.462Z","claimed":false,"reason":"Version 5 (> 3)","title":"AfD stärkste Kraft in Sachsen-Anhalt: Was hinter dem Wahlerfolg steckt","author":"Berezovskaya Polina","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:4e24cf6600baf192#v5"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -727,7 +727,11 @@
   "t:ee3d782a83b0ccc2",
   "t:d2d2d7d0430cb583",
   "t:75675a7af8987378",
-  "t:3b77cfdff81c23d6"
+  "t:3b77cfdff81c23d6",
+  "t:5761288801438d50",
+  "t:3235fdca48a34447",
+  "t:7bfb844e2ca7cb8e",
+  "t:edec7814eeca2117"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -876,6 +880,9 @@
   "t:23c54e8661e64fc0#v3",
   "t:75675a7af8987378#v1",
   "t:3fa71066456ebe5c#v3",
-  "t:3b77cfdff81c23d6#v1"
+  "t:3b77cfdff81c23d6#v1",
+  "t:3235fdca48a34447#v1",
+  "t:7bfb844e2ca7cb8e#v1",
+  "t:5761288801438d50#v1"
 ]
 }
