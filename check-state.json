@@ -3,7 +3,7 @@
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
 "active": [{"key":"t:38d2df552e68d559#v1","rowId":"t:38d2df552e68d559","at":1793037679845,"href":"/artikel/edit/eine-neue-phobie-schule-4610","title":"Eine neue Phobie: Schule?"},{"key":"t:40b7e8c9cf383c3b#v1","rowId":"t:40b7e8c9cf383c3b","at":1793038851729,"href":"/artikel/edit/trage-hier-einen-titel-ein-ki-auf-der-suche-nach-hirntumoren-4601","title":"KI auf der Suche nach Hirntumoren"},{"key":"t:a9c8d6ae9474d021#v1","rowId":"t:a9c8d6ae9474d021","at":1793038854882,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-3473","title":"Bargeld ist mein Leichtsinn"}],
-"queue": {},
+"queue": {"t:40b7e8c9cf383c3b#v3":{"after":1793039463697,"waitNotified":true}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
   {"foundAt":"2026-10-26T18:20:54.917Z","claimed":true,"reason":"geclaimt","title":"Bargeld ist mein Leichtsinn","author":"Uzsoy Rüya","role":"Volontärin","version":1,"typ":"Honorar","id":"t:a9c8d6ae9474d021#v1"},
