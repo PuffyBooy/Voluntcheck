@@ -267,8 +267,10 @@ Variable und bricht Läufe ab, die noch auf den Server warten – die blockieren
 unverändert** – es startet die Läufe, der Schalter bestimmt nur, wo sie laufen.
 
 Gut zu wissen:
-- Der Server muss durchlaufen und online sein. Ist er aus, bleiben die Läufe hängen – die Steuerzentrale warnt, wenn
-  ein Lauf länger als 3 Minuten auf den Server wartet. Dann auf **☁️ GitHub** umschalten.
+- Der Server muss durchlaufen und online sein. Ist er aus, bleiben die Läufe hängen – der erste wartet bis zu 24 Std. auf
+  den Server und hält alle anderen auf (auch Freigaben). Die Steuerzentrale warnt, wenn ein Lauf länger als 3 Minuten auf
+  einen Runner wartet: dann auf **☁️ GitHub** umschalten (bricht die wartenden Läufe ab) oder **⏹ Wartende Läufe
+  abbrechen**. Ohne Seite: unter Actions die Läufe mit „Queued“ öffnen → Cancel workflow.
 - Während eines Laufs liegen campus-Passwort, API-Key und Texte auf dem Server (im Benutzer `voluntbot`). Das Repo muss
   privat bleiben, solange ein eigener Runner angemeldet ist.
 - Eigene Runner sind bei GitHub derzeit kostenlos (eine angekündigte Gebühr von 0,2 Cent/Minute wurde verschoben).

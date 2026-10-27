@@ -163,7 +163,7 @@ const WF = { 'check.yml': 'Prüfung', 'schalter.yml': 'Bot-Schalter', 'einstellu
 async function showOverview() {
   const view = $('#view');
   fill(view, h('p', { class: 'muted' }, 'Lade Status …'));
-  const [modeRaw, stateRaw, kostenRaw, queueRaw, runs, cfgRaw, setRaw, checkRunning, runnerVar] = await Promise.all([
+  const [modeRaw, stateRaw, kostenRaw, queueRaw, runs, cfgRaw, setRaw, checkRunning, runnerVar, queuedRuns] = await Promise.all([
     loadState('mode.json').catch(() => '{}'),
     loadState('check-state.json').catch(() => '{}'),
     loadState('pruefungen/kosten.json').catch(() => '{}'),
@@ -175,6 +175,8 @@ async function showOverview() {
     gh('/actions/workflows/check.yml/runs?status=in_progress&per_page=5').catch(() => ({ workflow_runs: [] })),
     // Wo laufen die Workflows? Repo-Variable RUNNER (gesetzt = eigener Server, fehlt = GitHub)
     gh('/actions/variables/RUNNER').then((v) => ({ value: v.value }), (e) => (/GitHub 404/.test(e.message) ? { value: '' } : { error: e.message })),
+    // Läufe, die auf einen Runner warten (der älteste hält die Warteschlange – darf nicht aus einer Liste rutschen)
+    gh('/actions/runs?status=queued&per_page=20').catch(() => ({ workflow_runs: [] })),
   ]);
   const parse = (t, d) => { try { return JSON.parse(t); } catch { return d; } };
   const mode = ({ an: 'korrigieren', 'nur-melden': 'benachrichtigen' })[parse(modeRaw, {}).mode] || parse(modeRaw, {}).mode || 'korrigieren';
@@ -193,9 +195,10 @@ async function showOverview() {
   const runName = (r) => (isTurbo(r) ? r.display_title : WF[(r.path || '').split('/').pop()] || r.name);
   // „Läuft gerade“: was wirklich läuft, dazu wie viele Läufe warten
   const laeuftText = () => {
+    const turboLaeuft = turboRun && turboRun.status === 'in_progress';
     const aktiv = running.filter((r) => r.status === 'in_progress');
-    if (turboRun && !aktiv.some((r) => r.id === turboRun.id)) aktiv.unshift(turboRun);
-    const wartend = running.filter((r) => r.status !== 'in_progress' && (!turboRun || r.id !== turboRun.id)).length;
+    if (turboLaeuft && !aktiv.some((r) => r.id === turboRun.id)) aktiv.unshift(turboRun);
+    const wartend = running.filter((r) => r.status !== 'in_progress' && !(turboLaeuft && r.id === turboRun.id)).length;
     return [aktiv.map(runName).join(', ') || '–', wartend ? `${wartend} ${wartend === 1 ? 'wartet' : 'warten'}` : ''].filter(Boolean).join(' · ');
   };
   const turboRun = (checkRunning.workflow_runs || []).find(isTurbo) || running.find((r) => isTurbo(r) && r.status === 'in_progress') || running.find(isTurbo);
@@ -216,7 +219,28 @@ async function showOverview() {
   }
   // Schalter GitHub / Server
   const onServer = !runnerVar.error && !!runnerVar.value;
-  const waitingForRunner = (runs.workflow_runs || []).filter((r) => r.status === 'queued' && now - Date.parse(r.created_at) > 3 * 60000);
+  const isBotRun = (r) => !!WF[(r.path || '').split('/').pop()];
+  const waitingForRunner = (queuedRuns.workflow_runs || []).filter((r) => isBotRun(r) && now - Date.parse(r.created_at) > 3 * 60000);
+  // Alle wartenden Bot-Läufe abbrechen, den ältesten zuerst (er hält die gemeinsame Warteschlange)
+  async function cancelWaiting() {
+    const lists = await Promise.all(['queued', 'pending', 'waiting', 'requested'].map((st) => gh(`/actions/runs?status=${st}&per_page=100`).catch(() => ({ workflow_runs: [] }))));
+    const wartend = [...new Map(lists.flatMap((l) => l.workflow_runs || []).filter(isBotRun).map((r) => [r.id, r])).values()].sort((a, b) => a.id - b.id);
+    let ok = 0, fehler = 0;
+    for (const r of wartend) await gh(`/actions/runs/${r.id}/cancel`, { method: 'POST' }).then(() => ok++, () => fehler++);
+    return { ok, fehler };
+  }
+  const cancelText = ({ ok, fehler }) => (ok ? ` ${ok} wartende(r) Lauf/Läufe abgebrochen – eine Freigabe darunter bitte noch einmal drücken.` : '') + (fehler ? ` ${fehler} ließ(en) sich nicht abbrechen – unter Actions selbst abbrechen.` : '');
+  async function unblock() {
+    if (!confirm('Alle wartenden Läufe abbrechen? Die nächste Prüfung kommt ohnehin in ein paar Minuten; abgebrochene Freigaben bitte neu drücken.')) return;
+    busy(true);
+    try {
+      say('Abgebrochen.' + cancelText(await cancelWaiting()), 'ok');
+      setTimeout(() => showOverview().catch((e) => say(e.message, 'err')), 6000);
+    } catch (e) {
+      say(e.message, 'err');
+      busy(false);
+    }
+  }
   async function setRunner(server) {
     if (server === onServer) return;
     const ask = server
@@ -225,17 +249,14 @@ async function showOverview() {
     if (!confirm(ask)) return;
     busy(true);
     try {
-      let abgebrochen = 0;
+      let res = { ok: 0, fehler: 0 };
       if (server) await gh('/actions/variables', { method: 'POST', body: JSON.stringify({ name: 'RUNNER', value: 'voluntcheck' }) });
       else {
         await gh('/actions/variables/RUNNER', { method: 'DELETE' });
-        // Läufe, die noch auf den Server warten, blockieren sonst die Reihe (ist er aus, bis zu 24 Std.) – abbrechen;
-        // die nächste Prüfung kommt ohnehin in ein paar Minuten.
-        const wartend = ((await gh('/actions/runs?per_page=50')).workflow_runs || []).filter((r) => ['queued', 'pending', 'waiting', 'requested'].includes(r.status));
-        for (const r of wartend) await gh(`/actions/runs/${r.id}/cancel`, { method: 'POST' }).then(() => abgebrochen++, () => {});
+        // Läufe, die noch auf den Server warten, blockieren sonst die Reihe (ist er aus, bis zu 24 Std.) – abbrechen
+        res = await cancelWaiting();
       }
-      say(`Umgeschaltet: ab dem nächsten Lauf ${server ? 'auf dem Server' : 'bei GitHub'}.` +
-        (abgebrochen ? ` ${abgebrochen} wartende(r) Lauf/Läufe abgebrochen – eine Freigabe darunter bitte noch einmal drücken.` : ''), 'ok');
+      say(`Umgeschaltet: ab dem nächsten Lauf ${server ? 'auf dem Server' : 'bei GitHub'}.` + cancelText(res), 'ok');
       setTimeout(() => showOverview().catch((e) => say(e.message, 'err')), 6000);
     } catch (e) {
       say(e.message, 'err');
@@ -279,8 +300,12 @@ async function showOverview() {
         : h('div', { class: 'modes' },
             h('button', { class: onServer ? '' : 'on', onclick: () => setRunner(false) }, `${onServer ? '' : '● '}☁️ GitHub`, h('small', {}, 'kostet Actions-Minuten')),
             h('button', { class: onServer ? 'on' : '', onclick: () => setRunner(true) }, `${onServer ? '● ' : ''}🖥️ Server`, h('small', {}, onServer ? `Runner „${runnerVar.value}“` : 'eigener Runner, keine Minuten'))),
-      onServer && waitingForRunner.length
-        ? h('p', { class: 'msg err' }, `⚠️ ${waitingForRunner.length} Lauf/Läufe warten seit über 3 Minuten auf den Server – ist er an und der Runner gestartet? Sonst auf GitHub umschalten.`)
+      waitingForRunner.length
+        ? h('div', { class: 'msg err' },
+            onServer
+              ? `⚠️ ${waitingForRunner.length} Lauf/Läufe warten seit über 3 Minuten auf den Server – ist er an und der Runner gestartet? Sonst auf GitHub umschalten.`
+              : `⚠️ ${waitingForRunner.length} Lauf/Läufe warten seit über 3 Minuten auf einen Runner (vermutlich noch auf den Server) und halten die anderen auf.`,
+            h('div', { class: 'row' }, h('button', { class: 'btn-rej btn-sm', onclick: unblock }, '⏹ Wartende Läufe abbrechen')))
         : null,
       h('p', { class: 'muted' }, 'Gilt ab dem nächsten Lauf. cron-job.org bleibt gleich – es startet die Läufe, der Schalter bestimmt, wo sie laufen.')),
     h('div', { class: 'card' },
@@ -288,7 +313,9 @@ async function showOverview() {
       h('div', { class: 'row' }, turboMin,
         h('button', { class: 'btn-go', onclick: () => start('⚡ Turbo', 'check.yml', { test: 'false', turbo: 'true', turbo_minuten: turboMin.value }, turboAsk()) }, '⚡ Turbo starten'),
         turboRun ? h('button', { class: 'btn-rej', onclick: stopTurbo }, '⏹ Turbo stoppen') : null),
-      turboRun ? h('p', { class: 'muted' }, `${turboRun.display_title} läuft seit ${fmt(turboRun.run_started_at || turboRun.created_at)} – Freigaben und andere Läufe warten so lange.`) : null,
+      turboRun ? h('p', { class: 'muted' }, turboRun.status === 'in_progress'
+        ? `${turboRun.display_title} läuft seit ${fmt(turboRun.run_started_at || turboRun.created_at)} – Freigaben und andere Läufe warten so lange.`
+        : `${turboRun.display_title} wartet (gestartet ${fmt(turboRun.created_at)}), bis der laufende Lauf fertig ist.`) : null,
       h('div', { class: 'row' },
         h('button', { class: 'btn-sec', onclick: () => start('Prüfung', 'check.yml', { test: 'false' }) }, '▶️ Jetzt prüfen'),
         h('button', { class: 'btn-test', onclick: () => start('Test-Lauf', 'check.yml', { test: 'true' }) }, '🧪 Test-Lauf'),
