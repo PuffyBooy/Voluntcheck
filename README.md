@@ -29,10 +29,11 @@ Jede Version eines Texts wird höchstens einmal geclaimt.
 
 Für eine Weile (Standard 10 Min., wählbar 5 bis 120 Min.) prüft der Bot **alle 30 Sekunden** und claimt **sofort jeden** passenden
 Text – **ohne Gleichzeitig-Limit** (höchstens 10 pro Turbo). Regeln sonst wie immer (Volontär*in, bis Version 3, Ausschlussliste).
-Du bekommst „⚡ Turbo an“ und am Ende „⚡ Turbo aus – N geclaimt“. Läuft auch außerhalb von 8–22 Uhr.
-Kostet so viele GitHub-Minuten, wie er läuft (60 Min. Turbo ≈ 60 Minuten vom Kontingent – die normalen Prüfungen brauchen
-schon gut 2.500 der 3.000 Minuten im Monat). **Während Turbo läuft, warten andere Läufe** (Freigabe, Bot-Schalter, Einstellung,
-normale Prüfung) – sie starten, wenn er fertig ist. In der Steuerzentrale gibt es dafür **⏹ Turbo stoppen**. Schlagen 10
+Du bekommst „⚡ Turbo an“ und am Ende „⚡ Turbo aus – N geclaimt“. Läuft auch außerhalb des Zeitfensters und unabhängig
+vom Prüf-Takt (siehe „⏱️ Prüf-Takt“).
+Kostet so viele GitHub-Minuten, wie er läuft (60 Min. Turbo ≈ 60 Minuten vom Kontingent – die normalen Prüfungen alle
+10 Min. von 8 bis 22 Uhr brauchen schon gut 2.500 der 3.000 Minuten im Monat). **Während Turbo läuft, warten andere
+Läufe** (Freigabe, Bot-Schalter, Einstellung, normale Prüfung) – sie starten, wenn er fertig ist. In der Steuerzentrale gibt es dafür **⏹ Turbo stoppen**. Schlagen 10
 Runden in Folge fehl (≈ 5 Min., z. B. Login abgelaufen), bricht er von selbst ab und meldet es.
 
 Starten – eine der drei Möglichkeiten:
@@ -89,11 +90,12 @@ einrichten“). Sehen und bedienen kann sie nur der **Bot-Besitzer** (`BOT_OWNER
 Admin aus `ADMIN_USERNAME`) – andere Admins sehen den Reiter „Bot“ gar nicht. Der GitHub-Token liegt nur auf dem Server
 des Geldfass (`BOT_GITHUB_TOKEN`), nicht mehr im Browser. Vier Reiter:
 
-- **Übersicht** – Bot-Modus umschalten (korrigieren / claimen / benachrichtigen / aus), **Wer claimt?** (du, alle
-  anderen, jede Person einzeln, dazu **Gleichzeitig claimen** 1–5 Texte – siehe „🙋 Wer claimt?“), **Wo läuft der
-  Bot?** (GitHub/Server), **⚡ Turbo** (5 Min. bis 2 Std.), **▶️ Jetzt prüfen**, **🧪 Test-Lauf**, **📝 Wartende
-  prüfen**, **📄 Seite erfassen**; dazu Status: reservierte Texte mit Restzeit (auch „– für <Name>“), Warteschlange,
-  Kosten und Actions-Minuten im Monat, was gerade läuft, letzte Läufe mit Log-Link und die zuletzt gefundenen Texte.
+- **Übersicht** – Bot-Modus umschalten (korrigieren / claimen / benachrichtigen / aus), **Prüf-Takt** (wie oft und
+  wann geprüft wird – siehe „⏱️ Prüf-Takt“), **Wer claimt?** (du, alle anderen, jede Person einzeln, dazu
+  **Gleichzeitig claimen** 1–5 Texte – siehe „🙋 Wer claimt?“), **Wo läuft der Bot?** (GitHub/Server), **⚡ Turbo**
+  (5 Min. bis 2 Std.), **▶️ Jetzt prüfen** (sofort, ohne Rücksicht auf Zeitfenster und Takt), **🧪 Test-Lauf**,
+  **📝 Wartende prüfen**, **📄 Seite erfassen**; dazu Status: reservierte Texte mit Restzeit (auch „– für <Name>“),
+  Warteschlange, Kosten und Actions-Minuten im Monat, was gerade läuft, letzte Läufe mit Log-Link und die zuletzt gefundenen Texte.
 - **Freigabe** – alle Prüfungen, offene zuerst (siehe unten).
 - **Honorarnote** – die Monatstabellen aus `honorarnote/honorarnote-textbearbeitung.md`, mit **Export**: pro Monat
   „📄 PDF“ (Druckansicht mit Summe, im Druckdialog „Als PDF sichern“; optional mit deinem Namen) und „📊 Excel“ (CSV, öffnet
@@ -205,12 +207,28 @@ Benachrichtigungen und/oder Claimen erlauben, höchstens 1–5 gleichzeitig; pro
 löscht den Eintrag samt gespeicherter Zugangsdaten – ab dem nächsten Bot-Lauf ist die Person raus (schon reservierte
 Texte laufen nach der Stunde ab). Nur kurz aussetzen: Übersicht → Wer claimt? → Schalter bei der Person.
 
-**Was Mitglieder sehen:** im Geldfass unter **Bot** nur ihre eigenen Einstellungen – Benachrichtigungen an/aus mit
-eigenem ntfy-Thema (Abo-Anleitung, Test-Nachricht), fürs Claimen campus-Benutzername und -Passwort (werden nie wieder
-angezeigt, nur „gespeichert ✓“), das Häkchen für die Zustimmung, ihr Limit und den letzten Status vom Bot („Login ok“ /
-„Login fehlgeschlagen“; „Eigenes Bot-Konto – übersprungen“ siehst nur du). Nichts von dir oder den anderen, keine
-Prüfungen, keine Steuerzentrale. In deiner Steuerzentrale stehen ihre Reservierungen unter „Reserviert“ mit „– für
-<Name>“ und unter „Wer claimt?“ bei der Person; sie zählen nicht zu deinem Limit.
+**Was Mitglieder sehen („Mein Bot“):** im Geldfass unter **Bot** nur ihre eigenen Daten und Einstellungen – ntfy-Thema
+(Abo-Anleitung, Test-Nachricht), fürs Claimen campus-Benutzername und -Passwort (werden nie wieder angezeigt, nur
+„gespeichert ✓“), das Häkchen für die Zustimmung, den letzten Status vom Bot („Login ok“ / „Login fehlgeschlagen“;
+„Eigenes Bot-Konto – übersprungen“ siehst nur du), ihre aktuellen Reservierungen (Titel, „frei um …“, Link), wie viele
+Texte der Bot diesen Monat und insgesamt für sie geclaimt hat, und wann der Bot zuletzt geprüft hat. Selbst einstellen
+können sie (innerhalb dessen, was du erlaubt hast):
+- **Benachrichtigungen:** an/aus, was kommt (neue Texte · „Für dich geclaimt“ · Login-Probleme), auch Folgeversionen
+  (Runde 2/3) ja/nein, Lautstärke (leise bis dringend) und eine Ruhezeit (z. B. 22–7 Uhr: leise oder gar nichts –
+  Login-Warnungen kommen dann leise).
+- **Claimen:** höchstens so viele gleichzeitig (bis zu deinem Limit), nur zu bestimmten Uhrzeiten, auch Folgeversionen
+  ja/nein, Pause bis zu einem Datum (Urlaub).
+
+Ruhezeit, Pause und Uhrzeiten rechnet das Geldfass beim Abruf der Team-Liste aus; der Bot wertet nur die Felder aus
+(fehlen sie – älteres Geldfass –, bleibt alles wie bisher). Nichts von dir oder den anderen, keine Prüfungen, keine
+Steuerzentrale. In deiner Steuerzentrale stehen ihre Reservierungen unter „Reserviert“ mit „– für <Name>“ und unter
+„Wer claimt?“ bei der Person, samt den eigenen Einstellungen, die das Claimen bremsen („Pause bis …“, „claimt 8–18 Uhr“,
+„eigenes Limit 1“, „nur Erstversionen“); sie zählen nicht zu deinem Limit.
+
+Nach jedem normalen Lauf (nicht Test, nicht Turbo) meldet der Bot dem Geldfass (`POST /api/bot/status`) neben dem
+Login-Status je Person ihre Reservierungen (Titel, Bearbeiten-Link, frei um – nur solange reserviert) und wie viele
+Texte er in diesem Lauf für sie geclaimt hat, dazu den **Bot-Puls** (Start der Prüfung, Prüf-Takt, Zeitfenster, Modus).
+Ein älteres Geldfass nimmt davon einfach nur den Login-Status.
 
 **Sicherheit:**
 - Zugangsdaten werden im Geldfass sofort mit dem **öffentlichen** Schlüssel verschlüsselt (RSA-OAEP, SHA-256). Lesen
@@ -224,6 +242,9 @@ Prüfungen, keine Steuerzentrale. In deiner Steuerzentrale stehen ihre Reservier
 - Mit dem campus-Konto des Bots meldet er sich fürs Team nie an (Selbst-Sperre, siehe „🙋 Wer claimt?“) – geprüft wird
   nur durch Entschlüsseln des Benutzernamens, ohne Login und ohne ihn zu loggen.
 - Die Bot-API des Geldfass (`/api/bot/team`, `/api/bot/status`) braucht das Token; ohne Token im Geldfass ist sie zu.
+- Ans Geldfass gehen von Texten nur Titel und Bearbeiten-Link der Reservierungen einer Person (für ihre Seite), nichts
+  aus dem Text selbst. Die Selbst-Sperre bleibt auch mit den eigenen Einstellungen unsichtbar: ohne Login-Warnungen,
+  mit eigener Lautstärke usw. verhält sie sich genau wie ein falsches Passwort.
 - Mitglieder bekommen nie deine Nachrichten (Claims für dich, Probleme, Textkontrolle) und du nicht ihre. Ihre
   Nachrichten gehen über denselben ntfy-Server und `NTFY_TOKEN` wie deine.
 - Ist das Geldfass nicht erreichbar oder das Token falsch, läuft der Bot ohne Team weiter und meldet es als Problem
@@ -278,8 +299,10 @@ Kommt nichts: Themenname in App und Secret vergleichen (Groß-/Kleinschreibung!)
 Browser öffnen – dort stehen die Nachrichten der letzten 12 Stunden. Meldet der Lauf „Tageslimit erreicht“: kostenloses
 Konto auf ntfy.sh anlegen, unter Account → Access tokens einen Token erzeugen und als Secret `NTFY_TOKEN` eintragen.
 
-Danach läuft es von selbst: **alle 10 Minuten zwischen 8 und 22 Uhr** (gestartet von cron-job.org, siehe unten).
-Außerhalb dieser Zeit beendet sich jeder Lauf sofort. Was abends/nachts eingereicht wird, wird ab 8 Uhr geclaimt.
+Danach läuft es von selbst: standardmäßig **alle 10 Minuten zwischen 8 und 22 Uhr** (gestartet von cron-job.org, siehe
+unten; Intervall und Zeitfenster stellst du in der Steuerzentrale ein, siehe „⏱️ Prüf-Takt“). Außerhalb des
+Zeitfensters beendet sich jeder Lauf nach Sekunden. Was abends/nachts eingereicht wird, wird ab Beginn des Fensters
+geclaimt.
 
 **Wichtig:** GitHub garantiert geplante Läufe nicht – bei diesem Repo kamen sie praktisch gar nicht. Deshalb startet
 ausschließlich **cron-job.org** die Prüfung (siehe „Pünktlich starten mit cron-job.org“ unten).
@@ -294,14 +317,16 @@ ausschließlich **cron-job.org** die Prüfung (siehe „Pünktlich starten mit c
 - **Rang:** wird über das öffentliche Profil nachgeschlagen (Link in der Spalte Autor) und 14 Tage gemerkt.
 - **Warum wurde etwas (nicht) gemeldet?** Im Branch `state` steht in `check-state.json` unter `articles` jeder neue Text
   mit Begründung, außerdem im Log jedes Actions-Laufs.
-- **Kosten:** GitHub Pro (über GitHub Education) → 3.000 Minuten/Monat für private Repos; jeder Lauf zählt als 1 Minute.
-  8–22 Uhr alle 10 Min. = 84 Läufe/Tag ≈ 2.520 Min./Monat. Öfter (z. B. alle 5 Min.) reicht das Kontingent nicht.
+- **Kosten:** GitHub Pro (über GitHub Education) → 3.000 Minuten/Monat für private Repos; jeder Lauf zählt als 1 Minute
+  – auch einer, den der Prüf-Takt nach Sekunden überspringt. 8–22 Uhr alle 10 Min. = 84 Läufe/Tag ≈ 2.520 Min./Monat.
+  Öfter (z. B. alle 5 Min.) reicht das Kontingent nicht – das geht nur auf dem eigenen Server (siehe unten).
 - **Nachrichten:** Titel „Volontärs-Alarm: 3 neue Texte (1/3)“ mit 🚨 und campus-Logo; darunter Titel, Name · Rang ·
   Ressort · Schule und ein Knopf „In der Verwaltung öffnen“.
 
 ### Pünktlich starten mit cron-job.org
 
-cron-job.org drückt per Internet-Aufruf den „Run workflow“-Knopf – alle 20 Minuten, pünktlich.
+cron-job.org drückt per Internet-Aufruf den „Run workflow“-Knopf – pünktlich nach Zeitplan. Wann davon wirklich geprüft
+wird, entscheidet der Prüf-Takt (siehe unten): cron-job.org gibt nur vor, wie oft der Bot höchstens nachsehen kann.
 
 1. **GitHub-Token:** github.com → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
    Generate new token.
@@ -312,7 +337,11 @@ cron-job.org drückt per Internet-Aufruf den „Run workflow“-Knopf – alle 2
 2. **cron-job.org** (kostenloses Konto) → Cronjobs → **Create cronjob**:
    - Reiter **COMMON**
      - URL: `https://api.github.com/repos/PuffyBooy/Voluntcheck/actions/workflows/check.yml/dispatches`
-     - Zeitplan „Custom“: Minuten `0, 10, 20, 30, 40, 50`, Stunden `8`–`21`, alle Tage
+     - Zeitplan „Custom“:
+       - **Bot auf dem eigenen Server** (empfohlen): **alle 5 Minuten, ganztägig** – Minuten `0, 5, 10, …, 55`,
+         Stunden `0`–`23`, alle Tage. Dann steuert die Steuerzentrale alles (Intervall und Zeitfenster).
+       - **Bot auf GitHub-Rechnern:** gröber lassen, z. B. Minuten `0, 10, 20, 30, 40, 50`, Stunden `8`–`21` (jeder
+         Start kostet ca. 1 Actions-Minute, auch wenn er übersprungen wird – siehe „⏱️ Prüf-Takt“).
    - Reiter **ADVANCED**
      - Headers (+ ADD):
        | Key | Value |
@@ -321,8 +350,8 @@ cron-job.org drückt per Internet-Aufruf den „Run workflow“-Knopf – alle 2
        | `Accept` | `application/vnd.github+json` |
        | `Content-Type` | `application/json` |
      - Request method: **POST**
-     - Request body: `{"ref":"main","inputs":{"test":"false"}}` – das `"test":"false"` ist wichtig, sonst kommt alle
-       20 Minuten eine Testnachricht.
+     - Request body: `{"ref":"main","inputs":{"test":"false"}}` – das `"test":"false"` ist wichtig, sonst kommt bei
+       jedem Start eine Testnachricht.
      - Time zone: **Europe/Vienna**
 3. Speichern → **Test run**. Antwort **204** = alles gut; unter Actions erscheint ein neuer Lauf.
 
@@ -331,6 +360,36 @@ cron-job.org drückt per Internet-Aufruf den „Run workflow“-Knopf – alle 2
 - **403** – Token hat nicht „Actions: Read and write“ für `Voluntcheck`.
 - **404** – URL vertippt, oder das Token hat keinen Zugriff auf das Repo.
 - **422** – Request body fehlerhaft, oder der Workflow ist in GitHub deaktiviert (Actions → Volontärs-Check → Enable).
+
+### ⏱️ Prüf-Takt (wie oft und wann geprüft wird)
+
+In der Steuerzentrale (Übersicht → **Prüf-Takt**) stellst du ein, **in welchem Intervall** (alle 5, 10, 15, 20, 30, 45
+oder 60 Min.) und **in welchem Zeitfenster** (von–bis Uhr, Wien; „bis“ zählt nicht mehr dazu, 0–24 = rund um die Uhr)
+der Bot prüft. Standard: alle 10 Min. von 8 bis 22 Uhr. Gespeichert wird das wie „Wer claimt?“ vom Workflow
+**Bot-Einstellung** (`einstellungen.json` im Branch `state`: `intervallMin`, `vonStunde`, `bisStunde`), mit Bestätigung
+aufs Handy („Bot-Einstellung: prüft alle 15 Min.“, „Bot-Einstellung: prüft 7–23 Uhr“). Ohne Geldfass: **Actions →
+Bot-Einstellung → Run workflow** → `intervall`, `von`, `bis` (`unverändert` lässt den Wert; „von“ muss vor „bis“
+liegen, sonst wird nichts gespeichert).
+
+So wirkt es: cron-job.org startet den Volontärs-Check weiter nach seinem Zeitplan. Der erste Schritt **„Zeitfenster und
+Takt“** liest `einstellungen.json` und `lauf.json` über die GitHub-API (noch vor dem Checkout – ein übersprungener Lauf
+dauert nur Sekunden) und überspringt den Lauf,
+- wenn es in Wien außerhalb des Zeitfensters ist, oder
+- wenn die letzte echte Prüfung (`lauf.json`, schreibt `check.js` mit der Startzeit) weniger als Intervall − 90 s her ist
+  („Takt: letzte Prüfung vor 4 Min., Intervall 10 Min. – übersprungen“). Die 90 s fangen kleine Verspätungen ab.
+
+Test-Läufe, **Turbo** und **▶️ Jetzt prüfen** (Eingabe `sofort`) laufen immer. Fehlen die Dateien oder sind sie kaputt,
+gilt der Standard; ist die GitHub-API gestört, wird lieber einmal zu viel geprüft. Test-Läufe und der Modus `aus`
+zählen nicht als Prüfung.
+
+**cron-job.org dafür einstellen:** **alle 5 Minuten, ganztägig (0–23 Uhr)** – dann steuert die Steuerzentrale alles,
+und das kürzeste Intervall (5 Min.) geht auch. Öfter als cron-job.org startet, kann der Bot nicht prüfen; die
+Steuerzentrale zeigt, wie oft cron-job.org zurzeit startet, und warnt, wenn das Intervall kürzer ist.
+
+**Kosten:** Auf dem **eigenen Server** kosten übersprungene Läufe nichts (ein paar Sekunden). Bei **GitHub-Rechnern**
+zählt jeder Lauf – auch ein übersprungener – als ca. 1 Actions-Minute: alle 5 Min. rund um die Uhr wären 288 Läufe am
+Tag (≈ 8.600 Min. im Monat, fast das Dreifache des Kontingents). Dort cron-job.org gröber lassen (z. B. alle 10 Min. von
+8 bis 22 Uhr) und im Prüf-Takt höchstens seltener prüfen lassen. Für schnelleres Prüfen auf Zeit bleibt **⚡ Turbo**.
 
 ### Bot-Modus (Bot-Schalter)
 
@@ -351,7 +410,8 @@ Wer länger pausiert, kann zusätzlich den Cronjob bei cron-job.org deaktivieren
 
 Jeder Lauf bei GitHub zählt als volle Minute – die Prüfungen alle 10 Minuten brauchen so schon gut 2.500 der 3.000
 Minuten im Monat. Auf einem eigenen Ubuntu-Server (ohne Desktop reicht) laufen dieselben Workflows ohne Actions-Minuten;
-Steuerzentrale, cron-job.org, Freigabe und ntfy bleiben genau gleich.
+Steuerzentrale, cron-job.org, Freigabe und ntfy bleiben genau gleich. Dort lohnt es sich, cron-job.org auf **alle 5 Min.
+ganztägig** zu stellen und Intervall und Zeitfenster nur noch in der Steuerzentrale zu wählen (siehe „⏱️ Prüf-Takt“).
 
 1. GitHub → Repo → **Settings → Actions → Runners → New self-hosted runner → Linux**. Das dort angezeigte Token
    (`--token …`, gilt 1 Stunde) kopieren – die übrigen Befehle der Seite braucht es nicht.
@@ -370,8 +430,9 @@ Steuerzentrale, cron-job.org, Freigabe und ntfy bleiben genau gleich.
    Steuerzentrale: Repo → Settings → Secrets and variables → Actions → Variables → `RUNNER` = `voluntcheck`.
 
 Ab dann laufen alle Bot-Läufe auf dem Server. **Zurück zu GitHub:** in der Steuerzentrale **☁️ GitHub** (löscht die
-Variable und bricht Läufe ab, die noch auf den Server warten – die blockieren sonst die Reihe). **cron-job.org bleibt
-unverändert** – es startet die Läufe, der Schalter bestimmt nur, wo sie laufen.
+Variable und bricht Läufe ab, die noch auf den Server warten – die blockieren sonst die Reihe). **cron-job.org startet
+die Läufe weiter**, der Schalter bestimmt nur, wo sie laufen – zurück auf GitHub den Zeitplan bei cron-job.org wieder
+gröber stellen (jeder Start kostet dort Actions-Minuten).
 
 Gut zu wissen:
 - Der Server muss durchlaufen und online sein. Ist er aus, bleiben die Läufe hängen – der erste wartet bis zu 24 Std. auf
@@ -454,8 +515,10 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 - `server.js` – Variante B: Abfrage, Filter, Push, kleine API
 - `lib/ntfy.js` – Versand über ntfy
 - `lib/admin.js` – Artikelverwaltung lesen: Login, Liste der ausstehenden Texte, Typ-Spalte (nur Variante A)
-- `lib/team.js` – Team aus dem Geldfass laden, Zugangsdaten entschlüsseln, Selbst-Sperre, Login-Status melden
-- `.github/workflows/einstellung.yml` – Bot-Einstellung: gleichzeitig, Claimen für dich / fürs Team
+- `lib/team.js` – Team aus dem Geldfass laden (mit den „Mein Bot“-Einstellungen), Zugangsdaten entschlüsseln,
+  Selbst-Sperre, Login-Status, Reservierungen und Bot-Puls melden
+- `.github/workflows/einstellung.yml` – Bot-Einstellung: gleichzeitig, Claimen für dich / fürs Team, Prüf-Takt
+  (Intervall, Zeitfenster)
 - `docs/index.html` – nur noch der Hinweis „Steuerzentrale umgezogen“ und die Weiterleitung alter Links (frühere
   GitHub-Pages-Seite)
 - `scripts/team-schluessel.js` – Schlüsselpaar und API-Token für die Team-Funktion erzeugen
