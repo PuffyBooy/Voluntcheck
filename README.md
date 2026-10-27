@@ -239,6 +239,35 @@ Der Modus wird als `mode.json` im Branch `state` gespeichert und gilt ab dem nä
 eine Bestätigung aufs Handy. Hinweis: Auch bei „aus“ startet cron-job.org weiter Läufe (je ca. 1 Actions-Minute).
 Wer länger pausiert, kann zusätzlich den Cronjob bei cron-job.org deaktivieren.
 
+### 🖥️ Auf eigenem Server laufen lassen (spart Actions-Minuten)
+
+Jeder Lauf bei GitHub zählt als volle Minute – die Prüfungen alle 10 Minuten brauchen so schon gut 2.500 der 3.000
+Minuten im Monat. Auf einem eigenen Ubuntu-Server (ohne Desktop reicht) laufen dieselben Workflows ohne Actions-Minuten;
+Steuerzentrale, cron-job.org, Freigabe und ntfy bleiben genau gleich.
+
+1. GitHub → Repo → **Settings → Actions → Runners → New self-hosted runner → Linux**. Das dort angezeigte Token
+   (`--token …`, gilt 1 Stunde) kopieren – die übrigen Befehle der Seite braucht es nicht.
+2. Am Server das Skript `scripts/server-runner.sh` holen und starten (fragt nach dem Token). Das Repo ist privat:
+   `git clone` fragt nach deinem GitHub-Benutzernamen und als Passwort nach einem Token – oder du kopierst nur die eine
+   Datei hinüber (z. B. `scp scripts/server-runner.sh server:`).
+   ```bash
+   git clone https://github.com/PuffyBooy/Voluntcheck && cd Voluntcheck
+   sudo bash scripts/server-runner.sh
+   ```
+   Es installiert git, jq, curl und Google Chrome (für die Freigabe, läuft unsichtbar), legt einen eigenen Benutzer
+   `voluntbot` ohne sudo-Rechte an, meldet den Runner mit dem Label `voluntcheck` an und startet ihn als Dienst
+   (auch nach einem Neustart). Node bringt jeder Lauf selbst mit – das Node des Servers bleibt unberührt.
+3. Repo → **Settings → Secrets and variables → Actions → Variables** → `RUNNER` = `voluntcheck`.
+
+Ab dann laufen alle Bot-Läufe auf dem Server. **Zurück zu GitHub:** die Variable `RUNNER` löschen.
+
+Gut zu wissen:
+- Der Server muss durchlaufen und online sein. Ist er aus, bleiben die Läufe „wartend“ (Steuerzentrale: „… warten“) –
+  dann `RUNNER` löschen, und es läuft wieder bei GitHub.
+- Während eines Laufs liegen campus-Passwort, API-Key und Texte auf dem Server (im Benutzer `voluntbot`). Das Repo muss
+  privat bleiben, solange ein eigener Runner angemeldet ist.
+- Eigene Runner sind bei GitHub derzeit kostenlos (eine angekündigte Gebühr von 0,2 Cent/Minute wurde verschoben).
+
 ### Am Mac
 
 ntfy hat eine Web-App, die sich wie ein Programm verhält:

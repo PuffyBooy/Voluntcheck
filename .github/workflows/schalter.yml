@@ -26,7 +26,8 @@ concurrency:
 
 jobs:
   schalten:
-    runs-on: ubuntu-latest
+    # Repo-Variable RUNNER = Label eines eigenen Runners (z. B. voluntcheck, siehe README „Auf eigenem Server“), sonst GitHub
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
@@ -37,6 +38,7 @@ jobs:
         run: |
           git config user.name "volontaers-alarm"
           git config user.email "volontaers-alarm@users.noreply.github.com"
+          rm -rf state-dir && git worktree prune
           if git ls-remote --exit-code --heads origin state >/dev/null; then
             git fetch --depth=1 origin state
             git worktree add --detach state-dir FETCH_HEAD
