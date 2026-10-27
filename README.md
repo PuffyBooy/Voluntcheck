@@ -26,10 +26,13 @@ Jede Version eines Texts wird höchstens einmal geclaimt.
 
 ### ⚡ Turbo (auf Knopfdruck)
 
-Für eine kurze Zeit (Standard 10 Min., max. 20) prüft der Bot **alle 30 Sekunden** und claimt **sofort jeden** passenden
+Für eine Weile (Standard 10 Min., wählbar 5 bis 120 Min.) prüft der Bot **alle 30 Sekunden** und claimt **sofort jeden** passenden
 Text – **ohne Gleichzeitig-Limit** (höchstens 10 pro Turbo). Regeln sonst wie immer (Volontär*in, bis Version 3, Ausschlussliste).
 Du bekommst „⚡ Turbo an“ und am Ende „⚡ Turbo aus – N geclaimt“. Läuft auch außerhalb von 8–22 Uhr.
-Kostet so viele GitHub-Minuten, wie er läuft (10 Min. Turbo ≈ 10 Minuten vom Kontingent).
+Kostet so viele GitHub-Minuten, wie er läuft (60 Min. Turbo ≈ 60 Minuten vom Kontingent – die normalen Prüfungen brauchen
+schon gut 2.500 der 3.000 Minuten im Monat). **Während Turbo läuft, warten andere Läufe** (Freigabe, Bot-Schalter, Einstellung,
+normale Prüfung) – sie starten, wenn er fertig ist. In der Steuerzentrale gibt es dafür **⏹ Turbo stoppen**. Schlagen 10
+Runden in Folge fehl (≈ 5 Min., z. B. Login abgelaufen), bricht er von selbst ab und meldet es.
 
 Starten – eine der drei Möglichkeiten:
 - **GitHub-App am Handy:** Repo → Actions → Volontärs-Check → Run workflow → **Turbo** anhaken (Test egal) → Run.

@@ -45,7 +45,8 @@ const MAX_ACTIVE = (() => {
   return Math.min(10, Math.max(1, n));
 })();
 // Turbo: auf Knopfdruck X Minuten lang alle 30 s prüfen und sofort claimen, ohne Gleichzeitig-Limit (max. TURBO_MAX_CLAIMS).
-const TURBO_MIN = Math.min(20, Math.max(0, +(process.env.TURBO_MINUTES || 0)));
+const TURBO_MIN = Math.min(120, Math.max(0, +(process.env.TURBO_MINUTES || 0)));
+const TURBO_MAX_FEHLER = 10; // so viele Runden in Folge fehlgeschlagen (≈ 5 Min.) → Turbo abbrechen statt Minuten zu verbrauchen
 const TURBO_EVERY_S = 30;
 const TURBO_MAX_CLAIMS = 10;
 let turboActive = false;
@@ -476,6 +477,8 @@ async function turbo() {
   const end = Date.now() + TURBO_MIN * 60000;
   let total = 0;
   let rounds = 0;
+  let fehlerInFolge = 0;
+  let abbruch = '';
   if (ntfy.enabled())
     await ntfy.send({
       title: `⚡ Turbo an – ${TURBO_MIN} Min.`,
@@ -489,20 +492,28 @@ async function turbo() {
       const n = await main(session, { keepSession: true });
       total += n;
       turboLeft -= n;
+      fehlerInFolge = 0;
     } catch (e) {
       console.error(`Turbo-Runde ${rounds} fehlgeschlagen:`, e.message);
+      if (++fehlerInFolge >= TURBO_MAX_FEHLER) {
+        abbruch = `${fehlerInFolge} Runden in Folge fehlgeschlagen (${e.message.slice(0, 120)})`;
+        break;
+      }
     }
     const wait = Math.min(TURBO_EVERY_S * 1000, end - Date.now());
     if (wait > 0 && total < TURBO_MAX_CLAIMS) await new Promise((r) => setTimeout(r, wait));
   }
   if (!total) await session.logout();
-  console.log(`Turbo beendet: ${rounds} Runden, ${total} geclaimt.`);
+  console.log(`Turbo beendet: ${rounds} Runden, ${total} geclaimt.${abbruch ? ' Abgebrochen: ' + abbruch : ''}`);
   if (ntfy.enabled())
     await ntfy.send({
-      title: `⚡ Turbo aus – ${total} geclaimt`,
-      message: `${rounds} Prüfungen in ${TURBO_MIN} Min.` + (total >= TURBO_MAX_CLAIMS ? ` Obergrenze von ${TURBO_MAX_CLAIMS} erreicht.` : ''),
-      tags: ['zap'],
-      priority: 3,
+      title: `⚡ Turbo ${abbruch ? 'abgebrochen' : 'aus'} – ${total} geclaimt`,
+      message:
+        `${rounds} Prüfungen in ${Math.max(1, Math.round((Date.now() - (end - TURBO_MIN * 60000)) / 60000))} von ${TURBO_MIN} Min.` +
+        (total >= TURBO_MAX_CLAIMS ? ` Obergrenze von ${TURBO_MAX_CLAIMS} erreicht.` : '') +
+        (abbruch ? `\n⚠️ ${abbruch}` : ''),
+      tags: [abbruch ? 'warning' : 'zap'],
+      priority: abbruch ? 4 : 3,
     });
 }
 
