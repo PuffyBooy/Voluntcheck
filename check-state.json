@@ -11,6 +11,11 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-27T22:30:07.353Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Preis-Check: ESN gegen Alpenpower. Ist mir Bio-Whey den Aufpreis wert?","author":"Rubenser Diego","role":"Chefredakteur","version":3,"typ":"Thema/kein Typ","id":"t:f4c1faaf46a7dd49#v3"},
+  {"foundAt":"2026-10-27T22:30:07.353Z","claimed":false,"reason":"Version 5 (> 3)","title":"Schritt für Schritt zum Erfolg – mein Weg zum Schwimmen","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:a0a67f3e62033afe#v5"},
+  {"foundAt":"2026-10-27T22:30:07.353Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"„Ein Kaffeehaus darf nie ein Museum sein\"","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:8754b5a2a8714b7e#v1"},
+  {"foundAt":"2026-10-27T22:30:07.353Z","claimed":false,"reason":"Version 5 (> 3)","title":"Mehr als nur ein Teamkollege – meine Freundschaft mit Adin","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:c667118d0d8a8099#v5"},
+  {"foundAt":"2026-10-27T22:30:07.353Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Teuer gegen billig: Ist der ESN-Riegel den Aufpreis wert?","author":"Rubenser Diego","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:800f5439f3f72fe7#v1"},
   {"foundAt":"2026-10-27T19:20:48.700Z","claimed":false,"reason":"Version 17 (> 3)","title":"Zwischen Familie und Shopping: Mein Urlaub in Ägypten","author":"El-Sedoudi Mohamed","role":"Volontär","version":17,"typ":"Honorar","id":"t:ba482d8125c8ae49#v17"},
   {"foundAt":"2026-10-27T14:31:08.147Z","claimed":true,"reason":"geclaimt","title":"Unerwarteter Artikel im Bereich","author":"Eccher Carina","role":"Volontärin","version":3,"typ":"Honorar","id":"t:bf6aea30fe1b19f9#v3"},
   {"foundAt":"2026-10-27T14:01:27.382Z","claimed":true,"reason":"geclaimt","title":"Schulstress und Freizeit: Was tut mir wirklich gut?","author":"Reci Luftar","role":"Volontär","version":1,"typ":"Honorar","id":"t:30d3635b58612a17#v1"},
@@ -205,12 +210,7 @@
   {"foundAt":"2026-10-19T18:10:44.858Z","notify":true,"reason":"Volontär*in, Version 3","title":"Baška in Kroatien: Wo ich den Alltag einfach vergessen kann","author":"Wiltschnig Julian","role":"Volontär","typ":"euer lieblingsurlaub honorar 17943 special type","id":"t:908db3819110aec5"},
   {"foundAt":"2026-10-19T17:50:44.190Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"16 Milliarden für die Unis: Gleich viel Geld, weniger Studium","author":"Hoebe Alexander","role":"Redakteur","typ":"","id":"t:c332db0ddfae2090"},
   {"foundAt":"2026-10-19T17:40:46.380Z","notify":true,"reason":"Volontär*in, Version 1","title":"Handyfrei im Klassenzimmer: Warum Österreichs Pausenhöfe plötzlich wieder laut werden","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:7574521b0280feb8"},
-  {"foundAt":"2026-10-19T16:20:47.501Z","notify":true,"reason":"Volontär*in, Version 3","title":"Mit oder ohne","author":"Vamberger Maximilian","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17931 special type","id":"t:35d068339ccbf0ca"},
-  {"foundAt":"2026-10-19T16:01:16.935Z","notify":true,"reason":"Volontär*in, Version 1","title":"Hausaufgaben auf Knopfdruck: Hilft uns KI oder macht sie uns das Lernen zu leicht?","author":"Fritz Natalie","role":"Volontärin","typ":"","id":"t:c37f9841438ddbe3"},
-  {"foundAt":"2026-10-19T15:50:57.293Z","notify":true,"reason":"Volontär*in, Version 1","title":"Angriff oder Ansichtssache? Die Doppelmoral im Umgang mit Ikkimel und Farid Bang","author":"Bećirović Merjem","role":"Volontärin","typ":"","id":"t:c2072cc045e5d627"},
-  {"foundAt":"2026-10-19T15:40:44.290Z","notify":true,"reason":"Volontär*in, Version 1","title":"Die zwei Sekunden vor der Butter","author":"Vamberger Maximilian","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17915 special type","id":"t:83cf2fb17e5e5b0b"},
-  {"foundAt":"2026-10-19T15:20:46.522Z","notify":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Die gute alte Betty","author":"Hoebe Alexander","role":"Chefredakteur","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17923 special type","id":"t:b2f92d41ed81496d"},
-  {"foundAt":"2026-10-19T12:50:42.585Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mit 13 wollte mich Salzburg – ich sagte Nein","author":"Anwari Jahed","role":"Volontär","typ":"","id":"t:85c95f11c8704a94"}
+  {"foundAt":"2026-10-19T16:20:47.501Z","notify":true,"reason":"Volontär*in, Version 3","title":"Mit oder ohne","author":"Vamberger Maximilian","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17931 special type","id":"t:35d068339ccbf0ca"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -761,7 +761,12 @@
   "t:a04bbafec82b068c",
   "t:09d3340aae00e4c1",
   "t:30d3635b58612a17",
-  "t:ba482d8125c8ae49"
+  "t:ba482d8125c8ae49",
+  "t:800f5439f3f72fe7",
+  "t:c667118d0d8a8099",
+  "t:8754b5a2a8714b7e",
+  "t:a0a67f3e62033afe",
+  "t:f4c1faaf46a7dd49"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
