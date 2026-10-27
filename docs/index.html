@@ -5,8 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Volontärs-Bot – umgezogen</title>
-<!-- Die Steuerzentrale ist ins Geldfass umgezogen (Admin → Bot). Diese Seite hat keine Funktion mehr; GitHub Pages
-     kann abgeschaltet werden (README „Steuerzentrale“). Das einzige Skript löscht einen alten Token aus dem Browser. -->
+<!-- Die Steuerzentrale ist ins Geldfass umgezogen (Admin → Bot). Diese Seite steuert nichts mehr; GitHub Pages
+     kann abgeschaltet werden (README „Steuerzentrale“). Das Skript löscht einen alten Token aus dem Browser und leitet
+     alte Links weiter, solange Pages noch an ist: ?id=<artikel>-v<n> (Freigeben-Knopf in älteren ntfy-Nachrichten) →
+     Freigabe im Geldfass, ?seite=freigabe / ?seite=honorar → der passende Reiter. -->
+<script>
+try { localStorage.removeItem('gh-token') } catch {}
+try {
+  const q = new URLSearchParams(location.search);
+  const id = q.get('id') || '';
+  const seite = q.get('seite');
+  const basis = 'https://campus-a-larp.company/admin/bot';
+  if (/^\d+-v\d+$/.test(id)) location.replace(basis + '/freigabe/' + id);
+  else if (seite === 'freigabe' || seite === 'honorar') location.replace(basis + '/' + seite);
+} catch {}
+</script>
 <style>
   :root { --bg: #f6f6f4; --card: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #e3e3de; --accent: #c4002f; }
   @media (prefers-color-scheme: dark) {
@@ -30,11 +43,11 @@
     <p>Bot-Modus, „Wer claimt?“, Turbo, Freigabe und Honorarnote gibt es jetzt im Geldfass – nur für dich, ohne
       GitHub-Token im Browser.</p>
     <p><a class="btn" href="https://campus-a-larp.company/admin/bot">Zur Steuerzentrale im Geldfass</a></p>
-    <p class="muted">Freigabe-Links aus älteren Nachrichten: im Geldfass unter Admin → Bot → Freigabe. Ein hier
+    <p class="muted">Freigabe-Links aus älteren Nachrichten führen von hier direkt zur Freigabe im Geldfass (Admin → Bot →
+      Freigabe), solange diese Seite noch online ist. Ein hier
       gespeicherter GitHub-Token ist aus diesem Browser gelöscht – den Token selbst auf github.com unter Settings →
       Developer settings → Fine-grained tokens löschen.</p>
   </div>
 </main>
-<script>try { localStorage.removeItem('gh-token') } catch {}</script>
 </body>
 </html>
