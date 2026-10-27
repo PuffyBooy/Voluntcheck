@@ -26,7 +26,8 @@ command -v apt-get >/dev/null || fail "apt-get fehlt – das Skript ist für Ubu
 
 info "1/5 Pakete: git, jq, curl"
 apt-get update -qq
-DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git jq curl ca-certificates tar >/dev/null
+APT_ENV=(env DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 NEEDRESTART_MODE=l) # keine needrestart-Rückfragen
+"${APT_ENV[@]}" apt-get install -y -qq git jq curl ca-certificates tar >/dev/null
 
 info "2/5 Google Chrome (für die Freigabe – läuft unsichtbar, kein Desktop nötig)"
 if command -v google-chrome >/dev/null; then
@@ -34,7 +35,7 @@ if command -v google-chrome >/dev/null; then
 else
   tmp="$(mktemp -d)"
   curl -fsSL -o "$tmp/chrome.deb" https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "$tmp/chrome.deb" >/dev/null
+  "${APT_ENV[@]}" apt-get install -y -qq "$tmp/chrome.deb" >/dev/null
   rm -rf "$tmp"
   echo "   installiert: $(google-chrome --version)"
 fi
@@ -56,7 +57,7 @@ else
   sudo -u "$RUNNER_USER" -H mkdir -p "$DIR"
   curl -fsSL "https://github.com/actions/runner/releases/download/v${VERSION}/actions-runner-linux-x64-${VERSION}.tar.gz" |
     sudo -u "$RUNNER_USER" -H tar xz -C "$DIR"
-  (cd "$DIR" && ./bin/installdependencies.sh >/dev/null)
+  (cd "$DIR" && "${APT_ENV[@]}" ./bin/installdependencies.sh >/dev/null)
   if [ -z "${RUNNER_TOKEN:-}" ]; then
     read -rsp "Token von „New self-hosted runner“ (--token …): " RUNNER_TOKEN
     echo

@@ -139,7 +139,8 @@ Nachricht „✅ Veröffentlicht …“ bzw. „↩️ Zurückgewiesen …“ au
 1. GitHub → Repo → **Settings → Pages** → Source „Deploy from a branch“ → Branch `main`, Ordner `/docs` → Save.
    Die Seite liegt dann unter `https://puffybooy.github.io/Voluntcheck/` (enthält keine Daten, nur die Knöpfe).
 2. github.com → Settings → Developer settings → **Fine-grained tokens** → Generate: nur Repository `Voluntcheck`,
-   Rechte **Contents: Read** und **Actions: Read and write**. Den Token beim ersten Öffnen der Seite einfügen – er
+   Rechte **Contents: Read**, **Actions: Read and write** und **Variables: Read and write** (nur für den Schalter
+   GitHub/Server). Den Token beim ersten Öffnen der Seite einfügen – er
    bleibt nur in deinem Browser gespeichert.
 
 Ohne Seite geht es auch in der GitHub-App: **Actions → Freigabe → Run workflow** (Artikel-ID wie `18182-v1`, Aktion,
@@ -257,13 +258,19 @@ Steuerzentrale, cron-job.org, Freigabe und ntfy bleiben genau gleich.
    Es installiert git, jq, curl und Google Chrome (für die Freigabe, läuft unsichtbar), legt einen eigenen Benutzer
    `voluntbot` ohne sudo-Rechte an, meldet den Runner mit dem Label `voluntcheck` an und startet ihn als Dienst
    (auch nach einem Neustart). Node bringt jeder Lauf selbst mit – das Node des Servers bleibt unberührt.
-3. Repo → **Settings → Secrets and variables → Actions → Variables** → `RUNNER` = `voluntcheck`.
+3. In der Steuerzentrale unter **„Wo läuft der Bot?“** auf **🖥️ Server** tippen (setzt die Repo-Variable
+   `RUNNER` = `voluntcheck`; der Token braucht dafür „Variables: Read and write“). Ohne Seite: Repo → Settings →
+   Secrets and variables → Actions → Variables → `RUNNER` = `voluntcheck`.
 
-Ab dann laufen alle Bot-Läufe auf dem Server. **Zurück zu GitHub:** die Variable `RUNNER` löschen.
+Ab dann laufen alle Bot-Läufe auf dem Server. **Zurück zu GitHub:** in der Steuerzentrale **☁️ GitHub** (löscht die
+Variable und bricht Läufe ab, die noch auf den Server warten – die blockieren sonst die Reihe). **cron-job.org bleibt
+unverändert** – es startet die Läufe, der Schalter bestimmt nur, wo sie laufen.
 
 Gut zu wissen:
-- Der Server muss durchlaufen und online sein. Ist er aus, bleiben die Läufe „wartend“ (Steuerzentrale: „… warten“) –
-  dann `RUNNER` löschen, und es läuft wieder bei GitHub.
+- Der Server muss durchlaufen und online sein. Ist er aus, bleiben die Läufe hängen – der erste wartet bis zu 24 Std. auf
+  den Server und hält alle anderen auf (auch Freigaben). Die Steuerzentrale warnt, wenn ein Lauf länger als 3 Minuten auf
+  einen Runner wartet: dann auf **☁️ GitHub** umschalten (bricht die wartenden Läufe ab) oder **⏹ Wartende Läufe
+  abbrechen**. Ohne Seite: unter Actions die Läufe mit „Queued“ öffnen → Cancel workflow.
 - Während eines Laufs liegen campus-Passwort, API-Key und Texte auf dem Server (im Benutzer `voluntbot`). Das Repo muss
   privat bleiben, solange ein eigener Runner angemeldet ist.
 - Eigene Runner sind bei GitHub derzeit kostenlos (eine angekündigte Gebühr von 0,2 Cent/Minute wurde verschoben).

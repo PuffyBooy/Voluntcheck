@@ -95,7 +95,7 @@
   <div id="setup" class="card" hidden>
     <p>Einmal einrichten: einen GitHub-Token einfügen. Er bleibt nur in diesem Browser gespeichert.</p>
     <p class="muted">github.com → Settings → Developer settings → Fine-grained tokens → nur das Repository <b id="repoName"></b>,
-      Rechte <b>Contents: Read</b> und <b>Actions: Read and write</b>.</p>
+      Rechte <b>Contents: Read</b>, <b>Actions: Read and write</b> und – für den Schalter GitHub/Server – <b>Variables: Read and write</b>.</p>
     <input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
     <div class="row"><button class="btn-plain" id="saveToken">Speichern</button></div>
   </div>
@@ -134,7 +134,10 @@ async function gh(path, opts = {}) {
   });
   if (res.status === 401 || res.status === 403) throw new Error(`GitHub sagt ${res.status} – Token ungültig oder ohne die nötigen Rechte`);
   if (!res.ok && res.status !== 204) throw new Error(`GitHub ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  if (res.status === 204 || res.status === 202) return null;
+  if ([201, 202, 204].includes(res.status)) {
+    const t = await res.text();
+    try { return t ? JSON.parse(t) : null; } catch { return null; }
+  }
   return opts.raw ? res.text() : res.json();
 }
 const loadReview = async (id) => JSON.parse(await gh(`/contents/pruefungen/${encodeURIComponent(id)}.json?ref=state&t=${Date.now()}`, { raw: true }));
@@ -160,7 +163,7 @@ const WF = { 'check.yml': 'Prüfung', 'schalter.yml': 'Bot-Schalter', 'einstellu
 async function showOverview() {
   const view = $('#view');
   fill(view, h('p', { class: 'muted' }, 'Lade Status …'));
-  const [modeRaw, stateRaw, kostenRaw, queueRaw, runs, cfgRaw, setRaw, checkRunning] = await Promise.all([
+  const [modeRaw, stateRaw, kostenRaw, queueRaw, runs, cfgRaw, setRaw, checkRunning, runnerVar, queuedRuns] = await Promise.all([
     loadState('mode.json').catch(() => '{}'),
     loadState('check-state.json').catch(() => '{}'),
     loadState('pruefungen/kosten.json').catch(() => '{}'),
@@ -170,6 +173,10 @@ async function showOverview() {
     loadState('einstellungen.json').catch(() => '{}'),
     // laufende Prüfungen eigens abfragen: bei einem langen Turbo rutscht er sonst hinter die wartenden Läufe aus der Liste
     gh('/actions/workflows/check.yml/runs?status=in_progress&per_page=5').catch(() => ({ workflow_runs: [] })),
+    // Wo laufen die Workflows? Repo-Variable RUNNER (gesetzt = eigener Server, fehlt = GitHub)
+    gh('/actions/variables/RUNNER').then((v) => ({ value: v.value }), (e) => (/GitHub 404/.test(e.message) ? { value: '' } : { error: e.message })),
+    // Läufe, die auf einen Runner warten (der älteste hält die Warteschlange – darf nicht aus einer Liste rutschen)
+    gh('/actions/runs?status=queued&per_page=20').catch(() => ({ workflow_runs: [] })),
   ]);
   const parse = (t, d) => { try { return JSON.parse(t); } catch { return d; } };
   const mode = ({ an: 'korrigieren', 'nur-melden': 'benachrichtigen' })[parse(modeRaw, {}).mode] || parse(modeRaw, {}).mode || 'korrigieren';
@@ -188,9 +195,10 @@ async function showOverview() {
   const runName = (r) => (isTurbo(r) ? r.display_title : WF[(r.path || '').split('/').pop()] || r.name);
   // „Läuft gerade“: was wirklich läuft, dazu wie viele Läufe warten
   const laeuftText = () => {
+    const turboLaeuft = turboRun && turboRun.status === 'in_progress';
     const aktiv = running.filter((r) => r.status === 'in_progress');
-    if (turboRun && !aktiv.some((r) => r.id === turboRun.id)) aktiv.unshift(turboRun);
-    const wartend = running.filter((r) => r.status !== 'in_progress' && (!turboRun || r.id !== turboRun.id)).length;
+    if (turboLaeuft && !aktiv.some((r) => r.id === turboRun.id)) aktiv.unshift(turboRun);
+    const wartend = running.filter((r) => r.status !== 'in_progress' && !(turboLaeuft && r.id === turboRun.id)).length;
     return [aktiv.map(runName).join(', ') || '–', wartend ? `${wartend} ${wartend === 1 ? 'wartet' : 'warten'}` : ''].filter(Boolean).join(' · ');
   };
   const turboRun = (checkRunning.workflow_runs || []).find(isTurbo) || running.find((r) => isTurbo(r) && r.status === 'in_progress') || running.find(isTurbo);
@@ -204,6 +212,52 @@ async function showOverview() {
       await dispatch(workflow, inputs);
       say(`${label} gestartet. In ein paar Sekunden unter „Letzte Läufe“ – Ergebnis wie gewohnt per ntfy.`, 'ok');
       setTimeout(() => showOverview().catch((e) => say(e.message, 'err')), 8000);
+    } catch (e) {
+      say(e.message, 'err');
+      busy(false);
+    }
+  }
+  // Schalter GitHub / Server
+  const onServer = !runnerVar.error && !!runnerVar.value;
+  const isBotRun = (r) => !!WF[(r.path || '').split('/').pop()];
+  const waitingForRunner = (queuedRuns.workflow_runs || []).filter((r) => isBotRun(r) && now - Date.parse(r.created_at) > 3 * 60000);
+  // Alle wartenden Bot-Läufe abbrechen, den ältesten zuerst (er hält die gemeinsame Warteschlange)
+  async function cancelWaiting() {
+    const lists = await Promise.all(['queued', 'pending', 'waiting', 'requested'].map((st) => gh(`/actions/runs?status=${st}&per_page=100`).catch(() => ({ workflow_runs: [] }))));
+    const wartend = [...new Map(lists.flatMap((l) => l.workflow_runs || []).filter(isBotRun).map((r) => [r.id, r])).values()].sort((a, b) => a.id - b.id);
+    let ok = 0, fehler = 0;
+    for (const r of wartend) await gh(`/actions/runs/${r.id}/cancel`, { method: 'POST' }).then(() => ok++, () => fehler++);
+    return { ok, fehler };
+  }
+  const cancelText = ({ ok, fehler }) => (ok ? ` ${ok} wartende(r) Lauf/Läufe abgebrochen – eine Freigabe darunter bitte noch einmal drücken.` : '') + (fehler ? ` ${fehler} ließ(en) sich nicht abbrechen – unter Actions selbst abbrechen.` : '');
+  async function unblock() {
+    if (!confirm('Alle wartenden Läufe abbrechen? Die nächste Prüfung kommt ohnehin in ein paar Minuten; abgebrochene Freigaben bitte neu drücken.')) return;
+    busy(true);
+    try {
+      say('Abgebrochen.' + cancelText(await cancelWaiting()), 'ok');
+      setTimeout(() => showOverview().catch((e) => say(e.message, 'err')), 6000);
+    } catch (e) {
+      say(e.message, 'err');
+      busy(false);
+    }
+  }
+  async function setRunner(server) {
+    if (server === onServer) return;
+    const ask = server
+      ? 'Auf den eigenen Server umschalten? Ab dem nächsten Lauf läuft alles dort.\n\nNur wenn der Runner am Server eingerichtet ist (scripts/server-runner.sh) – sonst bleiben alle Läufe hängen.'
+      : 'Zurück zu GitHub umschalten? Ab dem nächsten Lauf läuft alles wieder bei GitHub (kostet Actions-Minuten).\n\nLäufe, die noch auf den Server warten, werden abgebrochen.';
+    if (!confirm(ask)) return;
+    busy(true);
+    try {
+      let res = { ok: 0, fehler: 0 };
+      if (server) await gh('/actions/variables', { method: 'POST', body: JSON.stringify({ name: 'RUNNER', value: 'voluntcheck' }) });
+      else {
+        await gh('/actions/variables/RUNNER', { method: 'DELETE' });
+        // Läufe, die noch auf den Server warten, blockieren sonst die Reihe (ist er aus, bis zu 24 Std.) – abbrechen
+        res = await cancelWaiting();
+      }
+      say(`Umgeschaltet: ab dem nächsten Lauf ${server ? 'auf dem Server' : 'bei GitHub'}.` + cancelText(res), 'ok');
+      setTimeout(() => showOverview().catch((e) => say(e.message, 'err')), 6000);
     } catch (e) {
       say(e.message, 'err');
       busy(false);
@@ -240,11 +294,28 @@ async function showOverview() {
         `${n === maxGleichzeitig ? '● ' : ''}${n}`, h('small', {}, n === 1 ? 'Text' : 'Texte')))),
       h('p', { class: 'muted' }, `Höchstens so viele Texte sind gleichzeitig reserviert – ein Platz wird frei, wenn ein Text erledigt oder die Stunde um ist. Turbo ignoriert die Grenze.${settings.at ? ` Gesetzt ${fmt(settings.at)}.` : ''}`)),
     h('div', { class: 'card' },
+      h('h2', { style: 'margin-top:0' }, 'Wo läuft der Bot?'),
+      runnerVar.error
+        ? h('p', { class: 'muted' }, 'Der Token darf diese Einstellung nicht lesen. Auf github.com beim Token zusätzlich „Variables: Read and write“ erlauben (Settings → Developer settings → Fine-grained tokens → Token → Edit).')
+        : h('div', { class: 'modes' },
+            h('button', { class: onServer ? '' : 'on', onclick: () => setRunner(false) }, `${onServer ? '' : '● '}☁️ GitHub`, h('small', {}, 'kostet Actions-Minuten')),
+            h('button', { class: onServer ? 'on' : '', onclick: () => setRunner(true) }, `${onServer ? '● ' : ''}🖥️ Server`, h('small', {}, onServer ? `Runner „${runnerVar.value}“` : 'eigener Runner, keine Minuten'))),
+      waitingForRunner.length
+        ? h('div', { class: 'msg err' },
+            onServer
+              ? `⚠️ ${waitingForRunner.length} Lauf/Läufe warten seit über 3 Minuten auf den Server – ist er an und der Runner gestartet? Sonst auf GitHub umschalten.`
+              : `⚠️ ${waitingForRunner.length} Lauf/Läufe warten seit über 3 Minuten auf einen Runner (vermutlich noch auf den Server) und halten die anderen auf.`,
+            h('div', { class: 'row' }, h('button', { class: 'btn-rej btn-sm', onclick: unblock }, '⏹ Wartende Läufe abbrechen')))
+        : null,
+      h('p', { class: 'muted' }, 'Gilt ab dem nächsten Lauf. cron-job.org bleibt gleich – es startet die Läufe, der Schalter bestimmt, wo sie laufen.')),
+    h('div', { class: 'card' },
       h('h2', { style: 'margin-top:0' }, 'Aktionen'),
       h('div', { class: 'row' }, turboMin,
         h('button', { class: 'btn-go', onclick: () => start('⚡ Turbo', 'check.yml', { test: 'false', turbo: 'true', turbo_minuten: turboMin.value }, turboAsk()) }, '⚡ Turbo starten'),
         turboRun ? h('button', { class: 'btn-rej', onclick: stopTurbo }, '⏹ Turbo stoppen') : null),
-      turboRun ? h('p', { class: 'muted' }, `${turboRun.display_title} läuft seit ${fmt(turboRun.run_started_at || turboRun.created_at)} – Freigaben und andere Läufe warten so lange.`) : null,
+      turboRun ? h('p', { class: 'muted' }, turboRun.status === 'in_progress'
+        ? `${turboRun.display_title} läuft seit ${fmt(turboRun.run_started_at || turboRun.created_at)} – Freigaben und andere Läufe warten so lange.`
+        : `${turboRun.display_title} wartet (gestartet ${fmt(turboRun.created_at)}), bis der laufende Lauf fertig ist.`) : null,
       h('div', { class: 'row' },
         h('button', { class: 'btn-sec', onclick: () => start('Prüfung', 'check.yml', { test: 'false' }) }, '▶️ Jetzt prüfen'),
         h('button', { class: 'btn-test', onclick: () => start('Test-Lauf', 'check.yml', { test: 'true' }) }, '🧪 Test-Lauf'),
