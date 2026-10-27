@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-27T07:50:45.153Z","notify":true,"reason":"Volontär*in, Version 1","title":"Was bedeutet Musik für mich?","author":"Weiskopf Sarah","role":"Volontärin","typ":"","id":"t:7b3e752afb4a0546"},
   {"foundAt":"2026-10-26T19:31:07.636Z","claimed":false,"reason":"Version 5 (> 3)","title":"Mein Traumurlaub in Ägypten: Shoppen, Familie und unvergessliche Momente","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Honorar","id":"t:5b5137d1889b3d19#v5"},
   {"foundAt":"2026-10-26T19:20:51.063Z","claimed":true,"reason":"geclaimt","title":"Echt oder doch nur KI? Warum wir unbedingt eine Kennzeichnung brauchen","author":"Moser Carla","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:7c9998cd482b314a#v1"},
   {"foundAt":"2026-10-26T19:20:47.978Z","claimed":true,"reason":"geclaimt","title":"Ein Vierteljahrhundert im Blindspot: 71-Jähriger fuhr seit der Jahrtausendwende ohne Führerschein","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:54bb3c577d9d4a91#v1"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-19T06:10:46.629Z","claimed":true,"reason":"geclaimt","title":"Ein Tesla, der fliegen kann?! Ist das wirklich die Zukunft?","author":"Wiltschnig Julian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:53c3a5b0766d8c60#v1"},
   {"foundAt":"2026-10-19T06:01:20.106Z","claimed":true,"reason":"geclaimt","title":"Handy aus, Schlaf an? Mein Selbstversuch","author":"Leuthner Yvonne","role":"Volontärin","version":1,"typ":"Honorar","id":"t:3fa71066456ebe5c#v1"},
   {"foundAt":"2026-10-19T06:01:18.127Z","claimed":true,"reason":"geclaimt","title":"Schlaf ist wichtiger, als du denkst – Was passiert, wenn wir zu wenig schlafen?","author":"Wiltschnig Julian","role":"Volontär","version":1,"typ":"Honorar","id":"t:cdd6115f544e22ca#v1"},
-  {"foundAt":"2026-10-19T06:01:16.140Z","claimed":true,"reason":"geclaimt","title":"Fußball WM 2027, “Kein Traum mehr, sondern eine Motivation”","author":"Schwarz-Kröll Florentina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:d04a26a219a2c2bc#v1"},
-  {"foundAt":"2026-10-18T15:40:44.622Z","claimed":true,"reason":"geclaimt","title":"Hymne der Unabhängigkeit: Der globale Hype um Ashes „Stop The Wedding!“","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:481f0c595f875930#v1"}
+  {"foundAt":"2026-10-19T06:01:16.140Z","claimed":true,"reason":"geclaimt","title":"Fußball WM 2027, “Kein Traum mehr, sondern eine Motivation”","author":"Schwarz-Kröll Florentina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:d04a26a219a2c2bc#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -741,7 +741,8 @@
   "t:feeb7ec2ae343be9",
   "t:54bb3c577d9d4a91",
   "t:7c9998cd482b314a",
-  "t:5b5137d1889b3d19"
+  "t:5b5137d1889b3d19",
+  "t:7b3e752afb4a0546"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
