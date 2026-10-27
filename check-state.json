@@ -1,11 +1,17 @@
 {
 "pendingInitialized": true,
-"adminWarnedAt": 1792649451900,
+"adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:a04bbafec82b068c#v1","rowId":"t:a04bbafec82b068c","at":1793107870339,"href":"/artikel/edit/trage-hier-einen-titel-ein-der-perfekte-urlaub-eurer-verwandten-4601","title":": Der perfekte Urlaub eurer Verwandten"}],
+"active": [{"key":"t:a04bbafec82b068c#v1","rowId":"t:a04bbafec82b068c","at":1793107870339,"href":"/artikel/edit/trage-hier-einen-titel-ein-der-perfekte-urlaub-eurer-verwandten-4601","title":": Der perfekte Urlaub eurer Verwandten"},{"key":"t:30d3635b58612a17#v1","rowId":"t:30d3635b58612a17","at":1793109687316,"href":"/artikel/edit/trage-hier-einen-titel-ein-schulstress-und-freizeit-was-tut-mir-wirklich-gut-4615","title":"Schulstress und Freizeit: Was tut mir wirklich gut?"}],
 "queue": {},
+"teamRR": "",
+"teamPause": {},
+"teamNotified": [
+
+],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-27T14:01:27.382Z","claimed":true,"reason":"geclaimt","title":"Schulstress und Freizeit: Was tut mir wirklich gut?","author":"Reci Luftar","role":"Volontär","version":1,"typ":"Honorar","id":"t:30d3635b58612a17#v1"},
   {"foundAt":"2026-10-27T13:50:56.549Z","claimed":false,"reason":"Version 13 (> 3)","title":"Ein Urlaub voller Action, Familie und Shopping","author":"El-Sedoudi Mohamed","role":"Volontär","version":13,"typ":"Honorar","id":"t:09d3340aae00e4c1#v13"},
   {"foundAt":"2026-10-27T13:31:10.405Z","claimed":true,"reason":"geclaimt","title":": Der perfekte Urlaub eurer Verwandten","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:a04bbafec82b068c#v1"},
   {"foundAt":"2026-10-27T12:50:49.126Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Was dein Schlaf über deine Gesundheit verrät.","author":"Reci Arti","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:9d778f89e6561ec8#v1"},
@@ -204,8 +210,7 @@
   {"foundAt":"2026-10-19T15:20:46.522Z","notify":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Die gute alte Betty","author":"Hoebe Alexander","role":"Chefredakteur","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17923 special type","id":"t:b2f92d41ed81496d"},
   {"foundAt":"2026-10-19T12:50:42.585Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mit 13 wollte mich Salzburg – ich sagte Nein","author":"Anwari Jahed","role":"Volontär","typ":"","id":"t:85c95f11c8704a94"},
   {"foundAt":"2026-10-19T12:01:17.649Z","notify":true,"reason":"Volontär*in, Version 1","title":"Baška in Kroatien: Wo ich den Alltag einfach vergessen kan","author":"Wiltschnig Julian","role":"Volontär","typ":"euer lieblingsurlaub honorar 17911 special type","id":"t:bf2605a9a8d6ac67"},
-  {"foundAt":"2026-10-19T11:40:44.883Z","claimed":true,"reason":"geclaimt","title":"Die KI schreibt den Code, die HTL bleibt trotzdem.","author":"Hossain Nihad","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:8053af023c101aa5#v1"},
-  {"foundAt":"2026-10-19T11:01:16.224Z","claimed":false,"reason":"Version 15 (> 3)","title":"Mein Sommer in Hurghada","author":"Khalaf Yosef","role":"Volontär","version":15,"typ":"Honorar","id":"t:4d078b6832bcc92a#v15"}
+  {"foundAt":"2026-10-19T11:40:44.883Z","claimed":true,"reason":"geclaimt","title":"Die KI schreibt den Code, die HTL bleibt trotzdem.","author":"Hossain Nihad","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:8053af023c101aa5#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -754,7 +759,8 @@
   "t:cb869bb4eeb54944",
   "t:9d778f89e6561ec8",
   "t:a04bbafec82b068c",
-  "t:09d3340aae00e4c1"
+  "t:09d3340aae00e4c1",
+  "t:30d3635b58612a17"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -920,6 +926,7 @@
   "t:51e1491c355a45cb#v1",
   "t:13e3009f130a9561#v3",
   "t:e366df7429f864db#v3",
-  "t:a04bbafec82b068c#v1"
+  "t:a04bbafec82b068c#v1",
+  "t:30d3635b58612a17#v1"
 ]
 }
