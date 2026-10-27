@@ -2,10 +2,12 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:13e3009f130a9561#v3","rowId":"t:13e3009f130a9561","at":1793103561168,"href":"/artikel/edit/trage-hier-einen-titel-ein-der-perfekte-urlaub-eurer-verwandten-483","title":"Für meine Oma war ein Seeausflug schon Urlaub"}],
+"active": [{"key":"t:13e3009f130a9561#v3","rowId":"t:13e3009f130a9561","at":1793103561168,"href":"/artikel/edit/trage-hier-einen-titel-ein-der-perfekte-urlaub-eurer-verwandten-483","title":"Für meine Oma war ein Seeausflug schon Urlaub"},{"key":"t:e366df7429f864db#v3","rowId":"t:e366df7429f864db","at":1793105448316,"href":"/artikel/edit/ki-auf-der-suche-nach-hirntumoren-wie-kuenstliche-intelligenz-die-diagnose-verbessern-kann-4601","title":"KI auf der Suche nach Hirntumoren: Wie künstliche Intelligenz die Diagnose verbessern kann"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-27T12:50:49.126Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Was dein Schlaf über deine Gesundheit verrät.","author":"Reci Arti","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:9d778f89e6561ec8#v1"},
+  {"foundAt":"2026-10-27T12:50:48.363Z","claimed":true,"reason":"geclaimt","title":"KI auf der Suche nach Hirntumoren: Wie künstliche Intelligenz die Diagnose verbessern kann","author":"Reci Arti","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:e366df7429f864db#v3"},
   {"foundAt":"2026-10-27T12:28:33.674Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Gebrauchtwagen bis 5.000 Euro – worauf ein Händler selbst achtet","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:cb869bb4eeb54944#v1"},
   {"foundAt":"2026-10-27T12:19:21.218Z","claimed":true,"reason":"geclaimt","title":"Für meine Oma war ein Seeausflug schon Urlaub","author":"Weiskopf Sarah","role":"Volontärin","version":3,"typ":"Honorar","id":"t:13e3009f130a9561#v3"},
   {"foundAt":"2026-10-27T11:56:25.027Z","claimed":true,"reason":"geclaimt","title":"Schulschluss in Sicht – und wohin mit mir?","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:51e1491c355a45cb#v1"},
@@ -203,9 +205,7 @@
   {"foundAt":"2026-10-19T11:40:44.883Z","claimed":true,"reason":"geclaimt","title":"Die KI schreibt den Code, die HTL bleibt trotzdem.","author":"Hossain Nihad","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:8053af023c101aa5#v1"},
   {"foundAt":"2026-10-19T11:01:16.224Z","claimed":false,"reason":"Version 15 (> 3)","title":"Mein Sommer in Hurghada","author":"Khalaf Yosef","role":"Volontär","version":15,"typ":"Honorar","id":"t:4d078b6832bcc92a#v15"},
   {"foundAt":"2026-10-19T11:01:15.447Z","claimed":true,"reason":"geclaimt","title":"Wie spontan ist unser Konsumverhalten wirklich?","author":"Filipov Kristian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:59ba839974c5732b#v3"},
-  {"foundAt":"2026-10-19T08:31:05.450Z","claimed":true,"reason":"geclaimt","title":"Schlaf ist wichtiger, als du denkst – Was passiert, wenn wir zu wenig schlafen?","author":"Wiltschnig Julian","role":"Volontär","version":3,"typ":"Honorar","id":"t:cdd6115f544e22ca#v3"},
-  {"foundAt":"2026-10-19T08:31:03.388Z","claimed":true,"reason":"geclaimt","title":"Ein Tesla, der fliegen kann?! Ist das wirklich die Zukunft?","author":"Wiltschnig Julian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:53c3a5b0766d8c60#v3"},
-  {"foundAt":"2026-10-19T07:31:01.209Z","claimed":true,"reason":"geclaimt","title":"Warum hat er nicht einfach gepasst?","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Honorar","id":"t:0d9e9e437ab57cf0#v3"}
+  {"foundAt":"2026-10-19T08:31:05.450Z","claimed":true,"reason":"geclaimt","title":"Schlaf ist wichtiger, als du denkst – Was passiert, wenn wir zu wenig schlafen?","author":"Wiltschnig Julian","role":"Volontär","version":3,"typ":"Honorar","id":"t:cdd6115f544e22ca#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -751,7 +751,8 @@
   "t:4de3237d7eafcc5f",
   "t:13e3009f130a9561",
   "t:51e1491c355a45cb",
-  "t:cb869bb4eeb54944"
+  "t:cb869bb4eeb54944",
+  "t:9d778f89e6561ec8"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -915,6 +916,7 @@
   "t:54bb3c577d9d4a91#v1",
   "t:7c9998cd482b314a#v1",
   "t:51e1491c355a45cb#v1",
-  "t:13e3009f130a9561#v3"
+  "t:13e3009f130a9561#v3",
+  "t:e366df7429f864db#v3"
 ]
 }

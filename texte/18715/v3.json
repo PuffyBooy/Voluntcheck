@@ -1,0 +1,68 @@
+{
+ "version": 3,
+ "gelesenAm": "2026-10-27T12:50:48.362Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/ki-auf-der-suche-nach-hirntumoren-wie-kuenstliche-intelligenz-die-diagnose-verbessern-kann-4601",
+ "liste": {
+  "author": "Reci Arti",
+  "listRole": "Volontär",
+  "profile": "https://www.campus-a-college.at/profil/58c2beafceedb71a0b93",
+  "submitted": "27.10.2026 13:43",
+  "school": "Camillo Sitte Bautechnikum"
+ },
+ "artikel": {
+  "newsId": "18715",
+  "url": "https://www.campus-a-college.at/artikel/edit/ki-auf-der-suche-nach-hirntumoren-wie-kuenstliche-intelligenz-die-diagnose-verbessern-kann-4601",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend",
+  "titel": "KI auf der Suche nach Hirntumoren: Wie künstliche Intelligenz die Diagnose verbessern kann",
+  "vorspann": "Ein Forschungsteam hat mit M-PACT ein KI-Verfahren entwickelt, das Hirntumoren bei Kindern anhand winziger DNA-Spuren im Gehirnwasser erkennen und klassifizieren kann. Die am 17. Februar 2026 in der Fachzeitschrift Nature Cancer veröffentlichte Studie zeigt, dass die Methode verschiedene Tumorarten mit hoher Genauigkeit unterscheiden kann. Damit könnte künstliche Intelligenz künftig helfen, Diagnosen zu verbessern und Krankheitsverläufe genauer zu überwachen. Bis zum Einsatz im klinischen Allta",
+  "fliesstext": "## Wenn winzige DNA-Spuren wichtige Hinweise liefern\n\nHirntumoren gehören zu den besonders schwerwiegenden Erkrankungen im Kindesalter. Um die genaue Tumorart zu bestimmen, untersuchen Ärztinnen und Ärzte häufig eine Gewebeprobe. Je nach Lage des Tumors kann die Entnahme schwierig oder mit Risiken verbunden sein. Forschende suchen deshalb nach zusätzlichen Möglichkeiten, die Diagnose genauer und schonender zu gestalten.\n\nEin neuer Ansatz nutzt dafür sogenannte zellfreie DNA. Das sind winzige DNA-Fragmente, die von Zellen freigesetzt werden. Solche Fragmente können auch im Gehirnwasser, dem sogenannten Liquor, vorkommen. Sie enthalten molekulare Informationen, die Hinweise auf einen Tumor geben können. Die Herausforderung: Bei Kindern mit Hirntumoren ist die Menge dieser DNA manchmal sehr gering.\n\nDie Forschungsgruppe entwickelte deshalb M-PACT, kurz für „Methylation-based Predictive Algorithm for CNS Tumors“. Die Ergebnisse wurden von Smith und seinem Forschungsteam in *Nature Cancer* veröffentlicht. ([Wissenschaftliche Originalstudie, 2026](https://www.nature.com/articles/s43018-026-01115-4))\n\n## Wie die künstliche Intelligenz arbeitet\n\nM-PACT untersucht bestimmte chemische Markierungen der DNA, die als DNA-Methylierung bezeichnet werden. Diese Muster unterscheiden sich je nach Zell- und Tumorart und können wie ein molekularer Fingerabdruck wirken.\n\nDas KI-System analysiert die vorhandenen Daten und vergleicht sie mit bekannten Mustern. Dabei kann es auch mit sehr kleinen DNA-Mengen arbeiten. In der Studie erreichte M-PACT bei embryonalen Tumoren des zentralen Nervensystems eine Genauigkeit von 92 Prozent in einer Benchmark-Gruppe und 88 Prozent in einer unabhängigen Validierungsgruppe. Diese Werte beziehen sich auf die untersuchten Gruppen und bedeuten nicht, dass die Methode bei jedem Kind mit derselben Sicherheit funktioniert. ([Smith et al.,](https://www.nature.com/articles/s43018-026-01115-4)*[Nature Cancer](https://www.nature.com/articles/s43018-026-01115-4)*[, 2026](https://www.nature.com/articles/s43018-026-01115-4))\n\n## Was die Methode für Kinder bedeuten könnte\n\nDie Ergebnisse könnten besonders für Kinder wichtig sein, bei denen eine Gewebeprobe schwer zu gewinnen ist oder nicht genügend Material für eine genaue molekulare Untersuchung vorhanden ist. Eine Analyse des Gehirnwassers könnte zusätzliche Informationen über die Tumorart liefern. Außerdem untersuchten die Forschenden, ob sich mit der Methode Veränderungen der Erkrankung im Verlauf erkennen lassen.\n\nDas Verfahren könnte damit langfristig helfen, Diagnosen zu präzisieren und die Entwicklung eines Tumors besser zu beobachten. Es ersetzt jedoch nicht automatisch andere Untersuchungen. Ärztinnen und Ärzte müssen die Ergebnisse weiterhin mit den Beschwerden, bildgebenden Verfahren und weiteren Laborbefunden abgleichen.\n\n## Wo die Grenzen liegen\n\nTrotz der vielversprechenden Ergebnisse ist M-PACT noch kein allgemeiner Ersatz für etablierte Diagnoseverfahren. Die Studie untersuchte bestimmte Patientengruppen und Tumorarten. Die Genauigkeit hängt unter anderem davon ab, wie viel tumorbezogene DNA in der Probe vorhanden ist und wie vollständig die analysierten Daten sind.\n\nAuch die Forschenden betonen, dass weitere prospektive Untersuchungen notwendig sind, bevor die Methode routinemäßig in der klinischen Versorgung eingesetzt werden kann. Ein KI-Ergebnis allein reicht daher nicht aus, um eine Diagnose oder Behandlung festzulegen. ([Originalstudie in](https://www.nature.com/articles/s43018-026-01115-4)*[Nature Cancer](https://www.nature.com/articles/s43018-026-01115-4)*)\n\n## Ein neuer Schritt in der Krebsdiagnostik\n\n### M-PACT zeigt, wie künstliche Intelligenz medizinische Forschung unterstützen kann. Durch die Analyse winziger DNA-Spuren könnte es künftig möglich werden, bestimmte Hirntumoren bei Kindern genauer einzuordnen und ihren Verlauf besser zu überwachen. Ob daraus ein zuverlässiges Verfahren für den breiten klinischen Einsatz wird, müssen weitere Studien zeigen. Die Entscheidung über Diagnose und Behandlung bleibt weiterhin bei den medizinischen Fachkräften.",
+  "fliesstextHtml": "<h2>Wenn winzige DNA-Spuren wichtige Hinweise liefern</h2><p>Hirntumoren gehören zu den besonders schwerwiegenden Erkrankungen im Kindesalter. Um die genaue Tumorart zu bestimmen, untersuchen Ärztinnen und Ärzte häufig eine Gewebeprobe. Je nach Lage des Tumors kann die Entnahme schwierig oder mit Risiken verbunden sein. Forschende suchen deshalb nach zusätzlichen Möglichkeiten, die Diagnose genauer und schonender zu gestalten.</p><p>Ein neuer Ansatz nutzt dafür sogenannte zellfreie DNA. Das sind winzige DNA-Fragmente, die von Zellen freigesetzt werden. Solche Fragmente können auch im Gehirnwasser, dem sogenannten Liquor, vorkommen. Sie enthalten molekulare Informationen, die Hinweise auf einen Tumor geben können. Die Herausforderung: Bei Kindern mit Hirntumoren ist die Menge dieser DNA manchmal sehr gering.</p><p>Die Forschungsgruppe entwickelte deshalb M-PACT, kurz für „Methylation-based Predictive Algorithm for CNS Tumors“. Die Ergebnisse wurden von Smith und seinem Forschungsteam in <em>Nature Cancer</em> veröffentlicht. (<a href=\"https://www.nature.com/articles/s43018-026-01115-4\" rel=\"noopener noreferrer\" target=\"_self\">Wissenschaftliche Originalstudie, 2026</a>)</p><h2>Wie die künstliche Intelligenz arbeitet</h2><p>M-PACT untersucht bestimmte chemische Markierungen der DNA, die als DNA-Methylierung bezeichnet werden. Diese Muster unterscheiden sich je nach Zell- und Tumorart und können wie ein molekularer Fingerabdruck wirken.</p><p>Das KI-System analysiert die vorhandenen Daten und vergleicht sie mit bekannten Mustern. Dabei kann es auch mit sehr kleinen DNA-Mengen arbeiten. In der Studie erreichte M-PACT bei embryonalen Tumoren des zentralen Nervensystems eine Genauigkeit von 92 Prozent in einer Benchmark-Gruppe und 88 Prozent in einer unabhängigen Validierungsgruppe. Diese Werte beziehen sich auf die untersuchten Gruppen und bedeuten nicht, dass die Methode bei jedem Kind mit derselben Sicherheit funktioniert. (<a href=\"https://www.nature.com/articles/s43018-026-01115-4\" rel=\"noopener noreferrer\" target=\"_self\">Smith et al., </a><em><a href=\"https://www.nature.com/articles/s43018-026-01115-4\" rel=\"noopener noreferrer\" target=\"_self\">Nature Cancer</a></em><a href=\"https://www.nature.com/articles/s43018-026-01115-4\" rel=\"noopener noreferrer\" target=\"_self\">, 2026</a>)</p><h2>Was die Methode für Kinder bedeuten könnte</h2><p>Die Ergebnisse könnten besonders für Kinder wichtig sein, bei denen eine Gewebeprobe schwer zu gewinnen ist oder nicht genügend Material für eine genaue molekulare Untersuchung vorhanden ist. Eine Analyse des Gehirnwassers könnte zusätzliche Informationen über die Tumorart liefern. Außerdem untersuchten die Forschenden, ob sich mit der Methode Veränderungen der Erkrankung im Verlauf erkennen lassen.</p><p>Das Verfahren könnte damit langfristig helfen, Diagnosen zu präzisieren und die Entwicklung eines Tumors besser zu beobachten. Es ersetzt jedoch nicht automatisch andere Untersuchungen. Ärztinnen und Ärzte müssen die Ergebnisse weiterhin mit den Beschwerden, bildgebenden Verfahren und weiteren Laborbefunden abgleichen.</p><h2>Wo die Grenzen liegen</h2><p>Trotz der vielversprechenden Ergebnisse ist M-PACT noch kein allgemeiner Ersatz für etablierte Diagnoseverfahren. Die Studie untersuchte bestimmte Patientengruppen und Tumorarten. Die Genauigkeit hängt unter anderem davon ab, wie viel tumorbezogene DNA in der Probe vorhanden ist und wie vollständig die analysierten Daten sind.</p><p>Auch die Forschenden betonen, dass weitere prospektive Untersuchungen notwendig sind, bevor die Methode routinemäßig in der klinischen Versorgung eingesetzt werden kann. Ein KI-Ergebnis allein reicht daher nicht aus, um eine Diagnose oder Behandlung festzulegen. (<a href=\"https://www.nature.com/articles/s43018-026-01115-4\" rel=\"noopener noreferrer\" target=\"_self\">Originalstudie in </a><em><a href=\"https://www.nature.com/articles/s43018-026-01115-4\" rel=\"noopener noreferrer\" target=\"_self\">Nature Cancer</a></em>)</p><h2>Ein neuer Schritt in der Krebsdiagnostik</h2><h3>M-PACT zeigt, wie künstliche Intelligenz medizinische Forschung unterstützen kann. Durch die Analyse winziger DNA-Spuren könnte es künftig möglich werden, bestimmte Hirntumoren bei Kindern genauer einzuordnen und ihren Verlauf besser zu überwachen. Ob daraus ein zuverlässiges Verfahren für den breiten klinischen Einsatz wird, müssen weitere Studien zeigen. Die Entscheidung über Diagnose und Behandlung bleibt weiterhin bei den medizinischen Fachkräften.  <br></h3><p><br></p>",
+  "zeichen": 3750,
+  "kategorie": "Fakten",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "normal",
+  "kampagne": "",
+  "medUni": false,
+  "honorar": false,
+  "ressort": "Wissenschaft",
+  "region": "Vorarlberg",
+  "tags": [
+   "Alternativmedizin",
+   "Diskussion",
+   "Hoffnung",
+   "Medizin"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/4601/Screenshot_2026-10-26_190207_01.png",
+    "breite": 626,
+    "hoehe": 336,
+    "bildtitel": "Leuchtender Hirntumor",
+    "bildtext": "Ein Tumor im Gehirn  doch kann künstliche Intelligenz ihn erkennen, bevor es zu spät ist? Neue Forschung zeigt, wie KI die Diagnose revolutionieren könnte.",
+    "copyright": "Google Bild"
+   }
+  ],
+  "coAutorenVorschlag": "",
+  "coAutoren": [],
+  "autorUid": "4601",
+  "schule": {
+   "name": "Camillo Sitte Bautechnikum",
+   "adresse": "1030 Wien, Leberstraße 4C",
+   "plz": "1030",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "Du erklärst verständlich, wie M-PACT arbeitet, und benennst auch die Grenzen der Methode, das ist bei einem medizinischen Thema besonders wichtig! Ergänze bitte früh im Text den Schwerpunkt der Untersuchung: Hirntumoren bei Kindern. Repariere außerdem den abgebrochenen Vorspann bei „Die Methode könnte k“ und beginne mit dem konkreten Forschungsergebnis statt mit „Jede Minute zählt“. Die Zwischenüberschrift vor dem ersten Absatz kannst du entfernen und die Quellen bei den jeweiligen Aussagen im Text zuordnen. Zur Bildquelle müssen wir erneut nachhaken: Trotz der bisherigen Hinweise steht weiterhin „Google Bild“ dort. Google ist eine Suchmaschine und liefert keine Nutzungserlaubnis. Bitte ersetze das Bild durch ein eigenes Foto oder ein nachweislich passend lizenziertes Bild, etwa von Pexels oder Pixabay, und gib die Originalquelle sowie den Namen der Fotografin oder des Fotografen an. Ohne geklärte Bildrechte können wir den Beitrag mit diesem Bild nicht veröffentlichen.",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}
