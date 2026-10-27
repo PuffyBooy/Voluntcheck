@@ -299,13 +299,15 @@ Kommt nichts: Themenname in App und Secret vergleichen (Groß-/Kleinschreibung!)
 Browser öffnen – dort stehen die Nachrichten der letzten 12 Stunden. Meldet der Lauf „Tageslimit erreicht“: kostenloses
 Konto auf ntfy.sh anlegen, unter Account → Access tokens einen Token erzeugen und als Secret `NTFY_TOKEN` eintragen.
 
-Danach läuft es von selbst: standardmäßig **alle 10 Minuten zwischen 8 und 22 Uhr** (gestartet von cron-job.org, siehe
-unten; Intervall und Zeitfenster stellst du in der Steuerzentrale ein, siehe „⏱️ Prüf-Takt“). Außerhalb des
+Danach läuft es von selbst: standardmäßig **alle 10 Minuten zwischen 8 und 22 Uhr, jeden Tag** (gestartet vom
+Start-Takt – Server-Timer oder cron-job.org, siehe „⏰ Start-Takt“ unten; Intervall, Zeitfenster und Wochentage stellst du
+in der Steuerzentrale ein, siehe „⏱️ Prüf-Takt“). Außerhalb des
 Zeitfensters beendet sich jeder Lauf nach Sekunden. Was abends/nachts eingereicht wird, wird ab Beginn des Fensters
 geclaimt.
 
 **Wichtig:** GitHub garantiert geplante Läufe nicht – bei diesem Repo kamen sie praktisch gar nicht. Deshalb startet
-ausschließlich **cron-job.org** die Prüfung (siehe „Pünktlich starten mit cron-job.org“ unten).
+ausschließlich der **Start-Takt** die Prüfung: ein Timer auf dem eigenen Server oder cron-job.org (siehe „⏰ Start-Takt“
+unten).
 
 - **Zugriff auf die Artikelverwaltung** (`lib/admin.js`): meldet sich an, ruft die Artikelliste ab – genau die Abfrage,
   die die Seite `/artikel` beim Filtern selbst macht – und meldet sich wieder ab. Sonst wird nichts geklickt, gesendet
@@ -323,10 +325,39 @@ ausschließlich **cron-job.org** die Prüfung (siehe „Pünktlich starten mit c
 - **Nachrichten:** Titel „Volontärs-Alarm: 3 neue Texte (1/3)“ mit 🚨 und campus-Logo; darunter Titel, Name · Rang ·
   Ressort · Schule und ein Knopf „In der Verwaltung öffnen“.
 
-### Pünktlich starten mit cron-job.org
+### ⏰ Start-Takt (wer den Bot startet)
 
-cron-job.org drückt per Internet-Aufruf den „Run workflow“-Knopf – pünktlich nach Zeitplan. Wann davon wirklich geprüft
-wird, entscheidet der Prüf-Takt (siehe unten): cron-job.org gibt nur vor, wie oft der Bot höchstens nachsehen kann.
+Der Start-Takt drückt per Internet-Aufruf den „Run workflow“-Knopf von **Volontärs-Check** – pünktlich alle 5 Minuten,
+rund um die Uhr. Wann davon wirklich geprüft wird, entscheidet der Prüf-Takt (siehe unten): der Start-Takt gibt nur vor,
+wie oft der Bot höchstens nachsehen kann. Zwei Möglichkeiten – **nur eine davon aktiv lassen** (beide zugleich schaden
+nicht, der Prüf-Takt überspringt den zweiten Start, kosten aber Läufe):
+
+#### Variante A: Timer auf dem eigenen Server (empfohlen)
+
+Läuft der Bot ohnehin auf dem eigenen Server (siehe „🖥️ Auf eigenem Server laufen lassen“), startet ihn dort ein
+systemd-Timer – ohne fremden Dienst, ohne E-Mail-Konto, ohne Zeitzonen-Einstellung.
+
+1. **GitHub-Token** anlegen wie unten bei Variante B, Schritt 1 (Fine-grained, nur `Voluntcheck`, „Actions: Read and
+   write“) – ein vorhandenes cron-job.org-Token geht auch.
+2. Am Server:
+   ```bash
+   cd Voluntcheck && git pull
+   sudo bash scripts/server-takt.sh
+   ```
+   Das Skript fragt einmal nach dem Token (Eingabe unsichtbar) und speichert es nur für root lesbar in
+   `/etc/voluntbot/takt.env`. Es legt `voluntbot-takt.service` (startet `check.yml` über die GitHub-API mit
+   `{"ref":"main","inputs":{"test":"false"}}`, läuft als eigener, rechteloser Benutzer) und `voluntbot-takt.timer`
+   (alle 5 Min., `OnCalendar=*:0/5`) an, schaltet den Timer ein und startet einmal sofort zum Test – „Volontärs-Check
+   gestartet (HTTP 204)“ = alles gut.
+3. **Bei cron-job.org den Cronjob für den Volontärs-Check deaktivieren** (der Turbo-Cronjob ohne Zeitplan kann bleiben).
+
+Mehrfach ausführbar ohne Schaden. Token erneuern: `sudo bash scripts/server-takt.sh --neuer-token`. Wieder entfernen
+(Timer aus, Dateien weg): `sudo bash scripts/server-takt.sh --entfernen`. Log: `journalctl -u voluntbot-takt.service`,
+nächste Starts: `systemctl list-timers voluntbot-takt.timer`. Die **Zeitumstellung** erledigt sich damit von selbst: der
+Timer startet stur alle 5 Minuten, Zeitfenster und Wochentage rechnet der Bot in Wiener Zeit. Fehlermeldungen im Log
+(HTTP 401/403/404/422) bedeuten dasselbe wie unten bei cron-job.org.
+
+#### Variante B: cron-job.org
 
 1. **GitHub-Token:** github.com → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
    Generate new token.
@@ -338,8 +369,9 @@ wird, entscheidet der Prüf-Takt (siehe unten): cron-job.org gibt nur vor, wie o
    - Reiter **COMMON**
      - URL: `https://api.github.com/repos/PuffyBooy/Voluntcheck/actions/workflows/check.yml/dispatches`
      - Zeitplan „Custom“:
-       - **Bot auf dem eigenen Server** (empfohlen): **alle 5 Minuten, ganztägig** – Minuten `0, 5, 10, …, 55`,
-         Stunden `0`–`23`, alle Tage. Dann steuert die Steuerzentrale alles (Intervall und Zeitfenster).
+       - **Bot auf dem eigenen Server:** **alle 5 Minuten, ganztägig** – Minuten `0, 5, 10, …, 55`, Stunden `0`–`23`,
+         alle Tage. Dann steuert die Steuerzentrale alles (Intervall, Zeitfenster, Wochentage). Die Zeitzone ist dabei
+         egal. (Auf dem eigenen Server geht es mit Variante A noch einfacher.)
        - **Bot auf GitHub-Rechnern:** gröber lassen, z. B. Minuten `0, 10, 20, 30, 40, 50`, Stunden `8`–`21` (jeder
          Start kostet ca. 1 Actions-Minute, auch wenn er übersprungen wird – siehe „⏱️ Prüf-Takt“).
    - Reiter **ADVANCED**
@@ -364,16 +396,19 @@ wird, entscheidet der Prüf-Takt (siehe unten): cron-job.org gibt nur vor, wie o
 ### ⏱️ Prüf-Takt (wie oft und wann geprüft wird)
 
 In der Steuerzentrale (Übersicht → **Prüf-Takt**) stellst du ein, **in welchem Intervall** (alle 5, 10, 15, 20, 30, 45
-oder 60 Min.) und **in welchem Zeitfenster** (von–bis Uhr, Wien; „bis“ zählt nicht mehr dazu, 0–24 = rund um die Uhr)
-der Bot prüft. Standard: alle 10 Min. von 8 bis 22 Uhr. Gespeichert wird das wie „Wer claimt?“ vom Workflow
-**Bot-Einstellung** (`einstellungen.json` im Branch `state`: `intervallMin`, `vonStunde`, `bisStunde`), mit Bestätigung
-aufs Handy („Bot-Einstellung: prüft alle 15 Min.“, „Bot-Einstellung: prüft 7–23 Uhr“). Ohne Geldfass: **Actions →
-Bot-Einstellung → Run workflow** → `intervall`, `von`, `bis` (`unverändert` lässt den Wert; „von“ muss vor „bis“
-liegen, sonst wird nichts gespeichert).
+oder 60 Min.), **an welchen Wochentagen** (Schalter Mo … So, Schnellwahl „täglich“ / „Mo–Fr“) und **in welchem
+Zeitfenster** (von–bis Uhr, Wien; „bis“ zählt nicht mehr dazu, 0–24 = rund um die Uhr) der Bot prüft. Standard: alle
+10 Min. von 8 bis 22 Uhr, jeden Tag. Gespeichert wird das wie „Wer claimt?“ vom Workflow **Bot-Einstellung**
+(`einstellungen.json` im Branch `state`: `intervallMin`, `vonStunde`, `bisStunde`, `tage` = Liste der Wochentage
+1 = Mo … 7 = So), mit Bestätigung aufs Handy („Bot-Einstellung: prüft alle 15 Min.“, „Bot-Einstellung: prüft 7–23 Uhr“,
+„Bot-Einstellung: prüft Mo–Fr“). Ohne Geldfass: **Actions → Bot-Einstellung → Run workflow** → `intervall`, `von`,
+`bis`, `tage` (`unverändert` lässt den Wert; „von“ muss vor „bis“ liegen, sonst wird nichts gespeichert; `tage` als
+Ziffern, z. B. `12345` = Mo–Fr, `67` = Sa und So, `1234567` = täglich).
 
-So wirkt es: cron-job.org startet den Volontärs-Check weiter nach seinem Zeitplan. Der erste Schritt **„Zeitfenster und
-Takt“** liest `einstellungen.json` und `lauf.json` über die GitHub-API (noch vor dem Checkout – ein übersprungener Lauf
-dauert nur Sekunden) und überspringt den Lauf,
+So wirkt es: der Start-Takt (Server-Timer oder cron-job.org) startet den Volontärs-Check weiter nach seinem Zeitplan.
+Der erste Schritt **„Zeitfenster und Takt“** liest `einstellungen.json` und `lauf.json` über die GitHub-API (noch vor dem
+Checkout – ein übersprungener Lauf dauert nur Sekunden) und überspringt den Lauf,
+- wenn heute in Wien kein eingestellter Wochentag ist („Prüft nur Mo–Fr: in Wien ist heute Sa – Lauf übersprungen“),
 - wenn es in Wien außerhalb des Zeitfensters ist, oder
 - wenn die letzte echte Prüfung (`lauf.json`, schreibt `check.js` mit der Startzeit) weniger als Intervall − 90 s her ist
   („Takt: letzte Prüfung vor 4 Min., Intervall 10 Min. – übersprungen“). Die 90 s fangen kleine Verspätungen ab.
@@ -382,14 +417,15 @@ Test-Läufe, **Turbo** und **▶️ Jetzt prüfen** (Eingabe `sofort`) laufen im
 gilt der Standard; ist die GitHub-API gestört, wird lieber einmal zu viel geprüft. Test-Läufe und der Modus `aus`
 zählen nicht als Prüfung.
 
-**cron-job.org dafür einstellen:** **alle 5 Minuten, ganztägig (0–23 Uhr)** – dann steuert die Steuerzentrale alles,
-und das kürzeste Intervall (5 Min.) geht auch. Öfter als cron-job.org startet, kann der Bot nicht prüfen; die
-Steuerzentrale zeigt, wie oft cron-job.org zurzeit startet, und warnt, wenn das Intervall kürzer ist.
+**Start-Takt dafür:** **alle 5 Minuten, rund um die Uhr** (Server-Timer von selbst, bei cron-job.org Stunden 0–23) –
+dann steuert die Steuerzentrale alles, und das kürzeste Intervall (5 Min.) geht auch. Öfter als der Start-Takt startet,
+kann der Bot nicht prüfen; die Steuerzentrale zeigt, wie oft er zurzeit gestartet wird, und warnt, wenn das Intervall
+kürzer ist.
 
 **Kosten:** Auf dem **eigenen Server** kosten übersprungene Läufe nichts (ein paar Sekunden). Bei **GitHub-Rechnern**
 zählt jeder Lauf – auch ein übersprungener – als ca. 1 Actions-Minute: alle 5 Min. rund um die Uhr wären 288 Läufe am
 Tag (≈ 8.600 Min. im Monat, fast das Dreifache des Kontingents). Dort cron-job.org gröber lassen (z. B. alle 10 Min. von
-8 bis 22 Uhr) und im Prüf-Takt höchstens seltener prüfen lassen. Für schnelleres Prüfen auf Zeit bleibt **⚡ Turbo**.
+8 bis 22 Uhr, ggf. nur Mo–Fr) und im Prüf-Takt höchstens seltener prüfen lassen. Für schnelleres Prüfen auf Zeit bleibt **⚡ Turbo**.
 
 ### Bot-Modus (Bot-Schalter)
 
@@ -403,15 +439,18 @@ den Modus wählen:
 - **aus** – der Bot macht gar nichts mehr (Test-Läufe, Turbo und Textkontrolle von Hand funktionieren trotzdem).
 
 Der Modus wird als `mode.json` im Branch `state` gespeichert und gilt ab dem nächsten Lauf; du bekommst
-eine Bestätigung aufs Handy. Hinweis: Auch bei „aus“ startet cron-job.org weiter Läufe (je ca. 1 Actions-Minute).
-Wer länger pausiert, kann zusätzlich den Cronjob bei cron-job.org deaktivieren.
+eine Bestätigung aufs Handy. Hinweis: Auch bei „aus“ startet der Start-Takt weiter Läufe (bei GitHub-Rechnern je ca.
+1 Actions-Minute). Wer länger pausiert, kann zusätzlich den Cronjob bei cron-job.org deaktivieren bzw. den Server-Timer
+mit `sudo systemctl stop voluntbot-takt.timer` anhalten (`start` = wieder an; nach einem Neustart des Servers läuft er
+von selbst wieder, ganz aus: `--entfernen`).
 
 ### 🖥️ Auf eigenem Server laufen lassen (spart Actions-Minuten)
 
 Jeder Lauf bei GitHub zählt als volle Minute – die Prüfungen alle 10 Minuten brauchen so schon gut 2.500 der 3.000
 Minuten im Monat. Auf einem eigenen Ubuntu-Server (ohne Desktop reicht) laufen dieselben Workflows ohne Actions-Minuten;
-Steuerzentrale, cron-job.org, Freigabe und ntfy bleiben genau gleich. Dort lohnt es sich, cron-job.org auf **alle 5 Min.
-ganztägig** zu stellen und Intervall und Zeitfenster nur noch in der Steuerzentrale zu wählen (siehe „⏱️ Prüf-Takt“).
+Steuerzentrale, Freigabe und ntfy bleiben genau gleich. Dort lohnt es sich, den Start-Takt auf **alle 5 Min. rund um
+die Uhr** zu stellen – am einfachsten mit dem Server-Timer `scripts/server-takt.sh` (siehe „⏰ Start-Takt“, Variante A)
+– und Intervall, Zeitfenster und Wochentage nur noch in der Steuerzentrale zu wählen (siehe „⏱️ Prüf-Takt“).
 
 1. GitHub → Repo → **Settings → Actions → Runners → New self-hosted runner → Linux**. Das dort angezeigte Token
    (`--token …`, gilt 1 Stunde) kopieren – die übrigen Befehle der Seite braucht es nicht.
@@ -430,9 +469,10 @@ ganztägig** zu stellen und Intervall und Zeitfenster nur noch in der Steuerzent
    Steuerzentrale: Repo → Settings → Secrets and variables → Actions → Variables → `RUNNER` = `voluntcheck`.
 
 Ab dann laufen alle Bot-Läufe auf dem Server. **Zurück zu GitHub:** in der Steuerzentrale **☁️ GitHub** (löscht die
-Variable und bricht Läufe ab, die noch auf den Server warten – die blockieren sonst die Reihe). **cron-job.org startet
-die Läufe weiter**, der Schalter bestimmt nur, wo sie laufen – zurück auf GitHub den Zeitplan bei cron-job.org wieder
-gröber stellen (jeder Start kostet dort Actions-Minuten).
+Variable und bricht Läufe ab, die noch auf den Server warten – die blockieren sonst die Reihe). **Der Start-Takt
+(Server-Timer oder cron-job.org) startet die Läufe weiter**, der Schalter bestimmt nur, wo sie laufen – zurück auf GitHub
+den Start-Takt wieder gröber stellen (jeder Start kostet dort Actions-Minuten): Server-Timer mit
+`sudo bash scripts/server-takt.sh --entfernen` abschalten und cron-job.org gröber wieder aktivieren.
 
 Gut zu wissen:
 - Der Server muss durchlaufen und online sein. Ist er aus, bleiben die Läufe hängen – der erste wartet bis zu 24 Std. auf
@@ -518,7 +558,9 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 - `lib/team.js` – Team aus dem Geldfass laden (mit den „Mein Bot“-Einstellungen), Zugangsdaten entschlüsseln,
   Selbst-Sperre, Login-Status, Reservierungen und Bot-Puls melden
 - `.github/workflows/einstellung.yml` – Bot-Einstellung: gleichzeitig, Claimen für dich / fürs Team, Prüf-Takt
-  (Intervall, Zeitfenster)
+  (Intervall, Zeitfenster, Wochentage)
+- `scripts/server-runner.sh` – eigenen GitHub-Runner auf einem Ubuntu-Server einrichten
+- `scripts/server-takt.sh` – Start-Takt auf dem eigenen Server (systemd-Timer alle 5 Min., statt cron-job.org)
 - `docs/index.html` – nur noch der Hinweis „Steuerzentrale umgezogen“ und die Weiterleitung alter Links (frühere
   GitHub-Pages-Seite)
 - `scripts/team-schluessel.js` – Schlüsselpaar und API-Token für die Team-Funktion erzeugen

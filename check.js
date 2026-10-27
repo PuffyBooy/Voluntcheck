@@ -56,15 +56,21 @@ const MAX_ACTIVE = (() => {
 //   teamClaimen aus – für niemanden aus dem Team claimen; Benachrichtigungen ans Team laufen weiter
 const ICH_CLAIMEN = SETTINGS.ichClaimen !== false;
 const TEAM_CLAIMEN = SETTINGS.teamClaimen !== false;
-// Prüf-Takt (Steuerzentrale → Prüf-Takt): alle intervallMin Minuten zwischen vonStunde und bisStunde (Wien, bis exklusiv).
-// Übersprungen wird schon im Workflow (Schritt „Zeitfenster und Takt“, dieselben Standardwerte) – hier nur für lauf.json
-// und den Bot-Puls im Geldfass. Fehlt ein Wert oder passt er nicht: alle 10 Min. von 8 bis 22 Uhr wie bisher.
+// Prüf-Takt (Steuerzentrale → Prüf-Takt): alle intervallMin Minuten zwischen vonStunde und bisStunde (Wien, bis exklusiv),
+// nur an den Wochentagen tage (ISO: 1 = Mo … 7 = So). Übersprungen wird schon im Workflow (Schritt „Zeitfenster und Takt“,
+// dieselben Standardwerte) – hier nur für lauf.json und den Bot-Puls im Geldfass. Fehlt ein Wert oder passt er nicht: alle
+// 10 Min. von 8 bis 22 Uhr, jeden Tag, wie bisher.
 const TAKT = (() => {
   const intervallMin = [5, 10, 15, 20, 30, 45, 60].includes(SETTINGS.intervallMin) ? SETTINGS.intervallMin : 10;
   const stunde = (h, min, max, std) => (Number.isInteger(h) && h >= min && h <= max ? h : std);
   const vonStunde = stunde(SETTINGS.vonStunde, 0, 23, 8);
   const bisStunde = stunde(SETTINGS.bisStunde, 1, 24, 22);
-  return vonStunde < bisStunde ? { intervallMin, vonStunde, bisStunde } : { intervallMin, vonStunde: 8, bisStunde: 22 };
+  const t = SETTINGS.tage;
+  const tage =
+    Array.isArray(t) && t.length && t.every((d) => Number.isInteger(d) && d >= 1 && d <= 7)
+      ? [...new Set(t)].sort((a, b) => a - b)
+      : [1, 2, 3, 4, 5, 6, 7];
+  return vonStunde < bisStunde ? { intervallMin, vonStunde, bisStunde, tage } : { intervallMin, vonStunde: 8, bisStunde: 22, tage };
 })();
 // Turbo: auf Knopfdruck X Minuten lang alle 30 s prüfen und sofort claimen, ohne Gleichzeitig-Limit (max. TURBO_MAX_CLAIMS).
 const TURBO_MIN = Math.min(120, Math.max(0, +(process.env.TURBO_MINUTES || 0)));
