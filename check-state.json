@@ -6,6 +6,7 @@
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-27T10:01:14.373Z","notify":true,"reason":"Volontär*in, Version 1","title":"Sofa, Schule, Sport? Der Kampf gegen meinen inneren Schweinehund!","author":"Stregl Jannis","role":"Volontär","typ":"wie viel bewegung steckt in meinem leben honorar 18693 special type","id":"t:bf7f476bde65480a"},
   {"foundAt":"2026-10-27T09:50:43.661Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wie sich die Vorstellung von Urlaub geändert hat","author":"Weiskopf Sarah","role":"Volontärin","typ":"der perfekte urlaub eurer verwandten honorar 18678 special type","id":"t:b99600c992156ac1"},
   {"foundAt":"2026-10-27T09:31:04.311Z","notify":false,"reason":"Version 7 (> 3)","title":"„Bist du jüdisch?“ Warum diese Frage mehr verrät, als wir denken","author":"Haindl Florentina","role":"Volontärin","typ":"antisemitismus unter jugendlichen wann zeigt die frage nach jüdischer herkunft ehrliches interesse honorar 18689 special type","id":"t:97bff0ab021dcff5"},
   {"foundAt":"2026-10-27T07:50:45.153Z","notify":true,"reason":"Volontär*in, Version 1","title":"Was bedeutet Musik für mich?","author":"Weiskopf Sarah","role":"Volontärin","typ":"","id":"t:7b3e752afb4a0546"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-19T06:31:00.188Z","claimed":true,"reason":"geclaimt","title":"Mehr als nur Einkaufen – mein perfekter Shop","author":"Leuthner Yvonne","role":"Volontärin","version":3,"typ":"Sachpreis","id":"t:f832a3c2bdbf0074#v3"},
   {"foundAt":"2026-10-19T06:20:48.396Z","claimed":true,"reason":"geclaimt","title":"Wie mich ein 2,50-Euro-Buch aus dem Doomscrolling holte","author":"Hossain Nihad","role":"Volontär","version":1,"typ":"Honorar","id":"t:838ecbe6cc55883f#v1"},
   {"foundAt":"2026-10-19T06:20:46.361Z","claimed":true,"reason":"geclaimt","title":"30 Euro für eine Stunde Nachhilfe – entscheidet Geld über gute Noten?","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:06cdcc013c1f6140#v3"},
-  {"foundAt":"2026-10-19T06:10:46.629Z","claimed":true,"reason":"geclaimt","title":"Ein Tesla, der fliegen kann?! Ist das wirklich die Zukunft?","author":"Wiltschnig Julian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:53c3a5b0766d8c60#v1"},
-  {"foundAt":"2026-10-19T06:01:20.106Z","claimed":true,"reason":"geclaimt","title":"Handy aus, Schlaf an? Mein Selbstversuch","author":"Leuthner Yvonne","role":"Volontärin","version":1,"typ":"Honorar","id":"t:3fa71066456ebe5c#v1"}
+  {"foundAt":"2026-10-19T06:10:46.629Z","claimed":true,"reason":"geclaimt","title":"Ein Tesla, der fliegen kann?! Ist das wirklich die Zukunft?","author":"Wiltschnig Julian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:53c3a5b0766d8c60#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -744,7 +744,8 @@
   "t:5b5137d1889b3d19",
   "t:7b3e752afb4a0546",
   "t:97bff0ab021dcff5",
-  "t:b99600c992156ac1"
+  "t:b99600c992156ac1",
+  "t:bf7f476bde65480a"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
