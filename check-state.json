@@ -2,10 +2,11 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1792649451900,
 "claimInitialized": true,
-"active": [{"key":"t:7c9998cd482b314a#v1","rowId":"t:7c9998cd482b314a","at":1793042451007,"href":"/artikel/edit/echt-oder-doch-nur-ki-warum-wir-unbedingt-eine-kennzeichnung-brauchen-4612","title":"Echt oder doch nur KI? Warum wir unbedingt eine Kennzeichnung brauchen"}],
+"active": [{"key":"t:51e1491c355a45cb#v1","rowId":"t:51e1491c355a45cb","at":1793102184972,"href":"/artikel/edit/schulschluss-in-sicht-und-wohin-mit-mir-4614","title":"Schulschluss in Sicht – und wohin mit mir?"}],
 "queue": {},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-27T11:56:25.027Z","claimed":true,"reason":"geclaimt","title":"Schulschluss in Sicht – und wohin mit mir?","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:51e1491c355a45cb#v1"},
   {"foundAt":"2026-10-27T11:20:44.311Z","notify":true,"reason":"Volontär*in, Version 3","title":"Für meine Oma war ein Seeausflug schon Urlaub","author":"Weiskopf Sarah","role":"Volontärin","typ":"der perfekte urlaub eurer verwandten honorar 18705 special type","id":"t:13e3009f130a9561"},
   {"foundAt":"2026-10-27T11:10:49.140Z","notify":true,"reason":"Volontär*in, Version 1","title":"Gegen den Strom: Antisemitische Begriffe in unserer Alltagssprache","author":"Schäfer Sofie","role":"Volontärin","typ":"","id":"t:4de3237d7eafcc5f"},
   {"foundAt":"2026-10-27T10:10:47.780Z","notify":false,"reason":"Version 5 (> 3)","title":"37 Schulstunden – und wann bleibt Zeit für mich?","author":"Alfrih Nour","role":"Volontärin","typ":"","id":"t:4190e96999fe3ff9"},
@@ -204,8 +205,7 @@
   {"foundAt":"2026-10-19T08:31:03.388Z","claimed":true,"reason":"geclaimt","title":"Ein Tesla, der fliegen kann?! Ist das wirklich die Zukunft?","author":"Wiltschnig Julian","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:53c3a5b0766d8c60#v3"},
   {"foundAt":"2026-10-19T07:31:01.209Z","claimed":true,"reason":"geclaimt","title":"Warum hat er nicht einfach gepasst?","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Honorar","id":"t:0d9e9e437ab57cf0#v3"},
   {"foundAt":"2026-10-19T07:01:10.725Z","claimed":false,"reason":"Version 5 (> 3)","title":"30 Euro oder 10 Euro für Nachhilfe – macht der Preis den Unterschied?","author":"Nalbandian Arsen","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:b591b15d75b6f33f#v5"},
-  {"foundAt":"2026-10-19T06:50:46.015Z","claimed":true,"reason":"geclaimt","title":"Warum sehen wir die Fehler anderer schneller als unsere eigenen?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Honorar","id":"t:459caccf83916dc6#v1"},
-  {"foundAt":"2026-10-19T06:31:04.758Z","claimed":true,"reason":"geclaimt","title":"Warum hören Jugendliche mit Fußball auf, obwohl sie ihn lieben?","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:60234c85ba1a42e6#v3"}
+  {"foundAt":"2026-10-19T06:50:46.015Z","claimed":true,"reason":"geclaimt","title":"Warum sehen wir die Fehler anderer schneller als unsere eigenen?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Honorar","id":"t:459caccf83916dc6#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -749,7 +749,8 @@
   "t:e366df7429f864db",
   "t:4190e96999fe3ff9",
   "t:4de3237d7eafcc5f",
-  "t:13e3009f130a9561"
+  "t:13e3009f130a9561",
+  "t:51e1491c355a45cb"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -911,6 +912,7 @@
   "t:a9c8d6ae9474d021#v1",
   "t:feeb7ec2ae343be9#v3",
   "t:54bb3c577d9d4a91#v1",
-  "t:7c9998cd482b314a#v1"
+  "t:7c9998cd482b314a#v1",
+  "t:51e1491c355a45cb#v1"
 ]
 }
