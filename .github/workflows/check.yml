@@ -32,7 +32,8 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Repo-Variable RUNNER = Label eines eigenen Runners (z. B. voluntcheck, siehe README „Auf eigenem Server“), sonst GitHub
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     # Turbo + Textkontrolle (bis zu 3 Texte, ca. 25 Min.) müssen hineinpassen – ohne Turbo bzw. bis 20 Min. Turbo: 45
     timeout-minutes: ${{ inputs.turbo && fromJSON('{"30":55,"45":70,"60":85,"90":115,"120":145}')[inputs.turbo_minuten] || 45 }}
     steps:
@@ -48,11 +49,18 @@ jobs:
       - uses: actions/checkout@v5
         if: steps.pause.outputs.skip != 'true'
 
+      # Eigenes Node für den Lauf (auf einem eigenen Server bleibt dessen Node unberührt)
+      - uses: actions/setup-node@v5
+        if: steps.pause.outputs.skip != 'true'
+        with:
+          node-version: 22
+
       - name: Zustand aus Branch "state" holen
         if: steps.pause.outputs.skip != 'true'
         run: |
           git config user.name "volontaers-alarm"
           git config user.email "volontaers-alarm@users.noreply.github.com"
+          rm -rf state-dir && git worktree prune
           if git ls-remote --exit-code --heads origin state >/dev/null; then
             git fetch --depth=1 origin state
             git worktree add --detach state-dir FETCH_HEAD
@@ -82,12 +90,6 @@ jobs:
 
       # Textkontrolle (Dry-Run): nur wenn oben ein Text geclaimt und ausgelesen wurde (Modus „korrigieren“, API-Key da,
       # Monatslimit nicht erreicht). Im selben Job statt in einem zweiten – das spart pro Prüfung Actions-Minuten.
-      - uses: actions/setup-node@v5
-        if: steps.pruefen.outputs.zu_pruefen == 'true'
-        with:
-          node-version: 22
-          cache: npm
-
       - name: Abhängigkeiten für die Textkontrolle
         if: steps.pruefen.outputs.zu_pruefen == 'true'
         run: npm ci --omit=dev --no-audit --no-fund

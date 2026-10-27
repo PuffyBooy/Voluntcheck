@@ -160,7 +160,7 @@ const WF = { 'check.yml': 'Prüfung', 'schalter.yml': 'Bot-Schalter', 'einstellu
 async function showOverview() {
   const view = $('#view');
   fill(view, h('p', { class: 'muted' }, 'Lade Status …'));
-  const [modeRaw, stateRaw, kostenRaw, queueRaw, runs, cfgRaw, setRaw] = await Promise.all([
+  const [modeRaw, stateRaw, kostenRaw, queueRaw, runs, cfgRaw, setRaw, checkRunning] = await Promise.all([
     loadState('mode.json').catch(() => '{}'),
     loadState('check-state.json').catch(() => '{}'),
     loadState('pruefungen/kosten.json').catch(() => '{}'),
@@ -168,6 +168,8 @@ async function showOverview() {
     gh('/actions/runs?per_page=12').catch(() => ({ workflow_runs: [] })),
     gh(`/contents/config.json?ref=main&t=${Date.now()}`, { raw: true }).catch(() => '{}'),
     loadState('einstellungen.json').catch(() => '{}'),
+    // laufende Prüfungen eigens abfragen: bei einem langen Turbo rutscht er sonst hinter die wartenden Läufe aus der Liste
+    gh('/actions/workflows/check.yml/runs?status=in_progress&per_page=5').catch(() => ({ workflow_runs: [] })),
   ]);
   const parse = (t, d) => { try { return JSON.parse(t); } catch { return d; } };
   const mode = ({ an: 'korrigieren', 'nur-melden': 'benachrichtigen' })[parse(modeRaw, {}).mode] || parse(modeRaw, {}).mode || 'korrigieren';
@@ -184,7 +186,14 @@ async function showOverview() {
   // Turbo-Läufe tragen den Namen „⚡ Turbo N Min.“ (run-name in check.yml)
   const isTurbo = (r) => /(^|\/)check\.yml$/.test(r.path || '') && /Turbo/.test(r.display_title || '');
   const runName = (r) => (isTurbo(r) ? r.display_title : WF[(r.path || '').split('/').pop()] || r.name);
-  const turboRun = running.find(isTurbo);
+  // „Läuft gerade“: was wirklich läuft, dazu wie viele Läufe warten
+  const laeuftText = () => {
+    const aktiv = running.filter((r) => r.status === 'in_progress');
+    if (turboRun && !aktiv.some((r) => r.id === turboRun.id)) aktiv.unshift(turboRun);
+    const wartend = running.filter((r) => r.status !== 'in_progress' && (!turboRun || r.id !== turboRun.id)).length;
+    return [aktiv.map(runName).join(', ') || '–', wartend ? `${wartend} ${wartend === 1 ? 'wartet' : 'warten'}` : ''].filter(Boolean).join(' · ');
+  };
+  const turboRun = (checkRunning.workflow_runs || []).find(isTurbo) || running.find((r) => isTurbo(r) && r.status === 'in_progress') || running.find(isTurbo);
   const msg = h('div', { class: 'msg', hidden: true });
   const say = (t, kind = '') => { msg.hidden = false; msg.className = 'msg ' + kind; msg.textContent = t; };
   const busy = (on) => [...view.querySelectorAll('button')].forEach((b) => (b.disabled = on));
@@ -249,7 +258,7 @@ async function showOverview() {
         h('dt', {}, `Reserviert (${active.length} von ${maxGleichzeitig})`), h('dd', {}, active.length ? active.map((a) => h('div', {}, `${a.title || a.key} – noch ${Math.max(0, 60 - Math.round((now - a.at) / 60000))} Min.`)) : '–'),
         h('dt', {}, 'Wartet auf Prüfung'), h('dd', {}, queue.length ? queue.map((q) => h('div', {}, `${q.titel} (Runde ${q.version})`)) : '–'),
         h('dt', {}, `Monat ${monat}`), h('dd', {}, `${k.texte || 0} Texte geprüft · ${limits.join(' · ')}`),
-        h('dt', {}, 'Läuft gerade'), h('dd', {}, running.length ? running.map(runName).join(', ') : 'nichts'))),
+        h('dt', {}, 'Läuft gerade'), h('dd', {}, running.length || turboRun ? laeuftText() : 'nichts'))),
     h('div', { class: 'card' },
       h('h2', { style: 'margin-top:0' }, 'Letzte Läufe'),
       h('table', {}, h('tbody', {}, (runs.workflow_runs || []).slice(0, 10).map((r) => h('tr', {},
