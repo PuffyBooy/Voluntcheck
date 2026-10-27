@@ -134,7 +134,7 @@ async function gh(path, opts = {}) {
   });
   if (res.status === 401 || res.status === 403) throw new Error(`GitHub sagt ${res.status} – Token ungültig oder ohne die nötigen Rechte`);
   if (!res.ok && res.status !== 204) throw new Error(`GitHub ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  if (res.status === 204) return null;
+  if (res.status === 204 || res.status === 202) return null;
   return opts.raw ? res.text() : res.json();
 }
 const loadReview = async (id) => JSON.parse(await gh(`/contents/pruefungen/${encodeURIComponent(id)}.json?ref=state&t=${Date.now()}`, { raw: true }));
@@ -181,6 +181,10 @@ async function showOverview() {
   const now = Date.now();
   const active = (st.active || []).filter((a) => now - a.at < 60 * 60000);
   const running = (runs.workflow_runs || []).filter((r) => r.status !== 'completed');
+  // Turbo-Läufe tragen den Namen „⚡ Turbo N Min.“ (run-name in check.yml)
+  const isTurbo = (r) => /(^|\/)check\.yml$/.test(r.path || '') && /Turbo/.test(r.display_title || '');
+  const runName = (r) => (isTurbo(r) ? r.display_title : WF[(r.path || '').split('/').pop()] || r.name);
+  const turboRun = running.find(isTurbo);
   const msg = h('div', { class: 'msg', hidden: true });
   const say = (t, kind = '') => { msg.hidden = false; msg.className = 'msg ' + kind; msg.textContent = t; };
   const busy = (on) => [...view.querySelectorAll('button')].forEach((b) => (b.disabled = on));
@@ -196,7 +200,21 @@ async function showOverview() {
       busy(false);
     }
   }
-  const turboMin = h('select', { id: 'turboMin' }, [5, 10, 15, 20].map((m) => h('option', { value: m, selected: m === 10 }, `${m} Min.`)));
+  const turboMin = h('select', { id: 'turboMin' }, [5, 10, 15, 20, 30, 45, 60, 90, 120].map((m) => h('option', { value: m, selected: m === 10 }, m >= 60 && m % 60 === 0 ? `${m / 60} Std.` : `${m} Min.`)));
+  const turboAsk = () => `Turbo für ${turboMin.value} Minuten starten? Er claimt sofort jeden passenden Text (bis zu 10).` +
+    (+turboMin.value > 20 ? `\n\nSolange er läuft, warten Freigaben und andere Läufe. Kostet etwa ${turboMin.value} Actions-Minuten.` : '');
+  async function stopTurbo() {
+    if (!confirm('Turbo stoppen? Schon geclaimte Texte bleiben reserviert.')) return;
+    busy(true);
+    try {
+      await gh(`/actions/runs/${turboRun.id}/cancel`, { method: 'POST' });
+      say('Turbo wird gestoppt – wartende Läufe starten gleich danach.', 'ok');
+      setTimeout(() => showOverview().catch((e) => say(e.message, 'err')), 8000);
+    } catch (e) {
+      say(e.message, 'err');
+      busy(false);
+    }
+  }
   const link = h('input', { type: 'text', placeholder: 'Optional: Link /artikel/edit/… (leer = reservierte Texte)' });
   const limits = [
     tk.maxDollarProMonat ? `${(k.dollar || 0).toFixed(2)} $ von ${tk.maxDollarProMonat} $` : `${(k.dollar || 0).toFixed(2)} $`,
@@ -215,7 +233,9 @@ async function showOverview() {
     h('div', { class: 'card' },
       h('h2', { style: 'margin-top:0' }, 'Aktionen'),
       h('div', { class: 'row' }, turboMin,
-        h('button', { class: 'btn-go', onclick: () => start('⚡ Turbo', 'check.yml', { test: 'false', turbo: 'true', turbo_minuten: turboMin.value }, `Turbo für ${turboMin.value} Minuten starten? Er claimt sofort jeden passenden Text (bis zu 10).`) }, '⚡ Turbo starten')),
+        h('button', { class: 'btn-go', onclick: () => start('⚡ Turbo', 'check.yml', { test: 'false', turbo: 'true', turbo_minuten: turboMin.value }, turboAsk()) }, '⚡ Turbo starten'),
+        turboRun ? h('button', { class: 'btn-rej', onclick: stopTurbo }, '⏹ Turbo stoppen') : null),
+      turboRun ? h('p', { class: 'muted' }, `${turboRun.display_title} läuft seit ${fmt(turboRun.run_started_at || turboRun.created_at)} – Freigaben und andere Läufe warten so lange.`) : null,
       h('div', { class: 'row' },
         h('button', { class: 'btn-sec', onclick: () => start('Prüfung', 'check.yml', { test: 'false' }) }, '▶️ Jetzt prüfen'),
         h('button', { class: 'btn-test', onclick: () => start('Test-Lauf', 'check.yml', { test: 'true' }) }, '🧪 Test-Lauf'),
@@ -229,12 +249,12 @@ async function showOverview() {
         h('dt', {}, `Reserviert (${active.length} von ${maxGleichzeitig})`), h('dd', {}, active.length ? active.map((a) => h('div', {}, `${a.title || a.key} – noch ${Math.max(0, 60 - Math.round((now - a.at) / 60000))} Min.`)) : '–'),
         h('dt', {}, 'Wartet auf Prüfung'), h('dd', {}, queue.length ? queue.map((q) => h('div', {}, `${q.titel} (Runde ${q.version})`)) : '–'),
         h('dt', {}, `Monat ${monat}`), h('dd', {}, `${k.texte || 0} Texte geprüft · ${limits.join(' · ')}`),
-        h('dt', {}, 'Läuft gerade'), h('dd', {}, running.length ? running.map((r) => `${WF[r.path.split('/').pop()] || r.name}`).join(', ') : 'nichts'))),
+        h('dt', {}, 'Läuft gerade'), h('dd', {}, running.length ? running.map(runName).join(', ') : 'nichts'))),
     h('div', { class: 'card' },
       h('h2', { style: 'margin-top:0' }, 'Letzte Läufe'),
       h('table', {}, h('tbody', {}, (runs.workflow_runs || []).slice(0, 10).map((r) => h('tr', {},
         h('td', {}, fmt(r.created_at)),
-        h('td', {}, WF[r.path.split('/').pop()] || r.name),
+        h('td', {}, runName(r)),
         h('td', { class: r.status !== 'completed' ? 'run' : r.conclusion === 'success' ? 'ok' : 'bad' }, r.status !== 'completed' ? 'läuft' : r.conclusion === 'success' ? 'ok' : r.conclusion || '?'),
         h('td', {}, /^https:\/\/github\.com\//.test(r.html_url) ? h('a', { href: r.html_url, target: '_blank', rel: 'noopener' }, 'Log') : '')))))),
     h('div', { class: 'card' },

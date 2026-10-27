@@ -1,4 +1,6 @@
 name: Volontärs-Check
+# Turbo-Läufe heißen „⚡ Turbo N Min.“ – daran erkennt die Steuerzentrale sie (Knopf „Turbo stoppen“).
+run-name: ${{ inputs.turbo && format('⚡ Turbo {0} Min.', inputs.turbo_minuten) || 'Volontärs-Check' }}
 
 on:
   # Gestartet von cron-job.org alle 10 Minuten (siehe README). Kein GitHub-Zeitplan mehr: der lief unzuverlässig
@@ -14,8 +16,9 @@ on:
         type: boolean
         default: false
       turbo_minuten:
-        description: 'Turbo-Dauer in Minuten (max. 20)'
-        type: string
+        description: 'Turbo-Dauer in Minuten'
+        type: choice
+        options: ['5', '10', '15', '20', '30', '45', '60', '90', '120']
         default: '10'
 
 permissions:
@@ -30,8 +33,8 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    # 20 Min. Turbo + Textkontrolle (bis zu 3 Texte) müssen hineinpassen
-    timeout-minutes: 45
+    # Turbo + Textkontrolle (bis zu 3 Texte, ca. 25 Min.) müssen hineinpassen – ohne Turbo bzw. bis 20 Min. Turbo: 45
+    timeout-minutes: ${{ inputs.turbo && fromJSON('{"30":55,"45":70,"60":85,"90":115,"120":145}')[inputs.turbo_minuten] || 45 }}
     steps:
       - name: Zeitfenster (8–22 Uhr in Wien)
         id: pause
