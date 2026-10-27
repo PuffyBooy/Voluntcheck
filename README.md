@@ -150,6 +150,62 @@ optional eigenes Feedback, Probelauf).
 Texte, die der Bot gerade reserviert hat; Download unter **Artifacts** (1 Tag). Sicherheits-Token sind entfernt, der
 Inhalt nicht – nur an Claude weitergeben.
 
+## 👥 Team: andere bekommen Benachrichtigungen oder Claims
+
+Kolleg*innen mit eigenem campus-a-college-Konto können Rechte bekommen – und du nimmst sie jederzeit wieder weg.
+Vergeben wird im **Geldfass** unter **Admin → Bot**:
+
+- **Benachrichtigungen:** Nachricht aufs Handy (ntfy, eigenes Thema), wenn ein passender Volontär*innen-Text wartet,
+  den der Bot nicht schon für jemanden geclaimt hat – dieselbe Nachricht wie dein „Volontärs-Alarm“, pro Text einmal.
+- **Claimen mit eigenem Login:** Der Bot reserviert Texte für ihr campus-Konto. **Du zuerst** (bis dein
+  Gleichzeitig-Limit voll ist), danach **reihum** an die anderen mit freiem Platz. Das Limit pro Person (1–5) legst du
+  fest. Sie bekommen „✅ Für dich geclaimt: …“.
+
+Der **Bot-Modus gilt für alle**: `benachrichtigen` = nur Benachrichtigungen (auch fürs Team); `claimen`/`korrigieren` =
+Claimen (wer Benachrichtigungen hat, bekommt die Texte gemeldet, die dabei übrig bleiben); `aus` = auch fürs Team
+nichts. **Turbo** claimt nur für dich. Texte, die für andere geclaimt werden, werden weder ausgelesen noch geprüft –
+Textkontrolle und Freigabe gibt es nur für dich.
+
+**Einmal einrichten:**
+1. Am eigenen Rechner im Repo `node scripts/team-schluessel.js` starten. Es gibt ein neues Schlüsselpaar und ein
+   API-Token aus (mit derselben Anleitung) und speichert nichts.
+2. GitHub → Repo → **Settings → Secrets and variables → Actions**: Secrets `TEAM_PRIVATE_KEY` (der private Schlüssel,
+   alle Zeilen mit BEGIN/END) und `TEAM_API_TOKEN` (das Token); Reiter Variables: `TEAM_API_URL` = Adresse des
+   Geldfass, z. B. `https://campus-a-larp.company`.
+3. Geldfass: in die `.env` `BOT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\n…"` (eine Zeile, `\n` als Zeilenumbruch – genau
+   wie vom Skript ausgegeben) und `BOT_API_TOKEN` (dasselbe Token) eintragen, dann das Geldfass **neu starten**.
+4. Zur Kontrolle einen **🧪 Test-Lauf** starten: Im Log steht „Team: N Person(en) …“; klappt das Laden nicht, steht der
+   Grund in der Test-Nachricht. Im Test wird auch fürs Team nichts geclaimt und nichts gemeldet.
+
+Fehlt einer der drei Werte, läuft der Bot genau wie bisher.
+
+**Rechte vergeben und entziehen:** Geldfass → Admin → **Bot** → „Recht vergeben“: Person wählen, Benachrichtigungen
+und/oder Claimen erlauben, höchstens 1–5 gleichzeitig; pro Person änderbar. **Rechte entziehen** löscht den Eintrag
+samt gespeicherter Zugangsdaten – ab dem nächsten Bot-Lauf ist die Person raus (schon reservierte Texte laufen nach
+der Stunde ab).
+
+**Was Mitglieder sehen:** im Geldfass unter **Bot** nur ihre eigenen Einstellungen – Benachrichtigungen an/aus mit
+eigenem ntfy-Thema (Abo-Anleitung, Test-Nachricht), fürs Claimen campus-Benutzername und -Passwort (werden nie wieder
+angezeigt, nur „gespeichert ✓“), das Häkchen für die Zustimmung, ihr Limit und den letzten Status vom Bot („Login ok“ /
+„Login fehlgeschlagen“). Nichts von dir oder den anderen, keine Prüfungen, keine Steuerzentrale. In deiner
+Steuerzentrale stehen ihre Reservierungen unter „Reserviert“ mit „– für <Name>“; sie zählen nicht zu deinem Limit.
+
+**Sicherheit:**
+- Zugangsdaten werden im Geldfass sofort mit dem **öffentlichen** Schlüssel verschlüsselt (RSA-OAEP, SHA-256). Lesen
+  kann sie nur der Bot mit dem privaten Schlüssel im GitHub-Secret – ein Leck der Geldfass-Datenbank verrät keine
+  Passwörter. Der Bot entschlüsselt sie erst beim Login und schreibt sie nirgends hin (kein Log, keine Nachricht, kein
+  Zustand).
+- Pro Lauf höchstens **ein** Login-Versuch je Person. Schlägt er fehl, geht der Text an die nächste Person, die Person
+  bekommt einmal „⚠️ Login fehlgeschlagen – bitte im Geldfass die Zugangsdaten prüfen“ und wird pausiert, bis sie neue
+  Zugangsdaten speichert (spätestens nach 6 Std. ein neuer Versuch) – so wird kein Konto gesperrt.
+- Claimen nur mit ausdrücklicher Zustimmung der Person (Häkchen im Geldfass, Zeitpunkt gespeichert).
+- Die Bot-API des Geldfass (`/api/bot/team`, `/api/bot/status`) braucht das Token; ohne Token im Geldfass ist sie zu.
+- Mitglieder bekommen nie deine Nachrichten (Claims für dich, Probleme, Textkontrolle) und du nicht ihre. Ihre
+  Nachrichten gehen über denselben ntfy-Server und `NTFY_TOKEN` wie deine.
+- Ist das Geldfass nicht erreichbar oder das Token falsch, läuft der Bot ohne Team weiter und meldet es als Problem
+  (höchstens einmal am Tag).
+- Neues Schlüsselpaar = alle Mitglieder müssen ihre Zugangsdaten im Geldfass neu speichern.
+
 Es gibt zwei Betriebsarten. **Variante A braucht keinen Server** und ist die einfachste.
 
 ## Variante A: GitHub Actions + ntfy-App (ohne Server)
@@ -347,6 +403,8 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 - `server.js` – Variante B: Abfrage, Filter, Push, kleine API
 - `lib/ntfy.js` – Versand über ntfy
 - `lib/admin.js` – Artikelverwaltung lesen: Login, Liste der ausstehenden Texte, Typ-Spalte (nur Variante A)
+- `lib/team.js` – Team aus dem Geldfass laden, Zugangsdaten entschlüsseln, Login-Status melden
+- `scripts/team-schluessel.js` – Schlüsselpaar und API-Token für die Team-Funktion erzeugen
 - `lib/scraper.js` – liest Sitemap und Artikelseiten; Schnelltest: `node lib/scraper.js <artikel-url>`
 - `public/` – die Web-App (PWA) mit Service Worker
 - `data/` – Zustand von Variante B (wird automatisch angelegt)

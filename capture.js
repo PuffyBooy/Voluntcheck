@@ -32,7 +32,8 @@ async function main() {
     try {
       active = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')).active || [];
     } catch {}
-    const fresh = active.filter((a) => Date.now() - a.at < 55 * 60000);
+    // nur eigene Reservierungen – Einträge mit owner sind für ein Team-Mitglied reserviert
+    const fresh = active.filter((a) => !a.owner && Date.now() - a.at < 55 * 60000);
     links = fresh.map((a) => a.href).filter(Boolean);
     if (!links.length && fresh.length) {
       // Ältere Einträge ohne gespeicherten Link: in der Liste der ausstehenden Texte nachschlagen.

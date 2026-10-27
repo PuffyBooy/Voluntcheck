@@ -14,6 +14,7 @@ const honorarnote = require('./lib/honorarnote');
 const article = require('./lib/article');
 const history = require('./lib/history');
 const budget = require('./lib/budget');
+const team = require('./lib/team');
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const STATE_FILE = path.join(STATE_DIR, 'check-state.json');
@@ -54,6 +55,9 @@ let turboLeft = TURBO_MAX_CLAIMS; // verbleibende Claims in diesem Turbo-Durchga
 // Zufällige Wartezeit vor dem Claim (Minuten). Derzeit AUS (0). Einschalten: Repo-Variable CLAIM_DELAY_MAX, z. B. 20.
 const DELAY_MAX_MIN = Math.max(0, +(process.env.CLAIM_DELAY_MAX || 0));
 const CLAIM_MINUTES = 60;
+// Team (Rechte im Geldfass): nach einem Login-Fehler so lange pausieren, außer die Person speichert neue Zugangsdaten
+const TEAM_PAUSE_H = 6;
+const MAX_TEAM_NOTIFIED = 500;
 
 function load() {
   let s = {};
@@ -68,8 +72,11 @@ function load() {
     adminWarnedAt: s.adminWarnedAt || 0,
     claimInitialized: !!s.claimInitialized,
     claimed: s.claimed || [],
-    active: s.active || [], // [{ key, rowId, at }] – laufende Reservierungen
+    active: s.active || [], // [{ key, rowId, at, href, title, owner?, ownerName? }] – laufende Reservierungen (owner = Team-Mitglied)
     queue: s.queue || {}, // { key: { after, waitNotified } } – gewürfelte Wartezeit pro Text
+    teamRR: s.teamRR || '', // id des Team-Mitglieds, das zuletzt einen Text bekommen hat (reihum)
+    teamPause: s.teamPause || {}, // { id: { bis, credUpdatedAt } } – nach Login-Fehler pausiert
+    teamNotified: s.teamNotified || [], // claimKeys, die dem Team schon gemeldet wurden
   };
 }
 
@@ -78,6 +85,7 @@ function save(state) {
   state.articles = state.articles.slice(0, MAX_LOG);
   state.pendingSeen = state.pendingSeen.slice(-MAX_SEEN);
   state.claimed = state.claimed.slice(-MAX_SEEN);
+  state.teamNotified = state.teamNotified.slice(-MAX_TEAM_NOTIFIED);
   // Eine Zeile pro Eintrag -> kleine Git-Diffs im state-Branch
   const lines = (arr) => '[\n' + arr.map((x) => '  ' + JSON.stringify(x)).join(',\n') + '\n]';
   const out = `{
@@ -86,6 +94,9 @@ function save(state) {
 "claimInitialized": ${JSON.stringify(state.claimInitialized)},
 "active": ${JSON.stringify(state.active)},
 "queue": ${JSON.stringify(state.queue)},
+"teamRR": ${JSON.stringify(state.teamRR)},
+"teamPause": ${JSON.stringify(state.teamPause)},
+"teamNotified": ${lines(state.teamNotified)},
 "roles": ${JSON.stringify(state.roles, null, 0)},
 "articles": ${lines(state.articles)},
 "pendingSeen": ${lines(state.pendingSeen)},
@@ -261,6 +272,138 @@ function hitMessage(r, i, n) {
   };
 }
 
+/** Nachricht an ein Team-Mitglied (sein eigenes ntfy-Thema, ohne Thema keine). Mitglieder bekommen nie Alex' Nachrichten. */
+async function notifyMember(m, msg, problems) {
+  if (!m.ntfyTopic) return;
+  try {
+    await ntfy.send({ ...msg, topic: m.ntfyTopic });
+  } catch (e) {
+    console.error(`Nachricht an ${m.name} nicht verschickt:`, e.message);
+    problems.push(`Nachricht an ${m.name}: ${e.message}`);
+  }
+}
+
+/** Pausiert nach einem Login-Fehler – bis die Zeit um ist oder die Person neue Zugangsdaten gespeichert hat. */
+const paused = (m, state) => {
+  const p = state.teamPause[m.id];
+  return !!p && Date.now() < p.bis && p.credUpdatedAt === m.credUpdatedAt;
+};
+
+/**
+ * Sitzung eines Mitglieds mit dessen eigenem Login – höchstens ein Versuch pro Lauf, damit das Konto nicht gesperrt wird.
+ * Schlägt er fehl: pausieren, der Person einmal Bescheid geben, Status „login_fehler“ (meldet finishTeam).
+ */
+async function memberSession(m, lauf, state, problems) {
+  if (!lauf.login.has(m.id)) {
+    let cred = null;
+    try {
+      cred = team.credentials(m);
+      const session = admin.createSession(cred);
+      await session.login();
+      lauf.login.set(m.id, { session, claims: 0 });
+      delete state.teamPause[m.id];
+    } catch (e) {
+      const error = team.scrub(e.message, cred || {});
+      console.log(`  Team: Login für ${m.name} fehlgeschlagen – pausiert: ${error}`);
+      if (!cred) problems.push(`Team: Zugangsdaten von ${m.name} nicht lesbar – passt TEAM_PRIVATE_KEY zum BOT_PUBLIC_KEY im Geldfass?`);
+      lauf.login.set(m.id, { error });
+      state.teamPause[m.id] = { bis: Date.now() + TEAM_PAUSE_H * 3600000, credUpdatedAt: m.credUpdatedAt };
+      await notifyMember(
+        m,
+        {
+          title: '⚠️ Login fehlgeschlagen – bitte im Geldfass die Zugangsdaten prüfen',
+          message: `${error}\nBis du im Geldfass neue Zugangsdaten speicherst (oder ${TEAM_PAUSE_H} Std. vergangen sind), claimt der Bot nicht für dich.`,
+          click: team.url('/bot'),
+          tags: ['warning'],
+          priority: 4,
+        },
+        problems
+      );
+    }
+  }
+  return lauf.login.get(m.id).session || null;
+}
+
+/**
+ * Team: Texte, für die Alex keinen Platz mehr hat, reihum (Zeiger state.teamRR, Reihenfolge nach id) an Mitglieder mit
+ * Claimen und freiem Platz. Ohne remember() – keine Textversion, keine Textkontrolle. Gibt zurück, was niemand bekommen hat.
+ */
+async function claimForTeam(rows, lauf, state, claimed, taken, problems) {
+  const claimers = lauf.members.filter((m) => m.claim);
+  if (!claimers.length) return rows;
+  const free = (m) => m.maxGleichzeitig - state.active.filter((a) => a.owner === m.id).length;
+  const left = [];
+  for (const r of rows) {
+    // ab dem Mitglied nach dem, das zuletzt dran war; Login gescheitert → das nächste
+    const start = claimers.findIndex((m) => m.id > state.teamRR);
+    const order = start < 0 ? claimers : [...claimers.slice(start), ...claimers.slice(0, start)];
+    let m = null;
+    let session = null;
+    for (const c of order) {
+      if (free(c) <= 0 || paused(c, state)) continue;
+      session = await memberSession(c, lauf, state, problems);
+      if (session) {
+        m = c;
+        break;
+      }
+    }
+    if (!m) {
+      left.push(r);
+      continue;
+    }
+    state.teamRR = m.id;
+    let res;
+    try {
+      res = await session.claim(editHref(r));
+    } catch (e) {
+      res = { ok: false, error: e.message };
+    }
+    claimed.add(claimKey(r)); // nicht wiederholen, auch wenn es nicht geklappt hat
+    delete state.queue[claimKey(r)];
+    if (res.ok || res.lockedByOther) taken.add(claimKey(r));
+    if (res.ok) {
+      lauf.login.get(m.id).claims++;
+      state.active.push({ key: claimKey(r), rowId: rowId(r), at: Date.now(), href: editHref(r), title: r.title, owner: m.id, ownerName: m.name });
+    }
+    console.log(`${res.ok ? '✅ geclaimt' : '⚠️ nicht geclaimt'} für ${m.name}: ${r.title} – ${JSON.stringify({ status: res.status, path: res.finalPath, notice: res.notice, locked: res.lockedByOther, form: res.hasForm, error: res.error })}`);
+    state.articles.unshift({
+      foundAt: new Date().toISOString(),
+      claimed: !!res.ok,
+      reason: res.ok ? `geclaimt für ${m.name}` : `${res.error || res.lockedByOther || 'Claim fehlgeschlagen'} (für ${m.name})`,
+      title: r.title,
+      author: r.author,
+      role: r.role,
+      version: r.version,
+      typ: typLabel(r),
+      id: claimKey(r),
+      ownerName: m.name,
+    });
+    if (res.ok) await notifyMember(m, { ...claimMessage(r, res, 0, 1), title: `✅ Für dich geclaimt: ${r.title}`.slice(0, 200) }, problems);
+    await new Promise((res2) => setTimeout(res2, 500));
+  }
+  return left;
+}
+
+/** Team-Alarm: dieselbe Nachricht wie Alex' „Volontärs-Alarm“, pro Text einmal an alle Mitglieder mit Benachrichtigung. */
+async function alarmTeam(rows, lauf, state, problems) {
+  const to = lauf.members.filter((m) => m.notify);
+  const known = new Set(state.teamNotified);
+  const fresh = rows.filter((r) => !known.has(claimKey(r)));
+  if (!to.length || !fresh.length) return;
+  state.teamNotified.push(...fresh.map(claimKey));
+  for (const m of to) for (let i = 0; i < fresh.length; i++) await notifyMember(m, hitMessage(fresh[i], i, fresh.length), problems);
+}
+
+/** Ende des Laufs: Mitglieder ohne Claim abmelden (mit Claim nicht – wie bei Alex), Login-Status ans Geldfass melden. */
+async function finishTeam(lauf) {
+  const status = [];
+  for (const [id, l] of lauf.login) {
+    if (l.session && !l.claims) await l.session.logout();
+    status.push(l.session ? { id, status: 'ok', message: 'Login ok' + (l.claims ? ` · ${l.claims} Text(e) geclaimt` : '') } : { id, status: 'login_fehler', message: l.error });
+  }
+  await team.reportStatus(status);
+}
+
 async function main(session = admin.createSession(), { keepSession = false } = {}) {
   const state = load();
   if (!session.enabled) throw new Error('CAC_USER / CAC_PASSWORD fehlen – ohne Login sind ausstehende Texte nicht sichtbar');
@@ -280,6 +423,11 @@ async function main(session = admin.createSession(), { keepSession = false } = {
   }
   console.log(`Ausstehend: ${rows.length} Text(e)`);
   if (rows.some((r) => !r.reliable)) problems.push('Spalten der Artikelliste nicht eindeutig erkannt – Typ wird nicht geprüft');
+  // Team aus dem Geldfass (nicht im Turbo – Turbo bleibt nur für Alex). Ohne Einrichtung leer → alles wie bisher.
+  const lauf = { members: turboActive ? [] : await team.load(problems), login: new Map() };
+  if (lauf.members.length)
+    console.log(`Team: ${lauf.members.length} Person(en) – ${lauf.members.filter((m) => m.notify).length} mit Benachrichtigung, ${lauf.members.filter((m) => m.claim).length} mit Claimen`);
+  for (const [id, p] of Object.entries(state.teamPause)) if (!(Date.now() < p.bis)) delete state.teamPause[id];
 
   const seen = new Set(state.pendingSeen);
   const isTest = process.env.TEST_MODE === 'true';
@@ -349,11 +497,16 @@ async function main(session = admin.createSession(), { keepSession = false } = {
         [ready[i], ready[j]] = [ready[j], ready[i]];
       }
       ready.sort((a, b) => (a.version || 0) - (b.version || 0));
-      const slots = turboActive ? turboLeft : Math.max(0, MAX_ACTIVE - state.active.length);
+      // Alex zuerst: für sein Limit zählen nur seine eigenen Reservierungen (Einträge mit owner gehören Team-Mitgliedern).
+      const own = state.active.filter((a) => !a.owner);
+      const slots = turboActive ? turboLeft : Math.max(0, MAX_ACTIVE - own.length);
       const batch = ready.slice(0, slots);
-      console.log(`Aktive Reservierungen: ${state.active.length}/${MAX_ACTIVE} · bereit: ${ready.length} · jetzt: ${batch.length}`);
+      console.log(`Aktive Reservierungen: ${own.length}/${MAX_ACTIVE} · bereit: ${ready.length} · jetzt: ${batch.length}`);
+      // Was darüber hinausgeht, reihum ans Team (Alex' Texte stehen mit batch schon fest).
+      const taken = new Set(); // in diesem Lauf geclaimt (oder von jemand anderem gesperrt) → kein Team-Alarm
+      const rest = await claimForTeam(ready.slice(slots), lauf, state, claimed, taken, problems);
       // Texte, die bereit wären, aber kein Platz frei ist: einmal Bescheid geben.
-      for (const r of ready.slice(slots)) {
+      for (const r of rest) {
         const q = state.queue[claimKey(r)];
         if (q.waitNotified) continue;
         q.waitNotified = true;
@@ -379,6 +532,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
         }
         claimed.add(claimKey(r)); // nicht wiederholen, auch wenn es nicht geklappt hat
         delete state.queue[claimKey(r)];
+        if (res.ok || res.lockedByOther) taken.add(claimKey(r));
         if (res.ok) {
           claimedNow++;
           state.active.push({ key: claimKey(r), rowId: rowId(r), at: Date.now(), href: editHref(r), title: r.title });
@@ -399,6 +553,8 @@ async function main(session = admin.createSession(), { keepSession = false } = {
         await notify(claimMessage(r, res, i, batch.length), problems);
         await new Promise((res2) => setTimeout(res2, 500));
       }
+      // Benachrichtigung ans Team: bereite Texte, die in diesem Lauf niemand bekommen hat
+      await alarmTeam(ready.filter((r) => !taken.has(claimKey(r))), lauf, state, problems);
       for (const { r, reason } of skipped)
         state.articles.unshift({ foundAt: new Date().toISOString(), claimed: false, reason, title: r.title, author: r.author, role: r.role, version: r.version, typ: typLabel(r), id: claimKey(r) });
     }
@@ -459,10 +615,12 @@ async function main(session = admin.createSession(), { keepSession = false } = {
       }
     }
     for (let i = 0; i < hits.length; i++) await notify(hitMessage(hits[i], i, hits.length), problems);
+    await alarmTeam(hits, lauf, state, problems);
   }
 
   // Nach einem Claim nicht abmelden – sonst gibt die Seite die Reservierung womöglich wieder frei.
   if (!claimedNow && !keepSession) await session.logout();
+  await finishTeam(lauf);
   if (problems.length) await warn(state, problems);
   state.pendingSeen = [...seen];
   save(state);

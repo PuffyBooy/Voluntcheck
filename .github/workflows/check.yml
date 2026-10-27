@@ -86,6 +86,10 @@ jobs:
           CLAIM_DELAY_MAX: ${{ vars.CLAIM_DELAY_MAX }}
           # Textkontrolle: nur im Bot-Modus „korrigieren“ und nur, wenn ein API-Key hinterlegt ist
           HAS_REVIEW_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+          # Team (Rechte im Geldfass unter Admin → Bot, siehe README „Team“) – ohne diese drei läuft der Bot wie bisher
+          TEAM_API_URL: ${{ vars.TEAM_API_URL }}
+          TEAM_API_TOKEN: ${{ secrets.TEAM_API_TOKEN }}
+          TEAM_PRIVATE_KEY: ${{ secrets.TEAM_PRIVATE_KEY }}
         run: node check.js
 
       # Textkontrolle (Dry-Run): nur wenn oben ein Text geclaimt und ausgelesen wurde (Modus „korrigieren“, API-Key da,

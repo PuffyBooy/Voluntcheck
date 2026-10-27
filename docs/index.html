@@ -189,6 +189,7 @@ async function showOverview() {
   const k = parse(kostenRaw, {})[monat] || {};
   const now = Date.now();
   const active = (st.active || []).filter((a) => now - a.at < 60 * 60000);
+  const ownActive = active.filter((a) => !a.owner); // Einträge mit owner = für ein Team-Mitglied geclaimt
   const running = (runs.workflow_runs || []).filter((r) => r.status !== 'completed');
   // Turbo-Läufe tragen den Namen „⚡ Turbo N Min.“ (run-name in check.yml)
   const isTurbo = (r) => /(^|\/)check\.yml$/.test(r.path || '') && /Turbo/.test(r.display_title || '');
@@ -326,7 +327,7 @@ async function showOverview() {
     h('div', { class: 'card' },
       h('h2', { style: 'margin-top:0' }, 'Status'),
       h('dl', { class: 'kv' },
-        h('dt', {}, `Reserviert (${active.length} von ${maxGleichzeitig})`), h('dd', {}, active.length ? active.map((a) => h('div', {}, `${a.title || a.key} – noch ${Math.max(0, 60 - Math.round((now - a.at) / 60000))} Min.`)) : '–'),
+        h('dt', {}, `Reserviert (${ownActive.length} von ${maxGleichzeitig})`), h('dd', {}, active.length ? active.map((a) => h('div', {}, `${a.title || a.key}${a.owner ? ` – für ${a.ownerName || 'Team'}` : ''} – noch ${Math.max(0, 60 - Math.round((now - a.at) / 60000))} Min.`)) : '–'),
         h('dt', {}, 'Wartet auf Prüfung'), h('dd', {}, queue.length ? queue.map((q) => h('div', {}, `${q.titel} (Runde ${q.version})`)) : '–'),
         h('dt', {}, `Monat ${monat}`), h('dd', {}, `${k.texte || 0} Texte geprüft · ${limits.join(' · ')}`),
         h('dt', {}, 'Läuft gerade'), h('dd', {}, running.length || turboRun ? laeuftText() : 'nichts'))),
@@ -340,7 +341,7 @@ async function showOverview() {
     h('div', { class: 'card' },
       h('h2', { style: 'margin-top:0' }, 'Zuletzt gefunden'),
       h('table', {}, h('tbody', {}, (st.articles || []).slice(0, 8).map((a) => h('tr', {},
-        h('td', {}, fmt(a.foundAt)), h('td', {}, a.title, h('div', { class: 'muted' }, `${a.author || ''} · v${a.version || '?'} · ${a.typ || ''}`)), h('td', { class: a.claimed ? 'ok' : 'muted' }, a.claimed ? 'geclaimt' : a.reason || ''))))))
+        h('td', {}, fmt(a.foundAt)), h('td', {}, a.title, h('div', { class: 'muted' }, `${a.author || ''} · v${a.version || '?'} · ${a.typ || ''}`)), h('td', { class: a.claimed ? 'ok' : 'muted' }, a.claimed ? (a.ownerName ? `geclaimt für ${a.ownerName}` : 'geclaimt') : a.reason || ''))))))
   );
 }
 
