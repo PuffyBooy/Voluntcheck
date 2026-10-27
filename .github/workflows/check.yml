@@ -3,10 +3,11 @@ name: Volontärs-Check
 run-name: ${{ inputs.turbo && format('⚡ Turbo {0} Min.', inputs.turbo_minuten) || 'Volontärs-Check' }}
 
 on:
-  # Gestartet von cron-job.org (siehe README, am besten alle 5 Min. rund um die Uhr). Wann wirklich geprüft wird, stellst
-  # du in der Steuerzentrale ein (Prüf-Takt: Intervall und Zeitfenster) – der erste Schritt überspringt den Rest in
-  # Sekunden. Kein GitHub-Zeitplan mehr: der lief unzuverlässig. Auf GitHub-Rechnern zählt aber jeder Lauf (auch ein
-  # übersprungener) als ca. 1 Actions-Minute – dort cron-job.org gröber lassen (z. B. alle 10 Min., 8–22 Uhr).
+  # Gestartet vom Start-Takt: Server-Timer (scripts/server-takt.sh) oder cron-job.org (siehe README „Start-Takt“, am
+  # besten alle 5 Min. rund um die Uhr). Wann wirklich geprüft wird, stellst du in der Steuerzentrale ein (Prüf-Takt:
+  # Intervall, Zeitfenster, Wochentage) – der erste Schritt überspringt den Rest in Sekunden. Kein GitHub-Zeitplan mehr:
+  # der lief unzuverlässig. Auf GitHub-Rechnern zählt aber jeder Lauf (auch ein übersprungener) als ca. 1 Actions-Minute –
+  # dort den Start-Takt gröber lassen (z. B. cron-job.org alle 10 Min., 8–22 Uhr).
   workflow_dispatch:
     inputs:
       test:
@@ -43,11 +44,12 @@ jobs:
     # Turbo + Textkontrolle (bis zu 3 Texte, ca. 25 Min.) müssen hineinpassen – ohne Turbo bzw. bis 20 Min. Turbo: 45
     timeout-minutes: ${{ inputs.turbo && fromJSON('{"30":55,"45":70,"60":85,"90":115,"120":145}')[inputs.turbo_minuten] || 45 }}
     steps:
-      # Prüf-Takt aus der Steuerzentrale (einstellungen.json im Branch state, Workflow „Bot-Einstellung“): nur von–bis Uhr
-      # (Wien) und frühestens Intervall − 90 s nach dem Start der letzten echten Prüfung (lauf.json, schreibt check.js).
-      # Gelesen über die GitHub-API noch vor dem Checkout, damit ein übersprungener Lauf nur Sekunden dauert. Fehlt etwas
-      # oder ist es kaputt: alle 10 Min. von 8 bis 22 Uhr. Ist die API gestört, wird lieber einmal zu viel geprüft.
-      # Test, Turbo und „Jetzt prüfen“ (sofort) laufen immer.
+      # Prüf-Takt aus der Steuerzentrale (einstellungen.json im Branch state, Workflow „Bot-Einstellung“): nur an den
+      # eingestellten Wochentagen (tage, 1 = Mo … 7 = So), nur von–bis Uhr (Wien) und frühestens Intervall − 90 s nach dem
+      # Start der letzten echten Prüfung (lauf.json, schreibt check.js). Gelesen über die GitHub-API noch vor dem Checkout,
+      # damit ein übersprungener Lauf nur Sekunden dauert. Fehlt etwas oder ist es kaputt: alle 10 Min. von 8 bis 22 Uhr,
+      # jeden Tag. Ist die API gestört, wird lieber einmal zu viel geprüft. Test, Turbo und „Jetzt prüfen“ (sofort) laufen
+      # immer.
       - name: Zeitfenster und Takt
         id: pause
         env:
@@ -70,7 +72,21 @@ jobs:
               -H "X-GitHub-Api-Version: 2022-11-28" "$API/$1?ref=state") || code=000
             case "$code" in 200) return 0 ;; 404) return 2 ;; *) echo "GitHub-API: $1 nicht gelesen (HTTP $code)"; return 1 ;; esac
           }
-          intervall=10; von=8; bis=22
+          intervall=10; von=8; bis=22; tage=1234567
+          # „12345“ → „Mo–Fr“, „1357“ → „Mo, Mi, Fr, So“, „1234567“ → „täglich“ (wie in einstellung.yml)
+          tage_text() {
+            local n=(Mo Di Mi Do Fr Sa So) s="$1" teile=() i=0 j k
+            [ "$s" = 1234567 ] && { echo täglich; return; }
+            while [ "$i" -lt "${#s}" ]; do
+              j=$i
+              while [ $(( j + 1 )) -lt "${#s}" ] && [ "${s:j+1:1}" -eq $(( ${s:j:1} + 1 )) ]; do j=$(( j + 1 )); done
+              if [ $(( j - i )) -ge 2 ]; then teile+=("${n[${s:i:1}-1]}–${n[${s:j:1}-1]}")
+              else for (( k = i; k <= j; k++ )); do teile+=("${n[${s:k:1}-1]}"); done
+              fi
+              i=$(( j + 1 ))
+            done
+            local t; t=$(printf '%s, ' "${teile[@]}"); printf '%s\n' "${t%, }"
+          }
           holen einstellungen.json && e=0 || e=$?
           if [ "$e" = 1 ]; then
             echo "Prüf-Takt unbekannt – Lauf wird nicht übersprungen (lieber einmal zu viel prüfen)."
@@ -78,12 +94,20 @@ jobs:
           fi
           if [ "$e" = 0 ] && jq -e 'type == "object"' "$tmp/einstellungen.json" >/dev/null 2>&1; then
             # dieselben Regeln wie in check.js (TAKT): ungültig → Standardwert
-            read -r intervall von bis <<< "$(jq -r '
+            read -r intervall von bis tage <<< "$(jq -r '
               def stunde($min; $max; $std): if type == "number" and . == floor and . >= $min and . <= $max then floor else $std end;
               [ (.intervallMin | if type == "number" and IN(5, 10, 15, 20, 30, 45, 60) then floor else 10 end),
-                (.vonStunde | stunde(0; 23; 8)), (.bisStunde | stunde(1; 24; 22)) ] | @tsv' "$tmp/einstellungen.json")"
-            [[ "$intervall $von $bis" =~ ^[0-9]+\ [0-9]+\ [0-9]+$ ]] || { intervall=10; von=8; bis=22; }
+                (.vonStunde | stunde(0; 23; 8)), (.bisStunde | stunde(1; 24; 22)),
+                (.tage | if type == "array" and length > 0 and all(.[]; type == "number" and . == floor and . >= 1 and . <= 7)
+                  then map(floor) | unique | map(tostring) | join("") else "1234567" end) ] | @tsv' "$tmp/einstellungen.json")"
+            [[ "$intervall $von $bis $tage" =~ ^[0-9]+\ [0-9]+\ [0-9]+\ [1-7]+$ ]] || { intervall=10; von=8; bis=22; tage=1234567; }
             [ "$von" -lt "$bis" ] || { von=8; bis=22; }
+          fi
+          wt=$(TZ=Europe/Vienna date +%u)
+          if [[ "$tage" != *"$wt"* ]]; then
+            echo "Prüft nur $(tage_text "$tage"): in Wien ist heute $(tage_text "$wt") – Lauf übersprungen."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           h=$(TZ=Europe/Vienna date +%-H)
           if [ "$h" -lt "$von" ] || [ "$h" -ge "$bis" ]; then
