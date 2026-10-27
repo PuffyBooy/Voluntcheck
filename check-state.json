@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:a04bbafec82b068c#v1","rowId":"t:a04bbafec82b068c","at":1793107870339,"href":"/artikel/edit/trage-hier-einen-titel-ein-der-perfekte-urlaub-eurer-verwandten-4601","title":": Der perfekte Urlaub eurer Verwandten"},{"key":"t:30d3635b58612a17#v1","rowId":"t:30d3635b58612a17","at":1793109687316,"href":"/artikel/edit/trage-hier-einen-titel-ein-schulstress-und-freizeit-was-tut-mir-wirklich-gut-4615","title":"Schulstress und Freizeit: Was tut mir wirklich gut?"},{"key":"t:bf6aea30fe1b19f9#v3","rowId":"t:bf6aea30fe1b19f9","at":1793111468083,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-4351","title":"Unerwarteter Artikel im Bereich"}],
+"active": [],
 "queue": {},
 "teamRR": "",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-27T19:20:48.700Z","claimed":false,"reason":"Version 17 (> 3)","title":"Zwischen Familie und Shopping: Mein Urlaub in Ägypten","author":"El-Sedoudi Mohamed","role":"Volontär","version":17,"typ":"Honorar","id":"t:ba482d8125c8ae49#v17"},
   {"foundAt":"2026-10-27T14:31:08.147Z","claimed":true,"reason":"geclaimt","title":"Unerwarteter Artikel im Bereich","author":"Eccher Carina","role":"Volontärin","version":3,"typ":"Honorar","id":"t:bf6aea30fe1b19f9#v3"},
   {"foundAt":"2026-10-27T14:01:27.382Z","claimed":true,"reason":"geclaimt","title":"Schulstress und Freizeit: Was tut mir wirklich gut?","author":"Reci Luftar","role":"Volontär","version":1,"typ":"Honorar","id":"t:30d3635b58612a17#v1"},
   {"foundAt":"2026-10-27T13:50:56.549Z","claimed":false,"reason":"Version 13 (> 3)","title":"Ein Urlaub voller Action, Familie und Shopping","author":"El-Sedoudi Mohamed","role":"Volontär","version":13,"typ":"Honorar","id":"t:09d3340aae00e4c1#v13"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-19T15:50:57.293Z","notify":true,"reason":"Volontär*in, Version 1","title":"Angriff oder Ansichtssache? Die Doppelmoral im Umgang mit Ikkimel und Farid Bang","author":"Bećirović Merjem","role":"Volontärin","typ":"","id":"t:c2072cc045e5d627"},
   {"foundAt":"2026-10-19T15:40:44.290Z","notify":true,"reason":"Volontär*in, Version 1","title":"Die zwei Sekunden vor der Butter","author":"Vamberger Maximilian","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17915 special type","id":"t:83cf2fb17e5e5b0b"},
   {"foundAt":"2026-10-19T15:20:46.522Z","notify":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Die gute alte Betty","author":"Hoebe Alexander","role":"Chefredakteur","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 17923 special type","id":"t:b2f92d41ed81496d"},
-  {"foundAt":"2026-10-19T12:50:42.585Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mit 13 wollte mich Salzburg – ich sagte Nein","author":"Anwari Jahed","role":"Volontär","typ":"","id":"t:85c95f11c8704a94"},
-  {"foundAt":"2026-10-19T12:01:17.649Z","notify":true,"reason":"Volontär*in, Version 1","title":"Baška in Kroatien: Wo ich den Alltag einfach vergessen kan","author":"Wiltschnig Julian","role":"Volontär","typ":"euer lieblingsurlaub honorar 17911 special type","id":"t:bf2605a9a8d6ac67"}
+  {"foundAt":"2026-10-19T12:50:42.585Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mit 13 wollte mich Salzburg – ich sagte Nein","author":"Anwari Jahed","role":"Volontär","typ":"","id":"t:85c95f11c8704a94"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -760,7 +760,8 @@
   "t:9d778f89e6561ec8",
   "t:a04bbafec82b068c",
   "t:09d3340aae00e4c1",
-  "t:30d3635b58612a17"
+  "t:30d3635b58612a17",
+  "t:ba482d8125c8ae49"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
