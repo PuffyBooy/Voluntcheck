@@ -18,6 +18,8 @@ const team = require('./lib/team');
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const STATE_FILE = path.join(STATE_DIR, 'check-state.json');
+// Start dieser Prüfung – kommt in lauf.json (daran misst der Workflow-Schritt „Zeitfenster und Takt“ den Abstand)
+const START = new Date().toISOString();
 const IGNORED_FILE = process.env.IGNORED_FILE || path.join(__dirname, 'ignored-authors.txt');
 const MAX_LOG = 200;
 const MAX_SEEN = 3000;
@@ -54,6 +56,16 @@ const MAX_ACTIVE = (() => {
 //   teamClaimen aus – für niemanden aus dem Team claimen; Benachrichtigungen ans Team laufen weiter
 const ICH_CLAIMEN = SETTINGS.ichClaimen !== false;
 const TEAM_CLAIMEN = SETTINGS.teamClaimen !== false;
+// Prüf-Takt (Steuerzentrale → Prüf-Takt): alle intervallMin Minuten zwischen vonStunde und bisStunde (Wien, bis exklusiv).
+// Übersprungen wird schon im Workflow (Schritt „Zeitfenster und Takt“, dieselben Standardwerte) – hier nur für lauf.json
+// und den Bot-Puls im Geldfass. Fehlt ein Wert oder passt er nicht: alle 10 Min. von 8 bis 22 Uhr wie bisher.
+const TAKT = (() => {
+  const intervallMin = [5, 10, 15, 20, 30, 45, 60].includes(SETTINGS.intervallMin) ? SETTINGS.intervallMin : 10;
+  const stunde = (h, min, max, std) => (Number.isInteger(h) && h >= min && h <= max ? h : std);
+  const vonStunde = stunde(SETTINGS.vonStunde, 0, 23, 8);
+  const bisStunde = stunde(SETTINGS.bisStunde, 1, 24, 22);
+  return vonStunde < bisStunde ? { intervallMin, vonStunde, bisStunde } : { intervallMin, vonStunde: 8, bisStunde: 22 };
+})();
 // Turbo: auf Knopfdruck X Minuten lang alle 30 s prüfen und sofort claimen, ohne Gleichzeitig-Limit (max. TURBO_MAX_CLAIMS).
 const TURBO_MIN = Math.min(120, Math.max(0, +(process.env.TURBO_MINUTES || 0)));
 const TURBO_MAX_FEHLER = 10; // so viele Runden in Folge fehlgeschlagen (≈ 5 Min.) → Turbo abbrechen statt Minuten zu verbrauchen
@@ -283,11 +295,14 @@ function hitMessage(r, i, n) {
   };
 }
 
-/** Nachricht an ein Team-Mitglied (sein eigenes ntfy-Thema, ohne Thema keine). Mitglieder bekommen nie Alex' Nachrichten. */
+/**
+ * Nachricht an ein Team-Mitglied (sein eigenes ntfy-Thema, ohne Thema keine). Mitglieder bekommen nie Alex' Nachrichten.
+ * Eigene Lautstärke der Person (m.prioritaet, in der Ruhezeit 1) statt der Priorität der Nachricht.
+ */
 async function notifyMember(m, msg, problems) {
   if (!m.ntfyTopic) return;
   try {
-    await ntfy.send({ ...msg, topic: m.ntfyTopic });
+    await ntfy.send({ ...msg, ...(m.prioritaet ? { priority: m.prioritaet } : {}), topic: m.ntfyTopic });
   } catch (e) {
     console.error(`Nachricht an ${m.name} nicht verschickt:`, e.message);
     problems.push(`Nachricht an ${m.name}: ${e.message}`);
@@ -306,6 +321,7 @@ const paused = (m, state) => {
  * Selbst-Sperre (m.own, dasselbe campus-Konto wie der Bot): nie einloggen. Für die Person sieht das genau aus wie
  * falsche Zugangsdaten – gleiche Warnung, gleiche Pause, im selben Moment –, sonst ließe sich mit geratenen
  * Benutzernamen herausfinden, mit welchem Konto der Bot sich anmeldet. Ans Geldfass geht „eigenes_konto“ (nur du siehst es).
+ * Die Warnung kommt nur, wenn die Person Login-Warnungen will (m.loginWarnung) – in beiden Fällen gleich.
  */
 async function memberSession(m, lauf, state, problems) {
   if (!lauf.login.has(m.id)) {
@@ -323,17 +339,18 @@ async function memberSession(m, lauf, state, problems) {
       if (!cred && !m.own) problems.push(`Team: Zugangsdaten von ${m.name} nicht lesbar – passt TEAM_PRIVATE_KEY zum BOT_PUBLIC_KEY im Geldfass?`);
       lauf.login.set(m.id, { error, own: !!m.own });
       state.teamPause[m.id] = { bis: Date.now() + TEAM_PAUSE_H * 3600000, credUpdatedAt: m.credUpdatedAt };
-      await notifyMember(
-        m,
-        {
-          title: '⚠️ Login fehlgeschlagen – bitte im Geldfass die Zugangsdaten prüfen',
-          message: `${error}\nBis du im Geldfass neue Zugangsdaten speicherst (oder ${TEAM_PAUSE_H} Std. vergangen sind), claimt der Bot nicht für dich.`,
-          click: team.url('/bot'),
-          tags: ['warning'],
-          priority: 4,
-        },
-        problems
-      );
+      if (m.loginWarnung)
+        await notifyMember(
+          m,
+          {
+            title: '⚠️ Login fehlgeschlagen – bitte im Geldfass die Zugangsdaten prüfen',
+            message: `${error}\nBis du im Geldfass neue Zugangsdaten speicherst (oder ${TEAM_PAUSE_H} Std. vergangen sind), claimt der Bot nicht für dich.`,
+            click: team.url('/bot'),
+            tags: ['warning'],
+            priority: 4,
+          },
+          problems
+        );
     }
   }
   return lauf.login.get(m.id).session || null;
@@ -342,6 +359,8 @@ async function memberSession(m, lauf, state, problems) {
 /**
  * Team: Texte, für die Alex keinen Platz mehr hat, reihum (Zeiger state.teamRR, Reihenfolge nach id) an Mitglieder mit
  * Claimen und freiem Platz. Ohne remember() – keine Textversion, keine Textkontrolle. Gibt zurück, was niemand bekommen hat.
+ * Folgeversionen (Version 2/3) nur an Personen, die auch die claimen wollen (m.claimFolge); „✅ Für dich geclaimt“ nur,
+ * wenn die Person die Meldung will (m.claimMeldung). Pause, eigene Zeiten und eigenes Limit rechnet das Geldfass ein.
  */
 async function claimForTeam(rows, lauf, state, claimed, taken, problems) {
   if (!TEAM_CLAIMEN) {
@@ -354,8 +373,9 @@ async function claimForTeam(rows, lauf, state, claimed, taken, problems) {
   const left = [];
   for (const r of rows) {
     // ab dem Mitglied nach dem, das zuletzt dran war; Login gescheitert → das nächste
-    const start = claimers.findIndex((m) => m.id > state.teamRR);
-    const order = start < 0 ? claimers : [...claimers.slice(start), ...claimers.slice(0, start)];
+    const wer = r.version > 1 ? claimers.filter((m) => m.claimFolge) : claimers;
+    const start = wer.findIndex((m) => m.id > state.teamRR);
+    const order = start < 0 ? wer : [...wer.slice(start), ...wer.slice(0, start)];
     let m = null;
     let session = null;
     for (const c of order) {
@@ -397,24 +417,47 @@ async function claimForTeam(rows, lauf, state, claimed, taken, problems) {
       id: claimKey(r),
       ownerName: m.name,
     });
-    if (res.ok) await notifyMember(m, { ...claimMessage(r, res, 0, 1), title: `✅ Für dich geclaimt: ${r.title}`.slice(0, 200) }, problems);
+    if (res.ok && m.claimMeldung) await notifyMember(m, { ...claimMessage(r, res, 0, 1), title: `✅ Für dich geclaimt: ${r.title}`.slice(0, 200) }, problems);
     await new Promise((res2) => setTimeout(res2, 500));
   }
   return left;
 }
 
-/** Team-Alarm: dieselbe Nachricht wie Alex' „Volontärs-Alarm“, pro Text einmal an alle Mitglieder mit Benachrichtigung. */
+/**
+ * Team-Alarm: dieselbe Nachricht wie Alex' „Volontärs-Alarm“, pro Text einmal an alle Mitglieder mit Benachrichtigung,
+ * die neue Texte gemeldet haben wollen (m.alarm); Folgeversionen (Version 2/3) nur mit m.folgeversionen. Die Zählung
+ * „(i/n)“ gilt für das, was die Person bekommt.
+ */
 async function alarmTeam(rows, lauf, state, problems) {
-  const to = lauf.members.filter((m) => m.notify);
+  const to = lauf.members.filter((m) => m.notify && m.alarm);
   const known = new Set(state.teamNotified);
   const fresh = rows.filter((r) => !known.has(claimKey(r)));
   if (!to.length || !fresh.length) return;
   state.teamNotified.push(...fresh.map(claimKey));
-  for (const m of to) for (let i = 0; i < fresh.length; i++) await notifyMember(m, hitMessage(fresh[i], i, fresh.length), problems);
+  for (const m of to) {
+    const mine = m.folgeversionen ? fresh : fresh.filter((r) => !(r.version > 1));
+    for (let i = 0; i < mine.length; i++) await notifyMember(m, hitMessage(mine[i], i, mine.length), problems);
+  }
 }
 
-/** Ende des Laufs: Mitglieder ohne Claim abmelden (mit Claim nicht – wie bei Alex), Login-Status ans Geldfass melden. */
-async function finishTeam(lauf) {
+/** Reservierungen eines Mitglieds für „Mein Bot“: Titel, Bearbeiten-Link, frei um (höchstens 10, nur laufende). */
+const reserviertFuer = (id, state, now = Date.now()) =>
+  state.active
+    .filter((a) => a.owner === id && now - a.at < CLAIM_MINUTES * 60000)
+    .slice(0, 10)
+    .map((a) => ({
+      titel: String(a.title || '').replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200),
+      link: new URL(a.href || '/artikel', scraper.BASE).href,
+      bis: new Date(a.at + CLAIM_MINUTES * 60000).toISOString(),
+    }));
+
+/**
+ * Ende des Laufs: Mitglieder ohne Claim abmelden (mit Claim nicht – wie bei Alex), Login-Status ans Geldfass melden.
+ * Bei einem normalen Lauf (nicht Test, nicht Turbo, Team-Liste geladen) dazu für jedes Mitglied seine Reservierungen und
+ * die Claims dieses Laufs, bei einer echten Prüfung auch den Lauf selbst (Bot-Puls: Start, Takt, Zeitfenster, Modus).
+ * Die bisherigen Status-Einträge (Login) bleiben, wie sie sind, und stehen vorne.
+ */
+async function finishTeam(lauf, state) {
   const status = [];
   for (const [id, l] of lauf.login) {
     if (l.session && !l.claims) await l.session.logout();
@@ -426,7 +469,11 @@ async function finishTeam(lauf) {
           : { id, status: 'login_fehler', message: l.error }
     );
   }
-  await team.reportStatus(status);
+  if (isTestRun || turboActive || !team.loaded()) return team.reportStatus(status);
+  const now = Date.now();
+  const eintrag = (s) => ({ ...s, reserviert: reserviertFuer(s.id, state, now), geclaimt: (lauf.login.get(s.id) || {}).claims || 0 });
+  const ohneLogin = lauf.members.filter((m) => !lauf.login.has(m.id)).map((m) => ({ id: m.id }));
+  await team.reportStatus([...status, ...ohneLogin].map(eintrag), echtePruefung ? { at: START, ...TAKT, modus: MODE } : null);
 }
 
 async function main(session = admin.createSession(), { keepSession = false } = {}) {
@@ -683,7 +730,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
 
   // Nach einem Claim nicht abmelden – sonst gibt die Seite die Reservierung womöglich wieder frei.
   if (!claimedNow && !keepSession) await session.logout();
-  await finishTeam(lauf);
+  await finishTeam(lauf, state);
   if (problems.length) await warn(state, problems);
   state.pendingSeen = [...seen];
   save(state);
@@ -755,6 +802,8 @@ async function warn(state, problems) {
 }
 
 const isTestRun = process.env.TEST_MODE === 'true';
+// Echte Prüfung (zählt für den Takt): alles außer Test-Läufen und dem Modus „aus“ (dort läuft nur Turbo/Test von Hand).
+const echtePruefung = !isTestRun && MODE !== 'aus';
 if (MODE === 'aus' && !isTestRun && !TURBO_MIN) {
   // Ausgeschaltet: nichts prüfen, nichts claimen. Test und Turbo laufen trotzdem (bewusst von Hand gestartet).
   console.log('Bot ist AUS (Bot-Schalter) – nichts zu tun.');
@@ -762,7 +811,20 @@ if (MODE === 'aus' && !isTestRun && !TURBO_MIN) {
 }
 console.log(`Bot-Schalter: ${MODE}`);
 if (AUTO_CLAIM) console.log(`Claimen: ich ${ICH_CLAIMEN ? 'an' : 'aus'} · Team ${TEAM_CLAIMEN ? 'an' : 'aus'}`);
-(TURBO_MIN && AUTO_CLAIM && !isTestRun ? turbo() : main()).then(signalReview, (e) => {
-  console.error('Prüfung fehlgeschlagen:', e.message);
-  process.exit(1);
-});
+/** Nach einer echten Prüfung (auch am Ende eines Turbos): Start und Takt in lauf.json im Branch state. */
+function saveLauf() {
+  if (!echtePruefung) return;
+  fs.mkdirSync(STATE_DIR, { recursive: true });
+  fs.writeFileSync(path.join(STATE_DIR, 'lauf.json'), JSON.stringify({ at: START, ...TAKT }) + '\n');
+}
+
+(TURBO_MIN && AUTO_CLAIM && !isTestRun ? turbo() : main()).then(
+  () => {
+    saveLauf();
+    return signalReview();
+  },
+  (e) => {
+    console.error('Prüfung fehlgeschlagen:', e.message);
+    process.exit(1);
+  }
+);

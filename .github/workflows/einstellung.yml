@@ -1,12 +1,17 @@
 name: Bot-Einstellung
 
-# Wer claimt und wie viel – von der Steuerzentrale im Geldfass (Admin → Bot → Übersicht, „Wer claimt?“) oder hier:
+# Wer claimt, wie viel und wann geprüft wird – von der Steuerzentrale im Geldfass (Admin → Bot → Übersicht, „Wer claimt?“
+# und „Prüf-Takt“) oder hier:
 # Actions → Bot-Einstellung → Run workflow. Gespeichert als einstellungen.json im Branch "state", gilt ab dem nächsten Lauf.
 #   gleichzeitig – höchstens so viele Texte gleichzeitig für dich reservieren (1–5). Bereits reservierte Texte bleiben
 #                  reserviert; ist die neue Zahl kleiner, claimt er erst wieder, wenn Plätze frei werden.
 #   ich_claimen  – aus: für dich nichts mehr claimen; du bekommst weiter Alarme, die Texte gehen reihum an das Team.
 #                  Turbo claimt trotzdem für dich.
 #   team_claimen – aus: für niemanden aus dem Team claimen; Benachrichtigungen ans Team laufen weiter.
+#   intervall    – Prüf-Takt: alle so viele Minuten prüfen (Standard 10). Gestartet wird der Bot weiter von
+#                  cron-job.org – dort am besten alle 5 Min. rund um die Uhr, dann gilt genau, was hier steht.
+#   von / bis    – nur in dieser Zeit prüfen (Uhr in Wien, „bis“ zählt nicht mehr dazu; Standard 8 bis 22, 0 bis 24 = rund
+#                  um die Uhr). „von“ muss vor „bis“ liegen – sonst wird nichts gespeichert.
 # „unverändert“ lässt einen Wert, wie er ist – geschrieben werden nur Felder, die sich ändern.
 on:
   workflow_dispatch:
@@ -25,6 +30,21 @@ on:
         description: 'Für das Team claimen (aus = das Team bekommt nur Benachrichtigungen)'
         type: choice
         options: ['unverändert', 'an', 'aus']
+        default: 'unverändert'
+      intervall:
+        description: 'Prüf-Takt: alle so viele Minuten prüfen (cron-job.org dafür am besten alle 5 Min. starten lassen)'
+        type: choice
+        options: ['unverändert', '5', '10', '15', '20', '30', '45', '60']
+        default: 'unverändert'
+      von:
+        description: 'Prüfen ab … Uhr (Wien)'
+        type: choice
+        options: ['unverändert', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23']
+        default: 'unverändert'
+      bis:
+        description: 'Prüfen bis … Uhr (Wien, diese Stunde nicht mehr; 24 = bis Mitternacht)'
+        type: choice
+        options: ['unverändert', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24']
         default: 'unverändert'
 
 permissions:
@@ -50,12 +70,23 @@ jobs:
           N: ${{ inputs.gleichzeitig }}
           ICH: ${{ inputs.ich_claimen }}
           TEAM: ${{ inputs.team_claimen }}
+          INTERVALL: ${{ inputs.intervall }}
+          VON: ${{ inputs.von }}
+          BIS: ${{ inputs.bis }}
         run: |
           N="${N:-unverändert}"; ICH="${ICH:-unverändert}"; TEAM="${TEAM:-unverändert}"
+          INTERVALL="${INTERVALL:-unverändert}"; VON="${VON:-unverändert}"; BIS="${BIS:-unverändert}"
           case "$N" in unverändert|[1-5]) ;; *) echo "Ungültige Zahl: $N (erlaubt: unverändert, 1–5)"; exit 1 ;; esac
           case "$ICH" in unverändert|an|aus) ;; *) echo "Ungültig für ich_claimen: $ICH (erlaubt: unverändert, an, aus)"; exit 1 ;; esac
           case "$TEAM" in unverändert|an|aus) ;; *) echo "Ungültig für team_claimen: $TEAM (erlaubt: unverändert, an, aus)"; exit 1 ;; esac
-          if [ "$N" = unverändert ] && [ "$ICH" = unverändert ] && [ "$TEAM" = unverändert ]; then
+          case "$INTERVALL" in unverändert|5|10|15|20|30|45|60) ;; *) echo "Ungültig für intervall: $INTERVALL (erlaubt: unverändert, 5, 10, 15, 20, 30, 45, 60)"; exit 1 ;; esac
+          case "$VON" in unverändert|[0-9]|1[0-9]|2[0-3]) ;; *) echo "Ungültig für von: $VON (erlaubt: unverändert, 0–23)"; exit 1 ;; esac
+          case "$BIS" in unverändert|[1-9]|1[0-9]|2[0-4]) ;; *) echo "Ungültig für bis: $BIS (erlaubt: unverändert, 1–24)"; exit 1 ;; esac
+          if [ "$VON" != unverändert ] && [ "$BIS" != unverändert ] && [ "$VON" -ge "$BIS" ]; then
+            echo "Ungültiges Zeitfenster: von $VON bis $BIS Uhr – „von“ muss vor „bis“ liegen (z. B. 8 bis 22, 0 bis 24 = rund um die Uhr). Nichts gespeichert."
+            exit 1
+          fi
+          if [ "$N" = unverändert ] && [ "$ICH" = unverändert ] && [ "$TEAM" = unverändert ] && [ "$INTERVALL" = unverändert ] && [ "$VON" = unverändert ] && [ "$BIS" = unverändert ]; then
             echo "Alles unverändert – nichts zu tun."
             exit 0
           fi
@@ -74,6 +105,17 @@ jobs:
           ich_alt=$(jq -r 'if .ichClaimen == false then "aus" else "an" end' einstellungen.json)
           team_alt=$(jq -r 'if .teamClaimen == false then "aus" else "an" end' einstellungen.json)
           n_alt=$(jq -r '.maxGleichzeitig | if type == "number" then tostring else "" end' einstellungen.json)
+          # Prüf-Takt wie check.js (TAKT) ihn liest: fehlt ein Wert oder passt er nicht, gilt der Standard (10 Min., 8–22 Uhr)
+          read -r intervall_alt von_alt bis_alt <<< "$(jq -r '
+            def stunde($min; $max; $std): if type == "number" and . == floor and . >= $min and . <= $max then floor else $std end;
+            [ (.intervallMin | if type == "number" and IN(5, 10, 15, 20, 30, 45, 60) then floor else 10 end),
+              (.vonStunde | stunde(0; 23; 8)), (.bisStunde | stunde(1; 24; 22)) ] | @tsv' einstellungen.json)"
+          von_neu=$([ "$VON" = unverändert ] && echo "$von_alt" || echo "$VON")
+          bis_neu=$([ "$BIS" = unverändert ] && echo "$bis_alt" || echo "$BIS")
+          if { [ "$VON" != unverändert ] || [ "$BIS" != unverändert ]; } && [ "$von_neu" -ge "$bis_neu" ]; then
+            echo "Ungültiges Zeitfenster: von $von_neu bis $bis_neu Uhr (bisher $von_alt–$bis_alt Uhr) – „von“ muss vor „bis“ liegen (z. B. 8 bis 22, 0 bis 24 = rund um die Uhr). Nichts gespeichert."
+            exit 1
+          fi
           # Nur Felder, die sich wirklich ändern, kommen in den jq-Filter – je Änderung ein Satz für die Bestätigung
           filter='.'; titel=(); saetze=(); schon=()
           if [ "$ICH" != unverändert ]; then
@@ -101,6 +143,24 @@ jobs:
             else
               filter="$filter | .maxGleichzeitig = $N"; titel+=("höchstens $N gleichzeitig")
               saetze+=("Der Bot claimt ab dem nächsten Lauf höchstens $N $([ "$N" = 1 ] && echo Text || echo Texte) gleichzeitig für dich.")
+            fi
+          fi
+          if [ "$INTERVALL" != unverändert ]; then
+            if [ "$INTERVALL" = "$intervall_alt" ]; then schon+=("prüft alle $INTERVALL Min.")
+            else
+              filter="$filter | .intervallMin = $INTERVALL"; titel+=("prüft alle $INTERVALL Min.")
+              saetze+=("Der Bot prüft ab jetzt alle $INTERVALL Minuten – vorausgesetzt, cron-job.org startet ihn oft genug (dort am besten alle 5 Min. rund um die Uhr).")
+            fi
+          fi
+          if [ "$VON" != unverändert ] || [ "$BIS" != unverändert ]; then
+            if [ "$von_neu" = "$von_alt" ] && [ "$bis_neu" = "$bis_alt" ]; then schon+=("prüft $von_neu–$bis_neu Uhr")
+            else
+              [ "$von_neu" = "$von_alt" ] || filter="$filter | .vonStunde = $von_neu"
+              [ "$bis_neu" = "$bis_alt" ] || filter="$filter | .bisStunde = $bis_neu"
+              titel+=("prüft $von_neu–$bis_neu Uhr")
+              if [ "$von_neu" = 0 ] && [ "$bis_neu" = 24 ]; then saetze+=("Der Bot prüft ab jetzt rund um die Uhr.")
+              else saetze+=("Der Bot prüft ab jetzt nur noch von $von_neu bis $bis_neu Uhr (Wien), außerhalb davon überspringt er die Läufe.")
+              fi
             fi
           fi
           join() { local s; s=$(printf '%s · ' "$@"); printf '%s' "${s% · }"; }

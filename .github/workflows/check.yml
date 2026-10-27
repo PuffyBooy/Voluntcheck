@@ -3,8 +3,10 @@ name: Volontärs-Check
 run-name: ${{ inputs.turbo && format('⚡ Turbo {0} Min.', inputs.turbo_minuten) || 'Volontärs-Check' }}
 
 on:
-  # Gestartet von cron-job.org alle 10 Minuten (siehe README). Kein GitHub-Zeitplan mehr: der lief unzuverlässig
-  # und kostet Minuten. GitHub Pro (Education): 3.000 Min./Monat; 8–22 Uhr alle 10 Min. ≈ 84 Läufe/Tag ≈ 2.520 Min.
+  # Gestartet von cron-job.org (siehe README, am besten alle 5 Min. rund um die Uhr). Wann wirklich geprüft wird, stellst
+  # du in der Steuerzentrale ein (Prüf-Takt: Intervall und Zeitfenster) – der erste Schritt überspringt den Rest in
+  # Sekunden. Kein GitHub-Zeitplan mehr: der lief unzuverlässig. Auf GitHub-Rechnern zählt aber jeder Lauf (auch ein
+  # übersprungener) als ca. 1 Actions-Minute – dort cron-job.org gröber lassen (z. B. alle 10 Min., 8–22 Uhr).
   workflow_dispatch:
     inputs:
       test:
@@ -20,6 +22,10 @@ on:
         type: choice
         options: ['5', '10', '15', '20', '30', '45', '60', '90', '120']
         default: '10'
+      sofort:
+        description: 'Sofort prüfen (Steuerzentrale „Jetzt prüfen“): Zeitfenster und Takt ignorieren'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,13 +43,71 @@ jobs:
     # Turbo + Textkontrolle (bis zu 3 Texte, ca. 25 Min.) müssen hineinpassen – ohne Turbo bzw. bis 20 Min. Turbo: 45
     timeout-minutes: ${{ inputs.turbo && fromJSON('{"30":55,"45":70,"60":85,"90":115,"120":145}')[inputs.turbo_minuten] || 45 }}
     steps:
-      - name: Zeitfenster (8–22 Uhr in Wien)
+      # Prüf-Takt aus der Steuerzentrale (einstellungen.json im Branch state, Workflow „Bot-Einstellung“): nur von–bis Uhr
+      # (Wien) und frühestens Intervall − 90 s nach dem Start der letzten echten Prüfung (lauf.json, schreibt check.js).
+      # Gelesen über die GitHub-API noch vor dem Checkout, damit ein übersprungener Lauf nur Sekunden dauert. Fehlt etwas
+      # oder ist es kaputt: alle 10 Min. von 8 bis 22 Uhr. Ist die API gestört, wird lieber einmal zu viel geprüft.
+      # Test, Turbo und „Jetzt prüfen“ (sofort) laufen immer.
+      - name: Zeitfenster und Takt
         id: pause
+        env:
+          TEST: ${{ inputs.test }}
+          TURBO: ${{ inputs.turbo }}
+          SOFORT: ${{ inputs.sofort }}
+          GITHUB_TOKEN: ${{ github.token }}
+          API: ${{ github.api_url }}/repos/${{ github.repository }}/contents
         run: |
+          if [ "$TEST" = true ] || [ "$TURBO" = true ] || [ "$SOFORT" = true ]; then
+            echo "Zeitfenster und Takt gelten hier nicht ($([ "$SOFORT" = true ] && echo 'Jetzt prüfen' || { [ "$TURBO" = true ] && echo Turbo || echo Test-Lauf; }))."
+            exit 0
+          fi
+          tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+          # Datei aus dem Branch state holen: 0 = da, 2 = gibt es nicht (404), 1 = API gestört (Netz, Zeitüberschreitung, 5xx …)
+          holen() {
+            local code
+            code=$(curl -sS -o "$tmp/$1" -w '%{http_code}' --connect-timeout 5 --max-time 15 \
+              -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github.raw+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" "$API/$1?ref=state") || code=000
+            case "$code" in 200) return 0 ;; 404) return 2 ;; *) echo "GitHub-API: $1 nicht gelesen (HTTP $code)"; return 1 ;; esac
+          }
+          intervall=10; von=8; bis=22
+          holen einstellungen.json && e=0 || e=$?
+          if [ "$e" = 1 ]; then
+            echo "Prüf-Takt unbekannt – Lauf wird nicht übersprungen (lieber einmal zu viel prüfen)."
+            exit 0
+          fi
+          if [ "$e" = 0 ] && jq -e 'type == "object"' "$tmp/einstellungen.json" >/dev/null 2>&1; then
+            # dieselben Regeln wie in check.js (TAKT): ungültig → Standardwert
+            read -r intervall von bis <<< "$(jq -r '
+              def stunde($min; $max; $std): if type == "number" and . == floor and . >= $min and . <= $max then floor else $std end;
+              [ (.intervallMin | if type == "number" and IN(5, 10, 15, 20, 30, 45, 60) then floor else 10 end),
+                (.vonStunde | stunde(0; 23; 8)), (.bisStunde | stunde(1; 24; 22)) ] | @tsv' "$tmp/einstellungen.json")"
+            [[ "$intervall $von $bis" =~ ^[0-9]+\ [0-9]+\ [0-9]+$ ]] || { intervall=10; von=8; bis=22; }
+            [ "$von" -lt "$bis" ] || { von=8; bis=22; }
+          fi
           h=$(TZ=Europe/Vienna date +%-H)
-          if [ "${{ inputs.test }}" != "true" ] && [ "${{ inputs.turbo }}" != "true" ] && { [ "$h" -lt 8 ] || [ "$h" -ge 22 ]; }; then
-            echo "Außerhalb 8–22 Uhr: in Wien ist es $(TZ=Europe/Vienna date +%H:%M) – Lauf übersprungen."
+          if [ "$h" -lt "$von" ] || [ "$h" -ge "$bis" ]; then
+            echo "Außerhalb $von–$bis Uhr: in Wien ist es $(TZ=Europe/Vienna date +%H:%M) – Lauf übersprungen."
             echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          holen lauf.json && l=0 || l=$?
+          if [ "$l" != 0 ]; then
+            echo "Prüft alle $intervall Min. von $von bis $bis Uhr – $([ "$l" = 2 ] && echo 'noch keine Prüfung gespeichert' || echo 'letzte Prüfung unbekannt'), Lauf läuft."
+            exit 0
+          fi
+          at=$(jq -r 'if type == "object" and (.at | type) == "string" then .at | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601 | floor else empty end' "$tmp/lauf.json" 2>/dev/null) || at=""
+          jetzt=$(date +%s)
+          if ! [[ "$at" =~ ^[0-9]+$ ]] || [ "$at" -gt $(( jetzt + 300 )) ]; then
+            echo "Prüft alle $intervall Min. von $von bis $bis Uhr – lauf.json nicht lesbar, Lauf läuft."
+            exit 0
+          fi
+          alter=$(( jetzt > at ? jetzt - at : 0 ))
+          if [ "$alter" -lt $(( intervall * 60 - 90 )) ]; then
+            echo "Takt: letzte Prüfung vor $(( alter / 60 )) Min., Intervall $intervall Min. – übersprungen."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Takt: letzte Prüfung vor $(( alter / 60 )) Min., Intervall $intervall Min. – Lauf läuft."
           fi
 
       - uses: actions/checkout@v5
