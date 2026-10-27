@@ -86,6 +86,7 @@ function load() {
     teamRR: s.teamRR || '', // id des Team-Mitglieds, das zuletzt einen Text bekommen hat (reihum)
     teamPause: s.teamPause || {}, // { id: { bis, credUpdatedAt } } – nach Login-Fehler pausiert
     teamNotified: s.teamNotified || [], // claimKeys, die dem Team schon gemeldet wurden
+    alexNotified: s.alexNotified || [], // claimKeys, für die du bei „Claimen für dich aus“ den Alarm schon hast
   };
 }
 
@@ -95,6 +96,7 @@ function save(state) {
   state.pendingSeen = state.pendingSeen.slice(-MAX_SEEN);
   state.claimed = state.claimed.slice(-MAX_SEEN);
   state.teamNotified = state.teamNotified.slice(-MAX_TEAM_NOTIFIED);
+  state.alexNotified = state.alexNotified.slice(-MAX_TEAM_NOTIFIED);
   // Eine Zeile pro Eintrag -> kleine Git-Diffs im state-Branch
   const lines = (arr) => '[\n' + arr.map((x) => '  ' + JSON.stringify(x)).join(',\n') + '\n]';
   const out = `{
@@ -106,7 +108,7 @@ function save(state) {
 "teamRR": ${JSON.stringify(state.teamRR)},
 "teamPause": ${JSON.stringify(state.teamPause)},
 "teamNotified": ${lines(state.teamNotified)},
-"roles": ${JSON.stringify(state.roles, null, 0)},
+${state.alexNotified.length ? `"alexNotified": ${lines(state.alexNotified)},\n` : ''}"roles": ${JSON.stringify(state.roles, null, 0)},
 "articles": ${lines(state.articles)},
 "pendingSeen": ${lines(state.pendingSeen)},
 "claimed": ${lines(state.claimed)}
@@ -301,11 +303,15 @@ const paused = (m, state) => {
 /**
  * Sitzung eines Mitglieds mit dessen eigenem Login – höchstens ein Versuch pro Lauf, damit das Konto nicht gesperrt wird.
  * Schlägt er fehl: pausieren, der Person einmal Bescheid geben, Status „login_fehler“ (meldet finishTeam).
+ * Selbst-Sperre (m.own, dasselbe campus-Konto wie der Bot): nie einloggen. Für die Person sieht das genau aus wie
+ * falsche Zugangsdaten – gleiche Warnung, gleiche Pause, im selben Moment –, sonst ließe sich mit geratenen
+ * Benutzernamen herausfinden, mit welchem Konto der Bot sich anmeldet. Ans Geldfass geht „eigenes_konto“ (nur du siehst es).
  */
 async function memberSession(m, lauf, state, problems) {
   if (!lauf.login.has(m.id)) {
     let cred = null;
     try {
+      if (m.own) throw new Error(admin.LOGIN_FAILED);
       cred = team.credentials(m);
       const session = admin.createSession(cred);
       await session.login();
@@ -313,9 +319,9 @@ async function memberSession(m, lauf, state, problems) {
       delete state.teamPause[m.id];
     } catch (e) {
       const error = team.scrub(e.message, cred || {});
-      console.log(`  Team: Login für ${m.name} fehlgeschlagen – pausiert: ${error}`);
-      if (!cred) problems.push(`Team: Zugangsdaten von ${m.name} nicht lesbar – passt TEAM_PRIVATE_KEY zum BOT_PUBLIC_KEY im Geldfass?`);
-      lauf.login.set(m.id, { error });
+      console.log(m.own ? `  Team: ${m.name} – eigenes Bot-Konto, kein Login – pausiert wie nach einem Login-Fehler` : `  Team: Login für ${m.name} fehlgeschlagen – pausiert: ${error}`);
+      if (!cred && !m.own) problems.push(`Team: Zugangsdaten von ${m.name} nicht lesbar – passt TEAM_PRIVATE_KEY zum BOT_PUBLIC_KEY im Geldfass?`);
+      lauf.login.set(m.id, { error, own: !!m.own });
       state.teamPause[m.id] = { bis: Date.now() + TEAM_PAUSE_H * 3600000, credUpdatedAt: m.credUpdatedAt };
       await notifyMember(
         m,
@@ -451,15 +457,14 @@ async function main(session = admin.createSession(), { keepSession = false } = {
       m.ntfyTopic = '';
       console.log(`Team: ${m.name} hat dasselbe ntfy-Thema wie du – keine Team-Nachrichten`);
     }
-    // Selbst-Sperre: das campus-Konto des Bots – nie damit einloggen, nicht pausieren, Status „eigenes_konto“
+    // Selbst-Sperre: das campus-Konto des Bots – nie damit einloggen (memberSession), Status „eigenes_konto“
     if (m.claim && team.ownAccount(m, process.env.CAC_USER)) {
-      m.claim = false;
-      lauf.login.set(m.id, { own: true });
+      m.own = true;
       console.log(`Team: ${m.name} hat dasselbe campus-Konto wie der Bot – fürs Claimen übersprungen`);
     }
   }
   if (lauf.members.length)
-    console.log(`Team: ${lauf.members.length} Person(en) – ${lauf.members.filter((m) => m.notify).length} mit Benachrichtigung, ${lauf.members.filter((m) => m.claim).length} mit Claimen`);
+    console.log(`Team: ${lauf.members.length} Person(en) – ${lauf.members.filter((m) => m.notify).length} mit Benachrichtigung, ${lauf.members.filter((m) => m.claim && !m.own).length} mit Claimen`);
   for (const [id, p] of Object.entries(state.teamPause)) if (!(Date.now() < p.bis)) delete state.teamPause[id];
 
   const seen = new Set(state.pendingSeen);
@@ -544,14 +549,19 @@ async function main(session = admin.createSession(), { keepSession = false } = {
       if (ichAus) {
         // Statt „⏳ Wartet“: Texte, die niemand bekommen hat, einmal als normaler „Volontärs-Alarm“. Dazu gehören auch
         // Texte, deren Claim fürs Team nicht geklappt hat (kein Eintrag mehr in queue) – die versucht der Bot nicht noch einmal.
+        // Schon alarmiert (z. B. im Modus „benachrichtigen“ vor dem Wechsel auf Claimen): nicht noch einmal.
+        const known = new Set(state.alexNotified);
+        // Auch dann gilt der Text als gemeldet (waitNotified) – sonst käme nach „Claimen für dich an“ noch ein „⏳ Wartet“.
         const alarm = ready.filter((r) => {
           if (taken.has(claimKey(r))) return false;
+          const schon = known.has(claimKey(r));
           const q = state.queue[claimKey(r)];
-          if (!q) return true;
+          if (!q) return !schon;
           if (q.waitNotified) return false;
           q.waitNotified = true;
-          return true;
+          return !schon;
         });
+        state.alexNotified.push(...alarm.map(claimKey));
         for (let i = 0; i < alarm.length; i++) await notify(hitMessage(alarm[i], i, alarm.length), problems);
       } else {
         // Texte, die bereit wären, aber kein Platz frei ist: einmal Bescheid geben.
@@ -665,6 +675,9 @@ async function main(session = admin.createSession(), { keepSession = false } = {
       }
     }
     for (let i = 0; i < hits.length; i++) await notify(hitMessage(hits[i], i, hits.length), problems);
+    // Claimen für dich aus: merken, wofür du den Alarm hast – nach einem Wechsel auf Claimen käme er sonst noch einmal.
+    // (Nur dann: mit Claimen für dich an bleibt der Zustand wie bisher.)
+    if (!ICH_CLAIMEN) state.alexNotified.push(...hits.map(claimKey));
     await alarmTeam(hits, lauf, state, problems);
   }
 

@@ -101,7 +101,10 @@ des Geldfass (`BOT_GITHUB_TOKEN`), nicht mehr im Browser. Vier Reiter:
 - **Team** – Rechte vergeben und entziehen (siehe „👥 Team“).
 
 Die frühere Seite auf GitHub Pages (`docs/index.html`) zeigt nur noch einen Umzugs-Hinweis und löscht einen dort
-gespeicherten Token aus dem Browser; Pages kann abgeschaltet werden (siehe „Einmal einrichten“).
+gespeicherten Token aus dem Browser. Solange Pages noch an ist, leitet sie alte Links weiter: der Knopf **Freigeben**
+in älteren ntfy-Nachrichten (`…/?id=18182-v1`) öffnet direkt die Prüfung im Geldfass, `?seite=freigabe` /
+`?seite=honorar` den passenden Reiter. Pages kann abgeschaltet werden (siehe „Einmal einrichten“) – danach gehen nur
+diese alten Links nicht mehr.
 
 ### ✅ Freigabe per Knopf (Zurückweisen / Veröffentlichen)
 
@@ -205,9 +208,9 @@ Texte laufen nach der Stunde ab). Nur kurz aussetzen: Übersicht → Wer claimt?
 **Was Mitglieder sehen:** im Geldfass unter **Bot** nur ihre eigenen Einstellungen – Benachrichtigungen an/aus mit
 eigenem ntfy-Thema (Abo-Anleitung, Test-Nachricht), fürs Claimen campus-Benutzername und -Passwort (werden nie wieder
 angezeigt, nur „gespeichert ✓“), das Häkchen für die Zustimmung, ihr Limit und den letzten Status vom Bot („Login ok“ /
-„Login fehlgeschlagen“ / „Eigenes Bot-Konto – übersprungen“). Nichts von dir oder den anderen, keine Prüfungen, keine
-Steuerzentrale. In deiner Steuerzentrale stehen ihre Reservierungen unter „Reserviert“ mit „– für <Name>“ und unter
-„Wer claimt?“ bei der Person; sie zählen nicht zu deinem Limit.
+„Login fehlgeschlagen“; „Eigenes Bot-Konto – übersprungen“ siehst nur du). Nichts von dir oder den anderen, keine
+Prüfungen, keine Steuerzentrale. In deiner Steuerzentrale stehen ihre Reservierungen unter „Reserviert“ mit „– für
+<Name>“ und unter „Wer claimt?“ bei der Person; sie zählen nicht zu deinem Limit.
 
 **Sicherheit:**
 - Zugangsdaten werden im Geldfass sofort mit dem **öffentlichen** Schlüssel verschlüsselt (RSA-OAEP, SHA-256). Lesen
@@ -245,8 +248,11 @@ Geldfass: **Actions → Bot-Einstellung → Run workflow** → `ich_claimen` / `
 
 Zwei Sperren, damit nichts doppelt passiert:
 - Hat ein Mitglied **dieselben campus-Zugangsdaten wie der Bot** (Benutzername wie `CAC_USER`, Groß/Klein egal), meldet
-  sich der Bot damit nie ein zweites Mal an: Das Mitglied wird fürs Claimen übersprungen (ohne Pause, ohne Warnung),
-  im Geldfass steht „Eigenes Bot-Konto – übersprungen“. Dich selbst steuerst du über „Ich“, nicht über ein Team-Recht.
+  sich der Bot damit nie ein zweites Mal an: Das Mitglied wird fürs Claimen übersprungen, in deiner Steuerzentrale
+  steht „Eigenes Bot-Konto – übersprungen“. Für die Person selbst sieht das genau aus wie ein falsches Passwort (gleiche
+  Warnung „⚠️ Login fehlgeschlagen …“, gleiche Pause, auf `/bot` „Login nicht möglich“ mit derselben Meldung) – sonst
+  ließe sich mit geratenen Benutzernamen herausfinden, mit welchem Konto der Bot sich anmeldet. Dich selbst steuerst du
+  über „Ich“, nicht über ein Team-Recht.
 - Hat ein Mitglied **dein ntfy-Thema** (`NTFY_TOPIC`), bekommt es keine Team-Nachrichten – sonst kämen Alarme bei dir
   doppelt an und „Für dich geclaimt“ für Texte, die gar nicht für dich reserviert sind.
 
@@ -450,7 +456,8 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 - `lib/admin.js` – Artikelverwaltung lesen: Login, Liste der ausstehenden Texte, Typ-Spalte (nur Variante A)
 - `lib/team.js` – Team aus dem Geldfass laden, Zugangsdaten entschlüsseln, Selbst-Sperre, Login-Status melden
 - `.github/workflows/einstellung.yml` – Bot-Einstellung: gleichzeitig, Claimen für dich / fürs Team
-- `docs/index.html` – nur noch der Hinweis „Steuerzentrale umgezogen“ (frühere GitHub-Pages-Seite)
+- `docs/index.html` – nur noch der Hinweis „Steuerzentrale umgezogen“ und die Weiterleitung alter Links (frühere
+  GitHub-Pages-Seite)
 - `scripts/team-schluessel.js` – Schlüsselpaar und API-Token für die Team-Funktion erzeugen
 - `lib/scraper.js` – liest Sitemap und Artikelseiten; Schnelltest: `node lib/scraper.js <artikel-url>`
 - `public/` – die Web-App (PWA) mit Service Worker
