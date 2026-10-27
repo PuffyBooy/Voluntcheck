@@ -35,16 +35,25 @@ const MODE = (() => {
 const AUTO_CLAIM = process.env.AUTO_CLAIM !== 'false' && (MODE === 'korrigieren' || MODE === 'claimen');
 const KORRIGIEREN = MODE === 'korrigieren';
 const MAX_VERSION = +(process.env.MAX_VERSION || 3); // Version 1–3 claimen, ab 4 nicht
-// Höchstens so viele Texte gleichzeitig reserviert: Einstellung von der Steuerzentrale (einstellungen.json im Branch
-// state, Workflow „Bot-Einstellung“), sonst MAX_ACTIVE, sonst 3.
-const MAX_ACTIVE = (() => {
-  let n;
+// Einstellungen von der Steuerzentrale (einstellungen.json im Branch state, Workflow „Bot-Einstellung“) – einmal lesen.
+const SETTINGS = (() => {
   try {
-    n = JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'einstellungen.json'), 'utf8')).maxGleichzeitig;
-  } catch {}
+    return JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'einstellungen.json'), 'utf8')) || {};
+  } catch {
+    return {};
+  }
+})();
+// Höchstens so viele Texte gleichzeitig reserviert: Einstellung von der Steuerzentrale, sonst MAX_ACTIVE, sonst 3.
+const MAX_ACTIVE = (() => {
+  let n = SETTINGS.maxGleichzeitig;
   if (!Number.isInteger(n)) n = Math.trunc(+(process.env.MAX_ACTIVE || 3)) || 3;
   return Math.min(10, Math.max(1, n));
 })();
+// Wer claimt? (Steuerzentrale → „Wer claimt?“; fehlt ein Wert, ist er an wie bisher)
+//   ichClaimen aus  – für Alex nichts claimen (Turbo schon), passende Texte gehen reihum ans Team, Alex bekommt Alarme
+//   teamClaimen aus – für niemanden aus dem Team claimen; Benachrichtigungen ans Team laufen weiter
+const ICH_CLAIMEN = SETTINGS.ichClaimen !== false;
+const TEAM_CLAIMEN = SETTINGS.teamClaimen !== false;
 // Turbo: auf Knopfdruck X Minuten lang alle 30 s prüfen und sofort claimen, ohne Gleichzeitig-Limit (max. TURBO_MAX_CLAIMS).
 const TURBO_MIN = Math.min(120, Math.max(0, +(process.env.TURBO_MINUTES || 0)));
 const TURBO_MAX_FEHLER = 10; // so viele Runden in Folge fehlgeschlagen (≈ 5 Min.) → Turbo abbrechen statt Minuten zu verbrauchen
@@ -329,6 +338,10 @@ async function memberSession(m, lauf, state, problems) {
  * Claimen und freiem Platz. Ohne remember() – keine Textversion, keine Textkontrolle. Gibt zurück, was niemand bekommen hat.
  */
 async function claimForTeam(rows, lauf, state, claimed, taken, problems) {
+  if (!TEAM_CLAIMEN) {
+    if (lauf.members.length) console.log('Team-Claimen aus (Steuerzentrale) – nur Benachrichtigungen ans Team');
+    return rows;
+  }
   const claimers = lauf.members.filter((m) => m.claim);
   if (!claimers.length) return rows;
   const free = (m) => m.maxGleichzeitig - state.active.filter((a) => a.owner === m.id).length;
@@ -399,7 +412,13 @@ async function finishTeam(lauf) {
   const status = [];
   for (const [id, l] of lauf.login) {
     if (l.session && !l.claims) await l.session.logout();
-    status.push(l.session ? { id, status: 'ok', message: 'Login ok' + (l.claims ? ` · ${l.claims} Text(e) geclaimt` : '') } : { id, status: 'login_fehler', message: l.error });
+    status.push(
+      l.session
+        ? { id, status: 'ok', message: 'Login ok' + (l.claims ? ` · ${l.claims} Text(e) geclaimt` : '') }
+        : l.own
+          ? { id, status: 'eigenes_konto', message: 'Eigenes Bot-Konto – übersprungen' }
+          : { id, status: 'login_fehler', message: l.error }
+    );
   }
   await team.reportStatus(status);
 }
@@ -425,6 +444,20 @@ async function main(session = admin.createSession(), { keepSession = false } = {
   if (rows.some((r) => !r.reliable)) problems.push('Spalten der Artikelliste nicht eindeutig erkannt – Typ wird nicht geprüft');
   // Team aus dem Geldfass (nicht im Turbo – Turbo bleibt nur für Alex). Ohne Einrichtung leer → alles wie bisher.
   const lauf = { members: turboActive ? [] : await team.load(problems), login: new Map() };
+  for (const m of lauf.members) {
+    // Dein ntfy-Thema bei einem Mitglied: keine Team-Nachrichten dorthin (du bekämest sonst alles doppelt)
+    if (m.ntfyTopic && ntfy.isOwnTopic(m.ntfyTopic)) {
+      m.notify = false;
+      m.ntfyTopic = '';
+      console.log(`Team: ${m.name} hat dasselbe ntfy-Thema wie du – keine Team-Nachrichten`);
+    }
+    // Selbst-Sperre: das campus-Konto des Bots – nie damit einloggen, nicht pausieren, Status „eigenes_konto“
+    if (m.claim && team.ownAccount(m, process.env.CAC_USER)) {
+      m.claim = false;
+      lauf.login.set(m.id, { own: true });
+      console.log(`Team: ${m.name} hat dasselbe campus-Konto wie der Bot – fürs Claimen übersprungen`);
+    }
+  }
   if (lauf.members.length)
     console.log(`Team: ${lauf.members.length} Person(en) – ${lauf.members.filter((m) => m.notify).length} mit Benachrichtigung, ${lauf.members.filter((m) => m.claim).length} mit Claimen`);
   for (const [id, p] of Object.entries(state.teamPause)) if (!(Date.now() < p.bis)) delete state.teamPause[id];
@@ -465,6 +498,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
             (isTest
               ? '\nIm Test wird nichts geclaimt.'
               : '\nDiese wurden NICHT geclaimt (könnten schon bearbeitet werden). Ab jetzt wird jeder neue passende Text automatisch geclaimt.') +
+            (ICH_CLAIMEN && TEAM_CLAIMEN ? '' : `\nWer claimt: ich ${ICH_CLAIMEN ? 'an' : 'aus'} · Team ${TEAM_CLAIMEN ? 'an' : 'aus'} (Steuerzentrale)`) +
             (problems.length ? '\n⚠️ ' + problems.join('\n⚠️ ') : ''),
           click: scraper.BASE + '/artikel',
           tags: [isTest ? 'test_tube' : 'white_check_mark'],
@@ -498,29 +532,45 @@ async function main(session = admin.createSession(), { keepSession = false } = {
       }
       ready.sort((a, b) => (a.version || 0) - (b.version || 0));
       // Alex zuerst: für sein Limit zählen nur seine eigenen Reservierungen (Einträge mit owner gehören Team-Mitgliedern).
+      // Claimen für Alex aus (Steuerzentrale): kein Platz für ihn, alles geht ans Team – Turbo claimt trotzdem für ihn.
       const own = state.active.filter((a) => !a.owner);
-      const slots = turboActive ? turboLeft : Math.max(0, MAX_ACTIVE - own.length);
+      const ichAus = !ICH_CLAIMEN && !turboActive;
+      const slots = turboActive ? turboLeft : ichAus ? 0 : Math.max(0, MAX_ACTIVE - own.length);
       const batch = ready.slice(0, slots);
-      console.log(`Aktive Reservierungen: ${own.length}/${MAX_ACTIVE} · bereit: ${ready.length} · jetzt: ${batch.length}`);
+      console.log(`Aktive Reservierungen: ${own.length}/${MAX_ACTIVE} · bereit: ${ready.length} · jetzt: ${batch.length}${ichAus ? ' · Claimen für dich aus (Steuerzentrale)' : ''}`);
       // Was darüber hinausgeht, reihum ans Team (Alex' Texte stehen mit batch schon fest).
       const taken = new Set(); // in diesem Lauf geclaimt (oder von jemand anderem gesperrt) → kein Team-Alarm
       const rest = await claimForTeam(ready.slice(slots), lauf, state, claimed, taken, problems);
-      // Texte, die bereit wären, aber kein Platz frei ist: einmal Bescheid geben.
-      for (const r of rest) {
-        const q = state.queue[claimKey(r)];
-        if (q.waitNotified) continue;
-        q.waitNotified = true;
-        const full = turboActive ? `Turbo-Obergrenze (${TURBO_MAX_CLAIMS}) erreicht` : `Schon ${MAX_ACTIVE} Texte reserviert`;
-        await notify(
-          {
-            title: `⏳ Wartet: ${r.title}`.slice(0, 200),
-            message: `${[r.author, r.role, r.ressort].filter(Boolean).join(' · ')}\n${typLabel(r)} · Version ${r.version || '?'}\n${full} – wird geclaimt, sobald ein Platz frei ist (falls noch ausstehend).`,
-            click: new URL(editHref(r), scraper.BASE).href,
-            tags: ['hourglass'],
-            priority: 3,
-          },
-          problems
-        );
+      if (ichAus) {
+        // Statt „⏳ Wartet“: Texte, die niemand bekommen hat, einmal als normaler „Volontärs-Alarm“. Dazu gehören auch
+        // Texte, deren Claim fürs Team nicht geklappt hat (kein Eintrag mehr in queue) – die versucht der Bot nicht noch einmal.
+        const alarm = ready.filter((r) => {
+          if (taken.has(claimKey(r))) return false;
+          const q = state.queue[claimKey(r)];
+          if (!q) return true;
+          if (q.waitNotified) return false;
+          q.waitNotified = true;
+          return true;
+        });
+        for (let i = 0; i < alarm.length; i++) await notify(hitMessage(alarm[i], i, alarm.length), problems);
+      } else {
+        // Texte, die bereit wären, aber kein Platz frei ist: einmal Bescheid geben.
+        for (const r of rest) {
+          const q = state.queue[claimKey(r)];
+          if (q.waitNotified) continue;
+          q.waitNotified = true;
+          const full = turboActive ? `Turbo-Obergrenze (${TURBO_MAX_CLAIMS}) erreicht` : `Schon ${MAX_ACTIVE} Texte reserviert`;
+          await notify(
+            {
+              title: `⏳ Wartet: ${r.title}`.slice(0, 200),
+              message: `${[r.author, r.role, r.ressort].filter(Boolean).join(' · ')}\n${typLabel(r)} · Version ${r.version || '?'}\n${full} – wird geclaimt, sobald ein Platz frei ist (falls noch ausstehend).`,
+              click: new URL(editHref(r), scraper.BASE).href,
+              tags: ['hourglass'],
+              priority: 3,
+            },
+            problems
+          );
+        }
       }
       for (let i = 0; i < batch.length; i++) {
         const r = batch[i];
@@ -698,6 +748,7 @@ if (MODE === 'aus' && !isTestRun && !TURBO_MIN) {
   process.exit(0);
 }
 console.log(`Bot-Schalter: ${MODE}`);
+if (AUTO_CLAIM) console.log(`Claimen: ich ${ICH_CLAIMEN ? 'an' : 'aus'} · Team ${TEAM_CLAIMEN ? 'an' : 'aus'}`);
 (TURBO_MIN && AUTO_CLAIM && !isTestRun ? turbo() : main()).then(signalReview, (e) => {
   console.error('Prüfung fehlgeschlagen:', e.message);
   process.exit(1);

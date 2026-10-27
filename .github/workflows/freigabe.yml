@@ -1,7 +1,7 @@
 name: Freigabe
 
 # Eine Prüfung auf campus a college umsetzen: Feedback eintragen und Zurückweisen bzw. Veröffentlichen drücken.
-# Gestartet von der Freigabe-Seite (GitHub Pages, Knöpfe) – oder von Hand: Actions → Freigabe → Run workflow.
+# Gestartet von der Steuerzentrale im Geldfass (Admin → Bot → Freigabe, Knöpfe) – oder von Hand: Actions → Freigabe → Run workflow.
 on:
   workflow_dispatch:
     inputs:
