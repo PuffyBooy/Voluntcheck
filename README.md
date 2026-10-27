@@ -15,14 +15,15 @@ der Text **eine Stunde für dich reserviert**. Danach kommt eine Nachricht aufs 
 Nicht geclaimt werden: Redakteur*innen, Version 4+, Personen in `ignored-authors.txt`, unbekannter Rang.
 Jede Version eines Texts wird höchstens einmal geclaimt.
 
-- **Höchstens 3 gleichzeitig reserviert** (einstellbar 1–5 in der Steuerzentrale bzw. Actions → Bot-Einstellung; gilt ab
-  dem nächsten Lauf). Das ist eine Grenze für gleichzeitig, nicht pro Tag: Ein Platz wird frei, wenn die Stunde um ist oder
+- **Höchstens 3 gleichzeitig reserviert** (einstellbar 1–5 in der Steuerzentrale im Geldfass bzw. Actions →
+  Bot-Einstellung; gilt ab dem nächsten Lauf). Das ist eine Grenze für gleichzeitig, nicht pro Tag: Ein Platz wird frei, wenn die Stunde um ist oder
   der Text nicht mehr „Ausstehend“ ist. Passende Texte ohne freien Platz melden sich einmal mit „⏳ Wartet“ und werden geclaimt, sobald ein
   Platz frei wird (falls sie dann noch ausstehen).
 - **Zufällige Wartezeit (derzeit aus):** Pro neuem Text kann einmal eine Wartezeit gewürfelt werden; geclaimt wird im
   ersten Lauf danach. Einschalten: Repo-Variable `CLAIM_DELAY_MAX` = Höchstwartezeit in Minuten (z. B. `20`). Leer oder
   `0` = aus, es wird sofort geclaimt.
 - **Zufällige Reihenfolge**, wenn mehrere Texte gleichzeitig dran sind.
+- **Wer claimt?** Claimen für dich und fürs Team lässt sich getrennt ausschalten (siehe „🙋 Wer claimt?“ unten).
 
 ### ⚡ Turbo (auf Knopfdruck)
 
@@ -81,23 +82,31 @@ nur ausgelesen und gespeichert, nicht geprüft. Ein- und ausschalten über den *
   Alle Stellen, an denen gelesen wird, stehen in `lib/selectors.js`.
 - Texte werden nach 180 Tagen aus `texte/` gelöscht. Erstversionen werden vor Folgeversionen geclaimt.
 
-### 📱 Steuerzentrale (GitHub Pages)
+### 📱 Steuerzentrale (Geldfass → Admin → Bot)
 
-`https://puffybooy.github.io/Voluntcheck/` (Einrichtung unten bei „Einmal einrichten“). Drei Reiter:
+Die Steuerzentrale ist Teil des **Geldfass**: `https://campus-a-larp.company/admin/bot` (Einrichtung unten bei „Einmal
+einrichten“). Sehen und bedienen kann sie nur der **Bot-Besitzer** (`BOT_OWNER` in der `.env` des Geldfass, sonst der
+Admin aus `ADMIN_USERNAME`) – andere Admins sehen den Reiter „Bot“ gar nicht. Der GitHub-Token liegt nur auf dem Server
+des Geldfass (`BOT_GITHUB_TOKEN`), nicht mehr im Browser. Vier Reiter:
 
-- **Übersicht** – Bot-Modus umschalten (korrigieren / claimen / benachrichtigen / aus), **Gleichzeitig claimen** (1–5
-  Texte), **⚡ Turbo** (5–20 Min.),
-  **▶️ Jetzt prüfen**, **🧪 Test-Lauf**, **📝 Wartende prüfen**, **📄 Seite erfassen**; dazu Status: reservierte Texte
-  mit Restzeit, Warteschlange, Kosten und Actions-Minuten im Monat, was gerade läuft, letzte Läufe mit Log-Link und
-  die zuletzt gefundenen Texte.
+- **Übersicht** – Bot-Modus umschalten (korrigieren / claimen / benachrichtigen / aus), **Wer claimt?** (du, alle
+  anderen, jede Person einzeln, dazu **Gleichzeitig claimen** 1–5 Texte – siehe „🙋 Wer claimt?“), **Wo läuft der
+  Bot?** (GitHub/Server), **⚡ Turbo** (5 Min. bis 2 Std.), **▶️ Jetzt prüfen**, **🧪 Test-Lauf**, **📝 Wartende
+  prüfen**, **📄 Seite erfassen**; dazu Status: reservierte Texte mit Restzeit (auch „– für <Name>“), Warteschlange,
+  Kosten und Actions-Minuten im Monat, was gerade läuft, letzte Läufe mit Log-Link und die zuletzt gefundenen Texte.
 - **Freigabe** – alle Prüfungen, offene zuerst (siehe unten).
 - **Honorarnote** – die Monatstabellen aus `honorarnote/honorarnote-textbearbeitung.md`, mit **Export**: pro Monat
   „📄 PDF“ (Druckansicht mit Summe, im Druckdialog „Als PDF sichern“; optional mit deinem Namen) und „📊 Excel“ (CSV, öffnet
   sich in Excel mit Umlauten richtig), oder alle Monate auf einmal als CSV.
+- **Team** – Rechte vergeben und entziehen (siehe „👥 Team“).
+
+Die frühere Seite auf GitHub Pages (`docs/index.html`) zeigt nur noch einen Umzugs-Hinweis und löscht einen dort
+gespeicherten Token aus dem Browser; Pages kann abgeschaltet werden (siehe „Einmal einrichten“).
 
 ### ✅ Freigabe per Knopf (Zurückweisen / Veröffentlichen)
 
-Jede ntfy-Nachricht „📝 Dry-Run …“ hat einen Knopf **Freigeben**. Er öffnet die Freigabe-Seite mit der Prüfung:
+Jede ntfy-Nachricht „📝 Dry-Run …“ hat einen Knopf **Freigeben**. Er öffnet die Prüfung in der Steuerzentrale
+(Geldfass → Admin → Bot → Freigabe):
 Begründung, Feedback (änderbar), kleine Korrekturen (abwählbar), Faktencheck – und nur die Knöpfe, die zum
 Vorschlag der Prüfung passen (jeder mit seinem eigenen Feedback darüber):
 
@@ -135,15 +144,24 @@ bestätigt – bitte nachsehen“; ein zweiter Klick schickt nichts doppelt. Kat
 Nach jedem Klick kommt eine Zeile in `honorarnote/honorarnote-textbearbeitung.md` (Branch `state`), und eine
 Nachricht „✅ Veröffentlicht …“ bzw. „↩️ Zurückgewiesen …“ aufs Handy.
 
-**Einmal einrichten:**
-1. GitHub → Repo → **Settings → Pages** → Source „Deploy from a branch“ → Branch `main`, Ordner `/docs` → Save.
-   Die Seite liegt dann unter `https://puffybooy.github.io/Voluntcheck/` (enthält keine Daten, nur die Knöpfe).
-2. github.com → Settings → Developer settings → **Fine-grained tokens** → Generate: nur Repository `Voluntcheck`,
-   Rechte **Contents: Read**, **Actions: Read and write** und **Variables: Read and write** (nur für den Schalter
-   GitHub/Server). Den Token beim ersten Öffnen der Seite einfügen – er
-   bleibt nur in deinem Browser gespeichert.
+**Einmal einrichten (Steuerzentrale im Geldfass):**
+1. github.com → Settings → Developer settings → **Fine-grained tokens** → Generate: nur Repository `Voluntcheck`,
+   Rechte **Contents: Read**, **Actions: Read and write** und **Variables: Read and write** (für den Schalter
+   GitHub/Server).
+2. Geldfass: in die `.env` `BOT_GITHUB_TOKEN=github_pat_…` (der Token) und `BOT_OWNER=<dein Benutzername im Geldfass>`
+   eintragen (ohne `BOT_OWNER` gilt der Admin aus `ADMIN_USERNAME`; `BOT_GITHUB_REPO` nur, wenn das Repo nicht
+   `PuffyBooy/Voluntcheck` heißt), dann das Geldfass **neu starten**. Der Token bleibt auf dem Server, der Browser
+   bekommt ihn nie zu sehen. Ohne Token zeigen Übersicht, Freigabe und Honorarnote eine Einrichtungs-Karte, der Reiter
+   Team geht trotzdem.
+3. Die Knöpfe **Freigeben** in den ntfy-Nachrichten führen auf `<TEAM_API_URL>/admin/bot/freigabe/<id>` (Repo-Variable
+   `TEAM_API_URL`, siehe „👥 Team“). Optional, falls die Steuerzentrale unter einer anderen Adresse liegt: Repo-Variable
+   `STEUERZENTRALE_URL` = Adresse bis `/admin/bot`, z. B. `https://campus-a-larp.company/admin/bot`. Fehlen beide,
+   zeigt der Knopf noch auf die alte Pages-Seite.
+4. **GitHub Pages abschalten:** GitHub → Repo → **Settings → Pages** → unter „Build and deployment“ bei **Branch**
+   statt `main` **None** wählen → Save. Den alten Token der Pages-Seite auf github.com löschen (Developer settings →
+   Fine-grained tokens) – er wird nicht mehr gebraucht.
 
-Ohne Seite geht es auch in der GitHub-App: **Actions → Freigabe → Run workflow** (Artikel-ID wie `18182-v1`, Aktion,
+Ohne Steuerzentrale geht es auch in der GitHub-App: **Actions → Freigabe → Run workflow** (Artikel-ID wie `18182-v1`, Aktion,
 optional eigenes Feedback, Probelauf).
 
 **Seite erfassen** (für Anpassungen am Auslesen): Actions → **Seite erfassen** → Run workflow. Ohne Link nimmt er die
@@ -153,13 +171,13 @@ Inhalt nicht – nur an Claude weitergeben.
 ## 👥 Team: andere bekommen Benachrichtigungen oder Claims
 
 Kolleg*innen mit eigenem campus-a-college-Konto können Rechte bekommen – und du nimmst sie jederzeit wieder weg.
-Vergeben wird im **Geldfass** unter **Admin → Bot**:
+Vergeben wird im **Geldfass** unter **Admin → Bot → Team**:
 
 - **Benachrichtigungen:** Nachricht aufs Handy (ntfy, eigenes Thema), wenn ein passender Volontär*innen-Text wartet,
   den der Bot nicht schon für jemanden geclaimt hat – dieselbe Nachricht wie dein „Volontärs-Alarm“, pro Text einmal.
 - **Claimen mit eigenem Login:** Der Bot reserviert Texte für ihr campus-Konto. **Du zuerst** (bis dein
   Gleichzeitig-Limit voll ist), danach **reihum** an die anderen mit freiem Platz. Das Limit pro Person (1–5) legst du
-  fest. Sie bekommen „✅ Für dich geclaimt: …“.
+  fest. Sie bekommen „✅ Für dich geclaimt: …“. Ein- und ausschalten unter „🙋 Wer claimt?“.
 
 Der **Bot-Modus gilt für alle**: `benachrichtigen` = nur Benachrichtigungen (auch fürs Team); `claimen`/`korrigieren` =
 Claimen (wer Benachrichtigungen hat, bekommt die Texte gemeldet, die dabei übrig bleiben); `aus` = auch fürs Team
@@ -179,16 +197,17 @@ Textkontrolle und Freigabe gibt es nur für dich.
 
 Fehlt einer der drei Werte, läuft der Bot genau wie bisher.
 
-**Rechte vergeben und entziehen:** Geldfass → Admin → **Bot** → „Recht vergeben“: Person wählen, Benachrichtigungen
-und/oder Claimen erlauben, höchstens 1–5 gleichzeitig; pro Person änderbar. **Rechte entziehen** löscht den Eintrag
-samt gespeicherter Zugangsdaten – ab dem nächsten Bot-Lauf ist die Person raus (schon reservierte Texte laufen nach
-der Stunde ab).
+**Rechte vergeben und entziehen:** Geldfass → Admin → Bot → **Team** → „Recht vergeben“: Person wählen,
+Benachrichtigungen und/oder Claimen erlauben, höchstens 1–5 gleichzeitig; pro Person änderbar. **Rechte entziehen**
+löscht den Eintrag samt gespeicherter Zugangsdaten – ab dem nächsten Bot-Lauf ist die Person raus (schon reservierte
+Texte laufen nach der Stunde ab). Nur kurz aussetzen: Übersicht → Wer claimt? → Schalter bei der Person.
 
 **Was Mitglieder sehen:** im Geldfass unter **Bot** nur ihre eigenen Einstellungen – Benachrichtigungen an/aus mit
 eigenem ntfy-Thema (Abo-Anleitung, Test-Nachricht), fürs Claimen campus-Benutzername und -Passwort (werden nie wieder
 angezeigt, nur „gespeichert ✓“), das Häkchen für die Zustimmung, ihr Limit und den letzten Status vom Bot („Login ok“ /
-„Login fehlgeschlagen“). Nichts von dir oder den anderen, keine Prüfungen, keine Steuerzentrale. In deiner
-Steuerzentrale stehen ihre Reservierungen unter „Reserviert“ mit „– für <Name>“; sie zählen nicht zu deinem Limit.
+„Login fehlgeschlagen“ / „Eigenes Bot-Konto – übersprungen“). Nichts von dir oder den anderen, keine Prüfungen, keine
+Steuerzentrale. In deiner Steuerzentrale stehen ihre Reservierungen unter „Reserviert“ mit „– für <Name>“ und unter
+„Wer claimt?“ bei der Person; sie zählen nicht zu deinem Limit.
 
 **Sicherheit:**
 - Zugangsdaten werden im Geldfass sofort mit dem **öffentlichen** Schlüssel verschlüsselt (RSA-OAEP, SHA-256). Lesen
@@ -199,12 +218,37 @@ Steuerzentrale stehen ihre Reservierungen unter „Reserviert“ mit „– für
   bekommt einmal „⚠️ Login fehlgeschlagen – bitte im Geldfass die Zugangsdaten prüfen“ und wird pausiert, bis sie neue
   Zugangsdaten speichert (spätestens nach 6 Std. ein neuer Versuch) – so wird kein Konto gesperrt.
 - Claimen nur mit ausdrücklicher Zustimmung der Person (Häkchen im Geldfass, Zeitpunkt gespeichert).
+- Mit dem campus-Konto des Bots meldet er sich fürs Team nie an (Selbst-Sperre, siehe „🙋 Wer claimt?“) – geprüft wird
+  nur durch Entschlüsseln des Benutzernamens, ohne Login und ohne ihn zu loggen.
 - Die Bot-API des Geldfass (`/api/bot/team`, `/api/bot/status`) braucht das Token; ohne Token im Geldfass ist sie zu.
 - Mitglieder bekommen nie deine Nachrichten (Claims für dich, Probleme, Textkontrolle) und du nicht ihre. Ihre
   Nachrichten gehen über denselben ntfy-Server und `NTFY_TOKEN` wie deine.
 - Ist das Geldfass nicht erreichbar oder das Token falsch, läuft der Bot ohne Team weiter und meldet es als Problem
   (höchstens einmal am Tag).
 - Neues Schlüsselpaar = alle Mitglieder müssen ihre Zugangsdaten im Geldfass neu speichern.
+
+### 🙋 Wer claimt?
+
+In der Steuerzentrale (Übersicht → **Wer claimt?**) stellst du ein, für wen der Bot claimt – gilt ab dem nächsten Lauf:
+
+| Schalter | an (Standard) | aus |
+|---|---|---|
+| **Ich** | Der Bot claimt zuerst für dich, bis dein Gleichzeitig-Limit voll ist | Für dich wird nichts geclaimt. Die Texte gehen reihum an das Team (wenn „Alle anderen“ an ist); für jeden passenden Text, den dabei niemand bekommt, kommt bei dir einmal der normale „Volontärs-Alarm“. Ohne eigene Claims gibt es auch keine Textkontrolle. **Turbo claimt trotzdem für dich.** |
+| **Alle anderen** | Was du nicht bekommst, geht reihum an die Personen mit Claimen | Für niemanden aus dem Team wird geclaimt („nur du“); Benachrichtigungen ans Team laufen weiter |
+| **jede Person** | wie unter Team erlaubt | Die Person ist pausiert: kein Claimen, Benachrichtigungen bleiben. Zugangsdaten, Zustimmung und Limit bleiben gespeichert – „an“ stellt alles wieder her |
+
+Beide aus = niemand claimt, du und das Team bekommen die passenden Texte als Alarm. Im Modus `benachrichtigen` oder
+`aus` claimt ohnehin niemand. „Ich“, „Alle anderen“ und „Gleichzeitig“ speichert der Workflow **Bot-Einstellung**
+(`einstellungen.json` im Branch `state`, Bestätigung aufs Handy, z. B. „Bot-Einstellung: Claimen für dich aus“). Ohne
+Geldfass: **Actions → Bot-Einstellung → Run workflow** → `ich_claimen` / `team_claimen` / `gleichzeitig` wählen
+(`unverändert` lässt den Wert, wie er ist). Die Schalter für einzelne Personen speichert das Geldfass selbst.
+
+Zwei Sperren, damit nichts doppelt passiert:
+- Hat ein Mitglied **dieselben campus-Zugangsdaten wie der Bot** (Benutzername wie `CAC_USER`, Groß/Klein egal), meldet
+  sich der Bot damit nie ein zweites Mal an: Das Mitglied wird fürs Claimen übersprungen (ohne Pause, ohne Warnung),
+  im Geldfass steht „Eigenes Bot-Konto – übersprungen“. Dich selbst steuerst du über „Ich“, nicht über ein Team-Recht.
+- Hat ein Mitglied **dein ntfy-Thema** (`NTFY_TOPIC`), bekommt es keine Team-Nachrichten – sonst kämen Alarme bei dir
+  doppelt an und „Für dich geclaimt“ für Texte, die gar nicht für dich reserviert sind.
 
 Es gibt zwei Betriebsarten. **Variante A braucht keinen Server** und ist die einfachste.
 
@@ -284,7 +328,8 @@ cron-job.org drückt per Internet-Aufruf den „Run workflow“-Knopf – alle 2
 
 ### Bot-Modus (Bot-Schalter)
 
-In der GitHub-App (oder im Browser): **Actions → Bot-Schalter → Run workflow** und den Modus wählen:
+In der Steuerzentrale (Übersicht → Bot-Modus) oder in der GitHub-App: **Actions → Bot-Schalter → Run workflow** und
+den Modus wählen:
 
 - **korrigieren** – passende Texte werden geclaimt, gemeldet und von Claude geprüft (Textkontrolle, derzeit Dry-Run:
   nichts wird eingetragen oder geklickt). Braucht das Secret `ANTHROPIC_API_KEY` – fehlt es, wird nur geclaimt.
@@ -315,8 +360,8 @@ Steuerzentrale, cron-job.org, Freigabe und ntfy bleiben genau gleich.
    `voluntbot` ohne sudo-Rechte an, meldet den Runner mit dem Label `voluntcheck` an und startet ihn als Dienst
    (auch nach einem Neustart). Node bringt jeder Lauf selbst mit – das Node des Servers bleibt unberührt.
 3. In der Steuerzentrale unter **„Wo läuft der Bot?“** auf **🖥️ Server** tippen (setzt die Repo-Variable
-   `RUNNER` = `voluntcheck`; der Token braucht dafür „Variables: Read and write“). Ohne Seite: Repo → Settings →
-   Secrets and variables → Actions → Variables → `RUNNER` = `voluntcheck`.
+   `RUNNER` = `voluntcheck`; der `BOT_GITHUB_TOKEN` im Geldfass braucht dafür „Variables: Read and write“). Ohne
+   Steuerzentrale: Repo → Settings → Secrets and variables → Actions → Variables → `RUNNER` = `voluntcheck`.
 
 Ab dann laufen alle Bot-Läufe auf dem Server. **Zurück zu GitHub:** in der Steuerzentrale **☁️ GitHub** (löscht die
 Variable und bricht Läufe ab, die noch auf den Server warten – die blockieren sonst die Reihe). **cron-job.org bleibt
@@ -403,7 +448,9 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 - `server.js` – Variante B: Abfrage, Filter, Push, kleine API
 - `lib/ntfy.js` – Versand über ntfy
 - `lib/admin.js` – Artikelverwaltung lesen: Login, Liste der ausstehenden Texte, Typ-Spalte (nur Variante A)
-- `lib/team.js` – Team aus dem Geldfass laden, Zugangsdaten entschlüsseln, Login-Status melden
+- `lib/team.js` – Team aus dem Geldfass laden, Zugangsdaten entschlüsseln, Selbst-Sperre, Login-Status melden
+- `.github/workflows/einstellung.yml` – Bot-Einstellung: gleichzeitig, Claimen für dich / fürs Team
+- `docs/index.html` – nur noch der Hinweis „Steuerzentrale umgezogen“ (frühere GitHub-Pages-Seite)
 - `scripts/team-schluessel.js` – Schlüsselpaar und API-Token für die Team-Funktion erzeugen
 - `lib/scraper.js` – liest Sitemap und Artikelseiten; Schnelltest: `node lib/scraper.js <artikel-url>`
 - `public/` – die Web-App (PWA) mit Service Worker

@@ -18,8 +18,19 @@ const OUT = path.join(STATE_DIR, 'pruefungen');
 const MAX_AGE_H = 24; // ältere Einträge in der Warteschlange werden nicht mehr geprüft (Text ist längst weiter)
 const REPO = process.env.GITHUB_REPOSITORY || 'PuffyBooy/Voluntcheck';
 const stateLink = (rel) => `https://github.com/${REPO}/blob/state/${rel}`;
-// Freigabe-Seite (GitHub Pages aus docs/): https://<owner>.github.io/<repo>/?id=<artikel>-v<n>
-const freigabeLink = (id) => `https://${REPO.split('/')[0].toLowerCase()}.github.io/${REPO.split('/')[1]}/?id=${id}`;
+// Freigabe-Seite im Geldfass (Admin → Bot → Freigabe): <BASIS>/freigabe/<artikel>-v<n>. BASIS = Repo-Variable
+// STEUERZENTRALE_URL, sonst TEAM_API_URL + /admin/bot; nur ohne beides die alte GitHub-Pages-Seite (?id=…).
+const FREIGABE_BASIS = (() => {
+  // nur http(s)-Adressen ohne Leerzeichen, ohne Schrägstrich am Ende
+  const clean = (v) => {
+    const u = String(v || '').trim().replace(/\/+$/, '');
+    return /^https?:\/\/[^\s/]+(\/\S*)?$/i.test(u) ? u : '';
+  };
+  const geldfass = clean(process.env.TEAM_API_URL);
+  return clean(process.env.STEUERZENTRALE_URL) || (geldfass ? geldfass + '/admin/bot' : '');
+})();
+const freigabeLink = (id) =>
+  FREIGABE_BASIS ? `${FREIGABE_BASIS}/freigabe/${id}` : `https://${REPO.split('/')[0].toLowerCase()}.github.io/${REPO.split('/')[1]}/?id=${id}`;
 
 const vorname = (name) => String(name || '').trim().split(/\s+/)[0] || '';
 

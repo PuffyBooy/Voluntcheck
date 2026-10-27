@@ -50,6 +50,9 @@ jobs:
           NTFY_SERVER: ${{ vars.NTFY_SERVER }}
           STATE_DIR: ${{ github.workspace }}/state-dir
           ARTIKEL: ${{ inputs.artikel }}
+          # Knopf „Freigeben“ → Steuerzentrale im Geldfass (STEUERZENTRALE_URL, sonst TEAM_API_URL + /admin/bot)
+          STEUERZENTRALE_URL: ${{ vars.STEUERZENTRALE_URL }}
+          TEAM_API_URL: ${{ vars.TEAM_API_URL }}
         run: node textkontrolle.js
 
       - name: Zustand speichern
