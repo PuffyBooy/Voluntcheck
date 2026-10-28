@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-28T07:40:26.134Z","claimed":false,"reason":"Version 7 (> 3)","title":"Geschirr spülen statt Handy: Was mich wirklich entspannt","author":"Szepvölgyi Barnabas","role":"Volontär","version":7,"typ":"Honorar","id":"t:b9e0505793116b82#v7"},
   {"foundAt":"2026-10-28T07:10:17.034Z","claimed":true,"reason":"geclaimt für Diego69","title":"Ein Schüler hilft einem Mitschüler","author":"Suppan Amelie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:423fdcdf25b4a33a#v3","ownerName":"Diego69"},
   {"foundAt":"2026-10-27T22:30:07.353Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Preis-Check: ESN gegen Alpenpower. Ist mir Bio-Whey den Aufpreis wert?","author":"Rubenser Diego","role":"Chefredakteur","version":3,"typ":"Thema/kein Typ","id":"t:f4c1faaf46a7dd49#v3"},
   {"foundAt":"2026-10-27T22:30:07.353Z","claimed":false,"reason":"Version 5 (> 3)","title":"Schritt für Schritt zum Erfolg – mein Weg zum Schwimmen","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:a0a67f3e62033afe#v5"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-20T06:50:44.962Z","notify":true,"reason":"Volontär*in, Version 1","title":"Nur kurz TikTok: Wenn aus einer Pause eine Stunde wird","author":"Blacha Nicole","role":"Volontärin","typ":"doomscrolling und wie handyscrollen uns unsere freie zeit stiehlt thema 17973 special type","id":"t:a6de49d684f03724"},
   {"foundAt":"2026-10-20T06:10:51.424Z","claimed":true,"reason":"geclaimt","title":"16 statt 18 Milliarden: Was das Uni-Budget für uns bedeutet","author":"Vamberger Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:f817f151b40049f2#v1"},
   {"foundAt":"2026-10-19T18:10:44.858Z","notify":true,"reason":"Volontär*in, Version 3","title":"Baška in Kroatien: Wo ich den Alltag einfach vergessen kann","author":"Wiltschnig Julian","role":"Volontär","typ":"euer lieblingsurlaub honorar 17943 special type","id":"t:908db3819110aec5"},
-  {"foundAt":"2026-10-19T17:50:44.190Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"16 Milliarden für die Unis: Gleich viel Geld, weniger Studium","author":"Hoebe Alexander","role":"Redakteur","typ":"","id":"t:c332db0ddfae2090"},
-  {"foundAt":"2026-10-19T17:40:46.380Z","notify":true,"reason":"Volontär*in, Version 1","title":"Handyfrei im Klassenzimmer: Warum Österreichs Pausenhöfe plötzlich wieder laut werden","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:7574521b0280feb8"}
+  {"foundAt":"2026-10-19T17:50:44.190Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"16 Milliarden für die Unis: Gleich viel Geld, weniger Studium","author":"Hoebe Alexander","role":"Redakteur","typ":"","id":"t:c332db0ddfae2090"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -767,7 +767,8 @@
   "t:8754b5a2a8714b7e",
   "t:a0a67f3e62033afe",
   "t:f4c1faaf46a7dd49",
-  "t:423fdcdf25b4a33a"
+  "t:423fdcdf25b4a33a",
+  "t:b9e0505793116b82"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
