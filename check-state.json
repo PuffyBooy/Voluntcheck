@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:20b9a88a7a94d176#v1","rowId":"t:20b9a88a7a94d176","at":1793187027355,"href":"/artikel/edit/e-roller-helmpflicht-und-blinker-der-scheinbare-feind-der-jugendlichen-4619","title":"E-Roller: Helmpflicht und Blinker, der scheinbare Feind der Jugendlichen","owner":"cmvqre7nl0003lgb1vu6rdcaj","ownerName":"Diego69"},{"key":"t:dc2728c102d209aa#v1","rowId":"t:dc2728c102d209aa","at":1793188224197,"href":"/artikel/edit/26-jahre-ohne-fuehrerschein-wie-ein-71-jaehriger-in-neuhofen-aufflog-4311","title":"26 Jahre ohne Führerschein: Wie ein 71-Jähriger in Neuhofen aufflog"}],
+"active": [{"key":"t:20b9a88a7a94d176#v1","rowId":"t:20b9a88a7a94d176","at":1793187027355,"href":"/artikel/edit/e-roller-helmpflicht-und-blinker-der-scheinbare-feind-der-jugendlichen-4619","title":"E-Roller: Helmpflicht und Blinker, der scheinbare Feind der Jugendlichen","owner":"cmvqre7nl0003lgb1vu6rdcaj","ownerName":"Diego69"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-28T12:10:28.456Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Benzin, Diesel oder Elektroauto was ist wirklich günstiger?","author":"Reci Arti","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:08634ab8b3af6480#v1"},
   {"foundAt":"2026-10-28T11:50:24.268Z","claimed":true,"reason":"geclaimt","title":"26 Jahre ohne Führerschein: Wie ein 71-Jähriger in Neuhofen aufflog","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:dc2728c102d209aa#v1"},
   {"foundAt":"2026-10-28T11:40:23.423Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Neunundfünfzig","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Honorar","id":"t:10196b990144845f#v1"},
   {"foundAt":"2026-10-28T11:30:27.355Z","claimed":true,"reason":"geclaimt für Diego69","title":"E-Roller: Helmpflicht und Blinker, der scheinbare Feind der Jugendlichen","author":"Eder Emily","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:20b9a88a7a94d176#v1","ownerName":"Diego69"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-20T12:10:45.253Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wir lernen für die Prüfung – aber fürs Leben?","author":"Kathrein Johanna","role":"Volontärin","typ":"","id":"t:912f7c117ca8fa9c"},
   {"foundAt":"2026-10-20T12:01:24.264Z","claimed":true,"reason":"geclaimt","title":"Der Hate über Natlan (Genshin impact)","author":"Mayer Laura","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:caa1c8ffa7d38c40#v1"},
   {"foundAt":"2026-10-20T12:01:21.813Z","claimed":true,"reason":"geclaimt","title":"Wie viel Freizeit bleibt mir neben Schule, Hausaufgaben und Hobbys?","author":"Handle Matilda","role":"Volontärin","version":3,"typ":"Honorar","id":"t:0e53b9668ed21972#v3"},
-  {"foundAt":"2026-10-20T11:50:44.983Z","claimed":false,"reason":"Version 5 (> 3)","title":"46 % der Jugendlichen in Deutschland leiden unter Schlafproblemen – was tun?","author":"Monz Annika","role":"Volontär*in","version":5,"typ":"Honorar","id":"t:d5d3078abe6d9c77#v5"},
-  {"foundAt":"2026-10-20T10:01:20.737Z","claimed":true,"reason":"geclaimt","title":"Immer in Eile","author":"Suppan Amelie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:04dc7d05aa7b500a#v3"}
+  {"foundAt":"2026-10-20T11:50:44.983Z","claimed":false,"reason":"Version 5 (> 3)","title":"46 % der Jugendlichen in Deutschland leiden unter Schlafproblemen – was tun?","author":"Monz Annika","role":"Volontär*in","version":5,"typ":"Honorar","id":"t:d5d3078abe6d9c77#v5"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -776,7 +776,8 @@
   "t:f7b0a70b9dd7e426",
   "t:20b9a88a7a94d176",
   "t:10196b990144845f",
-  "t:dc2728c102d209aa"
+  "t:dc2728c102d209aa",
+  "t:08634ab8b3af6480"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
