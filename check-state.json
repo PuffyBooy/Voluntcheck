@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:cd234d7fdc5513b6#v3","rowId":"t:cd234d7fdc5513b6","at":1793210316110,"href":"/artikel/edit/kauf-auf-pump-wie-buy-now-pay-later-das-konsumverhaeltnis-veraendert-4614","title":"Kauf auf Pump: Wie „Buy Now, Pay Later“ das Konsumverhältnis verändert"},{"key":"t:5fe5f744fd13f384#v3","rowId":"t:5fe5f744fd13f384","at":1793210439273,"href":"/artikel/edit/dfb-pokal-last-minute-sieg-fuer-dortmund-3318","title":"DFB-Pokal: Last-Minute Sieg für Dortmund"},{"key":"t:bd906b3b8f0f34bb#v3","rowId":"t:bd906b3b8f0f34bb","at":1793210743238,"href":"/artikel/edit/trage-hier-einen-titel-ein-15-euro-uber-gutschein-was-verwendest-du-lieber-e-roller-oder-fahrrad-4614","title":"Zwei Räder gegen den Trend: Warum das Fahrrad dem E-Roller im Alltag meilenweit überlegen ist"},{"key":"t:e62da83ac9273250#v1","rowId":"t:e62da83ac9273250","at":1793211319353,"href":"/artikel/edit/drei-auf-einem-e-roller-warum-ich-sichere-gehsteige-will-4619","title":"Drei auf einem E-Roller: Warum ich sichere Gehsteige will"},{"key":"t:c36140c4435ffbbf#v3","rowId":"t:c36140c4435ffbbf","at":1793211532963,"href":"/artikel/edit/trage-hier-einen-titel-ein-schulstress-und-freizeit-was-tut-mir-wirklich-gut-3318","title":"Mein außergewöhnlicher Ausgleich zum Schulstress: Sportjournalismus"}],
+"active": [{"key":"t:bd906b3b8f0f34bb#v3","rowId":"t:bd906b3b8f0f34bb","at":1793210743238,"href":"/artikel/edit/trage-hier-einen-titel-ein-15-euro-uber-gutschein-was-verwendest-du-lieber-e-roller-oder-fahrrad-4614","title":"Zwei Räder gegen den Trend: Warum das Fahrrad dem E-Roller im Alltag meilenweit überlegen ist"},{"key":"t:e62da83ac9273250#v1","rowId":"t:e62da83ac9273250","at":1793211319353,"href":"/artikel/edit/drei-auf-einem-e-roller-warum-ich-sichere-gehsteige-will-4619","title":"Drei auf einem E-Roller: Warum ich sichere Gehsteige will"},{"key":"t:c36140c4435ffbbf#v3","rowId":"t:c36140c4435ffbbf","at":1793211532963,"href":"/artikel/edit/trage-hier-einen-titel-ein-schulstress-und-freizeit-was-tut-mir-wirklich-gut-3318","title":"Mein außergewöhnlicher Ausgleich zum Schulstress: Sportjournalismus"},{"key":"t:9794b5f2ac7d9408#v3","rowId":"t:9794b5f2ac7d9408","at":1793212228330,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-warum-ist-juedisches-leben-viel-mehr-als-holocaustgeschichte-4444","title":"Mehr als ein Kapitel im Geschichtsbuch","owner":"cmvqre7nl0003lgb1vu6rdcaj","ownerName":"Diego69"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-28T18:30:28.330Z","claimed":true,"reason":"geclaimt für Diego69","title":"Mehr als ein Kapitel im Geschichtsbuch","author":"Brinzan Alexandru","role":"Volontär","version":3,"typ":"Honorar","id":"t:9794b5f2ac7d9408#v3","ownerName":"Diego69"},
   {"foundAt":"2026-10-28T18:18:53.024Z","claimed":true,"reason":"geclaimt","title":"Mein außergewöhnlicher Ausgleich zum Schulstress: Sportjournalismus","author":"Gruber Lea","role":"Volontärin","version":3,"typ":"Honorar","id":"t:c36140c4435ffbbf#v3"},
   {"foundAt":"2026-10-28T18:15:19.414Z","claimed":true,"reason":"geclaimt","title":"Drei auf einem E-Roller: Warum ich sichere Gehsteige will","author":"Eder Emily","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:e62da83ac9273250#v1"},
   {"foundAt":"2026-10-28T18:05:43.298Z","claimed":true,"reason":"geclaimt","title":"Zwei Räder gegen den Trend: Warum das Fahrrad dem E-Roller im Alltag meilenweit überlegen ist","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Sachpreis","id":"t:bd906b3b8f0f34bb#v3"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-22T08:40:49.952Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Zwei Freunde, zwei Schlafrhythmen: Wie gesund schlafen Jugendliche wirklich?","author":"Böjtös David","role":"Volontär","version":1,"typ":"Honorar","id":"t:dd7345d9c118c295#v1"},
   {"foundAt":"2026-10-22T07:10:48.127Z","claimed":true,"reason":"geclaimt","title":"Unser Heimatland zu verlassen","author":"Amaris Marianna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:a65d9af2efad60a1#v1"},
   {"foundAt":"2026-10-22T06:01:19.121Z","claimed":false,"reason":"Claim fehlgeschlagen","title":"MORE-Produkte: Brauchen wir das wirklich?","author":"Fritz Natalie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:1a0ab480dcc607e0#v3"},
-  {"foundAt":"2026-10-21T17:01:17.419Z","claimed":false,"reason":"Version 7 (> 3)","title":"Wenn die Lieblingstafel zum Luxusgut wird: Lindt tauscht den Konzernchef aus","author":"Urban Tobias","role":"Redakteur","version":7,"typ":"Thema/kein Typ","id":"t:27eed177037f0c5b#v7"},
-  {"foundAt":"2026-10-21T16:50:44.987Z","claimed":false,"reason":"Version 7 (> 3)","title":"Wiener Linien: Wer wenig hat, zahlt prozentual am meisten","author":"Urban Tobias","role":"Redakteur","version":7,"typ":"Thema/kein Typ","id":"t:403c7f898487096b#v7"}
+  {"foundAt":"2026-10-21T17:01:17.419Z","claimed":false,"reason":"Version 7 (> 3)","title":"Wenn die Lieblingstafel zum Luxusgut wird: Lindt tauscht den Konzernchef aus","author":"Urban Tobias","role":"Redakteur","version":7,"typ":"Thema/kein Typ","id":"t:27eed177037f0c5b#v7"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -806,7 +806,8 @@
   "t:5f765a56e46a1e93",
   "t:16266e1e8fcb1baf",
   "t:ac87fb4b1199d0d4",
-  "t:4173865e71a355e0"
+  "t:4173865e71a355e0",
+  "t:9794b5f2ac7d9408"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1000,6 +1001,7 @@
   "t:5fe5f744fd13f384#v3",
   "t:bd906b3b8f0f34bb#v3",
   "t:e62da83ac9273250#v1",
-  "t:c36140c4435ffbbf#v3"
+  "t:c36140c4435ffbbf#v3",
+  "t:9794b5f2ac7d9408#v3"
 ]
 }
