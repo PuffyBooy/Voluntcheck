@@ -11,6 +11,8 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-28T14:00:16.947Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"„Der perfekte Zeitpunkt zu starten“ - gibt es sie wirklich?","author":"Zap Zip","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:b96e631889b412d3#v1"},
+  {"foundAt":"2026-10-28T14:00:16.947Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Erlaubt sind 25, gemessen werden 60: Polizei kontrolliert E-Scooter-Tuning","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:e4ae8b4fbd488dff#v1"},
   {"foundAt":"2026-10-28T13:50:19.206Z","claimed":true,"reason":"geclaimt","title":"DFB-Pokal: Last-Minute Sieg für Dortmund","author":"Gruber Lea","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:5fe5f744fd13f384#v1"},
   {"foundAt":"2026-10-28T13:20:28.177Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Benzin, Diesel oder Elektroauto: Was ist wirklich günstiger?","author":"Reci Arti","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:6e58ce7aa740188e#v3"},
   {"foundAt":"2026-10-28T13:00:28.284Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Sofa, Schule, Sport? Wie aktiv bin ich wirklich?","author":"Stregl Jannis","role":"Volontär","version":3,"typ":"Honorar","id":"t:44fd3e0405a96eab#v3"},
@@ -208,9 +210,7 @@
   {"foundAt":"2026-10-20T14:31:04.994Z","notify":true,"reason":"Volontär*in, Version 1","title":"Social Media erst ab 14: Schützt uns ein Verbot wirklich?","author":"Fritz Natalie","role":"Volontärin","typ":"","id":"t:00435445fc90d083"},
   {"foundAt":"2026-10-20T13:31:05.769Z","notify":true,"reason":"Volontär*in, Version 1","title":"Warum wollen viele Jugendliche raus aus Vorarlberg?","author":"Heckenbichler Lea","role":"Volontärin","typ":"","id":"t:31e2a801d49986b1"},
   {"foundAt":"2026-10-20T12:50:43.018Z","notify":true,"reason":"Volontär*in, Version 1","title":"Sollte jede Schule eine Schuluniform besitzen","author":"Mayer Laura","role":"Volontärin","typ":"","id":"t:e4a673ecb7b8c059"},
-  {"foundAt":"2026-10-20T12:50:43.011Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein bester Freund Teddy","author":"Fehr Lena","role":"Volontärin","typ":"","id":"t:2d013fb1d43ae5f4"},
-  {"foundAt":"2026-10-20T12:40:46.669Z","notify":true,"reason":"Volontär*in, Version 1","title":"Staffel für Staffel - Die besten Serien auf einen Blick!","author":"Stampfl Mia","role":"Volontärin","typ":"welche serie kannst du empfehlen thema 16539 special type","id":"t:a0457f928cdb76bf"},
-  {"foundAt":"2026-10-20T12:31:04.550Z","notify":true,"reason":"Volontär*in, Version 1","title":"Handyzeit- Kontrolle oder Vorsicht?","author":"Lampert Frida","role":"Volontärin","typ":"","id":"t:25a13a4425a04b86"}
+  {"foundAt":"2026-10-20T12:50:43.011Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein bester Freund Teddy","author":"Fehr Lena","role":"Volontärin","typ":"","id":"t:2d013fb1d43ae5f4"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -783,7 +783,9 @@
   "t:c2caa34ccda3c748",
   "t:44fd3e0405a96eab",
   "t:6e58ce7aa740188e",
-  "t:5fe5f744fd13f384"
+  "t:5fe5f744fd13f384",
+  "t:e4ae8b4fbd488dff",
+  "t:b96e631889b412d3"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
