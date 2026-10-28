@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:e1659215e6f84590#v1","rowId":"t:e1659215e6f84590","at":1793199025398,"href":"/artikel/edit/zugunglueck-in-spanien-mindestens-64-tote-nach-zusammenstoss-zweier-hochgeschwindigkeitszuege-3470","title":"Zugunglück in Spanien: Mindestens 64 Tote nach Zusammenstoß zweier Hochgeschwindigkeitszüge"},{"key":"t:92ba2e8844cffb12#v1","rowId":"t:92ba2e8844cffb12","at":1793199623279,"href":"/artikel/edit/trage-hier-einen-titel-ein-was-ist-dein-lieblingsland-4236","title":"Mein Lieblingsland sind die Malediven, weil es dort so wunderschön ist"}],
+"active": [{"key":"t:92ba2e8844cffb12#v1","rowId":"t:92ba2e8844cffb12","at":1793199623279,"href":"/artikel/edit/trage-hier-einen-titel-ein-was-ist-dein-lieblingsland-4236","title":"Mein Lieblingsland sind die Malediven, weil es dort so wunderschön ist"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-28T15:20:18.981Z","claimed":false,"reason":"Version 5 (> 3)","title":"Schummeln oder lernen? Meine Grenze bei ChatGPT","author":"Zirnig Jaden","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:092676ab000ac27a#v5"},
   {"foundAt":"2026-10-28T15:00:23.346Z","claimed":true,"reason":"geclaimt","title":"Mein Lieblingsland sind die Malediven, weil es dort so wunderschön ist","author":"Anwari Hejna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:92ba2e8844cffb12#v1"},
   {"foundAt":"2026-10-28T14:50:25.461Z","claimed":true,"reason":"geclaimt","title":"Zugunglück in Spanien: Mindestens 64 Tote nach Zusammenstoß zweier Hochgeschwindigkeitszüge","author":"Anwari Jahed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:e1659215e6f84590#v1"},
   {"foundAt":"2026-10-28T14:50:23.532Z","claimed":true,"reason":"geclaimt für Diego69","title":"Schummeln oder schlauer werden? Wie ChatGPT unseren Schulalltag wirklich verändert und die Auswirkungen auf die Matura","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:f7b0a70b9dd7e426#v3","ownerName":"Diego69"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-20T17:10:59.772Z","notify":true,"reason":"Volontär*in, Version 1","title":"Die unsichtbare Seite des Sports","author":"Dönmez Selina","role":"Volontärin","typ":"wie viel bewegung steckt in meinem leben honorar 16807 special type","id":"t:e83d87505102be9c"},
   {"foundAt":"2026-10-20T17:01:16.057Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Schokolade wird zum Luxusgut: Lindt wirft den Chef raus","author":"Urban Tobias","role":"Redakteur","typ":"","id":"t:743fca8b4a254196"},
   {"foundAt":"2026-10-20T16:50:44.221Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Wiener Linien erhöht erneut Ticketpreise: Das Preisschild unserer Haltung","author":"Urban Tobias","role":"Redakteur","typ":"","id":"t:c6f38148fd0a34a3"},
-  {"foundAt":"2026-10-20T16:40:45.970Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Die Kunst des Wartens an der roten Ampel","author":"Urban Tobias","role":"Redakteur","typ":"","id":"t:015261b373670832"},
-  {"foundAt":"2026-10-20T15:40:45.196Z","notify":true,"reason":"Volontär*in, Version 1","title":"Das Geschäft mit den Proteinen.","author":"Chirkovski Alexander","role":"Volontär","typ":"wie gesund ist mein alltag wirklich honorar 17730 special type","id":"t:a85858c95c66f5db"}
+  {"foundAt":"2026-10-20T16:40:45.970Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Die Kunst des Wartens an der roten Ampel","author":"Urban Tobias","role":"Redakteur","typ":"","id":"t:015261b373670832"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -791,7 +791,8 @@
   "t:c36140c4435ffbbf",
   "t:e1659215e6f84590",
   "t:0a6831f2b6e0ba0f",
-  "t:92ba2e8844cffb12"
+  "t:92ba2e8844cffb12",
+  "t:092676ab000ac27a"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
