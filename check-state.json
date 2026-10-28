@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:0f2f062151c779d6#v3","rowId":"t:0f2f062151c779d6","at":1793202021165,"href":"/artikel/edit/bettwaesche-geschirr-muell-diese-aufgaben-darf-airbnb-gaesten-kuenftig-nicht-mehr-aufbrummen-4311","title":"Bettwäsche, Geschirr, Müll: Diese Aufgaben darf Airbnb Gästen künftig nicht mehr aufbrummen"}],
+"active": [{"key":"t:0f2f062151c779d6#v3","rowId":"t:0f2f062151c779d6","at":1793202021165,"href":"/artikel/edit/bettwaesche-geschirr-muell-diese-aufgaben-darf-airbnb-gaesten-kuenftig-nicht-mehr-aufbrummen-4311","title":"Bettwäsche, Geschirr, Müll: Diese Aufgaben darf Airbnb Gästen künftig nicht mehr aufbrummen"},{"key":"t:284f4ccca45009a3#v1","rowId":"t:284f4ccca45009a3","at":1793205017135,"href":"/artikel/edit/neue-zollregeln-was-sich-fuer-hippobuy-kunden-in-oesterreich-aendert-3970","title":"Neue Zollregeln: Was sich für HippoBuy-Kunden in Österreich ändert"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-28T16:30:17.199Z","claimed":true,"reason":"geclaimt","title":"Neue Zollregeln: Was sich für HippoBuy-Kunden in Österreich ändert","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:284f4ccca45009a3#v1"},
   {"foundAt":"2026-10-28T16:20:23.348Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Zwei Räder gegen den Trend: Warum das Fahrrad dem E-Roller im Alltag meilenweit überlegen ist","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Sachpreis","id":"t:bd906b3b8f0f34bb#v1"},
   {"foundAt":"2026-10-28T16:10:22.675Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Sehnsucht nach Ferne: Wie sich unser Reisen im Wandel der Zeit verändert","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Honorar","id":"t:6b5301d8f023f785#v1"},
   {"foundAt":"2026-10-28T15:40:22.123Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"# Gemeinsam gegen Hass – Ein Zeichen für Menschlichkeit","author":"Svoboda Julian","role":"Volontär","version":1,"typ":"Honorar","id":"t:adade0eaec0b9d90#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-21T09:20:47.367Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"20 Euro für einen Abend in Wien: Wie weit komme ich damit?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:2973afd955007e5c#v1"},
   {"foundAt":"2026-10-21T08:01:10.780Z","claimed":true,"reason":"geclaimt","title":"iPads im Unterricht: digital lernen, bewusst begrenzen","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:d056a1303755d97f#v1"},
   {"foundAt":"2026-10-21T07:31:01.094Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein Weg in die Technik – Online-Infoabend für Eltern & Töchter mit weiblichen Role Models aus der HTL & Lehre","author":"Steinbach Sarah","role":"Volontärin","typ":"","id":"t:797f722c7b425171"},
-  {"foundAt":"2026-10-21T06:30:58.534Z","notify":true,"reason":"Volontär*in, Version 3","title":"Warum hat ein Oktopus drei Herzen?","author":"varcar adin","role":"Volontär","typ":"","id":"t:9597268d913bc802"},
-  {"foundAt":"2026-10-20T18:31:02.244Z","notify":true,"reason":"Volontär*in, Version 3","title":"„Lügen ist schlecht“ — außer wenn Erwachsene es tun?","author":"Al Mashhadani Daniah","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 18068 special type","id":"t:a5982d27828a1c3d"}
+  {"foundAt":"2026-10-21T06:30:58.534Z","notify":true,"reason":"Volontär*in, Version 3","title":"Warum hat ein Oktopus drei Herzen?","author":"varcar adin","role":"Volontär","typ":"","id":"t:9597268d913bc802"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -798,7 +798,8 @@
   "t:5128387f7585c2dc",
   "t:adade0eaec0b9d90",
   "t:6b5301d8f023f785",
-  "t:bd906b3b8f0f34bb"
+  "t:bd906b3b8f0f34bb",
+  "t:284f4ccca45009a3"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -980,6 +981,7 @@
   "t:f7b0a70b9dd7e426#v3",
   "t:e1659215e6f84590#v1",
   "t:92ba2e8844cffb12#v1",
-  "t:0f2f062151c779d6#v3"
+  "t:0f2f062151c779d6#v3",
+  "t:284f4ccca45009a3#v1"
 ]
 }
