@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-28T15:30:21.478Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Zugunglück in Spanien: Dutzende Tote bei Kollision zweier Hochgeschwindigkeitszüge","author":"Anwari Jahed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:9d33892c99b1eeca#v3"},
   {"foundAt":"2026-10-28T15:20:18.981Z","claimed":false,"reason":"Version 5 (> 3)","title":"Schummeln oder lernen? Meine Grenze bei ChatGPT","author":"Zirnig Jaden","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:092676ab000ac27a#v5"},
   {"foundAt":"2026-10-28T15:00:23.346Z","claimed":true,"reason":"geclaimt","title":"Mein Lieblingsland sind die Malediven, weil es dort so wunderschön ist","author":"Anwari Hejna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:92ba2e8844cffb12#v1"},
   {"foundAt":"2026-10-28T14:50:25.461Z","claimed":true,"reason":"geclaimt","title":"Zugunglück in Spanien: Mindestens 64 Tote nach Zusammenstoß zweier Hochgeschwindigkeitszüge","author":"Anwari Jahed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:e1659215e6f84590#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-20T17:11:00.022Z","notify":true,"reason":"Volontär*in, Version 1","title":"Gesund leben – leichter gesagt als getan?","author":"Wiltschnig Julian","role":"Volontär","typ":"wie gesund ist mein alltag wirklich honorar 18051 special type","id":"t:5e63c48239d641b1"},
   {"foundAt":"2026-10-20T17:10:59.772Z","notify":true,"reason":"Volontär*in, Version 1","title":"Die unsichtbare Seite des Sports","author":"Dönmez Selina","role":"Volontärin","typ":"wie viel bewegung steckt in meinem leben honorar 16807 special type","id":"t:e83d87505102be9c"},
   {"foundAt":"2026-10-20T17:01:16.057Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Schokolade wird zum Luxusgut: Lindt wirft den Chef raus","author":"Urban Tobias","role":"Redakteur","typ":"","id":"t:743fca8b4a254196"},
-  {"foundAt":"2026-10-20T16:50:44.221Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Wiener Linien erhöht erneut Ticketpreise: Das Preisschild unserer Haltung","author":"Urban Tobias","role":"Redakteur","typ":"","id":"t:c6f38148fd0a34a3"},
-  {"foundAt":"2026-10-20T16:40:45.970Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Die Kunst des Wartens an der roten Ampel","author":"Urban Tobias","role":"Redakteur","typ":"","id":"t:015261b373670832"}
+  {"foundAt":"2026-10-20T16:50:44.221Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Wiener Linien erhöht erneut Ticketpreise: Das Preisschild unserer Haltung","author":"Urban Tobias","role":"Redakteur","typ":"","id":"t:c6f38148fd0a34a3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -792,7 +792,8 @@
   "t:e1659215e6f84590",
   "t:0a6831f2b6e0ba0f",
   "t:92ba2e8844cffb12",
-  "t:092676ab000ac27a"
+  "t:092676ab000ac27a",
+  "t:9d33892c99b1eeca"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
