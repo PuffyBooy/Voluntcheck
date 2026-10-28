@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:5fe5f744fd13f384#v1","rowId":"t:5fe5f744fd13f384","at":1793195419142,"href":"/artikel/edit/dfb-pokal-last-minute-sieg-fuer-dortmund-3318","title":"DFB-Pokal: Last-Minute Sieg für Dortmund"}],
+"active": [{"key":"t:5fe5f744fd13f384#v1","rowId":"t:5fe5f744fd13f384","at":1793195419142,"href":"/artikel/edit/dfb-pokal-last-minute-sieg-fuer-dortmund-3318","title":"DFB-Pokal: Last-Minute Sieg für Dortmund"},{"key":"t:c36140c4435ffbbf#v1","rowId":"t:c36140c4435ffbbf","at":1793198415198,"href":"/artikel/edit/trage-hier-einen-titel-ein-schulstress-und-freizeit-was-tut-mir-wirklich-gut-3318","title":"Mein außergewöhnlicher Ausgleich zum Schulstress: Sportjournalismus"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-28T14:40:15.263Z","claimed":true,"reason":"geclaimt","title":"Mein außergewöhnlicher Ausgleich zum Schulstress: Sportjournalismus","author":"Gruber Lea","role":"Volontärin","version":1,"typ":"Honorar","id":"t:c36140c4435ffbbf#v1"},
   {"foundAt":"2026-10-28T14:10:24.895Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Drei auf einem E-Roller: Warum ich sichere Gehsteige will","author":"Eder Emily","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:e62da83ac9273250#v3"},
   {"foundAt":"2026-10-28T14:10:24.895Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Warum macht Reisen eigentlich glücklich?","author":"Khalaf Yosef","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:2fe69e3a9a3ffe54#v3"},
   {"foundAt":"2026-10-28T14:00:16.947Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"„Der perfekte Zeitpunkt zu starten“ - gibt es sie wirklich?","author":"Zap Zip","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:b96e631889b412d3#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-20T15:10:51.257Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Wiens Öffi-Jahreskarte wird schon wieder teurer","author":"Pell Elias","role":"Redakteur","typ":"","id":"t:d43cd3b5e9ad66d5"},
   {"foundAt":"2026-10-20T14:40:52.816Z","notify":true,"reason":"Volontär*in, Version 1","title":"Gipfelsturm trifft auf Kaffeepause: Warum der Generationenurlaub in Südtirol die Nerven strapaziert","author":"Peter Philipp","role":"Volontär","typ":"der perfekte urlaub eurer verwandten honorar 17941 special type","id":"t:77c5b9ef5b3bd96c"},
   {"foundAt":"2026-10-20T14:40:52.811Z","notify":true,"reason":"Volontär*in, Version 1","title":"Zwischen Schulhof-Verbot und TikTok-Trend: Warum das Rauchverbot an Österreichs Schulen an seine Grenzen stößt","author":"Fritz Natalie","role":"Volontärin","typ":"","id":"t:ee330e8aba76979e"},
-  {"foundAt":"2026-10-20T14:31:04.994Z","notify":true,"reason":"Volontär*in, Version 1","title":"Social Media erst ab 14: Schützt uns ein Verbot wirklich?","author":"Fritz Natalie","role":"Volontärin","typ":"","id":"t:00435445fc90d083"},
-  {"foundAt":"2026-10-20T13:31:05.769Z","notify":true,"reason":"Volontär*in, Version 1","title":"Warum wollen viele Jugendliche raus aus Vorarlberg?","author":"Heckenbichler Lea","role":"Volontärin","typ":"","id":"t:31e2a801d49986b1"}
+  {"foundAt":"2026-10-20T14:31:04.994Z","notify":true,"reason":"Volontär*in, Version 1","title":"Social Media erst ab 14: Schützt uns ein Verbot wirklich?","author":"Fritz Natalie","role":"Volontärin","typ":"","id":"t:00435445fc90d083"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -787,7 +787,8 @@
   "t:e4ae8b4fbd488dff",
   "t:b96e631889b412d3",
   "t:2fe69e3a9a3ffe54",
-  "t:e62da83ac9273250"
+  "t:e62da83ac9273250",
+  "t:c36140c4435ffbbf"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -963,6 +964,7 @@
   "t:b072de34c096c573#v3",
   "t:c2caa34ccda3c748#v1",
   "t:edbf31f974073dd6#v1",
-  "t:5fe5f744fd13f384#v1"
+  "t:5fe5f744fd13f384#v1",
+  "t:c36140c4435ffbbf#v1"
 ]
 }
