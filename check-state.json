@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:9058ed819f911538#v3","rowId":"t:9058ed819f911538","at":1793287235221,"href":"/artikel/edit/neue-zollregeln-was-sich-fuer-hippobuy-kunden-in-oesterreich-aendert-3970","title":"HippoBuy und die neuen Zollregeln: Warum Bestellungen aus China teurer werden können"},{"key":"t:65de67cd02954591#v1","rowId":"t:65de67cd02954591","at":1793287824094,"href":"/artikel/edit/uebel-am-baikal-4622","title":"Übel am Baikal"}],
+"active": [],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-29T16:30:26.167Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Trag.e hier einen Titel ein: Cat in the Hat: Warum ich den Trend witzig finde","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Honorar","id":"t:8dbf9ceda7e34ac3#v1"},
   {"foundAt":"2026-10-29T16:10:27.871Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Eher Strand und Meer oder doch Museen?","author":"Khalaf Yosef","role":"Volontär","version":1,"typ":"Honorar","id":"t:14582ce4b0c159b7#v1"},
   {"foundAt":"2026-10-29T15:30:25.043Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Der Kater stand nie in der Einfahrt","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Honorar","id":"t:900a3706c3aa3029#v1"},
   {"foundAt":"2026-10-29T15:30:24.165Z","claimed":true,"reason":"geclaimt","title":"Übel am Baikal","author":"Pichugin Anton","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:65de67cd02954591#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-22T13:50:49.528Z","claimed":true,"reason":"geclaimt","title":"Smartphones im Schließfach: Der digitale Handy-Locker am Sacré Cœur im Praxis-Check","author":"Lu Leon","role":"Volontär","version":3,"typ":"Honorar","id":"t:0601c0ca7aa52c0d#v3"},
   {"foundAt":"2026-10-22T13:50:47.114Z","claimed":true,"reason":"geclaimt","title":"Wie gesund leben wir eigentlich?","author":"Scheiber Elias","role":"Volontär","version":1,"typ":"Honorar","id":"t:95179b1bf2a823d1#v1"},
   {"foundAt":"2026-10-22T13:20:47.228Z","claimed":true,"reason":"geclaimt","title":"Führt Unzufriedenheit nach rechts?","author":"Robausch Mia","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:b3bf668bad619f3d#v1"},
-  {"foundAt":"2026-10-22T13:10:49.099Z","claimed":true,"reason":"geclaimt","title":"Pilates oder Krafttraining: Warum ich beides mache","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:0306412cb24572db#v1"},
-  {"foundAt":"2026-10-22T13:01:20.230Z","claimed":true,"reason":"geclaimt","title":"Die unsichtbare Seite des Sports","author":"Dönmez Selina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:e83d87505102be9c#v1"}
+  {"foundAt":"2026-10-22T13:10:49.099Z","claimed":true,"reason":"geclaimt","title":"Pilates oder Krafttraining: Warum ich beides mache","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:0306412cb24572db#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -817,7 +817,8 @@
   "t:9058ed819f911538",
   "t:900a3706c3aa3029",
   "t:65de67cd02954591",
-  "t:14582ce4b0c159b7"
+  "t:14582ce4b0c159b7",
+  "t:8dbf9ceda7e34ac3"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
