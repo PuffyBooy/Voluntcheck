@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-29T20:40:14.230Z","claimed":false,"reason":"Version 5 (> 3)","title":"Sind unsere Pensionen in Gefahr: zwischen Schwarzmalerei und Fakten","author":"Los Maximilian","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:d609d5440c6761ba#v5"},
   {"foundAt":"2026-10-29T20:30:21.694Z","claimed":true,"reason":"geclaimt","title":"Schulstress: Wenn die Angst vor schlechten Noten den Alltag bestimmt","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:fad613149b499743#v3"},
   {"foundAt":"2026-10-29T20:00:21.677Z","claimed":true,"reason":"geclaimt","title":"Political Correctness - übertrieben oder notwendig?","author":"Pill Anja","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:8551238f9bfcfb1c#v3"},
   {"foundAt":"2026-10-29T19:50:25.581Z","claimed":true,"reason":"geclaimt","title":"Ferien, die eigentlich zum Lernen da sind","author":"Al Mashhadani Daniah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:c163899b9225f7c0#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-22T16:10:47.645Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Warum Moodle plötzlich offline war","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:a7cacbaa80716e2b#v1"},
   {"foundAt":"2026-10-22T16:10:46.949Z","claimed":true,"reason":"geclaimt","title":"Wie Gesund ist mein Alltag wirklich?","author":"Khalaf Yosef","role":"Volontär","version":1,"typ":"Honorar","id":"t:7fe4ab7ad66fa960#v1"},
   {"foundAt":"2026-10-22T16:01:19.863Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Fünf starke Minuten bringen dem LASK den ersten Champions-League-Sieg","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:8ca83b4ecc6b8df9#v1"},
-  {"foundAt":"2026-10-22T16:01:18.936Z","claimed":true,"reason":"geclaimt","title":"Mehr als Vorurteile: Was ein Besuch in einer Synagoge über jüdisches Leben heute zeigt","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9b5c92acd6729d07#v1"},
-  {"foundAt":"2026-10-22T15:50:43.823Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Wem Benni Raich im Weltcup den Durchbruch zutraut und worauf er bei jungen Bewerbern achtet","author":"Pell Elias","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:2efe0df0446520e0#v1"}
+  {"foundAt":"2026-10-22T16:01:18.936Z","claimed":true,"reason":"geclaimt","title":"Mehr als Vorurteile: Was ein Besuch in einer Synagoge über jüdisches Leben heute zeigt","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9b5c92acd6729d07#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -823,7 +823,8 @@
   "t:452f990996398b9c",
   "t:147068b993dff0bb",
   "t:c163899b9225f7c0",
-  "t:fad613149b499743"
+  "t:fad613149b499743",
+  "t:d609d5440c6761ba"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
