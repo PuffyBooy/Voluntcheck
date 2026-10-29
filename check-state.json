@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:9058ed819f911538#v3","rowId":"t:9058ed819f911538","at":1793287235221,"href":"/artikel/edit/neue-zollregeln-was-sich-fuer-hippobuy-kunden-in-oesterreich-aendert-3970","title":"HippoBuy und die neuen Zollregeln: Warum Bestellungen aus China teurer werden können"}],
+"active": [{"key":"t:9058ed819f911538#v3","rowId":"t:9058ed819f911538","at":1793287235221,"href":"/artikel/edit/neue-zollregeln-was-sich-fuer-hippobuy-kunden-in-oesterreich-aendert-3970","title":"HippoBuy und die neuen Zollregeln: Warum Bestellungen aus China teurer werden können"},{"key":"t:65de67cd02954591#v1","rowId":"t:65de67cd02954591","at":1793287824094,"href":"/artikel/edit/uebel-am-baikal-4622","title":"Übel am Baikal"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,8 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-29T15:30:25.043Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Der Kater stand nie in der Einfahrt","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Honorar","id":"t:900a3706c3aa3029#v1"},
+  {"foundAt":"2026-10-29T15:30:24.165Z","claimed":true,"reason":"geclaimt","title":"Übel am Baikal","author":"Pichugin Anton","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:65de67cd02954591#v1"},
   {"foundAt":"2026-10-29T15:20:35.285Z","claimed":true,"reason":"geclaimt","title":"HippoBuy und die neuen Zollregeln: Warum Bestellungen aus China teurer werden können","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:9058ed819f911538#v3"},
   {"foundAt":"2026-10-29T10:00:27.103Z","claimed":true,"reason":"geclaimt","title":"Ein Flug gestrichen, sieben Koffer weg – und trotzdem unvergesslich?","author":"Schäfer Sofie","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:6ddbc2dee9034e22#v1"},
   {"foundAt":"2026-10-29T08:00:20.926Z","claimed":true,"reason":"geclaimt","title":"Bargeldlos durch die Zukunft: Stirbt der Geldschein aus?","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:285ca80f641939f9#v3"},
@@ -208,9 +210,7 @@
   {"foundAt":"2026-10-22T13:20:47.228Z","claimed":true,"reason":"geclaimt","title":"Führt Unzufriedenheit nach rechts?","author":"Robausch Mia","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:b3bf668bad619f3d#v1"},
   {"foundAt":"2026-10-22T13:10:49.099Z","claimed":true,"reason":"geclaimt","title":"Pilates oder Krafttraining: Warum ich beides mache","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:0306412cb24572db#v1"},
   {"foundAt":"2026-10-22T13:01:20.230Z","claimed":true,"reason":"geclaimt","title":"Die unsichtbare Seite des Sports","author":"Dönmez Selina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:e83d87505102be9c#v1"},
-  {"foundAt":"2026-10-22T12:50:46.301Z","claimed":true,"reason":"geclaimt","title":"Smartphones im Schließfach: Der digitale Handy-Locker am Sacré Cœur im Praxis-Check","author":"Lu Leon","role":"Volontär","version":1,"typ":"Honorar","id":"t:0601c0ca7aa52c0d#v1"},
-  {"foundAt":"2026-10-22T12:20:48.309Z","claimed":true,"reason":"geclaimt","title":"Der perfekte Urlaub eurer Verwandten","author":"varcar adin","role":"Volontär","version":3,"typ":"Honorar","id":"t:11296598131113fd#v3"},
-  {"foundAt":"2026-10-22T11:31:06.764Z","claimed":true,"reason":"geclaimt","title":"Was kostet es, regelmäßig Sport zu machen?","author":"Blacha Nicole","role":"Volontärin","version":3,"typ":"Honorar","id":"t:9221a782fa6d3330#v3"}
+  {"foundAt":"2026-10-22T12:50:46.301Z","claimed":true,"reason":"geclaimt","title":"Smartphones im Schließfach: Der digitale Handy-Locker am Sacré Cœur im Praxis-Check","author":"Lu Leon","role":"Volontär","version":1,"typ":"Honorar","id":"t:0601c0ca7aa52c0d#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -814,7 +814,9 @@
   "t:c98a2834d8f9513b",
   "t:285ca80f641939f9",
   "t:6ddbc2dee9034e22",
-  "t:9058ed819f911538"
+  "t:9058ed819f911538",
+  "t:900a3706c3aa3029",
+  "t:65de67cd02954591"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1016,6 +1018,7 @@
   "t:c98a2834d8f9513b#v1",
   "t:285ca80f641939f9#v3",
   "t:6ddbc2dee9034e22#v1",
-  "t:9058ed819f911538#v3"
+  "t:9058ed819f911538#v3",
+  "t:65de67cd02954591#v1"
 ]
 }
