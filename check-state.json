@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:9058ed819f911538#v3","rowId":"t:9058ed819f911538","at":1793287235221,"href":"/artikel/edit/neue-zollregeln-was-sich-fuer-hippobuy-kunden-in-oesterreich-aendert-3970","title":"HippoBuy und die neuen Zollregeln: Warum Bestellungen aus China teurer werden können"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-29T15:20:35.285Z","claimed":true,"reason":"geclaimt","title":"HippoBuy und die neuen Zollregeln: Warum Bestellungen aus China teurer werden können","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:9058ed819f911538#v3"},
   {"foundAt":"2026-10-29T10:00:27.103Z","claimed":true,"reason":"geclaimt","title":"Ein Flug gestrichen, sieben Koffer weg – und trotzdem unvergesslich?","author":"Schäfer Sofie","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:6ddbc2dee9034e22#v1"},
   {"foundAt":"2026-10-29T08:00:20.926Z","claimed":true,"reason":"geclaimt","title":"Bargeldlos durch die Zukunft: Stirbt der Geldschein aus?","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:285ca80f641939f9#v3"},
   {"foundAt":"2026-10-28T20:45:29.374Z","claimed":true,"reason":"geclaimt","title":"Wie steht es aktuell um Schwarz-Weiß Bregenz?","author":"Zehenthofer Lilly","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:c98a2834d8f9513b#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-22T13:01:20.230Z","claimed":true,"reason":"geclaimt","title":"Die unsichtbare Seite des Sports","author":"Dönmez Selina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:e83d87505102be9c#v1"},
   {"foundAt":"2026-10-22T12:50:46.301Z","claimed":true,"reason":"geclaimt","title":"Smartphones im Schließfach: Der digitale Handy-Locker am Sacré Cœur im Praxis-Check","author":"Lu Leon","role":"Volontär","version":1,"typ":"Honorar","id":"t:0601c0ca7aa52c0d#v1"},
   {"foundAt":"2026-10-22T12:20:48.309Z","claimed":true,"reason":"geclaimt","title":"Der perfekte Urlaub eurer Verwandten","author":"varcar adin","role":"Volontär","version":3,"typ":"Honorar","id":"t:11296598131113fd#v3"},
-  {"foundAt":"2026-10-22T11:31:06.764Z","claimed":true,"reason":"geclaimt","title":"Was kostet es, regelmäßig Sport zu machen?","author":"Blacha Nicole","role":"Volontärin","version":3,"typ":"Honorar","id":"t:9221a782fa6d3330#v3"},
-  {"foundAt":"2026-10-22T11:10:47.916Z","claimed":true,"reason":"geclaimt","title":"Genauso viel, aber weniger Wert: Wie die Generation Z mit dem Budget kämpft","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:65cef0c3ad2f0ec3#v1"}
+  {"foundAt":"2026-10-22T11:31:06.764Z","claimed":true,"reason":"geclaimt","title":"Was kostet es, regelmäßig Sport zu machen?","author":"Blacha Nicole","role":"Volontärin","version":3,"typ":"Honorar","id":"t:9221a782fa6d3330#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -813,7 +813,8 @@
   "t:3ed2369eb7c102f3",
   "t:c98a2834d8f9513b",
   "t:285ca80f641939f9",
-  "t:6ddbc2dee9034e22"
+  "t:6ddbc2dee9034e22",
+  "t:9058ed819f911538"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1014,6 +1015,7 @@
   "t:3ed2369eb7c102f3#v1",
   "t:c98a2834d8f9513b#v1",
   "t:285ca80f641939f9#v3",
-  "t:6ddbc2dee9034e22#v1"
+  "t:6ddbc2dee9034e22#v1",
+  "t:9058ed819f911538#v3"
 ]
 }
