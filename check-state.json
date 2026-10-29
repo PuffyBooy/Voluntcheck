@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:147068b993dff0bb#v1","rowId":"t:147068b993dff0bb","at":1793302222527,"href":"/artikel/edit/brille-mit-kamera-warum-smarte-ki-brillen-im-klassenzimmer-zum-streitfall-werden-4614","title":"Brille mit Kamera: Warum smarte KI-Brillen im Klassenzimmer zum Streitfall werden"}],
+"active": [{"key":"t:147068b993dff0bb#v1","rowId":"t:147068b993dff0bb","at":1793302222527,"href":"/artikel/edit/brille-mit-kamera-warum-smarte-ki-brillen-im-klassenzimmer-zum-streitfall-werden-4614","title":"Brille mit Kamera: Warum smarte KI-Brillen im Klassenzimmer zum Streitfall werden"},{"key":"t:c163899b9225f7c0#v1","rowId":"t:c163899b9225f7c0","at":1793303425516,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-957","title":"Ferien, die eigentlich zum Lernen da sind"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-29T19:50:25.581Z","claimed":true,"reason":"geclaimt","title":"Ferien, die eigentlich zum Lernen da sind","author":"Al Mashhadani Daniah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:c163899b9225f7c0#v1"},
   {"foundAt":"2026-10-29T19:30:22.591Z","claimed":true,"reason":"geclaimt","title":"Brille mit Kamera: Warum smarte KI-Brillen im Klassenzimmer zum Streitfall werden","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:147068b993dff0bb#v1"},
   {"foundAt":"2026-10-29T18:40:20.625Z","claimed":true,"reason":"geclaimt","title":"Fußball WM 2027, “Kein Traum mehr, sondern eine Motivation”","author":"Schwarz-Kröll Florentina","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:d04a26a219a2c2bc#v3"},
   {"foundAt":"2026-10-29T17:50:21.501Z","claimed":true,"reason":"geclaimt","title":"Schulstress bei Jugendlichen: Wenn Noten und Erwartungen zu viel werden","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:452f990996398b9c#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-22T16:01:18.936Z","claimed":true,"reason":"geclaimt","title":"Mehr als Vorurteile: Was ein Besuch in einer Synagoge über jüdisches Leben heute zeigt","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9b5c92acd6729d07#v1"},
   {"foundAt":"2026-10-22T15:50:43.823Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Wem Benni Raich im Weltcup den Durchbruch zutraut und worauf er bei jungen Bewerbern achtet","author":"Pell Elias","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:2efe0df0446520e0#v1"},
   {"foundAt":"2026-10-22T15:20:45.010Z","claimed":false,"reason":"Version 5 (> 3)","title":"Der Spiegel im Abendglas","author":"Urban Tobias","role":"Redakteur","version":5,"typ":"Honorar","id":"t:2d4541c466b15d6a#v5"},
-  {"foundAt":"2026-10-22T14:40:48.676Z","claimed":true,"reason":"geclaimt","title":"Führt Unzufriedenheit nach rechts?","author":"Robausch Mia","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:b3bf668bad619f3d#v3"},
-  {"foundAt":"2026-10-22T14:10:49.024Z","claimed":true,"reason":"geclaimt","title":"Macht TikTok uns wirklich glücklich?","author":"Scheiber Elias","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:ddbedcdad9348994#v1"}
+  {"foundAt":"2026-10-22T14:40:48.676Z","claimed":true,"reason":"geclaimt","title":"Führt Unzufriedenheit nach rechts?","author":"Robausch Mia","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:b3bf668bad619f3d#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -821,7 +821,8 @@
   "t:8dbf9ceda7e34ac3",
   "t:7c142bfd470f105e",
   "t:452f990996398b9c",
-  "t:147068b993dff0bb"
+  "t:147068b993dff0bb",
+  "t:c163899b9225f7c0"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1028,6 +1029,7 @@
   "t:14582ce4b0c159b7#v3",
   "t:452f990996398b9c#v1",
   "t:d04a26a219a2c2bc#v3",
-  "t:147068b993dff0bb#v1"
+  "t:147068b993dff0bb#v1",
+  "t:c163899b9225f7c0#v1"
 ]
 }
