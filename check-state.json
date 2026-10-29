@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:285ca80f641939f9#v3","rowId":"t:285ca80f641939f9","at":1793260820861,"href":"/artikel/edit/bargeldlos-durch-die-zukunft-stirbt-der-geldschein-aus-4614","title":"Bargeldlos durch die Zukunft: Stirbt der Geldschein aus?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-29T08:00:20.926Z","claimed":true,"reason":"geclaimt","title":"Bargeldlos durch die Zukunft: Stirbt der Geldschein aus?","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:285ca80f641939f9#v3"},
   {"foundAt":"2026-10-28T20:45:29.374Z","claimed":true,"reason":"geclaimt","title":"Wie steht es aktuell um Schwarz-Weiß Bregenz?","author":"Zehenthofer Lilly","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:c98a2834d8f9513b#v1"},
   {"foundAt":"2026-10-28T20:04:48.182Z","claimed":true,"reason":"geclaimt","title":"Eine Woche ohne Handy vor dem Schlafengehen – Mein Selbstversuch","author":"Kallarakkal Navitha","role":"Volontärin","version":1,"typ":"Honorar","id":"t:3ed2369eb7c102f3#v1"},
   {"foundAt":"2026-10-28T19:00:13.699Z","claimed":true,"reason":"geclaimt","title":"Pflanzen, die Tiere fressen? Das gibt es wirklich!","author":"Schäfer Sandra","role":"Volontärin","version":3,"typ":"Sachpreis","id":"t:24186ae0efc4a750#v3"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-22T12:20:48.309Z","claimed":true,"reason":"geclaimt","title":"Der perfekte Urlaub eurer Verwandten","author":"varcar adin","role":"Volontär","version":3,"typ":"Honorar","id":"t:11296598131113fd#v3"},
   {"foundAt":"2026-10-22T11:31:06.764Z","claimed":true,"reason":"geclaimt","title":"Was kostet es, regelmäßig Sport zu machen?","author":"Blacha Nicole","role":"Volontärin","version":3,"typ":"Honorar","id":"t:9221a782fa6d3330#v3"},
   {"foundAt":"2026-10-22T11:10:47.916Z","claimed":true,"reason":"geclaimt","title":"Genauso viel, aber weniger Wert: Wie die Generation Z mit dem Budget kämpft","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:65cef0c3ad2f0ec3#v1"},
-  {"foundAt":"2026-10-22T09:31:05.407Z","claimed":true,"reason":"geclaimt","title":"Was kostet es, regelmäßig Sport zu machen?","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9221a782fa6d3330#v1"},
-  {"foundAt":"2026-10-22T08:50:44.136Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wie viel Bewegung steckt wirklich in meinem Alltag?","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:6dc57b1905708a2e#v1"}
+  {"foundAt":"2026-10-22T09:31:05.407Z","claimed":true,"reason":"geclaimt","title":"Was kostet es, regelmäßig Sport zu machen?","author":"Blacha Nicole","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9221a782fa6d3330#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -811,7 +811,8 @@
   "t:24186ae0efc4a750",
   "t:8fb78f55b92ab563",
   "t:3ed2369eb7c102f3",
-  "t:c98a2834d8f9513b"
+  "t:c98a2834d8f9513b",
+  "t:285ca80f641939f9"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1010,6 +1011,7 @@
   "t:24186ae0efc4a750#v1",
   "t:24186ae0efc4a750#v3",
   "t:3ed2369eb7c102f3#v1",
-  "t:c98a2834d8f9513b#v1"
+  "t:c98a2834d8f9513b#v1",
+  "t:285ca80f641939f9#v3"
 ]
 }
