@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:237a29b819b3e89e#v3","rowId":"t:237a29b819b3e89e","at":1793362824010,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4503","title":"Energy Drinks: Wach durch den Schultag - aber zu welchem Preis?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-30T12:20:24.075Z","claimed":true,"reason":"geclaimt","title":"Energy Drinks: Wach durch den Schultag - aber zu welchem Preis?","author":"Brückl Sophie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:237a29b819b3e89e#v3"},
   {"foundAt":"2026-10-30T11:10:28.615Z","claimed":true,"reason":"geclaimt","title":"Der Ticketwahnsinn: Warum Konzertkarten für Jugendliche zum Luxusgut werden","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:b5aefdcb6069095c#v3"},
   {"foundAt":"2026-10-30T10:50:19.230Z","claimed":false,"reason":"Version 5 (> 3)","title":"Fußball-WM 2027: „Kein Traum mehr, sondern eine Motivation“","author":"Schwarz-Kröll Florentina","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:7c96370824973e16#v5"},
   {"foundAt":"2026-10-30T10:10:20.102Z","claimed":true,"reason":"geclaimt","title":"Gruselfotos und echte Angst: Was hinter dem „Cat in the Hat“-Trend steckt","author":"Callo Kristina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:a7b4ee0d59909842#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-22T17:20:50.267Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Wien baut seine Gleise im Dunkeln","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:03d97fc219b2c69a#v1"},
   {"foundAt":"2026-10-22T17:20:49.517Z","claimed":true,"reason":"geclaimt","title":"Mehr als Vorurteile: Was ein Besuch in einer Synagoge über jüdisches Leben heute zeigt","author":"Suppan Amelie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:9b5c92acd6729d07#v3"},
   {"foundAt":"2026-10-22T17:10:48.369Z","claimed":true,"reason":"geclaimt","title":"Das Wort, das niemand laut korrigiert","author":"Grujic Elena","role":"Volontärin","version":1,"typ":"Honorar","id":"t:16a6027195f0929e#v1"},
-  {"foundAt":"2026-10-22T17:01:19.877Z","claimed":true,"reason":"geclaimt","title":"Generation Ehrenamt: Warum engagieren sich Jugendliche trotz Alltagsdrucks?","author":"Ibra Alejna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:2912a7588bc06cd6#v1"},
-  {"foundAt":"2026-10-22T16:50:50.640Z","claimed":false,"reason":"Version 7 (> 3)","title":"Welche Zukunft haben Jugendliche, wenn sie das Vertrauen in ihre Regierung verlieren?","author":"Ibra Alejna","role":"Volontärin","version":7,"typ":"Thema/kein Typ","id":"t:c833a1deb25dc908#v7"}
+  {"foundAt":"2026-10-22T17:01:19.877Z","claimed":true,"reason":"geclaimt","title":"Generation Ehrenamt: Warum engagieren sich Jugendliche trotz Alltagsdrucks?","author":"Ibra Alejna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:2912a7588bc06cd6#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1045,6 +1045,7 @@
   "t:b5aefdcb6069095c#v1",
   "t:147068b993dff0bb#v3",
   "t:a7b4ee0d59909842#v1",
-  "t:b5aefdcb6069095c#v3"
+  "t:b5aefdcb6069095c#v3",
+  "t:237a29b819b3e89e#v3"
 ]
 }
