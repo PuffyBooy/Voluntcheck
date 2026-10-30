@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:8551238f9bfcfb1c#v3","rowId":"t:8551238f9bfcfb1c","at":1793304021607,"href":"/artikel/edit/political-correctness-uebertrieben-oder-notwendig-887","title":"Political Correctness - übertrieben oder notwendig?"},{"key":"t:fad613149b499743#v3","rowId":"t:fad613149b499743","at":1793305821629,"href":"/artikel/edit/schulstress-bei-jugendlichen-wenn-noten-und-erwartungen-zu-viel-werden-3970","title":"Schulstress: Wenn die Angst vor schlechten Noten den Alltag bestimmt"}],
+"active": [{"key":"t:3ad9b765b61aca9a#v1","rowId":"t:3ad9b765b61aca9a","at":1793342145704,"href":"/artikel/edit/trage-hier-einen-titel-ein-euer-urlaub-in-20-jahren-4547","title":"Rom im Oktober, weil der Juli zu heiß ist"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-30T06:35:45.774Z","claimed":true,"reason":"geclaimt","title":"Rom im Oktober, weil der Juli zu heiß ist","author":"Sobielarski Chris Martin","role":"Volontär","version":1,"typ":"Honorar","id":"t:3ad9b765b61aca9a#v1"},
   {"foundAt":"2026-10-29T20:40:14.230Z","claimed":false,"reason":"Version 5 (> 3)","title":"Sind unsere Pensionen in Gefahr: zwischen Schwarzmalerei und Fakten","author":"Los Maximilian","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:d609d5440c6761ba#v5"},
   {"foundAt":"2026-10-29T20:30:21.694Z","claimed":true,"reason":"geclaimt","title":"Schulstress: Wenn die Angst vor schlechten Noten den Alltag bestimmt","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:fad613149b499743#v3"},
   {"foundAt":"2026-10-29T20:00:21.677Z","claimed":true,"reason":"geclaimt","title":"Political Correctness - übertrieben oder notwendig?","author":"Pill Anja","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:8551238f9bfcfb1c#v3"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-22T16:31:04.670Z","claimed":true,"reason":"geclaimt","title":"Sport und mentale Gesundheit","author":"Suppan Elena","role":"Volontärin","version":1,"typ":"Honorar","id":"t:21b519b9342c9899#v1"},
   {"foundAt":"2026-10-22T16:10:47.645Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Warum Moodle plötzlich offline war","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:a7cacbaa80716e2b#v1"},
   {"foundAt":"2026-10-22T16:10:46.949Z","claimed":true,"reason":"geclaimt","title":"Wie Gesund ist mein Alltag wirklich?","author":"Khalaf Yosef","role":"Volontär","version":1,"typ":"Honorar","id":"t:7fe4ab7ad66fa960#v1"},
-  {"foundAt":"2026-10-22T16:01:19.863Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Fünf starke Minuten bringen dem LASK den ersten Champions-League-Sieg","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:8ca83b4ecc6b8df9#v1"},
-  {"foundAt":"2026-10-22T16:01:18.936Z","claimed":true,"reason":"geclaimt","title":"Mehr als Vorurteile: Was ein Besuch in einer Synagoge über jüdisches Leben heute zeigt","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9b5c92acd6729d07#v1"}
+  {"foundAt":"2026-10-22T16:01:19.863Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Fünf starke Minuten bringen dem LASK den ersten Champions-League-Sieg","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:8ca83b4ecc6b8df9#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -824,7 +824,8 @@
   "t:147068b993dff0bb",
   "t:c163899b9225f7c0",
   "t:fad613149b499743",
-  "t:d609d5440c6761ba"
+  "t:d609d5440c6761ba",
+  "t:3ad9b765b61aca9a"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1034,6 +1035,7 @@
   "t:147068b993dff0bb#v1",
   "t:c163899b9225f7c0#v1",
   "t:8551238f9bfcfb1c#v3",
-  "t:fad613149b499743#v3"
+  "t:fad613149b499743#v3",
+  "t:3ad9b765b61aca9a#v1"
 ]
 }
