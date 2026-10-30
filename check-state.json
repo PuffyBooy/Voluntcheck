@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:b5aefdcb6069095c#v1","rowId":"t:b5aefdcb6069095c","at":1793352029095,"href":"/artikel/edit/der-ticketwahnsinn-warum-konzertkarten-fuer-jugendliche-zum-luxusgut-werden-4614","title":"Der Ticketwahnsinn: Warum Konzertkarten für Jugendliche zum Luxusgut werden"},{"key":"t:147068b993dff0bb#v3","rowId":"t:147068b993dff0bb","at":1793352031115,"href":"/artikel/edit/brille-mit-kamera-warum-smarte-ki-brillen-im-klassenzimmer-zum-streitfall-werden-4614","title":"Brille mit Kamera: Warum smarte KI-Brillen im Klassenzimmer zum Streitfall werden"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,8 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-10-30T09:20:31.172Z","claimed":true,"reason":"geclaimt","title":"Brille mit Kamera: Warum smarte KI-Brillen im Klassenzimmer zum Streitfall werden","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:147068b993dff0bb#v3"},
+  {"foundAt":"2026-10-30T09:20:29.160Z","claimed":true,"reason":"geclaimt","title":"Der Ticketwahnsinn: Warum Konzertkarten für Jugendliche zum Luxusgut werden","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:b5aefdcb6069095c#v1"},
   {"foundAt":"2026-10-30T08:20:27.295Z","claimed":true,"reason":"geclaimt","title":"Hat Skifahren Zukunft? Für mich ganz klar: Ja!","author":"Haindl Florentina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:99e1eb303e2719f5#v1"},
   {"foundAt":"2026-10-30T06:35:45.774Z","claimed":true,"reason":"geclaimt","title":"Rom im Oktober, weil der Juli zu heiß ist","author":"Sobielarski Chris Martin","role":"Volontär","version":1,"typ":"Honorar","id":"t:3ad9b765b61aca9a#v1"},
   {"foundAt":"2026-10-29T20:40:14.230Z","claimed":false,"reason":"Version 5 (> 3)","title":"Sind unsere Pensionen in Gefahr: zwischen Schwarzmalerei und Fakten","author":"Los Maximilian","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:d609d5440c6761ba#v5"},
@@ -208,9 +210,7 @@
   {"foundAt":"2026-10-22T16:50:50.640Z","claimed":false,"reason":"Version 7 (> 3)","title":"Welche Zukunft haben Jugendliche, wenn sie das Vertrauen in ihre Regierung verlieren?","author":"Ibra Alejna","role":"Volontärin","version":7,"typ":"Thema/kein Typ","id":"t:c833a1deb25dc908#v7"},
   {"foundAt":"2026-10-22T16:50:50.044Z","claimed":true,"reason":"geclaimt","title":"Warum nicht jeder Baum gleich ist!","author":"Ibra Alejna","role":"Volontärin","version":1,"typ":"Honorar","id":"t:7a6c05c1b1dc2c15#v1"},
   {"foundAt":"2026-10-22T16:40:49.930Z","claimed":true,"reason":"geclaimt","title":"Mealprep statt Supermarkt-Slops: Mein Alltag zwischen Kalorienzählen und Schlaf-Tracking","author":"Hossain Nihad","role":"Volontär","version":1,"typ":"Honorar","id":"t:2421c5c978a11941#v1"},
-  {"foundAt":"2026-10-22T16:31:04.670Z","claimed":true,"reason":"geclaimt","title":"Sport und mentale Gesundheit","author":"Suppan Elena","role":"Volontärin","version":1,"typ":"Honorar","id":"t:21b519b9342c9899#v1"},
-  {"foundAt":"2026-10-22T16:10:47.645Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Warum Moodle plötzlich offline war","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:a7cacbaa80716e2b#v1"},
-  {"foundAt":"2026-10-22T16:10:46.949Z","claimed":true,"reason":"geclaimt","title":"Wie Gesund ist mein Alltag wirklich?","author":"Khalaf Yosef","role":"Volontär","version":1,"typ":"Honorar","id":"t:7fe4ab7ad66fa960#v1"}
+  {"foundAt":"2026-10-22T16:31:04.670Z","claimed":true,"reason":"geclaimt","title":"Sport und mentale Gesundheit","author":"Suppan Elena","role":"Volontärin","version":1,"typ":"Honorar","id":"t:21b519b9342c9899#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -826,7 +826,8 @@
   "t:fad613149b499743",
   "t:d609d5440c6761ba",
   "t:3ad9b765b61aca9a",
-  "t:99e1eb303e2719f5"
+  "t:99e1eb303e2719f5",
+  "t:b5aefdcb6069095c"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1038,6 +1039,8 @@
   "t:8551238f9bfcfb1c#v3",
   "t:fad613149b499743#v3",
   "t:3ad9b765b61aca9a#v1",
-  "t:99e1eb303e2719f5#v1"
+  "t:99e1eb303e2719f5#v1",
+  "t:b5aefdcb6069095c#v1",
+  "t:147068b993dff0bb#v3"
 ]
 }
