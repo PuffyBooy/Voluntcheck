@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:0b2b3e22890e8fc5#v1","rowId":"t:0b2b3e22890e8fc5","at":1793636988742,"href":"/artikel/edit/frueher-war-ich-kapitaen-heute-habe-ich-angst-vor-fehlern-4410","title":"Früher war ich Kapitän – heute habe ich Angst vor Fehlern"},{"key":"t:aa09f1f52a414ef5#v3","rowId":"t:aa09f1f52a414ef5","at":1793636991321,"href":"/artikel/edit/trage-hier-einen-titel-ein-die-vetmed-uni-wien-fragt-dich-was-tauschen-wir-bei-jedem-handschlag-aus-4351","title":"Was beim Händeschütteln wirklich den Besitzer wechselt"},{"key":"t:d3367f301972ec8c#v3","rowId":"t:d3367f301972ec8c","at":1793636993087,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-4381","title":"„Weg da, ich muss jetzt durch!“, heißt es heutzutage."},{"key":"t:b58215b6613b6dbf#v3","rowId":"t:b58215b6613b6dbf","at":1793636994850,"href":"/artikel/edit/fussball-warum-die-ganze-welt-diesen-sport-liebt-4607","title":"Fußball – Warum dieser Sport für Jugendliche so besonders ist"},{"key":"t:70c3e9ec5feea033#v3","rowId":"t:70c3e9ec5feea033","at":1793636996615,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-4410","title":"Fünf Minuten TikTok – und plötzlich ist eine Stunde weg"},{"key":"t:943cde74446a35e3#v3","rowId":"t:943cde74446a35e3","at":1793636998486,"href":"/artikel/edit/ein-bitte-fuer-fremde-schlechte-laune-fuer-die-liebsten-1394","title":"Ein „Bitte“ für Fremde, schlechte Laune für die Liebsten"}],
+"active": [{"key":"t:06407c31ac0417ad#v1","rowId":"t:06407c31ac0417ad","at":1793639445197,"href":"/artikel/edit/trage-hier-einen-titel-ein-die-vetmed-uni-wien-fragt-dich-was-tauschen-wir-bei-jedem-handschlag-aus-1394","title":"Unsichtbar. Überall. Auf uns."},{"key":"t:9d4c1f2c47ce9823#v1","rowId":"t:9d4c1f2c47ce9823","at":1793640083858,"href":"/artikel/edit/social-media-unter-14-jahren-oesterreichs-geplantes-verbot-steht-vorerst-auf-pause-1237","title":"Social Media unter 14 Jahren: Österreichs geplantes Verbot steht vorerst auf Pause"},{"key":"t:5533f7eb76a1e414#v1","rowId":"t:5533f7eb76a1e414","at":1793640085885,"href":"/artikel/edit/der-herbst-der-ergebnisse-viel-angekuendigt-wenig-geliefert-3837","title":"Der „Herbst der Ergebnisse“: Viel angekündigt, wenig geliefert?"},{"key":"t:384058a45c9248e7#v1","rowId":"t:384058a45c9248e7","at":1793640117887,"href":"/artikel/edit/warum-flamingos-auf-einem-bein-schlafen-3953","title":"Warum Flamingos auf einem Bein schlafen."},{"key":"t:58b144451b05486e#v3","rowId":"t:58b144451b05486e","at":1793640119903,"href":"/artikel/edit/trage-hier-einen-titel-ein-die-vetmed-uni-wien-fragt-dich-warum-gehoeren-mensch-tier-und-umwelt-zusammen-4601","title":"Warum gehören Mensch, Tier und Umwelt zusammen?"},{"key":"t:3ea51c7ed8afea9d#v1","rowId":"t:3ea51c7ed8afea9d","at":1793640182381,"href":"/artikel/edit/trage-hier-einen-titel-ein-was-ist-dein-lieblingsland-2008","title":"Schweden – mehr als nur ein schönes Urlaubsland"},{"key":"t:0d3941f64a4ee665#v1","rowId":"t:0d3941f64a4ee665","at":1793640305683,"href":"/artikel/edit/true-crime-was-faszioneirt-uns-daran-4202","title":"True Crime: was faszioneirt uns daran?"},{"key":"t:840809aa5a1da922#v1","rowId":"t:840809aa5a1da922","at":1793640307670,"href":"/artikel/edit/trage-hier-einen-titel-ein-die-vetmed-uni-wien-fragt-dich-warum-gehoeren-mensch-tier-und-umwelt-zusammen-4613","title":"One Health: Die Gesundheit von Mensch, Tier und Umwelt ist untrennbar"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,15 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-02T17:25:07.726Z","claimed":true,"reason":"geclaimt","title":"One Health: Die Gesundheit von Mensch, Tier und Umwelt ist untrennbar","author":"Stregl Jannis","role":"Volontär","version":1,"typ":"Honorar","id":"t:840809aa5a1da922#v1"},
+  {"foundAt":"2026-11-02T17:25:05.745Z","claimed":true,"reason":"geclaimt","title":"True Crime: was faszioneirt uns daran?","author":"menghin lilli","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:0d3941f64a4ee665#v1"},
+  {"foundAt":"2026-11-02T17:23:02.440Z","claimed":true,"reason":"geclaimt","title":"Schweden – mehr als nur ein schönes Urlaubsland","author":"Schäfer Sandra","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:3ea51c7ed8afea9d#v1"},
+  {"foundAt":"2026-11-02T17:21:59.961Z","claimed":true,"reason":"geclaimt","title":"Warum gehören Mensch, Tier und Umwelt zusammen?","author":"Reci Arti","role":"Volontär","version":3,"typ":"Honorar","id":"t:58b144451b05486e#v3"},
+  {"foundAt":"2026-11-02T17:21:57.947Z","claimed":true,"reason":"geclaimt","title":"Warum Flamingos auf einem Bein schlafen.","author":"varcar adin","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:384058a45c9248e7#v1"},
+  {"foundAt":"2026-11-02T17:21:25.944Z","claimed":true,"reason":"geclaimt","title":"Der „Herbst der Ergebnisse“: Viel angekündigt, wenig geliefert?","author":"Brandstötter Wendelin","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:5533f7eb76a1e414#v1"},
+  {"foundAt":"2026-11-02T17:21:23.920Z","claimed":true,"reason":"geclaimt","title":"Social Media unter 14 Jahren: Österreichs geplantes Verbot steht vorerst auf Pause","author":"Remschnigg Leo","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:9d4c1f2c47ce9823#v1"},
+  {"foundAt":"2026-11-02T17:10:45.259Z","claimed":true,"reason":"geclaimt","title":"Unsichtbar. Überall. Auf uns.","author":"Schäfer Sofie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:06407c31ac0417ad#v1"},
+  {"foundAt":"2026-11-02T16:41:23.055Z","claimed":true,"reason":"geclaimt","title":"Wir sagen „Tacheles“ – aber hören wir jüdischen Mitschülern zu?","author":"Schmidt Sarah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:f510bfa3cebcbd5d#v1"},
   {"foundAt":"2026-11-02T16:30:29.521Z","claimed":false,"reason":"Version 5 (> 3)","title":"HILFE, Oma wird verwirrt!","author":"Ortner Anna Valentina","role":"Volontärin","version":5,"typ":"Honorar","id":"t:8ec6b4fe3d3619af#v5"},
   {"foundAt":"2026-11-02T16:29:58.542Z","claimed":true,"reason":"geclaimt","title":"Ein „Bitte“ für Fremde, schlechte Laune für die Liebsten","author":"Schäfer Sofie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:943cde74446a35e3#v3"},
   {"foundAt":"2026-11-02T16:29:56.674Z","claimed":true,"reason":"geclaimt","title":"Fünf Minuten TikTok – und plötzlich ist eine Stunde weg","author":"Teodosievski Vilim","role":"Volontär","version":3,"typ":"Honorar","id":"t:70c3e9ec5feea033#v3"},
@@ -201,16 +210,7 @@
   {"foundAt":"2026-10-24T09:20:45.786Z","notify":true,"reason":"Volontär*in, Version 1","title":"Stadioncheck Blau-Weiß Linz: „4:1 für die Stahlstadt“","author":"Chirkovski Alexander","role":"Volontär","typ":"","id":"t:bbad0ac5e1e6f8ed"},
   {"foundAt":"2026-10-24T09:10:45.788Z","notify":true,"reason":"Volontär*in, Version 3","title":"Tesla und SpaceX prüfen Zusammenschluss: Was bisher bekannt ist","author":"Wiltschnig Julian","role":"Volontär","typ":"","id":"t:8dd549a94d690afd"},
   {"foundAt":"2026-10-24T08:40:45.021Z","claimed":true,"reason":"geclaimt","title":"Wie viel Bewegung steckt in meinem Leben?","author":"Slekovec Nikola","role":"Volontär","version":1,"typ":"Honorar","id":"t:afd6f90c3078f67e#v1"},
-  {"foundAt":"2026-10-24T06:31:00.298Z","claimed":false,"reason":"Version 5 (> 3)","title":"Entspannt das Handy nach einem langen Tag wirklich?","author":"Szepvölgyi Barnabas","role":"Volontär","version":5,"typ":"Honorar","id":"t:ac16e5e1991115b5#v5"},
-  {"foundAt":"2026-10-24T06:01:14.737Z","claimed":false,"reason":"Version 7 (> 3)","title":"Hakoah Wien: Warum ein Sportverein eine Sicherheitsschleuse braucht","author":"Nalbandian Arsen","role":"Volontär","version":7,"typ":"Honorar","id":"t:ff089004215334a8#v7"},
-  {"foundAt":"2026-10-24T06:01:14.152Z","claimed":true,"reason":"geclaimt","title":"Eine Woche nur Wasser statt Spaßgetränken: bringt das überhaupt was?","author":"Luhova Alexandra","role":"Volontärin","version":3,"typ":"Honorar","id":"t:7b1cebedeef4af22#v3"},
-  {"foundAt":"2026-10-23T20:48:48.424Z","claimed":true,"reason":"geclaimt","title":"Bienen- und Wespenstiche: Wann wird es gefährlich?","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:f4dbb8dd1d6b9650#v1"},
-  {"foundAt":"2026-10-23T18:10:46.520Z","claimed":true,"reason":"geclaimt","title":"Wie KI unser Denken und Fühlen beeinflusst","author":"Slekovec Nikola","role":"Volontär","version":1,"typ":"Honorar","id":"t:644e880f484b9a26#v1"},
-  {"foundAt":"2026-10-23T18:01:20.909Z","claimed":true,"reason":"geclaimt","title":"Von Mrs.Krabs zum Ingenieur: Wie habe ich das geschafft?","author":"Slekovec Nikola","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:ef716171170b35e8#v1"},
-  {"foundAt":"2026-10-23T17:31:03.839Z","claimed":true,"reason":"geclaimt","title":"Zu wenig Fahrräder in Sofia?","author":"Atanassova Kristin","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:19302adaa5c22002#v1"},
-  {"foundAt":"2026-10-23T15:31:07.758Z","claimed":true,"reason":"geclaimt","title":"eine Woche nur Wasser statt Spaßgetränken: bringt das überhaupt was?","author":"Luhova Alexandra","role":"Volontärin","version":1,"typ":"Honorar","id":"t:d8b0083a8f6eafad#v1"},
-  {"foundAt":"2026-10-23T15:01:19.501Z","claimed":true,"reason":"geclaimt","title":"Genauso viel, aber weniger wert: Wie die Generation Z mit dem Budget kämpft","author":"Peter Philipp","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:10f22f6c949de89e#v3"},
-  {"foundAt":"2026-10-23T14:01:15.481Z","notify":false,"reason":"Version 13 (> 3)","title":"Regen? Egal. Eine kurze Geschichte über einen grauen aber perfekten Tag in Pula","author":"varcar adin","role":"Volontär","typ":"der perfekte urlaub eurer verwandten honorar 18362 special type","id":"t:abe9c9ba208176c3"}
+  {"foundAt":"2026-10-24T06:31:00.298Z","claimed":false,"reason":"Version 5 (> 3)","title":"Entspannt das Handy nach einem langen Tag wirklich?","author":"Szepvölgyi Barnabas","role":"Volontär","version":5,"typ":"Honorar","id":"t:ac16e5e1991115b5#v5"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -851,7 +851,9 @@
   "t:aa09f1f52a414ef5",
   "t:0d3941f64a4ee665",
   "t:621157b3fb52cff9",
-  "t:8ec6b4fe3d3619af"
+  "t:8ec6b4fe3d3619af",
+  "t:f510bfa3cebcbd5d",
+  "t:06407c31ac0417ad"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1077,6 +1079,15 @@
   "t:d3367f301972ec8c#v3",
   "t:b58215b6613b6dbf#v3",
   "t:70c3e9ec5feea033#v3",
-  "t:943cde74446a35e3#v3"
+  "t:943cde74446a35e3#v3",
+  "t:f510bfa3cebcbd5d#v1",
+  "t:06407c31ac0417ad#v1",
+  "t:9d4c1f2c47ce9823#v1",
+  "t:5533f7eb76a1e414#v1",
+  "t:384058a45c9248e7#v1",
+  "t:58b144451b05486e#v3",
+  "t:3ea51c7ed8afea9d#v1",
+  "t:0d3941f64a4ee665#v1",
+  "t:840809aa5a1da922#v1"
 ]
 }

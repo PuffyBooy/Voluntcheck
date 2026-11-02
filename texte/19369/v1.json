@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-11-02T17:21:57.947Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/warum-flamingos-auf-einem-bein-schlafen-3953",
+ "liste": {
+  "author": "varcar adin",
+  "listRole": "Volontär",
+  "profile": "https://www.campus-a-college.at/profil/e589cd385a65805be59c",
+  "submitted": "02.11.2026 16:08",
+  "school": "BRG Oeverseegasse"
+ },
+ "artikel": {
+  "newsId": "19369",
+  "url": "https://www.campus-a-college.at/artikel/edit/warum-flamingos-auf-einem-bein-schlafen-3953",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend",
+  "titel": "Warum Flamingos auf einem Bein schlafen.",
+  "vorspann": "Flamingos gehören zu den auffälligsten Vögeln der Welt. Mit ihren langen Beinen und der rosa Farbe fallen sie sofort auf. Besonders seltsam ist aber, dass sie oft stundenlang auf nur einem Bein stehen. Dahinter steckt mehr als nur eine ungewöhnliche Schlafposition. Auch ihre Farbe und ihre Art zu fressen haben interessante Gründe.",
+  "fliesstext": "Wer Flamingos beobachtet, sieht oft dasselbe Bild: Sie stehen auf einem Bein und ziehen das andere unter ihren Körper. Das sieht ziemlich unbequem aus, hat aber einen überraschenden Vorteil. Durch diese Haltung verlieren sie weniger Körperwärme. Besonders im kalten Wasser ist das hilfreich. Außerdem können Flamingos sogar auf einem Bein schlafen, ohne ständig das Gleichgewicht zu verlieren.\n\nEin weiterer spannender Fakt ist ihre rosa Farbe. Flamingos kommen nämlich nicht von Geburt an so auf die Welt. Ihre Federn werden erst durch das Futter rosa. Kleine Krebse und Algen enthalten natürliche Farbstoffe, die sich im Gefieder ablagern. Je nach Nahrung kann ihre Farbe deshalb unterschiedlich stark sein.\n\nAuch beim Fressen sind Flamingos besonders. Sie stecken ihren Kopf ins Wasser und drehen ihn dabei oft auf den Kopf. Mit ihrem speziellen Schnabel filtern sie kleine Lebewesen und Nahrungsteilchen aus dem Wasser. Dabei funktioniert ihr Schnabel fast wie ein Sieb.\n\nFlamingos sind also nicht nur wegen ihres Aussehens besonders. Hinter ihrer ungewöhnlichen Haltung, ihrer Farbe und ihrer Art zu fressen stecken erstaunliche Anpassungen an ihre Umgebung.",
+  "fliesstextHtml": "<p>Wer Flamingos beobachtet, sieht oft dasselbe Bild: Sie stehen auf einem Bein und ziehen das andere unter ihren Körper. Das sieht ziemlich unbequem aus, hat aber einen überraschenden Vorteil. Durch diese Haltung verlieren sie weniger Körperwärme. Besonders im kalten Wasser ist das hilfreich. Außerdem können Flamingos sogar auf einem Bein schlafen, ohne ständig das Gleichgewicht zu verlieren.</p><p>Ein weiterer spannender Fakt ist ihre rosa Farbe. Flamingos kommen nämlich nicht von Geburt an so auf die Welt. Ihre Federn werden erst durch das Futter rosa. Kleine Krebse und Algen enthalten natürliche Farbstoffe, die sich im Gefieder ablagern. Je nach Nahrung kann ihre Farbe deshalb unterschiedlich stark sein.</p><p>Auch beim Fressen sind Flamingos besonders. Sie stecken ihren Kopf ins Wasser und drehen ihn dabei oft auf den Kopf. Mit ihrem speziellen Schnabel filtern sie kleine Lebewesen und Nahrungsteilchen aus dem Wasser. Dabei funktioniert ihr Schnabel fast wie ein Sieb.</p><p>Flamingos sind also nicht nur wegen ihres Aussehens besonders. Hinter ihrer ungewöhnlichen Haltung, ihrer Farbe und ihrer Art zu fressen stecken erstaunliche Anpassungen an ihre Umgebung.</p><p><br></p>",
+  "zeichen": 1160,
+  "kategorie": "Fakten",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "normal",
+  "kampagne": "",
+  "medUni": false,
+  "honorar": false,
+  "ressort": "Panorama",
+  "region": "Steiermark",
+  "tags": [
+   "Tiere"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/3953/IMG_8544.jpeg",
+    "breite": 1206,
+    "hoehe": 761,
+    "bildtitel": "Flamingos/Pixabay",
+    "bildtext": "Flamingos die passend zum Thema, auf einem Bein stehen.",
+    "copyright": "Marna Buys."
+   }
+  ],
+  "coAutorenVorschlag": "Adin Varcar, Oeversee",
+  "coAutoren": [],
+  "autorUid": "3953",
+  "schule": {
+   "name": "BRG Oeverseegasse",
+   "adresse": "8020 Graz, Oeverseegasse 28",
+   "plz": "8020",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}
