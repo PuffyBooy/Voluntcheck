@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:3ad9b765b61aca9a#v3","rowId":"t:3ad9b765b61aca9a","at":1793366417068,"href":"/artikel/edit/trage-hier-einen-titel-ein-euer-urlaub-in-20-jahren-4547","title":"Rom im Oktober, weil der Juli zu heiß ist"}],
+"active": [{"key":"t:0b2b3e22890e8fc5#v1","rowId":"t:0b2b3e22890e8fc5","at":1793636988742,"href":"/artikel/edit/frueher-war-ich-kapitaen-heute-habe-ich-angst-vor-fehlern-4410","title":"Früher war ich Kapitän – heute habe ich Angst vor Fehlern"},{"key":"t:aa09f1f52a414ef5#v3","rowId":"t:aa09f1f52a414ef5","at":1793636991321,"href":"/artikel/edit/trage-hier-einen-titel-ein-die-vetmed-uni-wien-fragt-dich-was-tauschen-wir-bei-jedem-handschlag-aus-4351","title":"Was beim Händeschütteln wirklich den Besitzer wechselt"},{"key":"t:d3367f301972ec8c#v3","rowId":"t:d3367f301972ec8c","at":1793636993087,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-4381","title":"„Weg da, ich muss jetzt durch!“, heißt es heutzutage."},{"key":"t:b58215b6613b6dbf#v3","rowId":"t:b58215b6613b6dbf","at":1793636994850,"href":"/artikel/edit/fussball-warum-die-ganze-welt-diesen-sport-liebt-4607","title":"Fußball – Warum dieser Sport für Jugendliche so besonders ist"},{"key":"t:70c3e9ec5feea033#v3","rowId":"t:70c3e9ec5feea033","at":1793636996615,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-4410","title":"Fünf Minuten TikTok – und plötzlich ist eine Stunde weg"},{"key":"t:943cde74446a35e3#v3","rowId":"t:943cde74446a35e3","at":1793636998486,"href":"/artikel/edit/ein-bitte-fuer-fremde-schlechte-laune-fuer-die-liebsten-1394","title":"Ein „Bitte“ für Fremde, schlechte Laune für die Liebsten"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,14 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-02T16:30:29.521Z","claimed":false,"reason":"Version 5 (> 3)","title":"HILFE, Oma wird verwirrt!","author":"Ortner Anna Valentina","role":"Volontärin","version":5,"typ":"Honorar","id":"t:8ec6b4fe3d3619af#v5"},
+  {"foundAt":"2026-11-02T16:29:58.542Z","claimed":true,"reason":"geclaimt","title":"Ein „Bitte“ für Fremde, schlechte Laune für die Liebsten","author":"Schäfer Sofie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:943cde74446a35e3#v3"},
+  {"foundAt":"2026-11-02T16:29:56.674Z","claimed":true,"reason":"geclaimt","title":"Fünf Minuten TikTok – und plötzlich ist eine Stunde weg","author":"Teodosievski Vilim","role":"Volontär","version":3,"typ":"Honorar","id":"t:70c3e9ec5feea033#v3"},
+  {"foundAt":"2026-11-02T16:29:54.909Z","claimed":true,"reason":"geclaimt","title":"Fußball – Warum dieser Sport für Jugendliche so besonders ist","author":"Dittrich Louis","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:b58215b6613b6dbf#v3"},
+  {"foundAt":"2026-11-02T16:29:53.146Z","claimed":true,"reason":"geclaimt","title":"„Weg da, ich muss jetzt durch!“, heißt es heutzutage.","author":"Hwong Jasmin","role":"Volontärin","version":3,"typ":"Honorar","id":"t:d3367f301972ec8c#v3"},
+  {"foundAt":"2026-11-02T16:29:51.380Z","claimed":true,"reason":"geclaimt","title":"Was beim Händeschütteln wirklich den Besitzer wechselt","author":"Eccher Carina","role":"Volontärin","version":3,"typ":"Honorar","id":"t:aa09f1f52a414ef5#v3"},
+  {"foundAt":"2026-11-02T16:29:49.656Z","claimed":false,"reason":"Claim fehlgeschlagen","title":"Pflanzen, die mehr können, als man denkt","author":"Schäfer Sandra","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:621157b3fb52cff9#v3"},
+  {"foundAt":"2026-11-02T16:29:48.809Z","claimed":true,"reason":"geclaimt","title":"Früher war ich Kapitän – heute habe ich Angst vor Fehlern","author":"Teodosievski Vilim","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:0b2b3e22890e8fc5#v1"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"Pflanzen, die mehr können, als man denkt","author":"Schäfer Sandra","role":"Volontärin","typ":"was alle in deiner klasse wissen sollten thema 19319 special type","id":"t:621157b3fb52cff9"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 1","title":"True Crime: was faszioneirt uns daran?","author":"menghin lilli","role":"Volontärin","typ":"","id":"t:0d3941f64a4ee665"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"Was beim Händeschütteln wirklich den Besitzer wechselt","author":"Eccher Carina","role":"Volontärin","typ":"die vetmed uni wien fragt dich was tauschen wir bei jedem handschlag aus honorar 19331 special type","id":"t:aa09f1f52a414ef5"},
@@ -202,15 +210,7 @@
   {"foundAt":"2026-10-23T17:31:03.839Z","claimed":true,"reason":"geclaimt","title":"Zu wenig Fahrräder in Sofia?","author":"Atanassova Kristin","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:19302adaa5c22002#v1"},
   {"foundAt":"2026-10-23T15:31:07.758Z","claimed":true,"reason":"geclaimt","title":"eine Woche nur Wasser statt Spaßgetränken: bringt das überhaupt was?","author":"Luhova Alexandra","role":"Volontärin","version":1,"typ":"Honorar","id":"t:d8b0083a8f6eafad#v1"},
   {"foundAt":"2026-10-23T15:01:19.501Z","claimed":true,"reason":"geclaimt","title":"Genauso viel, aber weniger wert: Wie die Generation Z mit dem Budget kämpft","author":"Peter Philipp","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:10f22f6c949de89e#v3"},
-  {"foundAt":"2026-10-23T14:01:15.481Z","notify":false,"reason":"Version 13 (> 3)","title":"Regen? Egal. Eine kurze Geschichte über einen grauen aber perfekten Tag in Pula","author":"varcar adin","role":"Volontär","typ":"der perfekte urlaub eurer verwandten honorar 18362 special type","id":"t:abe9c9ba208176c3"},
-  {"foundAt":"2026-10-23T13:40:46.913Z","notify":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"New York schafft Pferdekutschen ab – Wien diskutiert weiter","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:cc4f69ec1a8348b9"},
-  {"foundAt":"2026-10-23T13:31:04.504Z","notify":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Öffi-Fahren wird 2027 erneut teurer","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:72f78f119dc58bbc"},
-  {"foundAt":"2026-10-23T13:01:19.102Z","notify":true,"reason":"Volontär*in, Version 3","title":"Universitätsbudget: Laut ÖH 50.000 Menschen bei Protest in Wien","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:6e225a20fcc7fe8d"},
-  {"foundAt":"2026-10-23T13:01:19.097Z","notify":false,"reason":"Version 5 (> 3)","title":"Hakoah Wien: Sie nahmen ihnen den Sportplatz, nicht ihre Geschichte","author":"Nalbandian Arsen","role":"Volontär","typ":"antisemitismus unter jugendlichen wofür steht der jüdische sportverein hakoah wien heute honorar 18356 special type","id":"t:770f6731bbd81483"},
-  {"foundAt":"2026-10-23T12:20:47.773Z","notify":true,"reason":"Volontär*in, Version 1","title":"„Die Kürzungen von heute sind die Krisen von morgen.“ Diese Warnung steht auf einem großen Transparent, das Demonstrierende durch","author":"Nalbandian Arsen","role":"Volontär","typ":"","id":"t:d1ee68563a1baaab"},
-  {"foundAt":"2026-10-23T12:01:15.176Z","notify":false,"reason":"Version 7 (> 3)","title":"Nicht immer gesund: Was ich so an einem Tag esse","author":"Khalaf Yosef","role":"Volontär","typ":"wie gesund ist mein alltag wirklich honorar 18347 special type","id":"t:6b8c910bef8c12af"},
-  {"foundAt":"2026-10-23T11:31:00.744Z","claimed":false,"reason":"Version 5 (> 3)","title":"Mein Auffangnetz gegen den Schulstress: Warum ich meine Freundinnen brauche","author":"Ayyürek Melis","role":"Volontärin","version":5,"typ":"Honorar","id":"t:de4b90bf15329553#v5"},
-  {"foundAt":"2026-10-23T11:10:46.451Z","claimed":false,"reason":"Version 5 (> 3)","title":"Was esse ich so an einrm Tag?","author":"Khalaf Yosef","role":"Volontär","version":5,"typ":"Honorar","id":"t:7455464aae515759#v5"}
+  {"foundAt":"2026-10-23T14:01:15.481Z","notify":false,"reason":"Version 13 (> 3)","title":"Regen? Egal. Eine kurze Geschichte über einen grauen aber perfekten Tag in Pula","author":"varcar adin","role":"Volontär","typ":"der perfekte urlaub eurer verwandten honorar 18362 special type","id":"t:abe9c9ba208176c3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -850,7 +850,8 @@
   "t:70c3e9ec5feea033",
   "t:aa09f1f52a414ef5",
   "t:0d3941f64a4ee665",
-  "t:621157b3fb52cff9"
+  "t:621157b3fb52cff9",
+  "t:8ec6b4fe3d3619af"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1069,6 +1070,13 @@
   "t:b5aefdcb6069095c#v3",
   "t:237a29b819b3e89e#v3",
   "t:99e1eb303e2719f5#v3",
-  "t:3ad9b765b61aca9a#v3"
+  "t:3ad9b765b61aca9a#v3",
+  "t:0b2b3e22890e8fc5#v1",
+  "t:621157b3fb52cff9#v3",
+  "t:aa09f1f52a414ef5#v3",
+  "t:d3367f301972ec8c#v3",
+  "t:b58215b6613b6dbf#v3",
+  "t:70c3e9ec5feea033#v3",
+  "t:943cde74446a35e3#v3"
 ]
 }
