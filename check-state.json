@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:67c481e21f811aa7#v1","rowId":"t:67c481e21f811aa7","at":1793645130308,"href":"/artikel/edit/betonmauer-3444","title":"Betonmauer"},{"key":"t:912f7c117ca8fa9c#v3","rowId":"t:912f7c117ca8fa9c","at":1793645132325,"href":"/artikel/edit/wir-lernen-fuer-die-pruefung-aber-fuers-leben-4323","title":"Wir lernen für die Prüfung – aber fürs Leben?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,8 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-02T18:45:32.383Z","claimed":true,"reason":"geclaimt","title":"Wir lernen für die Prüfung – aber fürs Leben?","author":"Kathrein Johanna","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:912f7c117ca8fa9c#v3"},
+  {"foundAt":"2026-11-02T18:45:30.372Z","claimed":true,"reason":"geclaimt","title":"Betonmauer","author":"Dietrich Elena","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:67c481e21f811aa7#v1"},
   {"foundAt":"2026-11-02T18:35:21.665Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wir sagen Tacheles, aber hören wir jüdischen Jugendlichen zu?","author":"Schmidt Sarah","role":"Volontärin","version":3,"typ":"Honorar","id":"t:033eba1e1a087473#v3"},
   {"foundAt":"2026-11-02T17:25:07.726Z","claimed":true,"reason":"geclaimt","title":"One Health: Die Gesundheit von Mensch, Tier und Umwelt ist untrennbar","author":"Stregl Jannis","role":"Volontär","version":1,"typ":"Honorar","id":"t:840809aa5a1da922#v1"},
   {"foundAt":"2026-11-02T17:25:05.745Z","claimed":true,"reason":"geclaimt","title":"True Crime: was faszioneirt uns daran?","author":"menghin lilli","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:0d3941f64a4ee665#v1"},
@@ -208,9 +210,7 @@
   {"foundAt":"2026-10-24T11:20:47.516Z","notify":true,"reason":"Volontär*in, Version 3","title":"Nikotin ohne Rauch: Warum neue Produkte Jugendliche abhängig machen können","author":"Reci Arti","role":"Volontär","typ":"","id":"t:dedaa3440c7314d2"},
   {"foundAt":"2026-10-24T11:10:49.109Z","notify":true,"reason":"Volontär*in, Version 1","title":"Bienen- und Wespenstiche: Wann werden sie gefährlich?","author":"Reci Arti","role":"Volontär","typ":"was bei bienen und wespenstichen wirklich hilft honorar 18419 special type","id":"t:85463d8ceb5a751e"},
   {"foundAt":"2026-10-24T09:20:45.791Z","notify":true,"reason":"Volontär*in, Version 1","title":"Panik schieben oder Sofortmaßnahmen to go? Dein Guide für den nächsten Wespensommer!","author":"Pierce Helena","role":"Volontärin","typ":"was bei bienen und wespenstichen wirklich hilft honorar 18293 special type","id":"t:7e73b812526a9926"},
-  {"foundAt":"2026-10-24T09:20:45.786Z","notify":true,"reason":"Volontär*in, Version 1","title":"Stadioncheck Blau-Weiß Linz: „4:1 für die Stahlstadt“","author":"Chirkovski Alexander","role":"Volontär","typ":"","id":"t:bbad0ac5e1e6f8ed"},
-  {"foundAt":"2026-10-24T09:10:45.788Z","notify":true,"reason":"Volontär*in, Version 3","title":"Tesla und SpaceX prüfen Zusammenschluss: Was bisher bekannt ist","author":"Wiltschnig Julian","role":"Volontär","typ":"","id":"t:8dd549a94d690afd"},
-  {"foundAt":"2026-10-24T08:40:45.021Z","claimed":true,"reason":"geclaimt","title":"Wie viel Bewegung steckt in meinem Leben?","author":"Slekovec Nikola","role":"Volontär","version":1,"typ":"Honorar","id":"t:afd6f90c3078f67e#v1"}
+  {"foundAt":"2026-10-24T09:20:45.786Z","notify":true,"reason":"Volontär*in, Version 1","title":"Stadioncheck Blau-Weiß Linz: „4:1 für die Stahlstadt“","author":"Chirkovski Alexander","role":"Volontär","typ":"","id":"t:bbad0ac5e1e6f8ed"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -855,7 +855,8 @@
   "t:f510bfa3cebcbd5d",
   "t:06407c31ac0417ad",
   "t:cea876abca5d945f",
-  "t:033eba1e1a087473"
+  "t:033eba1e1a087473",
+  "t:67c481e21f811aa7"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1090,6 +1091,8 @@
   "t:58b144451b05486e#v3",
   "t:3ea51c7ed8afea9d#v1",
   "t:0d3941f64a4ee665#v1",
-  "t:840809aa5a1da922#v1"
+  "t:840809aa5a1da922#v1",
+  "t:67c481e21f811aa7#v1",
+  "t:912f7c117ca8fa9c#v3"
 ]
 }
