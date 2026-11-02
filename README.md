@@ -13,6 +13,8 @@ der Text **eine Stunde für dich reserviert**. Danach kommt eine Nachricht aufs 
 | Typ | Spalte Typ – wird nur angezeigt, nicht gefiltert |
 
 Nicht geclaimt werden: Redakteur*innen, Version 4+, Personen in `ignored-authors.txt`, unbekannter Rang.
+Texte von Schulen in `ignored-schools.txt` (Schulkolleg*innen, derzeit Sacré Cœur) claimt der Bot nie für dich – auch nicht
+im Turbo, ohne Alarm für dich; das Team bekommt sie wie jeden anderen Text.
 Jede Version eines Texts wird höchstens einmal geclaimt.
 
 - **Höchstens 3 gleichzeitig reserviert** (einstellbar 1–5 in der Steuerzentrale im Geldfass bzw. Actions →
@@ -316,6 +318,8 @@ unten).
   eine Warnung aufs Handy.
 - **Personen ausschließen:** Namen in `ignored-authors.txt` eintragen (direkt auf GitHub, geht auch am Handy) – deren
   Texte lösen keine Nachricht aus. Reihenfolge von Vor-/Nachname egal. Wirkt ab dem nächsten Lauf.
+- **Schulen ausschließen (nur für dich):** Schule in `ignored-schools.txt` eintragen – ein Teil des Namens genügt,
+  Akzente und Groß-/Kleinschreibung egal. Diese Texte claimt und meldet der Bot nur noch fürs Team.
 - **Rang:** wird über das öffentliche Profil nachgeschlagen (Link in der Spalte Autor) und 14 Tage gemerkt.
 - **Warum wurde etwas (nicht) gemeldet?** Im Branch `state` steht in `check-state.json` unter `articles` jeder neue Text
   mit Begründung, außerdem im Log jedes Actions-Laufs.
@@ -550,6 +554,7 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 ## Dateien
 
 - `ignored-authors.txt` – Personen, die keine Nachricht auslösen
+- `ignored-schools.txt` – Schulen, deren Texte nie für dich geclaimt werden (nur fürs Team)
 - `blocked-tags.txt` – Sperrliste (Honorar-/Sachpreis-Tags)
 - `check.js` + `.github/workflows/check.yml` – Variante A (ausstehende Texte prüfen, ntfy)
 - `server.js` – Variante B: Abfrage, Filter, Push, kleine API
