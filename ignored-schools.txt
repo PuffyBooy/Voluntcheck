@@ -1,0 +1,6 @@
+# Schulen, deren Texte der Bot NIE für dich claimt (Schulkolleg*innen – du redigierst sie nicht).
+# Du bekommst dafür auch keinen Alarm; das Team (Geldfass → Bot-Rechte) bekommt sie wie jeden anderen Text.
+# Eine Schule pro Zeile, wie sie in der Artikelliste steht – ein Teil des Namens genügt.
+# Groß-/Kleinschreibung und Akzente sind egal („Sacré Cœur“ = „sacre coeur“). Zeilen mit # werden ignoriert.
+
+Sacré Coeur
