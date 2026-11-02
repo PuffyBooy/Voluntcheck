@@ -183,7 +183,7 @@ const IGNORED = loadIgnored();
 /** Schule vergleichbar machen: ohne Akzente und Groß/Klein, „œ“ = „oe“, Satzzeichen als Leerzeichen. */
 const schoolKey = (s) =>
   String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim();
-/** Schulen aus ignored-schools.txt: Texte von dort claimt der Bot nie für Alex (Schulkolleg*innen) – das Team bekommt sie. */
+/** Schulen aus ignored-schools.txt (Schulkolleg*innen): Texte von dort claimt und meldet der Bot für niemanden. */
 const IGNORED_SCHOOLS = (() => {
   try {
     return fs.readFileSync(process.env.IGNORED_SCHOOLS_FILE || path.join(__dirname, 'ignored-schools.txt'), 'utf8')
@@ -193,11 +193,12 @@ const IGNORED_SCHOOLS = (() => {
   }
 })();
 // Ohne Leerzeichen verglichen, damit auch „Sacrécoeur“ oder „Sacre-Coeur“ passt
-const nurTeam = (r) => !!r.school && IGNORED_SCHOOLS.some((k) => schoolKey(r.school).replace(/ /g, '').includes(k.replace(/ /g, '')));
+const schuleAusgeschlossen = (r) => !!r.school && IGNORED_SCHOOLS.some((k) => schoolKey(r.school).replace(/ /g, '').includes(k.replace(/ /g, '')));
 
 /** Entscheidung für eine ausstehende Zeile. */
 async function decide(r, state) {
   if (IGNORED.has(nameKey(r.author))) return { notify: false, reason: 'ausgeschlossen (ignored-authors.txt)', role: r.listRole || '' };
+  if (schuleAusgeschlossen(r)) return { notify: false, reason: 'Schule ausgeschlossen (ignored-schools.txt)', role: r.listRole || '' };
   // Gleiche Regeln wie beim Claimen (Typ egal, Version ≤ MAX_VERSION) – nur ohne Claim.
   if (r.version > MAX_VERSION) return { notify: false, reason: `Version ${r.version} (> ${MAX_VERSION})`, role: r.listRole || '' };
   const role = await roleOf(r, state);
@@ -208,6 +209,7 @@ async function decide(r, state) {
 /** Soll dieser Text geclaimt werden? Volontär*in, Version ≤ MAX_VERSION, nicht ausgeschlossen. Typ egal. */
 async function claimDecision(r, state) {
   if (IGNORED.has(nameKey(r.author))) return { claim: false, reason: 'ausgeschlossen (ignored-authors.txt)' };
+  if (schuleAusgeschlossen(r)) return { claim: false, reason: 'Schule ausgeschlossen (ignored-schools.txt)' };
   if (r.version > MAX_VERSION) return { claim: false, reason: `Version ${r.version} (> ${MAX_VERSION})` };
   const role = await roleOf(r, state);
   if (!role) return { claim: false, reason: 'Rang unbekannt', role };
@@ -548,7 +550,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
       r.role = d.role || r.listRole || '';
       const key = claimKey(r);
       const done = claimed.has(key);
-      console.log(`${d.claim ? (done ? '✔' : '→') : ' '} ${r.title} – ${r.author} (${r.role || '?'}) – v${r.version} – ${typLabel(r)} – ${d.reason}${d.claim && nurTeam(r) ? ' – nur fürs Team (Schule)' : ''}${done ? ' – schon erledigt' : ''}`);
+      console.log(`${d.claim ? (done ? '✔' : '→') : ' '} ${r.title} – ${r.author} (${r.role || '?'}) – v${r.version} – ${typLabel(r)} – ${d.reason}${done ? ' – schon erledigt' : ''}`);
       // Zur Kontrolle: welche Links hat eine Zeile ohne Bearbeiten-Knopf (gesperrt von jemand anderem?)
       if (d.reason === 'kein Bearbeiten-Link') console.log('    Links:', JSON.stringify(r.hrefs), '· Aktionen:', JSON.stringify(r.cells[r.cells.length - 1] || ''));
       if (d.claim && !done) due.push(r);
@@ -609,12 +611,11 @@ async function main(session = admin.createSession(), { keepSession = false } = {
       const own = state.active.filter((a) => !a.owner);
       const ichAus = !ICH_CLAIMEN && !turboActive;
       const slots = turboActive ? turboLeft : ichAus ? 0 : Math.max(0, MAX_ACTIVE - own.length);
-      // Texte von Schulkolleg*innen (ignored-schools.txt) nie für Alex – auch nicht im Turbo; sie gehen nur ans Team.
-      const batch = ready.filter((r) => !nurTeam(r)).slice(0, slots);
+      const batch = ready.slice(0, slots);
       console.log(`Aktive Reservierungen: ${own.length}/${MAX_ACTIVE} · bereit: ${ready.length} · jetzt: ${batch.length}${ichAus ? ' · Claimen für dich aus (Steuerzentrale)' : ''}`);
       // Was darüber hinausgeht, reihum ans Team (Alex' Texte stehen mit batch schon fest).
       const taken = new Set(); // in diesem Lauf geclaimt (oder von jemand anderem gesperrt) → kein Team-Alarm
-      const rest = await claimForTeam(ready.filter((r) => !batch.includes(r)), lauf, state, claimed, taken, problems);
+      const rest = await claimForTeam(ready.slice(slots), lauf, state, claimed, taken, problems);
       if (ichAus) {
         // Statt „⏳ Wartet“: Texte, die niemand bekommen hat, einmal als normaler „Volontärs-Alarm“. Dazu gehören auch
         // Texte, deren Claim fürs Team nicht geklappt hat (kein Eintrag mehr in queue) – die versucht der Bot nicht noch einmal.
@@ -622,7 +623,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
         const known = new Set(state.alexNotified);
         // Auch dann gilt der Text als gemeldet (waitNotified) – sonst käme nach „Claimen für dich an“ noch ein „⏳ Wartet“.
         const alarm = ready.filter((r) => {
-          if (taken.has(claimKey(r)) || nurTeam(r)) return false;
+          if (taken.has(claimKey(r))) return false;
           const schon = known.has(claimKey(r));
           const q = state.queue[claimKey(r)];
           if (!q) return !schon;
@@ -636,7 +637,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
         // Texte, die bereit wären, aber kein Platz frei ist: einmal Bescheid geben.
         for (const r of rest) {
           const q = state.queue[claimKey(r)];
-          if (q.waitNotified || nurTeam(r)) continue;
+          if (q.waitNotified) continue;
           q.waitNotified = true;
           const full = turboActive ? `Turbo-Obergrenze (${TURBO_MAX_CLAIMS}) erreicht` : `Schon ${MAX_ACTIVE} Texte reserviert`;
           await notify(
@@ -743,12 +744,10 @@ async function main(session = admin.createSession(), { keepSession = false } = {
         problems.push(`„${r.title}“: ${e.message}`);
       }
     }
-    // Texte von Schulkolleg*innen (ignored-schools.txt): kein Alarm für Alex, das Team bekommt ihn weiter
-    const meine = hits.filter((r) => !nurTeam(r));
-    for (let i = 0; i < meine.length; i++) await notify(hitMessage(meine[i], i, meine.length), problems);
+    for (let i = 0; i < hits.length; i++) await notify(hitMessage(hits[i], i, hits.length), problems);
     // Claimen für dich aus: merken, wofür du den Alarm hast – nach einem Wechsel auf Claimen käme er sonst noch einmal.
     // (Nur dann: mit Claimen für dich an bleibt der Zustand wie bisher.)
-    if (!ICH_CLAIMEN) state.alexNotified.push(...meine.map(claimKey));
+    if (!ICH_CLAIMEN) state.alexNotified.push(...hits.map(claimKey));
     await alarmTeam(hits, lauf, state, problems);
   }
 
