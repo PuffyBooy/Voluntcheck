@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:d0d57e37641aabe8#v3","rowId":"t:d0d57e37641aabe8","at":1793891124289,"href":"/artikel/edit/trage-hier-einen-titel-ein-die-vetmed-uni-wien-fragt-dich-wie-steuern-parasiten-ihre-wirte-4538","title":"Wenn Parasiten die Kontrolle übernehmen - Wie kleine Lebewesen ihre Wirte austricksen"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-05T15:05:24.353Z","claimed":true,"reason":"geclaimt","title":"Wenn Parasiten die Kontrolle übernehmen - Wie kleine Lebewesen ihre Wirte austricksen","author":"Schall Nicolas","role":"Volontär","version":3,"typ":"Honorar","id":"t:d0d57e37641aabe8#v3"},
   {"foundAt":"2026-11-05T14:15:34.728Z","claimed":true,"reason":"geclaimt","title":"Einmal piepsen, einmal ärmer: Verlieren wir den Überblick über unser Geld?","author":"Schäfer Sofie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:3bd3529e259c80d7#v3"},
   {"foundAt":"2026-11-05T14:05:28.906Z","claimed":false,"reason":"Version 7 (> 3)","title":"Ein Blick auf die kleinen Dinge","author":"Mehmedovik Nejir","role":"Volontär","version":7,"typ":"Honorar","id":"t:4ae5403fa35dbb8d#v7"},
   {"foundAt":"2026-11-05T13:55:39.236Z","claimed":true,"reason":"geclaimt","title":"Ohne Vertrauen ist Freundschaft nichts wert","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:6acaaec6b9930133#v3"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-25T14:40:48.136Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"99 Cent für die Freundschaft: Was Snapchat-Streaks mit uns anstellen","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:e729df74f6d1315c#v1"},
   {"foundAt":"2026-10-25T14:40:47.340Z","claimed":true,"reason":"geclaimt","title":"Nicht alles ist Beef","author":"Al Mashhadani Daniah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:53b8a6e8c28d755e#v1"},
   {"foundAt":"2026-10-25T14:20:51.096Z","claimed":true,"reason":"geclaimt","title":"Zwei Wochen Kalifornien: Zwischen Muscle Beach und Grand Canyon","author":"Angerer Lorenz","role":"Volontär","version":3,"typ":"Honorar","id":"t:accd035d59a84899#v3"},
-  {"foundAt":"2026-10-25T14:20:47.282Z","claimed":true,"reason":"geclaimt","title":"Techno-Faschismus: Die Ansichten des Peter Thiel","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:10d9cdcd0a53e32d#v1"},
-  {"foundAt":"2026-10-25T12:20:49.208Z","claimed":true,"reason":"geclaimt","title":"Energy Drinks: Wach durch den Schultag - aber zu welchem Preis?","author":"Brückl Sophie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:237a29b819b3e89e#v1"}
+  {"foundAt":"2026-10-25T14:20:47.282Z","claimed":true,"reason":"geclaimt","title":"Techno-Faschismus: Die Ansichten des Peter Thiel","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:10d9cdcd0a53e32d#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -871,7 +871,8 @@
   "t:76566879d467e09a",
   "t:7a8d210160c2cac6",
   "t:2fa740145b8aa6bd",
-  "t:4ae5403fa35dbb8d"
+  "t:4ae5403fa35dbb8d",
+  "t:d0d57e37641aabe8"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1118,6 +1119,7 @@
   "t:f4aa33925902a9f6#v1",
   "t:8b85cf1ee3e3e7e2#v1",
   "t:6acaaec6b9930133#v3",
-  "t:3bd3529e259c80d7#v3"
+  "t:3bd3529e259c80d7#v3",
+  "t:d0d57e37641aabe8#v3"
 ]
 }
