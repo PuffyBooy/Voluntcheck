@@ -2,8 +2,8 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:7a8d210160c2cac6#v3","rowId":"t:7a8d210160c2cac6","at":1793884229195,"href":"/artikel/edit/klimakrise-bin-ich-schuld-4325","title":"Klimakrise-aber bin ich wirklich verantwortlich?"},{"key":"t:e11bd12dc7133060#v1","rowId":"t:e11bd12dc7133060","at":1793886025047,"href":"/artikel/edit/trage-hier-einen-titel-ein-was-alle-in-deiner-klasse-wissen-sollten-perfect-words-3287","title":"Was dein Körper verrät, bevor du überhaupt etwas sagst – kannst du Menschen wirklich lesen?"},{"key":"t:f4aa33925902a9f6#v1","rowId":"t:f4aa33925902a9f6","at":1793886026839,"href":"/artikel/edit/der-kick-aus-der-dose-warum-energy-drinks-unseren-alltagsrhythmus-steuern-4614","title":"Der Kick aus der Dose: Warum Energy Drinks unseren Alltagsrhythmus steuern"},{"key":"t:8b85cf1ee3e3e7e2#v1","rowId":"t:8b85cf1ee3e3e7e2","at":1793886028555,"href":"/artikel/edit/true-crime-was-faszioneirt-uns-daran-4202","title":"True Crime: was faszioneirt uns daran?"}],
-"queue": {"t:3bd3529e259c80d7#v3":{"after":1793886023145,"waitNotified":true},"t:6acaaec6b9930133#v3":{"after":1793886023145,"waitNotified":true},"t:73a9b6a71bd55e7a#v3":{"after":1793886023145,"waitNotified":true}},
+"active": [{"key":"t:e11bd12dc7133060#v1","rowId":"t:e11bd12dc7133060","at":1793886025047,"href":"/artikel/edit/trage-hier-einen-titel-ein-was-alle-in-deiner-klasse-wissen-sollten-perfect-words-3287","title":"Was dein Körper verrät, bevor du überhaupt etwas sagst – kannst du Menschen wirklich lesen?"},{"key":"t:f4aa33925902a9f6#v1","rowId":"t:f4aa33925902a9f6","at":1793886026839,"href":"/artikel/edit/der-kick-aus-der-dose-warum-energy-drinks-unseren-alltagsrhythmus-steuern-4614","title":"Der Kick aus der Dose: Warum Energy Drinks unseren Alltagsrhythmus steuern"},{"key":"t:8b85cf1ee3e3e7e2#v1","rowId":"t:8b85cf1ee3e3e7e2","at":1793886028555,"href":"/artikel/edit/true-crime-was-faszioneirt-uns-daran-4202","title":"True Crime: was faszioneirt uns daran?"},{"key":"t:6acaaec6b9930133#v3","rowId":"t:6acaaec6b9930133","at":1793886939171,"href":"/artikel/edit/ohne-vertrauen-ist-freundschaft-nichts-wert-3970","title":"Ohne Vertrauen ist Freundschaft nichts wert"}],
+"queue": {"t:3bd3529e259c80d7#v3":{"after":1793886023145,"waitNotified":true}},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
 "teamNotified": [
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-05T13:55:39.236Z","claimed":true,"reason":"geclaimt","title":"Ohne Vertrauen ist Freundschaft nichts wert","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:6acaaec6b9930133#v3"},
   {"foundAt":"2026-11-05T13:40:28.614Z","claimed":true,"reason":"geclaimt","title":"True Crime: was faszioneirt uns daran?","author":"Menghin Lilli","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8b85cf1ee3e3e7e2#v1"},
   {"foundAt":"2026-11-05T13:40:26.895Z","claimed":true,"reason":"geclaimt","title":"Der Kick aus der Dose: Warum Energy Drinks unseren Alltagsrhythmus steuern","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:f4aa33925902a9f6#v1"},
   {"foundAt":"2026-11-05T13:40:25.119Z","claimed":true,"reason":"geclaimt","title":"Was dein Körper verrät, bevor du überhaupt etwas sagst – kannst du Menschen wirklich lesen?","author":"Bischof Emma","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:e11bd12dc7133060#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-25T14:20:47.282Z","claimed":true,"reason":"geclaimt","title":"Techno-Faschismus: Die Ansichten des Peter Thiel","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:10d9cdcd0a53e32d#v1"},
   {"foundAt":"2026-10-25T12:20:49.208Z","claimed":true,"reason":"geclaimt","title":"Energy Drinks: Wach durch den Schultag - aber zu welchem Preis?","author":"Brückl Sophie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:237a29b819b3e89e#v1"},
   {"foundAt":"2026-10-25T12:01:15.229Z","claimed":true,"reason":"geclaimt","title":"# „Und, bist du jüdisch?“ – Eine Frage, die mehr verrät, als man denkt","author":"Haindl Florentina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:56b90433ae230070#v1"},
-  {"foundAt":"2026-10-25T11:50:47.174Z","claimed":true,"reason":"geclaimt","title":"Zwischen Erinnerung und Ausgrenzung: Junge Österreicher:innen im Gedenkdienst","author":"Kreuzer Enya","role":"Volontärin","version":1,"typ":"Honorar","id":"t:e50abfb56577911b#v1"},
-  {"foundAt":"2026-10-25T11:20:47.463Z","claimed":true,"reason":"geclaimt","title":"Antisemitismus unter Jugendlichen: Wie vielfältig sind jüdische Figuren in Jugendbüchern?","author":"Wiltschnig Julian","role":"Volontär","version":3,"typ":"Honorar","id":"t:16d97a0557a71c8e#v3"}
+  {"foundAt":"2026-10-25T11:50:47.174Z","claimed":true,"reason":"geclaimt","title":"Zwischen Erinnerung und Ausgrenzung: Junge Österreicher:innen im Gedenkdienst","author":"Kreuzer Enya","role":"Volontärin","version":1,"typ":"Honorar","id":"t:e50abfb56577911b#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1115,6 +1115,7 @@
   "t:7a8d210160c2cac6#v3",
   "t:e11bd12dc7133060#v1",
   "t:f4aa33925902a9f6#v1",
-  "t:8b85cf1ee3e3e7e2#v1"
+  "t:8b85cf1ee3e3e7e2#v1",
+  "t:6acaaec6b9930133#v3"
 ]
 }
