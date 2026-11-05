@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-05T18:45:23.024Z","notify":true,"reason":"Volontär*in, Version 1","title":"Schlaf ist kein Luxus: Warum Jugendliche ihre Nächte ernst nehmen sollten","author":"Slekovec Nikola","role":"Volontär","typ":"was dein schlaf über deine gesundheit verrät honorar 19758 special type","id":"t:8665d5f153535983"},
   {"foundAt":"2026-11-05T18:15:19.449Z","notify":true,"reason":"Volontär*in, Version 1","title":"Die blaue Welle bei den Midterms und was der Wahlsieg der Demokraten für uns ändert","author":"Hossain Nihad","role":"Volontär","typ":"","id":"t:0551ba506dffb13c"},
   {"foundAt":"2026-11-05T18:05:33.690Z","notify":true,"reason":"Volontär*in, Version 3","title":"Erst die Zukunft, dann das Abenteuer?","author":"Leuthner Yvonne","role":"Volontärin","typ":"ein jahr pause oder gleich an die uni thema 19751 special type","id":"t:8cc607106ca3cac6"},
   {"foundAt":"2026-11-05T17:55:22.564Z","claimed":true,"reason":"geclaimt","title":"A2O LITE: Talent kennt kein Alter – aber sollte ein Debüt es tun?","author":"Dobner Emilia","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:61b48362b49f0856#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-26T17:10:50.813Z","claimed":true,"reason":"geclaimt","title":"Eine Woche lang wandern – mein Selbstversuch","author":"Piackova Alexandra","role":"Volontärin","version":1,"typ":"Honorar","id":"t:7bfb844e2ca7cb8e#v1"},
   {"foundAt":"2026-10-26T17:10:48.412Z","claimed":true,"reason":"geclaimt","title":"Mein schöner Familienurlaub in Ägypten 🇪🇬","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Honorar","id":"t:3235fdca48a34447#v1"},
   {"foundAt":"2026-10-26T12:50:50.931Z","claimed":true,"reason":"geclaimt","title":"UFC – Mehr als nur ein Kampf 🥊","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:3b77cfdff81c23d6#v1"},
-  {"foundAt":"2026-10-26T12:31:05.399Z","claimed":true,"reason":"geclaimt","title":"Handy aus, Schlaf an? Mein Selbstversuch","author":"Leuthner Yvonne","role":"Volontärin","version":3,"typ":"Honorar","id":"t:3fa71066456ebe5c#v3"},
-  {"foundAt":"2026-10-26T10:31:05.187Z","claimed":true,"reason":"geclaimt","title":"Sport, so wichtig und doch keine Zeit dafür","author":"Weiskopf Sarah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:75675a7af8987378#v1"}
+  {"foundAt":"2026-10-26T12:31:05.399Z","claimed":true,"reason":"geclaimt","title":"Handy aus, Schlaf an? Mein Selbstversuch","author":"Leuthner Yvonne","role":"Volontärin","version":3,"typ":"Honorar","id":"t:3fa71066456ebe5c#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -887,7 +887,8 @@
   "t:7d5de0286b24f18c",
   "t:61b48362b49f0856",
   "t:8cc607106ca3cac6",
-  "t:0551ba506dffb13c"
+  "t:0551ba506dffb13c",
+  "t:8665d5f153535983"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
