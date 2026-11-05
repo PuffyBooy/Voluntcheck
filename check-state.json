@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:6a7008a575afff0f#v3","rowId":"t:6a7008a575afff0f","at":1793894735906,"href":"/artikel/edit/ki-in-der-schule-hilfe-oder-denkfalle-4671","title":"KI in der Schule: Hilfe oder Denkfalle?"},{"key":"t:ec02b94d8dbb3162#v1","rowId":"t:ec02b94d8dbb3162","at":1793895335125,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-3953","title":"# Müde in der ersten Stunde: Warum Jugendliche zu wenig schlafen."}],
+"active": [{"key":"t:6a7008a575afff0f#v3","rowId":"t:6a7008a575afff0f","at":1793894735906,"href":"/artikel/edit/ki-in-der-schule-hilfe-oder-denkfalle-4671","title":"KI in der Schule: Hilfe oder Denkfalle?"},{"key":"t:ec02b94d8dbb3162#v1","rowId":"t:ec02b94d8dbb3162","at":1793895335125,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-3953","title":"# Müde in der ersten Stunde: Warum Jugendliche zu wenig schlafen."},{"key":"t:7cbfa24fc43618e9#v3","rowId":"t:7cbfa24fc43618e9","at":1793898331230,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-4669","title":"Ein Problem, das wir täglich sehen und trotzdem übersehen"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-05T17:05:31.297Z","claimed":true,"reason":"geclaimt","title":"Ein Problem, das wir täglich sehen und trotzdem übersehen","author":"Pascali Gabriel","role":"Volontär","version":3,"typ":"Honorar","id":"t:7cbfa24fc43618e9#v3"},
   {"foundAt":"2026-11-05T16:55:29.301Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"137.000 Kinder und Jugendliche können nicht schwimmen – heuer sind schon 47 Menschen ertrunken","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:77703a6ebc939777#v1"},
   {"foundAt":"2026-11-05T16:15:35.188Z","claimed":true,"reason":"geclaimt","title":"# Müde in der ersten Stunde: Warum Jugendliche zu wenig schlafen.","author":"varcar adin","role":"Volontär","version":1,"typ":"Honorar","id":"t:ec02b94d8dbb3162#v1"},
   {"foundAt":"2026-11-05T16:05:35.972Z","claimed":true,"reason":"geclaimt","title":"KI in der Schule: Hilfe oder Denkfalle?","author":"Shtylla Edelfa","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:6a7008a575afff0f#v3"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-26T09:01:21.901Z","claimed":true,"reason":"geclaimt","title":"Wie viel Bewegung steckt in meinem Leben?","author":"Reci Afrora","role":"Volontärin","version":3,"typ":"Honorar","id":"t:d2d2d7d0430cb583#v3"},
   {"foundAt":"2026-10-26T07:01:20.656Z","claimed":false,"reason":"Version 5 (> 3)","title":"Wie viel Bewegung steckt in meinem Leben?","author":"Reci Arti","role":"Volontär","version":5,"typ":"Honorar","id":"t:ee3d782a83b0ccc2#v5"},
   {"foundAt":"2026-10-26T07:01:19.727Z","claimed":true,"reason":"geclaimt","title":"Jüdisches Leben abseits der Großstädte: Eine Geschichte, die viele Jugendliche nicht kennen","author":"Teodosievski Vilim","role":"Volontär","version":1,"typ":"Honorar","id":"t:23c54e8661e64fc0#v1"},
-  {"foundAt":"2026-10-25T19:01:19.543Z","claimed":true,"reason":"geclaimt","title":"Wie es ist Hennen zu fotografieren","author":"Gianfrate Francesca","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8ffc868536cf163c#v1"},
-  {"foundAt":"2026-10-25T17:40:49.185Z","claimed":true,"reason":"geclaimt","title":"Schluss mit Fast Fashion: Wie die Gen Z den Konsum revolutioniert","author":"Peter Philipp","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:24596cd766c47bb2#v3"}
+  {"foundAt":"2026-10-25T19:01:19.543Z","claimed":true,"reason":"geclaimt","title":"Wie es ist Hennen zu fotografieren","author":"Gianfrate Francesca","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8ffc868536cf163c#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -882,7 +882,8 @@
   "t:3b046aea2b02dce8",
   "t:6a7008a575afff0f",
   "t:ec02b94d8dbb3162",
-  "t:77703a6ebc939777"
+  "t:77703a6ebc939777",
+  "t:7cbfa24fc43618e9"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1134,6 +1135,7 @@
   "t:f1f40e1afdfbc169#v1",
   "t:3b046aea2b02dce8#v1",
   "t:6a7008a575afff0f#v3",
-  "t:ec02b94d8dbb3162#v1"
+  "t:ec02b94d8dbb3162#v1",
+  "t:7cbfa24fc43618e9#v3"
 ]
 }
