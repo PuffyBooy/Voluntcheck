@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:d0d57e37641aabe8#v3","rowId":"t:d0d57e37641aabe8","at":1793891124289,"href":"/artikel/edit/trage-hier-einen-titel-ein-die-vetmed-uni-wien-fragt-dich-wie-steuern-parasiten-ihre-wirte-4538","title":"Wenn Parasiten die Kontrolle übernehmen - Wie kleine Lebewesen ihre Wirte austricksen"},{"key":"t:f1f40e1afdfbc169#v1","rowId":"t:f1f40e1afdfbc169","at":1793893534342,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-4629","title":"Tanzen für die Gesundheit statt Training im Fitnessstudio"},{"key":"t:3b046aea2b02dce8#v1","rowId":"t:3b046aea2b02dce8","at":1793894124551,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4644","title":"Gesund leben? Viele Jugendliche vergessen auf ihre Gesundheit"}],
+"active": [{"key":"t:f1f40e1afdfbc169#v1","rowId":"t:f1f40e1afdfbc169","at":1793893534342,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-4629","title":"Tanzen für die Gesundheit statt Training im Fitnessstudio"},{"key":"t:3b046aea2b02dce8#v1","rowId":"t:3b046aea2b02dce8","at":1793894124551,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gesund-ist-mein-alltag-wirklich-4644","title":"Gesund leben? Viele Jugendliche vergessen auf ihre Gesundheit"},{"key":"t:6a7008a575afff0f#v3","rowId":"t:6a7008a575afff0f","at":1793894735906,"href":"/artikel/edit/ki-in-der-schule-hilfe-oder-denkfalle-4671","title":"KI in der Schule: Hilfe oder Denkfalle?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-05T16:05:35.972Z","claimed":true,"reason":"geclaimt","title":"KI in der Schule: Hilfe oder Denkfalle?","author":"Shtylla Edelfa","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:6a7008a575afff0f#v3"},
   {"foundAt":"2026-11-05T15:55:24.615Z","claimed":true,"reason":"geclaimt","title":"Gesund leben? Viele Jugendliche vergessen auf ihre Gesundheit","author":"Zani Dardan","role":"Volontär","version":1,"typ":"Honorar","id":"t:3b046aea2b02dce8#v1"},
   {"foundAt":"2026-11-05T15:45:35.303Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Unsichtbare Überkünstler: Warum nicht alle Bakterien in unserem Essen Feinde sind","author":"Lu Leon","role":"Volontär","version":3,"typ":"Honorar","id":"t:ad189f4a11b2866f#v3"},
   {"foundAt":"2026-11-05T15:45:34.406Z","claimed":true,"reason":"geclaimt","title":"Tanzen für die Gesundheit statt Training im Fitnessstudio","author":"Mehmedovik Nejir","role":"Volontär","version":1,"typ":"Honorar","id":"t:f1f40e1afdfbc169#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-25T19:01:19.543Z","claimed":true,"reason":"geclaimt","title":"Wie es ist Hennen zu fotografieren","author":"Gianfrate Francesca","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8ffc868536cf163c#v1"},
   {"foundAt":"2026-10-25T17:40:49.185Z","claimed":true,"reason":"geclaimt","title":"Schluss mit Fast Fashion: Wie die Gen Z den Konsum revolutioniert","author":"Peter Philipp","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:24596cd766c47bb2#v3"},
   {"foundAt":"2026-10-25T17:40:46.894Z","claimed":true,"reason":"geclaimt","title":"Das Wort, das niemand laut korrigiert","author":"Grujic Elena","role":"Volontärin","version":3,"typ":"Honorar","id":"t:16a6027195f0929e#v3"},
-  {"foundAt":"2026-10-25T17:31:03.066Z","claimed":false,"reason":"Version 5 (> 3)","title":"Der Eiffelturm hat ein Geheimnis: Im Sommer bewegt er sich?","author":"varcar adin","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:817e05f666754c94#v5"},
-  {"foundAt":"2026-10-25T17:31:02.445Z","claimed":true,"reason":"geclaimt","title":"Zwischen Erinnerung und Ausgrenzung: Junge Österreicher:innen im Gedenkdienst","author":"Kreuzer Enya","role":"Volontärin","version":3,"typ":"Honorar","id":"t:e50abfb56577911b#v3"}
+  {"foundAt":"2026-10-25T17:31:03.066Z","claimed":false,"reason":"Version 5 (> 3)","title":"Der Eiffelturm hat ein Geheimnis: Im Sommer bewegt er sich?","author":"varcar adin","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:817e05f666754c94#v5"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -879,7 +879,8 @@
   "t:c34495e36a33fb14",
   "t:ad189f4a11b2866f",
   "t:f1f40e1afdfbc169",
-  "t:3b046aea2b02dce8"
+  "t:3b046aea2b02dce8",
+  "t:6a7008a575afff0f"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1129,6 +1130,7 @@
   "t:3bd3529e259c80d7#v3",
   "t:d0d57e37641aabe8#v3",
   "t:f1f40e1afdfbc169#v1",
-  "t:3b046aea2b02dce8#v1"
+  "t:3b046aea2b02dce8#v1",
+  "t:6a7008a575afff0f#v3"
 ]
 }
