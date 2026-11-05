@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:33357d90e82faeea#v1","rowId":"t:33357d90e82faeea","at":1793883031211,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-3472","title":"Immer bis zum letzten Prozent"}],
+"active": [{"key":"t:33357d90e82faeea#v1","rowId":"t:33357d90e82faeea","at":1793883031211,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-3472","title":"Immer bis zum letzten Prozent"},{"key":"t:7a8d210160c2cac6#v3","rowId":"t:7a8d210160c2cac6","at":1793884229195,"href":"/artikel/edit/klimakrise-bin-ich-schuld-4325","title":"Klimakrise-aber bin ich wirklich verantwortlich?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,8 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-05T13:10:30.149Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Blaue Welle über Washington","author":"Vamberger Maximilian","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:2fa740145b8aa6bd#v1"},
+  {"foundAt":"2026-11-05T13:10:29.260Z","claimed":true,"reason":"geclaimt","title":"Klimakrise-aber bin ich wirklich verantwortlich?","author":"Monz Annika","role":"Volontär*in","version":3,"typ":"Thema/kein Typ","id":"t:7a8d210160c2cac6#v3"},
   {"foundAt":"2026-11-05T12:50:31.913Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Warum ist Gewinnen im Fußball nicht alles?","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:73a9b6a71bd55e7a#v3"},
   {"foundAt":"2026-11-05T12:50:31.913Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Ohne Vertrauen ist Freundschaft nichts wert","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:6acaaec6b9930133#v3"},
   {"foundAt":"2026-11-05T12:50:31.913Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Der Kick aus der Dose: Warum Energy Drinks unseren Alltagsrhythmus steuern","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:f4aa33925902a9f6#v1"},
@@ -208,9 +210,7 @@
   {"foundAt":"2026-10-25T11:20:47.463Z","claimed":true,"reason":"geclaimt","title":"Antisemitismus unter Jugendlichen: Wie vielfältig sind jüdische Figuren in Jugendbüchern?","author":"Wiltschnig Julian","role":"Volontär","version":3,"typ":"Honorar","id":"t:16d97a0557a71c8e#v3"},
   {"foundAt":"2026-10-25T11:10:46.711Z","claimed":true,"reason":"geclaimt","title":"DER EIFFELTURM HAT EIN GEHEIMNIS!","author":"varcar adin","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:002c9320a91fdfe0#v3"},
   {"foundAt":"2026-10-25T10:40:43.058Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Warum ein zusätzlicher Monat Elias’ Studienstart gefährdet","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:6e4d525ab86eb9b3#v1"},
-  {"foundAt":"2026-10-25T10:01:14.950Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Was wirklich gegen Migräne hilft","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:821762e3ca15f735#v1"},
-  {"foundAt":"2026-10-25T09:50:48.954Z","claimed":true,"reason":"geclaimt","title":"Antisemitismus unter Jugendlichen: Wie vielfältig sind jüdische Figuren in Jugendbüchern?","author":"Wiltschnig Julian","role":"Volontär","version":1,"typ":"Honorar","id":"t:16d97a0557a71c8e#v1"},
-  {"foundAt":"2026-10-25T09:50:44.977Z","claimed":true,"reason":"geclaimt","title":"Zwei Wochen Kalifornien: ein Sommer voller unvergesslicher Momente","author":"Angerer Lorenz","role":"Volontär","version":1,"typ":"Honorar","id":"t:35846b6825d3a53d#v1"}
+  {"foundAt":"2026-10-25T10:01:14.950Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Was wirklich gegen Migräne hilft","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:821762e3ca15f735#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -868,7 +868,9 @@
   "t:f4aa33925902a9f6",
   "t:6acaaec6b9930133",
   "t:73a9b6a71bd55e7a",
-  "t:76566879d467e09a"
+  "t:76566879d467e09a",
+  "t:7a8d210160c2cac6",
+  "t:2fa740145b8aa6bd"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1109,6 +1111,7 @@
   "t:3ea51c7ed8afea9d#v3",
   "t:8146583e0dfa4f7c#v3",
   "t:76566879d467e09a#v1",
-  "t:33357d90e82faeea#v1"
+  "t:33357d90e82faeea#v1",
+  "t:7a8d210160c2cac6#v3"
 ]
 }
