@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:d0d57e37641aabe8#v3","rowId":"t:d0d57e37641aabe8","at":1793891124289,"href":"/artikel/edit/trage-hier-einen-titel-ein-die-vetmed-uni-wien-fragt-dich-wie-steuern-parasiten-ihre-wirte-4538","title":"Wenn Parasiten die Kontrolle übernehmen - Wie kleine Lebewesen ihre Wirte austricksen"}],
+"active": [{"key":"t:d0d57e37641aabe8#v3","rowId":"t:d0d57e37641aabe8","at":1793891124289,"href":"/artikel/edit/trage-hier-einen-titel-ein-die-vetmed-uni-wien-fragt-dich-wie-steuern-parasiten-ihre-wirte-4538","title":"Wenn Parasiten die Kontrolle übernehmen - Wie kleine Lebewesen ihre Wirte austricksen"},{"key":"t:f1f40e1afdfbc169#v1","rowId":"t:f1f40e1afdfbc169","at":1793893534342,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-4629","title":"Tanzen für die Gesundheit statt Training im Fitnessstudio"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,8 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-05T15:45:35.303Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Unsichtbare Überkünstler: Warum nicht alle Bakterien in unserem Essen Feinde sind","author":"Lu Leon","role":"Volontär","version":3,"typ":"Honorar","id":"t:ad189f4a11b2866f#v3"},
+  {"foundAt":"2026-11-05T15:45:34.406Z","claimed":true,"reason":"geclaimt","title":"Tanzen für die Gesundheit statt Training im Fitnessstudio","author":"Mehmedovik Nejir","role":"Volontär","version":1,"typ":"Honorar","id":"t:f1f40e1afdfbc169#v1"},
   {"foundAt":"2026-11-05T15:35:26.675Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"In Macau ins Casino erst ab 21, auf dem Handy wetten schon mit 16?","author":"Vamberger Maximilian","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:c34495e36a33fb14#v1"},
   {"foundAt":"2026-11-05T15:35:26.674Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Mein selbstgemachter High-Protein-Cheesecake","author":"Suppan Amelie","role":"Volontärin","version":7,"typ":"Honorar","id":"t:a2c65f9bdbe8896d#v7"},
   {"foundAt":"2026-11-05T15:25:27.365Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Zwei Stunden Börse, zehn Euro weg","author":"Vamberger Maximilian","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:032155f42e68a3b4#v1"},
@@ -208,9 +210,7 @@
   {"foundAt":"2026-10-25T17:40:46.894Z","claimed":true,"reason":"geclaimt","title":"Das Wort, das niemand laut korrigiert","author":"Grujic Elena","role":"Volontärin","version":3,"typ":"Honorar","id":"t:16a6027195f0929e#v3"},
   {"foundAt":"2026-10-25T17:31:03.066Z","claimed":false,"reason":"Version 5 (> 3)","title":"Der Eiffelturm hat ein Geheimnis: Im Sommer bewegt er sich?","author":"varcar adin","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:817e05f666754c94#v5"},
   {"foundAt":"2026-10-25T17:31:02.445Z","claimed":true,"reason":"geclaimt","title":"Zwischen Erinnerung und Ausgrenzung: Junge Österreicher:innen im Gedenkdienst","author":"Kreuzer Enya","role":"Volontärin","version":3,"typ":"Honorar","id":"t:e50abfb56577911b#v3"},
-  {"foundAt":"2026-10-25T17:10:45.910Z","claimed":true,"reason":"geclaimt","title":"Finanziell frei und ohne Kompromisse: Warum „Housewife“ die Hymne der neuen Generation ist","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:29ddb01d47428085#v1"},
-  {"foundAt":"2026-10-25T16:50:42.408Z","claimed":false,"reason":"Version 5 (> 3)","title":"Remigration, Eine Fantasie der Populisten: Die Wahrheit hinter dem Unwort des Jahres 2023","author":"Los Maximilian","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:a91ed4c29a55723e#v5"},
-  {"foundAt":"2026-10-25T16:10:47.150Z","claimed":true,"reason":"geclaimt","title":"Was wirklich gegen Migräne hilft","author":"Reci Arti","role":"Volontär","version":3,"typ":"Honorar","id":"t:821762e3ca15f735#v3"}
+  {"foundAt":"2026-10-25T17:10:45.910Z","claimed":true,"reason":"geclaimt","title":"Finanziell frei und ohne Kompromisse: Warum „Housewife“ die Hymne der neuen Generation ist","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:29ddb01d47428085#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -876,7 +876,9 @@
   "t:45166fdecfad361b",
   "t:032155f42e68a3b4",
   "t:a2c65f9bdbe8896d",
-  "t:c34495e36a33fb14"
+  "t:c34495e36a33fb14",
+  "t:ad189f4a11b2866f",
+  "t:f1f40e1afdfbc169"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1124,6 +1126,7 @@
   "t:8b85cf1ee3e3e7e2#v1",
   "t:6acaaec6b9930133#v3",
   "t:3bd3529e259c80d7#v3",
-  "t:d0d57e37641aabe8#v3"
+  "t:d0d57e37641aabe8#v3",
+  "t:f1f40e1afdfbc169#v1"
 ]
 }

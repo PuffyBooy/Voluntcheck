@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-11-05T15:45:34.405Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-4629",
+ "liste": {
+  "author": "Mehmedovik Nejir",
+  "listRole": "Volontär",
+  "profile": "https://www.campus-a-college.at/profil/fb6b47c476ee806e169b",
+  "submitted": "05.11.2026 16:39",
+  "school": "Kaufmännische Schulen des BFI Wien"
+ },
+ "artikel": {
+  "newsId": "19727",
+  "url": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-4629",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend Honorar-Artikel \"Wie viel Bewegung steckt in meinem Leben?\"",
+  "titel": "Tanzen für die Gesundheit statt Training im Fitnessstudio",
+  "vorspann": "",
+  "fliesstext": "Bei Sport denkt man an Fitnessstudios, Fußball, andere klassische Sportarten. Bewegung muss aber nicht mit Gewichten oder Geräten verbunden sein. Eine Sportart, die ich selbst ausübe, ist Folklore.\n\nFolkloretanz ist das Tanzen traditioneller Tänze aus verschiedenen Kulturen und Regionen. Oft wird traditionelle Kleidung getragen und typischerweise zu Volksmusik getanzt. Für Außenstehende mag es einfach aussehen, für die Tänzer selbst kann es allerdings ganz schön anstrengend sein: die Schritte müssen gespeichert, der Rhythmus beachtet und auf die Synchronisation mit anderen Tänzern geachtet werden.\n\nVor allem bei schnelleren Tänzen merkt man, wie viel Ausdauer und Kondition man eigentlich braucht. Man ist immer in Bewegung, springt, dreht sich und bewegt die Beine. die Beinmuskulatur, die Koordination und das Gleichgewicht werden trainiert. Auch die Ausdauer verbessert sich, da man teilweise länger am Stück tanzt.\n\nMir gefällt am Folkloretanzen, dass es nicht nur um Fitness geht. Man lernt etwas, verbringt Zeit mit anderen und hat einfach Spaß. Oft merkt man gar nicht, wie anstrengend es ist, weil man auf die Musik und die Bewegungen konzentriert ist. Man muss meiner Meinung nach nicht unbedingt ins Fitnessstudio, um fit zu bleiben. Folklore zeigt mir, dass Sport auch mit Musik und Kultur, aber auch mit Gemeinschaft verbunden sein kann. Tanzen ist für mich eine gute Gelegenheit, mich körperlich zu betätigen und gleichzeitig einem Hobby nachzugehen, das mir Spaß macht.",
+  "fliesstextHtml": "<p>Bei Sport denkt man an Fitnessstudios, Fußball, andere klassische Sportarten. Bewegung muss aber nicht mit Gewichten oder Geräten verbunden sein. Eine Sportart, die ich selbst ausübe, ist Folklore.</p><p>Folkloretanz ist das Tanzen traditioneller Tänze aus verschiedenen Kulturen und Regionen. Oft wird traditionelle Kleidung getragen und typischerweise zu Volksmusik getanzt. Für Außenstehende mag es einfach aussehen, für die Tänzer selbst kann es allerdings ganz schön anstrengend sein: die Schritte müssen gespeichert, der Rhythmus beachtet und auf die Synchronisation mit anderen Tänzern geachtet werden.</p><p>Vor allem bei schnelleren Tänzen merkt man, wie viel Ausdauer und Kondition man eigentlich braucht. Man ist immer in Bewegung, springt, dreht sich und bewegt die Beine. die Beinmuskulatur, die Koordination und das Gleichgewicht werden trainiert. Auch die Ausdauer verbessert sich, da man teilweise länger am Stück tanzt.</p><p>Mir gefällt am Folkloretanzen, dass es nicht nur um Fitness geht. Man lernt etwas, verbringt Zeit mit anderen und hat einfach Spaß. Oft merkt man gar nicht, wie anstrengend es ist, weil man auf die Musik und die Bewegungen konzentriert ist. Man muss meiner Meinung nach nicht unbedingt ins Fitnessstudio, um fit zu bleiben. Folklore zeigt mir, dass Sport auch mit Musik und Kultur, aber auch mit Gemeinschaft verbunden sein kann. Tanzen ist für mich eine gute Gelegenheit, mich körperlich zu betätigen und gleichzeitig einem Hobby nachzugehen, das mir Spaß macht.<br></p><p><br></p>",
+  "zeichen": 1488,
+  "kategorie": "Kurzgeschichte",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "Honorar",
+  "kampagne": "Wie viel Bewegung steckt in meinem Leben?",
+  "medUni": false,
+  "honorar": true,
+  "ressort": "Sport",
+  "region": "",
+  "tags": [
+   "UNIQA"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/4629/Bild_2026-11-05_163736709.png",
+    "breite": 2016,
+    "hoehe": 1512,
+    "bildtitel": "Es handelt sich um ein Gruppenfoto bei einer kulturellen oder internationalen Veranstaltung.",
+    "bildtext": "Teilnehmerinnen und Teilnehmer in traditionellen Trachten auf der Bühne eines Festzelts.",
+    "copyright": "Nejir"
+   }
+  ],
+  "coAutorenVorschlag": "",
+  "coAutoren": [],
+  "autorUid": "4629",
+  "schule": {
+   "name": "Kaufmännische Schulen des BFI Wien",
+   "adresse": "1050 Wien, Margaretenstraße 65",
+   "plz": "1050",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}
