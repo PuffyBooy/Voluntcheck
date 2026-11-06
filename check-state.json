@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-06T02:30:55.217Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein T-Shirt aus meiner Kindheit","author":"Mehmedovik Nejir","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19813 special type","id":"t:37615ca40ddc194e"},
   {"foundAt":"2026-11-05T20:55:35.746Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Mein erster Eishockeyschläger – Ein Gegenstand mit besonderer Bedeutung","author":"Suppan Amelie","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19785 special type","id":"t:625398b13d2fbca8"},
   {"foundAt":"2026-11-05T20:55:35.746Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mehr als nur ein Trikot","author":"Tekin Artemis","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19784 special type","id":"t:4e3d60eb12e6ccab"},
   {"foundAt":"2026-11-05T20:25:22.619Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Meine PS5 – mehr als nur eine Spielkonsole","author":"Teodosievski Vilim","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19752 special type","id":"t:8f3d749783367cdc"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-26T17:50:47.854Z","claimed":true,"reason":"geclaimt","title":"Unerwarteter Artikel im Bereich","author":"Eccher Carina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:bf6aea30fe1b19f9#v1"},
   {"foundAt":"2026-10-26T17:31:08.322Z","claimed":true,"reason":"geclaimt","title":"Wie gefährlich sind Tropenviren in Europa?","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:b82779efdd1c435e#v1"},
   {"foundAt":"2026-10-26T17:10:53.935Z","claimed":false,"reason":"Version 11 (> 3)","title":"Warum manche Eltern ihre Kinder nicht respektieren.","author":"Reci Arti","role":"Volontär","version":11,"typ":"Thema/kein Typ","id":"t:edec7814eeca2117#v11"},
-  {"foundAt":"2026-10-26T17:10:53.390Z","claimed":true,"reason":"geclaimt","title":"Lula bleibt, der Real stürzt: Was die Wahl in Brasilien für die Wirtschaft bedeutet","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:5761288801438d50#v1"},
-  {"foundAt":"2026-10-26T17:10:50.813Z","claimed":true,"reason":"geclaimt","title":"Eine Woche lang wandern – mein Selbstversuch","author":"Piackova Alexandra","role":"Volontärin","version":1,"typ":"Honorar","id":"t:7bfb844e2ca7cb8e#v1"}
+  {"foundAt":"2026-10-26T17:10:53.390Z","claimed":true,"reason":"geclaimt","title":"Lula bleibt, der Real stürzt: Was die Wahl in Brasilien für die Wirtschaft bedeutet","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:5761288801438d50#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -891,7 +891,8 @@
   "t:8665d5f153535983",
   "t:8f3d749783367cdc",
   "t:4e3d60eb12e6ccab",
-  "t:625398b13d2fbca8"
+  "t:625398b13d2fbca8",
+  "t:37615ca40ddc194e"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
