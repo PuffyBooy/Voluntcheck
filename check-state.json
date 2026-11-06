@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-06T15:00:16.861Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Ohne meine PS5 würde mir echt etwas fehlen","author":"Teodosievski Vilim","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19868 special type","id":"t:53e4654e6b64b6e9"},
   {"foundAt":"2026-11-06T14:50:22.316Z","notify":true,"reason":"Volontär*in, Version 3","title":"Ein Notizbuch voller Gedanken und Gefühle","author":"Slekovec Nikola","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19864 special type","id":"t:066e2c62e940df64"},
   {"foundAt":"2026-11-06T14:50:22.316Z","notify":true,"reason":"Volontär*in, Version 1","title":"Welche historische Persönlichkeit hättest du gerne getroffen?","author":"Glantschnig Marina","role":"Volontärin","typ":"welche historische persönlichkeit hättest du gerne getroffen thema 19863 special type","id":"t:207a28e5c8ad9ae1"},
   {"foundAt":"2026-11-06T14:50:22.316Z","notify":true,"reason":"Volontär*in, Version 1","title":"Selbstexperiment: Eine Woche ohne Smartphone vor dem Schlafengehen","author":"Zirnig Jaden","role":"Volontär","typ":"schulstress und freizeit was tut mir wirklich gut honorar 19722 special type","id":"t:473bc7e70b91790e"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-27T11:20:44.311Z","notify":true,"reason":"Volontär*in, Version 3","title":"Für meine Oma war ein Seeausflug schon Urlaub","author":"Weiskopf Sarah","role":"Volontärin","typ":"der perfekte urlaub eurer verwandten honorar 18705 special type","id":"t:13e3009f130a9561"},
   {"foundAt":"2026-10-27T11:10:49.140Z","notify":true,"reason":"Volontär*in, Version 1","title":"Gegen den Strom: Antisemitische Begriffe in unserer Alltagssprache","author":"Schäfer Sofie","role":"Volontärin","typ":"","id":"t:4de3237d7eafcc5f"},
   {"foundAt":"2026-10-27T10:10:47.780Z","notify":false,"reason":"Version 5 (> 3)","title":"37 Schulstunden – und wann bleibt Zeit für mich?","author":"Alfrih Nour","role":"Volontärin","typ":"","id":"t:4190e96999fe3ff9"},
-  {"foundAt":"2026-10-27T10:10:47.776Z","notify":true,"reason":"Volontär*in, Version 1","title":"KI auf der Suche nach Hirntumoren: Wie künstliche Intelligenz die Diagnose verbessern kann","author":"Reci Arti","role":"Volontär","typ":"","id":"t:e366df7429f864db"},
-  {"foundAt":"2026-10-27T10:01:14.373Z","notify":true,"reason":"Volontär*in, Version 1","title":"Sofa, Schule, Sport? Der Kampf gegen meinen inneren Schweinehund!","author":"Stregl Jannis","role":"Volontär","typ":"wie viel bewegung steckt in meinem leben honorar 18693 special type","id":"t:bf7f476bde65480a"}
+  {"foundAt":"2026-10-27T10:10:47.776Z","notify":true,"reason":"Volontär*in, Version 1","title":"KI auf der Suche nach Hirntumoren: Wie künstliche Intelligenz die Diagnose verbessern kann","author":"Reci Arti","role":"Volontär","typ":"","id":"t:e366df7429f864db"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -908,7 +908,8 @@
   "t:3836c94aa5e0f358",
   "t:473bc7e70b91790e",
   "t:207a28e5c8ad9ae1",
-  "t:066e2c62e940df64"
+  "t:066e2c62e940df64",
+  "t:53e4654e6b64b6e9"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
