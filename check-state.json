@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-06T13:50:21.071Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein kleiner Schlüssel mit großer Bedeutung","author":"varcar adin","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19775 special type","id":"t:1211c590fc7c83a6"},
   {"foundAt":"2026-11-06T13:00:23.998Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wenn Maschinen unsere Gefühle verstehen – wie Chatbots unser Denken verändern","author":"Slekovec Nikola","role":"Volontär","typ":"wie ki unser denken und fühlen beeinflusst honorar 19854 special type","id":"t:5754b699f807a051"},
   {"foundAt":"2026-11-06T13:00:23.998Z","notify":false,"reason":"Version 5 (> 3)","title":"Bakterien am Werk: Warum der Käse Löcher hat","author":"Luhova Alexandra","role":"Volontärin","typ":"die vetmeduni fragt dich welche unsichtbaren bewohner stecken in unserem essen honorar 19855 special type","id":"t:80d5533ab20cb399"},
   {"foundAt":"2026-11-06T12:10:20.259Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wieso mir ein ganz normales Paar Air-Force 1 so wichtig ist","author":"Tiamiou Claire","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19814 special type","id":"t:86efbcf1ca33e41d"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-27T09:50:43.661Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wie sich die Vorstellung von Urlaub geändert hat","author":"Weiskopf Sarah","role":"Volontärin","typ":"der perfekte urlaub eurer verwandten honorar 18678 special type","id":"t:b99600c992156ac1"},
   {"foundAt":"2026-10-27T09:31:04.311Z","notify":false,"reason":"Version 7 (> 3)","title":"„Bist du jüdisch?“ Warum diese Frage mehr verrät, als wir denken","author":"Haindl Florentina","role":"Volontärin","typ":"antisemitismus unter jugendlichen wann zeigt die frage nach jüdischer herkunft ehrliches interesse honorar 18689 special type","id":"t:97bff0ab021dcff5"},
   {"foundAt":"2026-10-27T07:50:45.153Z","notify":true,"reason":"Volontär*in, Version 1","title":"Was bedeutet Musik für mich?","author":"Weiskopf Sarah","role":"Volontärin","typ":"","id":"t:7b3e752afb4a0546"},
-  {"foundAt":"2026-10-26T19:31:07.636Z","claimed":false,"reason":"Version 5 (> 3)","title":"Mein Traumurlaub in Ägypten: Shoppen, Familie und unvergessliche Momente","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Honorar","id":"t:5b5137d1889b3d19#v5"},
-  {"foundAt":"2026-10-26T19:20:51.063Z","claimed":true,"reason":"geclaimt","title":"Echt oder doch nur KI? Warum wir unbedingt eine Kennzeichnung brauchen","author":"Moser Carla","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:7c9998cd482b314a#v1"}
+  {"foundAt":"2026-10-26T19:31:07.636Z","claimed":false,"reason":"Version 5 (> 3)","title":"Mein Traumurlaub in Ägypten: Shoppen, Familie und unvergessliche Momente","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Honorar","id":"t:5b5137d1889b3d19#v5"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -903,7 +903,8 @@
   "t:abfede72daf0506e",
   "t:86efbcf1ca33e41d",
   "t:80d5533ab20cb399",
-  "t:5754b699f807a051"
+  "t:5754b699f807a051",
+  "t:1211c590fc7c83a6"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
