@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-06T17:05:13.608Z","notify":true,"reason":"Volontär*in, Version 1","title":"„Erst verstehen, dann urteilen – Verantwortung und Menschenwürde“","author":"Stanisavljevic Luka","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19876 special type","id":"t:26ee02d09f6f408d"},
   {"foundAt":"2026-11-06T16:55:36.048Z","notify":true,"reason":"Volontär*in, Version 1","title":"Fake News – Nicht alles im Internet stimmt","author":"Schäfer Sandra","role":"Volontärin","typ":"wie erkennst du fake news thema 19878 special type","id":"t:07cc7716b052ace2"},
   {"foundAt":"2026-11-06T15:45:19.613Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wer kontrolliert unser Essen?","author":"Glantschnig Marina","role":"Volontärin","typ":"die vetmeduni fragt dich wer kontrolliert unser essen honorar 19843 special type","id":"t:51101ea974980fdc"},
   {"foundAt":"2026-11-06T15:30:20.935Z","notify":false,"reason":"Version 7 (> 3)","title":"Ein Freund aus Papier – mein Notizbuch","author":"Slekovec Nikola","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19873 special type","id":"t:e428b5f7c1d04980"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-27T12:50:49.126Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Was dein Schlaf über deine Gesundheit verrät.","author":"Reci Arti","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:9d778f89e6561ec8#v1"},
   {"foundAt":"2026-10-27T12:50:48.363Z","claimed":true,"reason":"geclaimt","title":"KI auf der Suche nach Hirntumoren: Wie künstliche Intelligenz die Diagnose verbessern kann","author":"Reci Arti","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:e366df7429f864db#v3"},
   {"foundAt":"2026-10-27T12:28:33.674Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Gebrauchtwagen bis 5.000 Euro – worauf ein Händler selbst achtet","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:cb869bb4eeb54944#v1"},
-  {"foundAt":"2026-10-27T12:19:21.218Z","claimed":true,"reason":"geclaimt","title":"Für meine Oma war ein Seeausflug schon Urlaub","author":"Weiskopf Sarah","role":"Volontärin","version":3,"typ":"Honorar","id":"t:13e3009f130a9561#v3"},
-  {"foundAt":"2026-10-27T11:56:25.027Z","claimed":true,"reason":"geclaimt","title":"Schulschluss in Sicht – und wohin mit mir?","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:51e1491c355a45cb#v1"}
+  {"foundAt":"2026-10-27T12:19:21.218Z","claimed":true,"reason":"geclaimt","title":"Für meine Oma war ein Seeausflug schon Urlaub","author":"Weiskopf Sarah","role":"Volontärin","version":3,"typ":"Honorar","id":"t:13e3009f130a9561#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -913,7 +913,8 @@
   "t:f91a1cf60dbf9cc0",
   "t:e428b5f7c1d04980",
   "t:51101ea974980fdc",
-  "t:07cc7716b052ace2"
+  "t:07cc7716b052ace2",
+  "t:26ee02d09f6f408d"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
