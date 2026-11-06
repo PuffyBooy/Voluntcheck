@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-06T09:20:27.848Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Der Sinn des Lebens ist 42","author":"Vamberger Maximilian","role":"Redakteur","typ":"was ist der sinn des lebens thema 19831 special type","id":"t:abfede72daf0506e"},
   {"foundAt":"2026-11-06T09:10:23.304Z","notify":true,"reason":"Volontär*in, Version 1","title":"Klimaproteste: Muss man stören, um etwas zu verändern?","author":"Nalbandian Arsen","role":"Volontär","typ":"stören sie uns weil sie recht haben die unbequeme wahrheit hinter den klimaprotesten thema 19832 special type","id":"t:5654ab085687644d"},
   {"foundAt":"2026-11-06T08:20:32.989Z","notify":true,"reason":"Volontär*in, Version 3","title":"Bakterien in Lebensmitteln: Warum befinden sich in unserem Käse Löcher?","author":"Luhova Alexandra","role":"Volontärin","typ":"die vetmeduni fragt dich welche unsichtbaren bewohner stecken in unserem essen honorar 19820 special type","id":"t:f9068c485c1711b8"},
   {"foundAt":"2026-11-06T07:30:30.156Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein Fußball, drei Fakten und viele Erinnerungen","author":"varcar adin","role":"Volontär","typ":"","id":"t:ba5463467a3903c6"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-26T19:20:51.063Z","claimed":true,"reason":"geclaimt","title":"Echt oder doch nur KI? Warum wir unbedingt eine Kennzeichnung brauchen","author":"Moser Carla","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:7c9998cd482b314a#v1"},
   {"foundAt":"2026-10-26T19:20:47.978Z","claimed":true,"reason":"geclaimt","title":"Ein Vierteljahrhundert im Blindspot: 71-Jähriger fuhr seit der Jahrtausendwende ohne Führerschein","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:54bb3c577d9d4a91#v1"},
   {"foundAt":"2026-10-26T18:40:47.099Z","claimed":true,"reason":"geclaimt","title":"Mein Familienurlaub in Ägypten – Shoppen und Familie besuchen","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Honorar","id":"t:feeb7ec2ae343be9#v3"},
-  {"foundAt":"2026-10-26T18:20:54.917Z","claimed":true,"reason":"geclaimt","title":"Bargeld ist mein Leichtsinn","author":"Uzsoy Rüya","role":"Volontärin","version":1,"typ":"Honorar","id":"t:a9c8d6ae9474d021#v1"},
-  {"foundAt":"2026-10-26T18:20:51.830Z","claimed":true,"reason":"geclaimt","title":"KI auf der Suche nach Hirntumoren","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:40b7e8c9cf383c3b#v1"}
+  {"foundAt":"2026-10-26T18:20:54.917Z","claimed":true,"reason":"geclaimt","title":"Bargeld ist mein Leichtsinn","author":"Uzsoy Rüya","role":"Volontärin","version":1,"typ":"Honorar","id":"t:a9c8d6ae9474d021#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -899,7 +899,8 @@
   "t:c4f08fdacd899e92",
   "t:ba5463467a3903c6",
   "t:f9068c485c1711b8",
-  "t:5654ab085687644d"
+  "t:5654ab085687644d",
+  "t:abfede72daf0506e"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
