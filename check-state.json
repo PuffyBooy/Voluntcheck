@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-06T18:15:26.603Z","notify":true,"reason":"Volontär*in, Version 1","title":"Die unsichtbare Suche: Wie KI-Antworten das Netz verändern","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:482e23b2585bdcc7"},
   {"foundAt":"2026-11-06T17:45:20.742Z","notify":true,"reason":"Volontär*in, Version 1","title":"Der Stille Codex der Rolltreppe","author":"Uzsoy Rüya","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19450 special type","id":"t:5f20e76738c090c8"},
   {"foundAt":"2026-11-06T17:25:22.876Z","notify":true,"reason":"Volontär*in, Version 1","title":"Der Baum am Innenrückspiegel","author":"Eccher Carina","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19792 special type","id":"t:7833797c79056790"},
   {"foundAt":"2026-11-06T17:05:13.608Z","notify":true,"reason":"Volontär*in, Version 1","title":"„Erst verstehen, dann urteilen – Verantwortung und Menschenwürde“","author":"Stanisavljevic Luka","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19876 special type","id":"t:26ee02d09f6f408d"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-27T14:01:27.382Z","claimed":true,"reason":"geclaimt","title":"Schulstress und Freizeit: Was tut mir wirklich gut?","author":"Reci Luftar","role":"Volontär","version":1,"typ":"Honorar","id":"t:30d3635b58612a17#v1"},
   {"foundAt":"2026-10-27T13:50:56.549Z","claimed":false,"reason":"Version 13 (> 3)","title":"Ein Urlaub voller Action, Familie und Shopping","author":"El-Sedoudi Mohamed","role":"Volontär","version":13,"typ":"Honorar","id":"t:09d3340aae00e4c1#v13"},
   {"foundAt":"2026-10-27T13:31:10.405Z","claimed":true,"reason":"geclaimt","title":": Der perfekte Urlaub eurer Verwandten","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:a04bbafec82b068c#v1"},
-  {"foundAt":"2026-10-27T12:50:49.126Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Was dein Schlaf über deine Gesundheit verrät.","author":"Reci Arti","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:9d778f89e6561ec8#v1"},
-  {"foundAt":"2026-10-27T12:50:48.363Z","claimed":true,"reason":"geclaimt","title":"KI auf der Suche nach Hirntumoren: Wie künstliche Intelligenz die Diagnose verbessern kann","author":"Reci Arti","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:e366df7429f864db#v3"}
+  {"foundAt":"2026-10-27T12:50:49.126Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Was dein Schlaf über deine Gesundheit verrät.","author":"Reci Arti","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:9d778f89e6561ec8#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -916,7 +916,8 @@
   "t:07cc7716b052ace2",
   "t:26ee02d09f6f408d",
   "t:7833797c79056790",
-  "t:5f20e76738c090c8"
+  "t:5f20e76738c090c8",
+  "t:482e23b2585bdcc7"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
