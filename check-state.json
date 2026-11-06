@@ -11,6 +11,8 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-06T13:00:23.998Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wenn Maschinen unsere Gefühle verstehen – wie Chatbots unser Denken verändern","author":"Slekovec Nikola","role":"Volontär","typ":"wie ki unser denken und fühlen beeinflusst honorar 19854 special type","id":"t:5754b699f807a051"},
+  {"foundAt":"2026-11-06T13:00:23.998Z","notify":false,"reason":"Version 5 (> 3)","title":"Bakterien am Werk: Warum der Käse Löcher hat","author":"Luhova Alexandra","role":"Volontärin","typ":"die vetmeduni fragt dich welche unsichtbaren bewohner stecken in unserem essen honorar 19855 special type","id":"t:80d5533ab20cb399"},
   {"foundAt":"2026-11-06T12:10:20.259Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wieso mir ein ganz normales Paar Air-Force 1 so wichtig ist","author":"Tiamiou Claire","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19814 special type","id":"t:86efbcf1ca33e41d"},
   {"foundAt":"2026-11-06T09:20:27.848Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Der Sinn des Lebens ist 42","author":"Vamberger Maximilian","role":"Redakteur","typ":"was ist der sinn des lebens thema 19831 special type","id":"t:abfede72daf0506e"},
   {"foundAt":"2026-11-06T09:10:23.304Z","notify":true,"reason":"Volontär*in, Version 1","title":"Klimaproteste: Muss man stören, um etwas zu verändern?","author":"Nalbandian Arsen","role":"Volontär","typ":"stören sie uns weil sie recht haben die unbequeme wahrheit hinter den klimaprotesten thema 19832 special type","id":"t:5654ab085687644d"},
@@ -208,9 +210,7 @@
   {"foundAt":"2026-10-27T09:31:04.311Z","notify":false,"reason":"Version 7 (> 3)","title":"„Bist du jüdisch?“ Warum diese Frage mehr verrät, als wir denken","author":"Haindl Florentina","role":"Volontärin","typ":"antisemitismus unter jugendlichen wann zeigt die frage nach jüdischer herkunft ehrliches interesse honorar 18689 special type","id":"t:97bff0ab021dcff5"},
   {"foundAt":"2026-10-27T07:50:45.153Z","notify":true,"reason":"Volontär*in, Version 1","title":"Was bedeutet Musik für mich?","author":"Weiskopf Sarah","role":"Volontärin","typ":"","id":"t:7b3e752afb4a0546"},
   {"foundAt":"2026-10-26T19:31:07.636Z","claimed":false,"reason":"Version 5 (> 3)","title":"Mein Traumurlaub in Ägypten: Shoppen, Familie und unvergessliche Momente","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Honorar","id":"t:5b5137d1889b3d19#v5"},
-  {"foundAt":"2026-10-26T19:20:51.063Z","claimed":true,"reason":"geclaimt","title":"Echt oder doch nur KI? Warum wir unbedingt eine Kennzeichnung brauchen","author":"Moser Carla","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:7c9998cd482b314a#v1"},
-  {"foundAt":"2026-10-26T19:20:47.978Z","claimed":true,"reason":"geclaimt","title":"Ein Vierteljahrhundert im Blindspot: 71-Jähriger fuhr seit der Jahrtausendwende ohne Führerschein","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:54bb3c577d9d4a91#v1"},
-  {"foundAt":"2026-10-26T18:40:47.099Z","claimed":true,"reason":"geclaimt","title":"Mein Familienurlaub in Ägypten – Shoppen und Familie besuchen","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Honorar","id":"t:feeb7ec2ae343be9#v3"}
+  {"foundAt":"2026-10-26T19:20:51.063Z","claimed":true,"reason":"geclaimt","title":"Echt oder doch nur KI? Warum wir unbedingt eine Kennzeichnung brauchen","author":"Moser Carla","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:7c9998cd482b314a#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -901,7 +901,9 @@
   "t:f9068c485c1711b8",
   "t:5654ab085687644d",
   "t:abfede72daf0506e",
-  "t:86efbcf1ca33e41d"
+  "t:86efbcf1ca33e41d",
+  "t:80d5533ab20cb399",
+  "t:5754b699f807a051"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
