@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-06T17:45:20.742Z","notify":true,"reason":"Volontär*in, Version 1","title":"Der Stille Codex der Rolltreppe","author":"Uzsoy Rüya","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19450 special type","id":"t:5f20e76738c090c8"},
   {"foundAt":"2026-11-06T17:25:22.876Z","notify":true,"reason":"Volontär*in, Version 1","title":"Der Baum am Innenrückspiegel","author":"Eccher Carina","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19792 special type","id":"t:7833797c79056790"},
   {"foundAt":"2026-11-06T17:05:13.608Z","notify":true,"reason":"Volontär*in, Version 1","title":"„Erst verstehen, dann urteilen – Verantwortung und Menschenwürde“","author":"Stanisavljevic Luka","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19876 special type","id":"t:26ee02d09f6f408d"},
   {"foundAt":"2026-11-06T16:55:36.048Z","notify":true,"reason":"Volontär*in, Version 1","title":"Fake News – Nicht alles im Internet stimmt","author":"Schäfer Sandra","role":"Volontärin","typ":"wie erkennst du fake news thema 19878 special type","id":"t:07cc7716b052ace2"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-27T13:50:56.549Z","claimed":false,"reason":"Version 13 (> 3)","title":"Ein Urlaub voller Action, Familie und Shopping","author":"El-Sedoudi Mohamed","role":"Volontär","version":13,"typ":"Honorar","id":"t:09d3340aae00e4c1#v13"},
   {"foundAt":"2026-10-27T13:31:10.405Z","claimed":true,"reason":"geclaimt","title":": Der perfekte Urlaub eurer Verwandten","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:a04bbafec82b068c#v1"},
   {"foundAt":"2026-10-27T12:50:49.126Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Was dein Schlaf über deine Gesundheit verrät.","author":"Reci Arti","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:9d778f89e6561ec8#v1"},
-  {"foundAt":"2026-10-27T12:50:48.363Z","claimed":true,"reason":"geclaimt","title":"KI auf der Suche nach Hirntumoren: Wie künstliche Intelligenz die Diagnose verbessern kann","author":"Reci Arti","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:e366df7429f864db#v3"},
-  {"foundAt":"2026-10-27T12:28:33.674Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Gebrauchtwagen bis 5.000 Euro – worauf ein Händler selbst achtet","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:cb869bb4eeb54944#v1"}
+  {"foundAt":"2026-10-27T12:50:48.363Z","claimed":true,"reason":"geclaimt","title":"KI auf der Suche nach Hirntumoren: Wie künstliche Intelligenz die Diagnose verbessern kann","author":"Reci Arti","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:e366df7429f864db#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -915,7 +915,8 @@
   "t:51101ea974980fdc",
   "t:07cc7716b052ace2",
   "t:26ee02d09f6f408d",
-  "t:7833797c79056790"
+  "t:7833797c79056790",
+  "t:5f20e76738c090c8"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
