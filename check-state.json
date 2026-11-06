@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-06T07:30:30.156Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein Fußball, drei Fakten und viele Erinnerungen","author":"varcar adin","role":"Volontär","typ":"","id":"t:ba5463467a3903c6"},
   {"foundAt":"2026-11-06T07:10:27.630Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Gen Z und die Weltpolitik: interessiert, aber ungehört","author":"Vamberger Maximilian","role":"Redakteur","typ":"ist gen z an der weltpolitik interessiert und kann sie sie überhaupt beeinflussen thema 19817 special type","id":"t:c4f08fdacd899e92"},
   {"foundAt":"2026-11-06T07:00:29.078Z","notify":true,"reason":"Volontär*in, Version 1","title":"Abgelaufen, aber noch gut? Warum wir unserem eigenen Bauchgefühl vertrauen müssen","author":"Schmidt Sarah","role":"Volontärin","typ":"die vetmeduni fragt dich abgelaufen aber noch gut honorar 19480 special type","id":"t:1a6cffe86813f531"},
   {"foundAt":"2026-11-06T07:00:29.077Z","notify":false,"reason":"Version 9 (> 3)","title":"Katze, Fuchs und Co.: Wie gefährlich sind Krankheiten, die Tiere übertragen?","author":"Dittrich Louis","role":"Volontär","typ":"die vetmeduni fragt dich wie gefährlich sind krankheiten von tieren honorar 19815 special type","id":"t:342d7bf802063e0e"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-26T18:20:54.917Z","claimed":true,"reason":"geclaimt","title":"Bargeld ist mein Leichtsinn","author":"Uzsoy Rüya","role":"Volontärin","version":1,"typ":"Honorar","id":"t:a9c8d6ae9474d021#v1"},
   {"foundAt":"2026-10-26T18:20:51.830Z","claimed":true,"reason":"geclaimt","title":"KI auf der Suche nach Hirntumoren","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:40b7e8c9cf383c3b#v1"},
   {"foundAt":"2026-10-26T18:01:22.201Z","claimed":true,"reason":"geclaimt","title":"Kleine Gesten, große Wirkung!","author":"varcar adin","role":"Volontär","version":3,"typ":"Honorar","id":"t:57fd71d5c97decbb#v3"},
-  {"foundAt":"2026-10-26T18:01:19.896Z","claimed":true,"reason":"geclaimt","title":"Eine neue Phobie: Schule?","author":"Alfrih Nour","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:38d2df552e68d559#v1"},
-  {"foundAt":"2026-10-26T17:50:50.069Z","claimed":true,"reason":"geclaimt","title":"Wie gefährlich sind Tropenviren in Europa?","author":"Reci Arti","role":"Volontär","version":3,"typ":"Honorar","id":"t:b82779efdd1c435e#v3"}
+  {"foundAt":"2026-10-26T18:01:19.896Z","claimed":true,"reason":"geclaimt","title":"Eine neue Phobie: Schule?","author":"Alfrih Nour","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:38d2df552e68d559#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -896,7 +896,8 @@
   "t:726bda90ed04accd",
   "t:342d7bf802063e0e",
   "t:1a6cffe86813f531",
-  "t:c4f08fdacd899e92"
+  "t:c4f08fdacd899e92",
+  "t:ba5463467a3903c6"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
