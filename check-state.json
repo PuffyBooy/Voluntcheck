@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-06T15:45:19.613Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wer kontrolliert unser Essen?","author":"Glantschnig Marina","role":"Volontärin","typ":"die vetmeduni fragt dich wer kontrolliert unser essen honorar 19843 special type","id":"t:51101ea974980fdc"},
   {"foundAt":"2026-11-06T15:30:20.935Z","notify":false,"reason":"Version 7 (> 3)","title":"Ein Freund aus Papier – mein Notizbuch","author":"Slekovec Nikola","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19873 special type","id":"t:e428b5f7c1d04980"},
   {"foundAt":"2026-11-06T15:20:22.364Z","notify":true,"reason":"Volontär*in, Version 3","title":"Welche historische Persönlichkeit hättest du gern getroffen?","author":"Glantschnig Marina","role":"Volontärin","typ":"welche historische persönlichkeit hättest du gerne getroffen thema 19872 special type","id":"t:f91a1cf60dbf9cc0"},
   {"foundAt":"2026-11-06T15:00:16.861Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Ohne meine PS5 würde mir echt etwas fehlen","author":"Teodosievski Vilim","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19868 special type","id":"t:53e4654e6b64b6e9"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-27T12:28:33.674Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Gebrauchtwagen bis 5.000 Euro – worauf ein Händler selbst achtet","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:cb869bb4eeb54944#v1"},
   {"foundAt":"2026-10-27T12:19:21.218Z","claimed":true,"reason":"geclaimt","title":"Für meine Oma war ein Seeausflug schon Urlaub","author":"Weiskopf Sarah","role":"Volontärin","version":3,"typ":"Honorar","id":"t:13e3009f130a9561#v3"},
   {"foundAt":"2026-10-27T11:56:25.027Z","claimed":true,"reason":"geclaimt","title":"Schulschluss in Sicht – und wohin mit mir?","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:51e1491c355a45cb#v1"},
-  {"foundAt":"2026-10-27T11:20:44.311Z","notify":true,"reason":"Volontär*in, Version 3","title":"Für meine Oma war ein Seeausflug schon Urlaub","author":"Weiskopf Sarah","role":"Volontärin","typ":"der perfekte urlaub eurer verwandten honorar 18705 special type","id":"t:13e3009f130a9561"},
-  {"foundAt":"2026-10-27T11:10:49.140Z","notify":true,"reason":"Volontär*in, Version 1","title":"Gegen den Strom: Antisemitische Begriffe in unserer Alltagssprache","author":"Schäfer Sofie","role":"Volontärin","typ":"","id":"t:4de3237d7eafcc5f"}
+  {"foundAt":"2026-10-27T11:20:44.311Z","notify":true,"reason":"Volontär*in, Version 3","title":"Für meine Oma war ein Seeausflug schon Urlaub","author":"Weiskopf Sarah","role":"Volontärin","typ":"der perfekte urlaub eurer verwandten honorar 18705 special type","id":"t:13e3009f130a9561"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -911,7 +911,8 @@
   "t:066e2c62e940df64",
   "t:53e4654e6b64b6e9",
   "t:f91a1cf60dbf9cc0",
-  "t:e428b5f7c1d04980"
+  "t:e428b5f7c1d04980",
+  "t:51101ea974980fdc"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
