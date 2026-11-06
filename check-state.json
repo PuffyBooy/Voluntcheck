@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-06T20:40:24.805Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Von der Pressetribüne: So habe ich Rapids 6:0 gegen den WAC erlebt","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:c4f4369b8835101f"},
   {"foundAt":"2026-11-06T20:10:18.222Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Vier Pfoten gegen den Physik-Schock: Warum Mihajlos Hund Lilly unser Treffpunkt nach der Schule ist","author":"Lu Leon","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19887 special type","id":"t:5b7bdd63647e807e"},
   {"foundAt":"2026-11-06T18:15:26.603Z","notify":true,"reason":"Volontär*in, Version 1","title":"Die unsichtbare Suche: Wie KI-Antworten das Netz verändern","author":"Peter Philipp","role":"Volontär","typ":"","id":"t:482e23b2585bdcc7"},
   {"foundAt":"2026-11-06T17:45:20.742Z","notify":true,"reason":"Volontär*in, Version 1","title":"Der Stille Codex der Rolltreppe","author":"Uzsoy Rüya","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19450 special type","id":"t:5f20e76738c090c8"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-27T19:20:48.700Z","claimed":false,"reason":"Version 17 (> 3)","title":"Zwischen Familie und Shopping: Mein Urlaub in Ägypten","author":"El-Sedoudi Mohamed","role":"Volontär","version":17,"typ":"Honorar","id":"t:ba482d8125c8ae49#v17"},
   {"foundAt":"2026-10-27T14:31:08.147Z","claimed":true,"reason":"geclaimt","title":"Unerwarteter Artikel im Bereich","author":"Eccher Carina","role":"Volontärin","version":3,"typ":"Honorar","id":"t:bf6aea30fe1b19f9#v3"},
   {"foundAt":"2026-10-27T14:01:27.382Z","claimed":true,"reason":"geclaimt","title":"Schulstress und Freizeit: Was tut mir wirklich gut?","author":"Reci Luftar","role":"Volontär","version":1,"typ":"Honorar","id":"t:30d3635b58612a17#v1"},
-  {"foundAt":"2026-10-27T13:50:56.549Z","claimed":false,"reason":"Version 13 (> 3)","title":"Ein Urlaub voller Action, Familie und Shopping","author":"El-Sedoudi Mohamed","role":"Volontär","version":13,"typ":"Honorar","id":"t:09d3340aae00e4c1#v13"},
-  {"foundAt":"2026-10-27T13:31:10.405Z","claimed":true,"reason":"geclaimt","title":": Der perfekte Urlaub eurer Verwandten","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:a04bbafec82b068c#v1"}
+  {"foundAt":"2026-10-27T13:50:56.549Z","claimed":false,"reason":"Version 13 (> 3)","title":"Ein Urlaub voller Action, Familie und Shopping","author":"El-Sedoudi Mohamed","role":"Volontär","version":13,"typ":"Honorar","id":"t:09d3340aae00e4c1#v13"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -918,7 +918,8 @@
   "t:7833797c79056790",
   "t:5f20e76738c090c8",
   "t:482e23b2585bdcc7",
-  "t:5b7bdd63647e807e"
+  "t:5b7bdd63647e807e",
+  "t:c4f4369b8835101f"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
