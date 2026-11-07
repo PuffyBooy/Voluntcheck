@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-07T18:40:27.199Z","notify":true,"reason":"Volontär*in, Version 1","title":"Olivia Rodrigo stürmt mit neuer Weihnachtsmusik „take me home (4 christmas)” die Charts","author":"Schuh Michelle","role":"Volontärin","typ":"","id":"t:cab1424a5112bf7a"},
   {"foundAt":"2026-11-07T16:20:32.181Z","notify":true,"reason":"Volontär*in, Version 1","title":"US-Midterms","author":"Soravia Elena","role":"Volontärin","typ":"","id":"t:dcf7828d05e196e3"},
   {"foundAt":"2026-11-07T11:40:28.775Z","notify":false,"reason":"Version 11 (> 3)","title":"Ein Freund aus Papier: mein Notizbuch","author":"Slekovec Nikola","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19911 special type","id":"t:f8c0b0c81af8c393"},
   {"foundAt":"2026-11-07T08:30:31.971Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Vier Pfoten gegen den Physik-Schock: Warum wir nach der Schule Lilly, die Hündin unseres Freundes Mihajlo, besuchen","author":"Lu Leon","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19899 special type","id":"t:263ea5cf31fa2770"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-28T08:50:52.413Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Luxus per App: Wie Uber das Öffi-Chaos in unserem Alltag ersetzt","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:227a4541b55a487f#v1"},
   {"foundAt":"2026-10-28T07:40:26.134Z","claimed":false,"reason":"Version 7 (> 3)","title":"Geschirr spülen statt Handy: Was mich wirklich entspannt","author":"Szepvölgyi Barnabas","role":"Volontär","version":7,"typ":"Honorar","id":"t:b9e0505793116b82#v7"},
   {"foundAt":"2026-10-28T07:10:17.034Z","claimed":true,"reason":"geclaimt für Diego69","title":"Ein Schüler hilft einem Mitschüler","author":"Suppan Amelie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:423fdcdf25b4a33a#v3","ownerName":"Diego69"},
-  {"foundAt":"2026-10-27T22:30:07.353Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Preis-Check: ESN gegen Alpenpower. Ist mir Bio-Whey den Aufpreis wert?","author":"Rubenser Diego","role":"Chefredakteur","version":3,"typ":"Thema/kein Typ","id":"t:f4c1faaf46a7dd49#v3"},
-  {"foundAt":"2026-10-27T22:30:07.353Z","claimed":false,"reason":"Version 5 (> 3)","title":"Schritt für Schritt zum Erfolg – mein Weg zum Schwimmen","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:a0a67f3e62033afe#v5"}
+  {"foundAt":"2026-10-27T22:30:07.353Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Preis-Check: ESN gegen Alpenpower. Ist mir Bio-Whey den Aufpreis wert?","author":"Rubenser Diego","role":"Chefredakteur","version":3,"typ":"Thema/kein Typ","id":"t:f4c1faaf46a7dd49#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -926,7 +926,8 @@
   "t:02a69e0e3c9f4e9c",
   "t:263ea5cf31fa2770",
   "t:f8c0b0c81af8c393",
-  "t:dcf7828d05e196e3"
+  "t:dcf7828d05e196e3",
+  "t:cab1424a5112bf7a"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
