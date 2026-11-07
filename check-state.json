@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-07T20:55:25.011Z","notify":true,"reason":"Volontär*in, Version 1","title":"Die Skisaison steht vor der Tür: Worauf wir jetzt achten sollten","author":"Kreuzhuber Felix","role":"Volontär","typ":"","id":"t:dce06c06b5e672d9"},
   {"foundAt":"2026-11-07T19:20:18.045Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Auch der Veggie-Burger ist nicht keimfrei","author":"Prinz Simon","role":"Chefredakteur","typ":"die vetmeduni fragt dich ist der veggie burger besser als das schnitzel honorar 19206 special type","id":"t:9f1d69d965e491d6"},
   {"foundAt":"2026-11-07T18:40:27.199Z","notify":true,"reason":"Volontär*in, Version 1","title":"Olivia Rodrigo stürmt mit neuer Weihnachtsmusik „take me home (4 christmas)” die Charts","author":"Schuh Michelle","role":"Volontärin","typ":"","id":"t:cab1424a5112bf7a"},
   {"foundAt":"2026-11-07T16:20:32.181Z","notify":true,"reason":"Volontär*in, Version 1","title":"US-Midterms","author":"Soravia Elena","role":"Volontärin","typ":"","id":"t:dcf7828d05e196e3"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-28T09:40:31.012Z","claimed":true,"reason":"geclaimt für Diego69","title":"Weniger Schnee, teurere Pisten: Was die Fakten über die Zukunft des Skifahrens sagen","author":"Callo Kristina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:0603938f03fa3af2#v1","ownerName":"Diego69"},
   {"foundAt":"2026-10-28T09:30:24.652Z","claimed":false,"reason":"Version 7 (> 3)","title":"Das Ende meiner Schulzeit ist in Sicht: Wohin mit mir?","author":"Zirnig Jaden","role":"Volontär","version":7,"typ":"Thema/kein Typ","id":"t:e7d88533034294f1#v7"},
   {"foundAt":"2026-10-28T08:50:52.413Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Luxus per App: Wie Uber das Öffi-Chaos in unserem Alltag ersetzt","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:227a4541b55a487f#v1"},
-  {"foundAt":"2026-10-28T07:40:26.134Z","claimed":false,"reason":"Version 7 (> 3)","title":"Geschirr spülen statt Handy: Was mich wirklich entspannt","author":"Szepvölgyi Barnabas","role":"Volontär","version":7,"typ":"Honorar","id":"t:b9e0505793116b82#v7"},
-  {"foundAt":"2026-10-28T07:10:17.034Z","claimed":true,"reason":"geclaimt für Diego69","title":"Ein Schüler hilft einem Mitschüler","author":"Suppan Amelie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:423fdcdf25b4a33a#v3","ownerName":"Diego69"}
+  {"foundAt":"2026-10-28T07:40:26.134Z","claimed":false,"reason":"Version 7 (> 3)","title":"Geschirr spülen statt Handy: Was mich wirklich entspannt","author":"Szepvölgyi Barnabas","role":"Volontär","version":7,"typ":"Honorar","id":"t:b9e0505793116b82#v7"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -928,7 +928,8 @@
   "t:f8c0b0c81af8c393",
   "t:dcf7828d05e196e3",
   "t:cab1424a5112bf7a",
-  "t:9f1d69d965e491d6"
+  "t:9f1d69d965e491d6",
+  "t:dce06c06b5e672d9"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
