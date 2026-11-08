@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-08T11:00:20.600Z","notify":true,"reason":"Volontär*in, Version 1","title":"Shopping im Jahr 2045 - ein ganz normaler Samstag in der SCS der Zukunft?","author":"Pascali Sophie","role":"Volontärin","typ":"die mall der zukunft wie stellst du sie dir vor sachpreis 18920 special type","id":"t:8f6c9e39e94d2d13"},
   {"foundAt":"2026-11-08T10:50:26.896Z","notify":true,"reason":"Volontär*in, Version 1","title":"Cristiano Ronaldo – Vom kleinen Jungen zum Weltstar","author":"Böjtös David","role":"Volontär","typ":"","id":"t:2c202525b3bfe895"},
   {"foundAt":"2026-11-08T10:30:27.375Z","notify":true,"reason":"Volontär*in, Version 1","title":"Abgelaufen? Noch lange kein Fall für den Mistkübel!","author":"Pavlov Mathilda","role":"Volontärin","typ":"die vetmeduni fragt dich abgelaufen aber noch gut honorar 19213 special type","id":"t:9f64c4e047a95f1c"},
   {"foundAt":"2026-11-07T20:55:25.011Z","notify":true,"reason":"Volontär*in, Version 1","title":"Die Skisaison steht vor der Tür: Worauf wir jetzt achten sollten","author":"Kreuzhuber Felix","role":"Volontär","typ":"","id":"t:dce06c06b5e672d9"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-28T11:30:27.355Z","claimed":true,"reason":"geclaimt für Diego69","title":"E-Roller: Helmpflicht und Blinker, der scheinbare Feind der Jugendlichen","author":"Eder Emily","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:20b9a88a7a94d176#v1","ownerName":"Diego69"},
   {"foundAt":"2026-10-28T11:10:27.395Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Schummeln oder schlauer werden? Wie ChatGPT unseren Schulalltag wirklich verändert und die Auswirkungen auf die Matura","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:f7b0a70b9dd7e426#v1"},
   {"foundAt":"2026-10-28T09:50:22.484Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"WhatsApp, die Kinder-Influencer","author":"Pieber Mirijam","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:7e9aef395d1fd636#v1"},
-  {"foundAt":"2026-10-28T09:40:31.012Z","claimed":true,"reason":"geclaimt für Diego69","title":"Weniger Schnee, teurere Pisten: Was die Fakten über die Zukunft des Skifahrens sagen","author":"Callo Kristina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:0603938f03fa3af2#v1","ownerName":"Diego69"},
-  {"foundAt":"2026-10-28T09:30:24.652Z","claimed":false,"reason":"Version 7 (> 3)","title":"Das Ende meiner Schulzeit ist in Sicht: Wohin mit mir?","author":"Zirnig Jaden","role":"Volontär","version":7,"typ":"Thema/kein Typ","id":"t:e7d88533034294f1#v7"}
+  {"foundAt":"2026-10-28T09:40:31.012Z","claimed":true,"reason":"geclaimt für Diego69","title":"Weniger Schnee, teurere Pisten: Was die Fakten über die Zukunft des Skifahrens sagen","author":"Callo Kristina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:0603938f03fa3af2#v1","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -931,7 +931,8 @@
   "t:9f1d69d965e491d6",
   "t:dce06c06b5e672d9",
   "t:9f64c4e047a95f1c",
-  "t:2c202525b3bfe895"
+  "t:2c202525b3bfe895",
+  "t:8f6c9e39e94d2d13"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
