@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-08T15:50:22.427Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Mein erstes Nationalteam-Trikot – Ein besonderer Meilenstein","author":"Suppan Amelie","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19947 special type","id":"t:8e38839362f76186"},
   {"foundAt":"2026-11-08T15:30:14.211Z","notify":true,"reason":"Volontär*in, Version 1","title":"26 Bäume weniger – ist das wirklich notwendig?","author":"Weinmeier Josef","role":"Volontär","typ":"","id":"t:97c182e0e62d2e94"},
   {"foundAt":"2026-11-08T15:20:13.800Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein besonderer Gegenstand - meine Saz","author":"Sahin Sahset Güney","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19940 special type","id":"t:67593d1262f3b790"},
   {"foundAt":"2026-11-08T15:10:26.850Z","notify":true,"reason":"Volontär*in, Version 1","title":"Was unser Immunsystem alles drauf hat","author":"Pascali Sophie","role":"Volontärin","typ":"die vetmeduni fragt dich wie arbeitet unser immunsystem honorar 19932 special type","id":"t:ffd422b8746d058b"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-28T12:30:26.166Z","claimed":true,"reason":"geclaimt","title":"Sind unsere Pensionen in Gefahr: zwischen Angstmacherei und Fakten","author":"Los Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:c2caa34ccda3c748#v1"},
   {"foundAt":"2026-10-28T12:20:28.662Z","claimed":true,"reason":"geclaimt","title":"WhatsApp, die Kinder-Influencerinnen","author":"Pieber Mirijam","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:b072de34c096c573#v3"},
   {"foundAt":"2026-10-28T12:10:28.456Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Benzin, Diesel oder Elektroauto was ist wirklich günstiger?","author":"Reci Arti","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:08634ab8b3af6480#v1"},
-  {"foundAt":"2026-10-28T11:50:24.268Z","claimed":true,"reason":"geclaimt","title":"26 Jahre ohne Führerschein: Wie ein 71-Jähriger in Neuhofen aufflog","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:dc2728c102d209aa#v1"},
-  {"foundAt":"2026-10-28T11:40:23.423Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Neunundfünfzig","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Honorar","id":"t:10196b990144845f#v1"}
+  {"foundAt":"2026-10-28T11:50:24.268Z","claimed":true,"reason":"geclaimt","title":"26 Jahre ohne Führerschein: Wie ein 71-Jähriger in Neuhofen aufflog","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:dc2728c102d209aa#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -936,7 +936,8 @@
   "t:6d2821387623266d",
   "t:ffd422b8746d058b",
   "t:67593d1262f3b790",
-  "t:97c182e0e62d2e94"
+  "t:97c182e0e62d2e94",
+  "t:8e38839362f76186"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
