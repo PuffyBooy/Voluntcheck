@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-08T17:50:32.492Z","notify":true,"reason":"Volontär*in, Version 1","title":"KI auf der Suche nach Hirntumoren. Wie hilfreich ist Sie?","author":"Güclü Burak","role":"Volontär","typ":"ki auf der suche nach hirntumoren honorar 19955 special type","id":"t:8aa06ccec1c55d3a"},
   {"foundAt":"2026-11-08T17:10:33.543Z","notify":true,"reason":"Volontär*in, Version 1","title":"Kann KI bei Krankheiten helfen?","author":"Demir Ekin","role":"Volontär","typ":"ki auf der suche nach hirntumoren honorar 19954 special type","id":"t:4a5727b43fa2ad8a"},
   {"foundAt":"2026-11-08T17:00:27.418Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Das Immunsystem hat ein Gedächtnis, und es lässt nach","author":"Filipov Kristian","role":"Volontär","typ":"die vetmeduni fragt dich wie arbeitet unser immunsystem honorar 19374 special type","id":"t:c95d98d41168413c"},
   {"foundAt":"2026-11-08T15:50:22.427Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Mein erstes Nationalteam-Trikot – Ein besonderer Meilenstein","author":"Suppan Amelie","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19947 special type","id":"t:8e38839362f76186"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-28T13:20:28.177Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Benzin, Diesel oder Elektroauto: Was ist wirklich günstiger?","author":"Reci Arti","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:6e58ce7aa740188e#v3"},
   {"foundAt":"2026-10-28T13:00:28.284Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Sofa, Schule, Sport? Wie aktiv bin ich wirklich?","author":"Stregl Jannis","role":"Volontär","version":3,"typ":"Honorar","id":"t:44fd3e0405a96eab#v3"},
   {"foundAt":"2026-10-28T12:30:28.321Z","claimed":true,"reason":"geclaimt","title":"Warum macht Reisen eigentlich Glücklich?","author":"Khalaf Yosef","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:edbf31f974073dd6#v1"},
-  {"foundAt":"2026-10-28T12:30:26.166Z","claimed":true,"reason":"geclaimt","title":"Sind unsere Pensionen in Gefahr: zwischen Angstmacherei und Fakten","author":"Los Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:c2caa34ccda3c748#v1"},
-  {"foundAt":"2026-10-28T12:20:28.662Z","claimed":true,"reason":"geclaimt","title":"WhatsApp, die Kinder-Influencerinnen","author":"Pieber Mirijam","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:b072de34c096c573#v3"}
+  {"foundAt":"2026-10-28T12:30:26.166Z","claimed":true,"reason":"geclaimt","title":"Sind unsere Pensionen in Gefahr: zwischen Angstmacherei und Fakten","author":"Los Maximilian","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:c2caa34ccda3c748#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -939,7 +939,8 @@
   "t:97c182e0e62d2e94",
   "t:8e38839362f76186",
   "t:c95d98d41168413c",
-  "t:4a5727b43fa2ad8a"
+  "t:4a5727b43fa2ad8a",
+  "t:8aa06ccec1c55d3a"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
