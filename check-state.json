@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-08T15:20:13.800Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mein besonderer Gegenstand - meine Saz","author":"Sahin Sahset Güney","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19940 special type","id":"t:67593d1262f3b790"},
   {"foundAt":"2026-11-08T15:10:26.850Z","notify":true,"reason":"Volontär*in, Version 1","title":"Was unser Immunsystem alles drauf hat","author":"Pascali Sophie","role":"Volontärin","typ":"die vetmeduni fragt dich wie arbeitet unser immunsystem honorar 19932 special type","id":"t:ffd422b8746d058b"},
   {"foundAt":"2026-11-08T13:30:27.588Z","notify":true,"reason":"Volontär*in, Version 1","title":"Das Phänomen der „Internet-Gurus“: Aufstieg und Kritik am Beispiel von Walter Temmer","author":"Schuh Michelle","role":"Volontärin","typ":"","id":"t:6d2821387623266d"},
   {"foundAt":"2026-11-08T11:00:20.600Z","notify":true,"reason":"Volontär*in, Version 1","title":"Shopping im Jahr 2045 - ein ganz normaler Samstag in der SCS der Zukunft?","author":"Pascali Sophie","role":"Volontärin","typ":"die mall der zukunft wie stellst du sie dir vor sachpreis 18920 special type","id":"t:8f6c9e39e94d2d13"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-28T12:10:28.456Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Benzin, Diesel oder Elektroauto was ist wirklich günstiger?","author":"Reci Arti","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:08634ab8b3af6480#v1"},
   {"foundAt":"2026-10-28T11:50:24.268Z","claimed":true,"reason":"geclaimt","title":"26 Jahre ohne Führerschein: Wie ein 71-Jähriger in Neuhofen aufflog","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:dc2728c102d209aa#v1"},
   {"foundAt":"2026-10-28T11:40:23.423Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Neunundfünfzig","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Honorar","id":"t:10196b990144845f#v1"},
-  {"foundAt":"2026-10-28T11:30:27.355Z","claimed":true,"reason":"geclaimt für Diego69","title":"E-Roller: Helmpflicht und Blinker, der scheinbare Feind der Jugendlichen","author":"Eder Emily","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:20b9a88a7a94d176#v1","ownerName":"Diego69"},
-  {"foundAt":"2026-10-28T11:10:27.395Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Schummeln oder schlauer werden? Wie ChatGPT unseren Schulalltag wirklich verändert und die Auswirkungen auf die Matura","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:f7b0a70b9dd7e426#v1"}
+  {"foundAt":"2026-10-28T11:30:27.355Z","claimed":true,"reason":"geclaimt für Diego69","title":"E-Roller: Helmpflicht und Blinker, der scheinbare Feind der Jugendlichen","author":"Eder Emily","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:20b9a88a7a94d176#v1","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -934,7 +934,8 @@
   "t:2c202525b3bfe895",
   "t:8f6c9e39e94d2d13",
   "t:6d2821387623266d",
-  "t:ffd422b8746d058b"
+  "t:ffd422b8746d058b",
+  "t:67593d1262f3b790"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
