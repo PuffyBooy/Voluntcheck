@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-09T13:00:23.412Z","notify":true,"reason":"Volontär*in, Version 1","title":"Meine Nike-Fußballschuhe – Ein Gegenstand, der mir sehr wichtig ist","author":"Pascali Gabriel","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19994 special type","id":"t:479715b983fa5e75"},
   {"foundAt":"2026-11-09T12:00:22.647Z","notify":true,"reason":"Volontär*in, Version 3","title":"Kleine Momente, große Bedeutung – Beobachtungen aus dem Alltag","author":"Zechner-Serschön Emelie","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19990 special type","id":"t:044528d8b761b7ad"},
   {"foundAt":"2026-11-09T09:00:28.835Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wenn niemand mehr weiß, was echt ist: Wie künstliche Intelligenz unseren Alltag verändert","author":"Reci Arti","role":"Volontär","typ":"","id":"t:601f651f9c593562"},
   {"foundAt":"2026-11-09T08:50:20.798Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Aussteigen oder abschalten: Was Jugendliche im Sportverein hält und was sie vertreibt","author":"Maderbacher Ella","role":"Volontärin","typ":"wie viel bewegung steckt in meinem leben honorar 19929 special type","id":"t:aaa7536fb8b770ef"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-28T14:50:25.461Z","claimed":true,"reason":"geclaimt","title":"Zugunglück in Spanien: Mindestens 64 Tote nach Zusammenstoß zweier Hochgeschwindigkeitszüge","author":"Anwari Jahed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:e1659215e6f84590#v1"},
   {"foundAt":"2026-10-28T14:50:23.532Z","claimed":true,"reason":"geclaimt für Diego69","title":"Schummeln oder schlauer werden? Wie ChatGPT unseren Schulalltag wirklich verändert und die Auswirkungen auf die Matura","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:f7b0a70b9dd7e426#v3","ownerName":"Diego69"},
   {"foundAt":"2026-10-28T14:50:21.502Z","claimed":true,"reason":"geclaimt für Diego69","title":"Welcher Urlaubstyp bin ich?","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:0a6831f2b6e0ba0f#v1","ownerName":"Diego69"},
-  {"foundAt":"2026-10-28T14:40:15.263Z","claimed":true,"reason":"geclaimt","title":"Mein außergewöhnlicher Ausgleich zum Schulstress: Sportjournalismus","author":"Gruber Lea","role":"Volontärin","version":1,"typ":"Honorar","id":"t:c36140c4435ffbbf#v1"},
-  {"foundAt":"2026-10-28T14:10:24.895Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Drei auf einem E-Roller: Warum ich sichere Gehsteige will","author":"Eder Emily","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:e62da83ac9273250#v3"}
+  {"foundAt":"2026-10-28T14:40:15.263Z","claimed":true,"reason":"geclaimt","title":"Mein außergewöhnlicher Ausgleich zum Schulstress: Sportjournalismus","author":"Gruber Lea","role":"Volontärin","version":1,"typ":"Honorar","id":"t:c36140c4435ffbbf#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -948,7 +948,8 @@
   "t:1126437e91a2e728",
   "t:aaa7536fb8b770ef",
   "t:601f651f9c593562",
-  "t:044528d8b761b7ad"
+  "t:044528d8b761b7ad",
+  "t:479715b983fa5e75"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
