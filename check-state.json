@@ -11,6 +11,9 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-09T16:40:17.172Z","notify":true,"reason":"Volontär*in, Version 1","title":"Warum sieht das Leben anderer auf Instagram und TikTok immer besser aus?","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"","id":"t:3daa98d21bfecb90"},
+  {"foundAt":"2026-11-09T16:40:17.172Z","notify":true,"reason":"Volontär*in, Version 1","title":"Sechs Seiten, acht Ecken und ein großes Rätsel","author":"varcar adin","role":"Volontär","typ":"","id":"t:b4bb1575d9468075"},
+  {"foundAt":"2026-11-09T16:40:17.172Z","notify":false,"reason":"Version 5 (> 3)","title":"Der High-Protein-Trend bei den Discountern","author":"Huber Moritz","role":"Volontär","typ":"","id":"t:ad6756a38b38a5db"},
   {"foundAt":"2026-11-09T16:30:22.995Z","notify":true,"reason":"Volontär*in, Version 3","title":"Zwischen Schule und Fußballtraining: Wie viel Müll fällt bei mir eigentlich an?","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"","id":"t:3a9b975788a24b05"},
   {"foundAt":"2026-11-09T16:20:25.663Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein Unfall, der näher ist, als man denkt","author":"Al Mashhadani Daniah","role":"Volontärin","typ":"","id":"t:e740a4a788ce22e0"},
   {"foundAt":"2026-11-09T16:10:15.208Z","notify":true,"reason":"Volontär*in, Version 1","title":"ADAP - Eine Gruppe, die mehr Aufmerksamkeit verdient","author":"Dobner Emilia","role":"Volontärin","typ":"","id":"t:4585151ac444d6b7"},
@@ -207,10 +210,7 @@
   {"foundAt":"2026-10-28T17:28:48.029Z","claimed":true,"reason":"geclaimt","title":"Was dein Schlaf über deine Gesundheit verrät","author":"Stregl Janina","role":"Volontärin","version":3,"typ":"Honorar","id":"t:9246a82632a66065#v3"},
   {"foundAt":"2026-10-28T17:28:45.972Z","claimed":true,"reason":"geclaimt","title":"Schlaf dich gesund: Was passiert, wenn wir unseren Nächten zu wenig Aufmerksamkeit schenken?","author":"Stregl Jannis","role":"Volontär","version":1,"typ":"Honorar","id":"t:d528b51e2bdc3d12#v1"},
   {"foundAt":"2026-10-28T17:15:09.040Z","claimed":true,"reason":"geclaimt","title":"Was dein Schlaf über deine Gesundheit verrät","author":"Stregl Janina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9246a82632a66065#v1"},
-  {"foundAt":"2026-10-28T16:40:24.638Z","claimed":true,"reason":"geclaimt","title":"Kauf auf Pump: Wie „Buy Now, Pay Later“ das Konsumverhältnis verändert","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:cd234d7fdc5513b6#v1"},
-  {"foundAt":"2026-10-28T16:30:17.199Z","claimed":true,"reason":"geclaimt","title":"Neue Zollregeln: Was sich für HippoBuy-Kunden in Österreich ändert","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:284f4ccca45009a3#v1"},
-  {"foundAt":"2026-10-28T16:20:23.348Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Zwei Räder gegen den Trend: Warum das Fahrrad dem E-Roller im Alltag meilenweit überlegen ist","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Sachpreis","id":"t:bd906b3b8f0f34bb#v1"},
-  {"foundAt":"2026-10-28T16:10:22.675Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Sehnsucht nach Ferne: Wie sich unser Reisen im Wandel der Zeit verändert","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Honorar","id":"t:6b5301d8f023f785#v1"}
+  {"foundAt":"2026-10-28T16:40:24.638Z","claimed":true,"reason":"geclaimt","title":"Kauf auf Pump: Wie „Buy Now, Pay Later“ das Konsumverhältnis verändert","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:cd234d7fdc5513b6#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -959,7 +959,10 @@
   "t:83d24b1dc4413e8d",
   "t:4585151ac444d6b7",
   "t:e740a4a788ce22e0",
-  "t:3a9b975788a24b05"
+  "t:3a9b975788a24b05",
+  "t:ad6756a38b38a5db",
+  "t:b4bb1575d9468075",
+  "t:3daa98d21bfecb90"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
