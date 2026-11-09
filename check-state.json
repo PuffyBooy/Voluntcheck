@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-09T16:20:25.663Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein Unfall, der näher ist, als man denkt","author":"Al Mashhadani Daniah","role":"Volontärin","typ":"","id":"t:e740a4a788ce22e0"},
   {"foundAt":"2026-11-09T16:10:15.208Z","notify":true,"reason":"Volontär*in, Version 1","title":"ADAP - Eine Gruppe, die mehr Aufmerksamkeit verdient","author":"Dobner Emilia","role":"Volontärin","typ":"","id":"t:4585151ac444d6b7"},
   {"foundAt":"2026-11-09T16:00:34.051Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Mein erster Pokal und meine erste Medaille mit dem Nationalteam","author":"Suppan Amelie","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 20023 special type","id":"t:83d24b1dc4413e8d"},
   {"foundAt":"2026-11-09T15:30:20.731Z","notify":true,"reason":"Volontär*in, Version 1","title":"Das unsichtbare Band: Warum sichere Beziehungen die Schlüssel zur Trauma-Aufarbeitung sind","author":"Felsner Sophie","role":"Volontärin","typ":"","id":"t:88a52bcef589a0de"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-28T16:30:17.199Z","claimed":true,"reason":"geclaimt","title":"Neue Zollregeln: Was sich für HippoBuy-Kunden in Österreich ändert","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:284f4ccca45009a3#v1"},
   {"foundAt":"2026-10-28T16:20:23.348Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Zwei Räder gegen den Trend: Warum das Fahrrad dem E-Roller im Alltag meilenweit überlegen ist","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Sachpreis","id":"t:bd906b3b8f0f34bb#v1"},
   {"foundAt":"2026-10-28T16:10:22.675Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Sehnsucht nach Ferne: Wie sich unser Reisen im Wandel der Zeit verändert","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Honorar","id":"t:6b5301d8f023f785#v1"},
-  {"foundAt":"2026-10-28T15:40:22.123Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"# Gemeinsam gegen Hass – Ein Zeichen für Menschlichkeit","author":"Svoboda Julian","role":"Volontär","version":1,"typ":"Honorar","id":"t:adade0eaec0b9d90#v1"},
-  {"foundAt":"2026-10-28T15:40:22.123Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"meine Oma setzt endlich sich selbst an erste Stelle, so wie sie es längst hätte tun sollen","author":"Callo Kristina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:5128387f7585c2dc#v1"}
+  {"foundAt":"2026-10-28T15:40:22.123Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"# Gemeinsam gegen Hass – Ein Zeichen für Menschlichkeit","author":"Svoboda Julian","role":"Volontär","version":1,"typ":"Honorar","id":"t:adade0eaec0b9d90#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -957,7 +957,8 @@
   "t:7a717f437134dc06",
   "t:88a52bcef589a0de",
   "t:83d24b1dc4413e8d",
-  "t:4585151ac444d6b7"
+  "t:4585151ac444d6b7",
+  "t:e740a4a788ce22e0"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
