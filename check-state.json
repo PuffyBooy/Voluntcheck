@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-09T14:40:42.597Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wenn jede Minute zählt: Tierseuchen früh erkennen und richtig handeln","author":"Stanisavljevic Luka","role":"Volontär","typ":"die vetmeduni fragt dich was passiert wenn tierseuchen bauernhöfe treffen honorar 20007 special type","id":"t:e7a3c1439aedaf90"},
   {"foundAt":"2026-11-09T14:30:25.108Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wie gefährlich sind Krankheiten, die von Tieren auf Menschen übertragen werden?","author":"Sahin Sahset Güney","role":"Volontär","typ":"die vetmeduni fragt dich wie gefährlich sind krankheiten von tieren honorar 20008 special type","id":"t:d78b81301d206104"},
   {"foundAt":"2026-11-09T13:00:23.412Z","notify":true,"reason":"Volontär*in, Version 1","title":"Meine Nike-Fußballschuhe – Ein Gegenstand, der mir sehr wichtig ist","author":"Pascali Gabriel","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19994 special type","id":"t:479715b983fa5e75"},
   {"foundAt":"2026-11-09T12:00:22.647Z","notify":true,"reason":"Volontär*in, Version 3","title":"Kleine Momente, große Bedeutung – Beobachtungen aus dem Alltag","author":"Zechner-Serschön Emelie","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19990 special type","id":"t:044528d8b761b7ad"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-28T15:20:18.981Z","claimed":false,"reason":"Version 5 (> 3)","title":"Schummeln oder lernen? Meine Grenze bei ChatGPT","author":"Zirnig Jaden","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:092676ab000ac27a#v5"},
   {"foundAt":"2026-10-28T15:00:23.346Z","claimed":true,"reason":"geclaimt","title":"Mein Lieblingsland sind die Malediven, weil es dort so wunderschön ist","author":"Anwari Hejna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:92ba2e8844cffb12#v1"},
   {"foundAt":"2026-10-28T14:50:25.461Z","claimed":true,"reason":"geclaimt","title":"Zugunglück in Spanien: Mindestens 64 Tote nach Zusammenstoß zweier Hochgeschwindigkeitszüge","author":"Anwari Jahed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:e1659215e6f84590#v1"},
-  {"foundAt":"2026-10-28T14:50:23.532Z","claimed":true,"reason":"geclaimt für Diego69","title":"Schummeln oder schlauer werden? Wie ChatGPT unseren Schulalltag wirklich verändert und die Auswirkungen auf die Matura","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:f7b0a70b9dd7e426#v3","ownerName":"Diego69"},
-  {"foundAt":"2026-10-28T14:50:21.502Z","claimed":true,"reason":"geclaimt für Diego69","title":"Welcher Urlaubstyp bin ich?","author":"Reci Arti","role":"Volontär","version":1,"typ":"Honorar","id":"t:0a6831f2b6e0ba0f#v1","ownerName":"Diego69"}
+  {"foundAt":"2026-10-28T14:50:23.532Z","claimed":true,"reason":"geclaimt für Diego69","title":"Schummeln oder schlauer werden? Wie ChatGPT unseren Schulalltag wirklich verändert und die Auswirkungen auf die Matura","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:f7b0a70b9dd7e426#v3","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -950,7 +950,8 @@
   "t:601f651f9c593562",
   "t:044528d8b761b7ad",
   "t:479715b983fa5e75",
-  "t:d78b81301d206104"
+  "t:d78b81301d206104",
+  "t:e7a3c1439aedaf90"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
