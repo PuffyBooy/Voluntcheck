@@ -11,6 +11,8 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-09T20:55:23.204Z","notify":false,"reason":"Version 7 (> 3)","title":"Wenn der Schlusspfiff noch lange nachhallt","author":"Reci Arti","role":"Volontär","typ":"","id":"t:c1a513b1def0394b"},
+  {"foundAt":"2026-11-09T20:55:23.204Z","notify":true,"reason":"Volontär*in, Version 1","title":"Christopher Chahn Bahng - Wer kümmert sich um den, der sich um alle kümmert?","author":"Dobner Emilia","role":"Volontärin","typ":"","id":"t:bdca0a5243613780"},
   {"foundAt":"2026-11-09T20:35:30.665Z","notify":true,"reason":"Volontär*in, Version 1","title":"Drei Gegenstände, die mehr erzählen, als man denkt","author":"varcar adin","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 20034 special type","id":"t:b2cede77c0e2c327"},
   {"foundAt":"2026-11-09T20:25:29.847Z","notify":false,"reason":"Version 5 (> 3)","title":"Eineinhalb Stunden Busfahrt – und was bleibt an Müll zurück?","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"","id":"t:e4df353ce0b5b0fc"},
   {"foundAt":"2026-11-09T20:25:29.847Z","notify":true,"reason":"Volontär*in, Version 3","title":"Ein Video, ein Vergleich – und plötzlich zweifle ich an mir selbst","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"","id":"t:a2a5409ef39a7427"},
@@ -208,9 +210,7 @@
   {"foundAt":"2026-10-28T18:40:20.511Z","claimed":true,"reason":"geclaimt für Diego69","title":"Pflanzen, die Tiere fressen? Das gibt es wirklich!","author":"Schäfer Sandra","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:24186ae0efc4a750#v1","ownerName":"Diego69"},
   {"foundAt":"2026-10-28T18:30:28.330Z","claimed":true,"reason":"geclaimt für Diego69","title":"Mehr als ein Kapitel im Geschichtsbuch","author":"Brinzan Alexandru","role":"Volontär","version":3,"typ":"Honorar","id":"t:9794b5f2ac7d9408#v3","ownerName":"Diego69"},
   {"foundAt":"2026-10-28T18:18:53.024Z","claimed":true,"reason":"geclaimt","title":"Mein außergewöhnlicher Ausgleich zum Schulstress: Sportjournalismus","author":"Gruber Lea","role":"Volontärin","version":3,"typ":"Honorar","id":"t:c36140c4435ffbbf#v3"},
-  {"foundAt":"2026-10-28T18:15:19.414Z","claimed":true,"reason":"geclaimt","title":"Drei auf einem E-Roller: Warum ich sichere Gehsteige will","author":"Eder Emily","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:e62da83ac9273250#v1"},
-  {"foundAt":"2026-10-28T18:05:43.298Z","claimed":true,"reason":"geclaimt","title":"Zwei Räder gegen den Trend: Warum das Fahrrad dem E-Roller im Alltag meilenweit überlegen ist","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Sachpreis","id":"t:bd906b3b8f0f34bb#v3"},
-  {"foundAt":"2026-10-28T18:00:39.331Z","claimed":true,"reason":"geclaimt","title":"DFB-Pokal: Last-Minute Sieg für Dortmund","author":"Gruber Lea","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:5fe5f744fd13f384#v3"}
+  {"foundAt":"2026-10-28T18:15:19.414Z","claimed":true,"reason":"geclaimt","title":"Drei auf einem E-Roller: Warum ich sichere Gehsteige will","author":"Eder Emily","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:e62da83ac9273250#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -972,7 +972,9 @@
   "t:1774258a87380d2d",
   "t:a2a5409ef39a7427",
   "t:e4df353ce0b5b0fc",
-  "t:b2cede77c0e2c327"
+  "t:b2cede77c0e2c327",
+  "t:bdca0a5243613780",
+  "t:c1a513b1def0394b"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
