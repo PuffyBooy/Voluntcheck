@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-09T19:55:25.219Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Pro Jugenddemos: Marokko und Frankreich machen es vor, Österreichs Gen Z schaut zu","author":"Hoebe Alexander","role":"Chefredakteur","typ":"brauchen wir in österreich demos pro ja und warum honorar 20048 special type","id":"t:84f4c88985f686df"},
   {"foundAt":"2026-11-09T19:45:30.336Z","notify":true,"reason":"Volontär*in, Version 1","title":"Warum es manchmal so schwer ist, Nein zu sagen","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"","id":"t:323508bfcfdd2563"},
   {"foundAt":"2026-11-09T19:35:30.102Z","notify":true,"reason":"Volontär*in, Version 1","title":"Schule, Training, Hausaufgaben – wo bleibt eigentlich meine Freizeit?","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"","id":"t:1f9e31752aa992d4"},
   {"foundAt":"2026-11-09T19:35:30.102Z","notify":true,"reason":"Volontär*in, Version 1","title":"Bewegung kostet – wer bezahlt?","author":"Schweighofer Celine","role":"Volontärin","typ":"","id":"t:064ee51e5762431a"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-28T17:58:36.170Z","claimed":true,"reason":"geclaimt","title":"Kauf auf Pump: Wie „Buy Now, Pay Later“ das Konsumverhältnis verändert","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:cd234d7fdc5513b6#v3"},
   {"foundAt":"2026-10-28T17:48:31.024Z","claimed":false,"reason":"Version 5 (> 3)","title":"meine Oma sagt auch mal nein","author":"Callo Kristina","role":"Volontärin","version":5,"typ":"Honorar","id":"t:4173865e71a355e0#v5"},
   {"foundAt":"2026-10-28T17:46:59.206Z","claimed":true,"reason":"geclaimt","title":"Sehnsucht nach Ferne: Wie sich unser Reisen im Wandel der Zeit verändert","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Honorar","id":"t:6b5301d8f023f785#v3"},
-  {"foundAt":"2026-10-28T17:35:53.450Z","claimed":false,"reason":"Version 7 (> 3)","title":"Warum Reisen glücklich macht","author":"Khalaf Yosef","role":"Volontär","version":7,"typ":"Thema/kein Typ","id":"t:ac87fb4b1199d0d4#v7"},
-  {"foundAt":"2026-10-28T17:34:21.991Z","claimed":true,"reason":"geclaimt","title":"Warum ich auf die Malediven reisen möchte“","author":"Anwari Hejna","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:16266e1e8fcb1baf#v3"}
+  {"foundAt":"2026-10-28T17:35:53.450Z","claimed":false,"reason":"Version 7 (> 3)","title":"Warum Reisen glücklich macht","author":"Khalaf Yosef","role":"Volontär","version":7,"typ":"Thema/kein Typ","id":"t:ac87fb4b1199d0d4#v7"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -967,7 +967,8 @@
   "t:5684f144b2487756",
   "t:064ee51e5762431a",
   "t:1f9e31752aa992d4",
-  "t:323508bfcfdd2563"
+  "t:323508bfcfdd2563",
+  "t:84f4c88985f686df"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
