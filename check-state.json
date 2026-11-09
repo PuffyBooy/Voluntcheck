@@ -11,6 +11,9 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-09T19:35:30.102Z","notify":true,"reason":"Volontär*in, Version 1","title":"Schule, Training, Hausaufgaben – wo bleibt eigentlich meine Freizeit?","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"","id":"t:1f9e31752aa992d4"},
+  {"foundAt":"2026-11-09T19:35:30.102Z","notify":true,"reason":"Volontär*in, Version 1","title":"Bewegung kostet – wer bezahlt?","author":"Schweighofer Celine","role":"Volontärin","typ":"","id":"t:064ee51e5762431a"},
+  {"foundAt":"2026-11-09T19:35:30.102Z","notify":true,"reason":"Volontär*in, Version 1","title":"Eineinhalb Stunden für Fußball – lohnt sich das?","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"","id":"t:5684f144b2487756"},
   {"foundAt":"2026-11-09T18:45:25.330Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein kleiner Stich mit großen Folgen – Wie das Chikungunya-Virus nach Europa kommt","author":"Slekovec Nikola","role":"Volontär","typ":"wie gefährlich sind tropenviren in europa honorar 20043 special type","id":"t:c70e0971b7bc68f7"},
   {"foundAt":"2026-11-09T16:40:17.172Z","notify":true,"reason":"Volontär*in, Version 1","title":"Warum sieht das Leben anderer auf Instagram und TikTok immer besser aus?","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"","id":"t:3daa98d21bfecb90"},
   {"foundAt":"2026-11-09T16:40:17.172Z","notify":true,"reason":"Volontär*in, Version 1","title":"Sechs Seiten, acht Ecken und ein großes Rätsel","author":"varcar adin","role":"Volontär","typ":"","id":"t:b4bb1575d9468075"},
@@ -207,10 +210,7 @@
   {"foundAt":"2026-10-28T17:46:59.206Z","claimed":true,"reason":"geclaimt","title":"Sehnsucht nach Ferne: Wie sich unser Reisen im Wandel der Zeit verändert","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Honorar","id":"t:6b5301d8f023f785#v3"},
   {"foundAt":"2026-10-28T17:35:53.450Z","claimed":false,"reason":"Version 7 (> 3)","title":"Warum Reisen glücklich macht","author":"Khalaf Yosef","role":"Volontär","version":7,"typ":"Thema/kein Typ","id":"t:ac87fb4b1199d0d4#v7"},
   {"foundAt":"2026-10-28T17:34:21.991Z","claimed":true,"reason":"geclaimt","title":"Warum ich auf die Malediven reisen möchte“","author":"Anwari Hejna","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:16266e1e8fcb1baf#v3"},
-  {"foundAt":"2026-10-28T17:30:49.427Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Niedrigwasser am Attersee: Der Sommer, in dem der Steg trocken fiel","author":"Hoebe Alexander","role":"Chefredakteur","version":3,"typ":"Honorar","id":"t:5f765a56e46a1e93#v3"},
-  {"foundAt":"2026-10-28T17:28:48.029Z","claimed":true,"reason":"geclaimt","title":"Was dein Schlaf über deine Gesundheit verrät","author":"Stregl Janina","role":"Volontärin","version":3,"typ":"Honorar","id":"t:9246a82632a66065#v3"},
-  {"foundAt":"2026-10-28T17:28:45.972Z","claimed":true,"reason":"geclaimt","title":"Schlaf dich gesund: Was passiert, wenn wir unseren Nächten zu wenig Aufmerksamkeit schenken?","author":"Stregl Jannis","role":"Volontär","version":1,"typ":"Honorar","id":"t:d528b51e2bdc3d12#v1"},
-  {"foundAt":"2026-10-28T17:15:09.040Z","claimed":true,"reason":"geclaimt","title":"Was dein Schlaf über deine Gesundheit verrät","author":"Stregl Janina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9246a82632a66065#v1"}
+  {"foundAt":"2026-10-28T17:30:49.427Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Niedrigwasser am Attersee: Der Sommer, in dem der Steg trocken fiel","author":"Hoebe Alexander","role":"Chefredakteur","version":3,"typ":"Honorar","id":"t:5f765a56e46a1e93#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -963,7 +963,10 @@
   "t:ad6756a38b38a5db",
   "t:b4bb1575d9468075",
   "t:3daa98d21bfecb90",
-  "t:c70e0971b7bc68f7"
+  "t:c70e0971b7bc68f7",
+  "t:5684f144b2487756",
+  "t:064ee51e5762431a",
+  "t:1f9e31752aa992d4"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
