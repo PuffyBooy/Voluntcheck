@@ -11,6 +11,8 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-10T12:50:23.157Z","notify":true,"reason":"Volontär*in, Version 1","title":"Macht KI Schüler wirklich schlauer oder nur fauler?","author":"Aydin Arda","role":"Volontär","typ":"","id":"t:b0ddbf817372cfa8"},
+  {"foundAt":"2026-11-10T12:50:23.157Z","notify":true,"reason":"Volontär*in, Version 1","title":"So kannst du dein Taschengeld vermehren!","author":"Kessler Lisa","role":"Volontärin","typ":"","id":"t:26c019e4f0faa575"},
   {"foundAt":"2026-11-10T11:40:32.558Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Macht der Klimawandel Gelsen und Zecken gefährlicher?","author":"Pell Elias","role":"Chefredakteur","typ":"die vetmeduni fragt dich bringt der klimawandel mehr zecken und gelsen honorar 19588 special type","id":"t:f1e1a75bf4566e01"},
   {"foundAt":"2026-11-10T10:00:28.801Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Pro Jugenddemos: Österreichs Schüler:innen sollten es wie Frankreichs Jugend machen – nur ohne Barrikaden","author":"Hoebe Alexander","role":"Chefredakteur","typ":"brauchen wir in österreich demos pro ja und warum honorar 20082 special type","id":"t:1d14ab8a4be3d644"},
   {"foundAt":"2026-11-10T07:00:28.374Z","notify":true,"reason":"Volontär*in, Version 3","title":"Ein Tag im Leben eines Radfahrers in Wien (schlimmer, als man denkt)","author":"Renz Max","role":"Volontär","typ":"","id":"t:200a724b96e02207"},
@@ -208,9 +210,7 @@
   {"foundAt":"2026-10-29T15:30:24.165Z","claimed":true,"reason":"geclaimt","title":"Übel am Baikal","author":"Pichugin Anton","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:65de67cd02954591#v1"},
   {"foundAt":"2026-10-29T15:20:35.285Z","claimed":true,"reason":"geclaimt","title":"HippoBuy und die neuen Zollregeln: Warum Bestellungen aus China teurer werden können","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:9058ed819f911538#v3"},
   {"foundAt":"2026-10-29T10:00:27.103Z","claimed":true,"reason":"geclaimt","title":"Ein Flug gestrichen, sieben Koffer weg – und trotzdem unvergesslich?","author":"Schäfer Sofie","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:6ddbc2dee9034e22#v1"},
-  {"foundAt":"2026-10-29T08:00:20.926Z","claimed":true,"reason":"geclaimt","title":"Bargeldlos durch die Zukunft: Stirbt der Geldschein aus?","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:285ca80f641939f9#v3"},
-  {"foundAt":"2026-10-28T20:45:29.374Z","claimed":true,"reason":"geclaimt","title":"Wie steht es aktuell um Schwarz-Weiß Bregenz?","author":"Zehenthofer Lilly","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:c98a2834d8f9513b#v1"},
-  {"foundAt":"2026-10-28T20:04:48.182Z","claimed":true,"reason":"geclaimt","title":"Eine Woche ohne Handy vor dem Schlafengehen – Mein Selbstversuch","author":"Kallarakkal Navitha","role":"Volontärin","version":1,"typ":"Honorar","id":"t:3ed2369eb7c102f3#v1"}
+  {"foundAt":"2026-10-29T08:00:20.926Z","claimed":true,"reason":"geclaimt","title":"Bargeldlos durch die Zukunft: Stirbt der Geldschein aus?","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:285ca80f641939f9#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -980,7 +980,9 @@
   "t:236fb5202e7a51f9",
   "t:200a724b96e02207",
   "t:1d14ab8a4be3d644",
-  "t:f1e1a75bf4566e01"
+  "t:f1e1a75bf4566e01",
+  "t:26c019e4f0faa575",
+  "t:b0ddbf817372cfa8"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
