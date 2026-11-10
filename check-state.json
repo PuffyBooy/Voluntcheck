@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:5337b74265af6199#v3","rowId":"t:5337b74265af6199","at":1794335493728,"href":"/artikel/edit/immer-unter-strom-schulstress-freizeit-und-die-frage-was-uns-wirklich-guttut-1074","title":"Immer unter Strom: Schulstress, Freizeit und die Frage, was uns wirklich guttut"},{"key":"t:528783ae192acb13#v3","rowId":"t:528783ae192acb13","at":1794337066359,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gefaehrlich-sind-tropenviren-in-europa-4687","title":"Tropenviren in Europa – eine unterschätzte Gefahr?"},{"key":"t:3059c7374daa42d5#v1","rowId":"t:3059c7374daa42d5","at":1794338724273,"href":"/artikel/edit/kopftuchverbot-in-oesterreich-schutz-oder-einschraenkung-der-selbstbestimmung-732","title":"Kopftuchverbot in Österreich: Schutz oder Einschränkung der Selbstbestimmung?"}],
+"active": [{"key":"t:528783ae192acb13#v3","rowId":"t:528783ae192acb13","at":1794337066359,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gefaehrlich-sind-tropenviren-in-europa-4687","title":"Tropenviren in Europa – eine unterschätzte Gefahr?"},{"key":"t:3059c7374daa42d5#v1","rowId":"t:3059c7374daa42d5","at":1794338724273,"href":"/artikel/edit/kopftuchverbot-in-oesterreich-schutz-oder-einschraenkung-der-selbstbestimmung-732","title":"Kopftuchverbot in Österreich: Schutz oder Einschränkung der Selbstbestimmung?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-10T19:35:24.863Z","claimed":false,"reason":"Version 5 (> 3)","title":"Veggie-Burger oder Fleischburger: Was steckt wirklich in unserem Essen?","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Honorar","id":"t:dd3fdaac737f83df#v5"},
   {"foundAt":"2026-11-10T19:25:24.344Z","claimed":true,"reason":"geclaimt","title":"Kopftuchverbot in Österreich: Schutz oder Einschränkung der Selbstbestimmung?","author":"Tosun Melda","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:3059c7374daa42d5#v1"},
   {"foundAt":"2026-11-10T18:57:46.423Z","claimed":true,"reason":"geclaimt","title":"Tropenviren in Europa – eine unterschätzte Gefahr?","author":"Auernig Nico","role":"Volontär","version":3,"typ":"Honorar","id":"t:528783ae192acb13#v3"},
   {"foundAt":"2026-11-10T18:56:14.590Z","claimed":false,"reason":"Version 7 (> 3)","title":"300 Karten und eine ganz besondere Erinnerung","author":"varcar adin","role":"Volontär","version":7,"typ":"Honorar","id":"t:475304dce1107d65#v7"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-30T10:10:20.102Z","claimed":true,"reason":"geclaimt","title":"Gruselfotos und echte Angst: Was hinter dem „Cat in the Hat“-Trend steckt","author":"Callo Kristina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:a7b4ee0d59909842#v1"},
   {"foundAt":"2026-10-30T09:20:31.172Z","claimed":true,"reason":"geclaimt","title":"Brille mit Kamera: Warum smarte KI-Brillen im Klassenzimmer zum Streitfall werden","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:147068b993dff0bb#v3"},
   {"foundAt":"2026-10-30T09:20:29.160Z","claimed":true,"reason":"geclaimt","title":"Der Ticketwahnsinn: Warum Konzertkarten für Jugendliche zum Luxusgut werden","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:b5aefdcb6069095c#v1"},
-  {"foundAt":"2026-10-30T08:20:27.295Z","claimed":true,"reason":"geclaimt","title":"Hat Skifahren Zukunft? Für mich ganz klar: Ja!","author":"Haindl Florentina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:99e1eb303e2719f5#v1"},
-  {"foundAt":"2026-10-30T06:35:45.774Z","claimed":true,"reason":"geclaimt","title":"Rom im Oktober, weil der Juli zu heiß ist","author":"Sobielarski Chris Martin","role":"Volontär","version":1,"typ":"Honorar","id":"t:3ad9b765b61aca9a#v1"}
+  {"foundAt":"2026-10-30T08:20:27.295Z","claimed":true,"reason":"geclaimt","title":"Hat Skifahren Zukunft? Für mich ganz klar: Ja!","author":"Haindl Florentina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:99e1eb303e2719f5#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -993,7 +993,8 @@
   "t:5265472cbd5db254",
   "t:6533e2e15bb84115",
   "t:475304dce1107d65",
-  "t:3059c7374daa42d5"
+  "t:3059c7374daa42d5",
+  "t:dd3fdaac737f83df"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
