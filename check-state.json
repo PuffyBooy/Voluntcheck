@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-10T10:00:28.801Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Pro Jugenddemos: Österreichs Schüler:innen sollten es wie Frankreichs Jugend machen – nur ohne Barrikaden","author":"Hoebe Alexander","role":"Chefredakteur","typ":"brauchen wir in österreich demos pro ja und warum honorar 20082 special type","id":"t:1d14ab8a4be3d644"},
   {"foundAt":"2026-11-10T07:00:28.374Z","notify":true,"reason":"Volontär*in, Version 3","title":"Ein Tag im Leben eines Radfahrers in Wien (schlimmer, als man denkt)","author":"Renz Max","role":"Volontär","typ":"","id":"t:200a724b96e02207"},
   {"foundAt":"2026-11-10T07:00:28.374Z","notify":true,"reason":"Volontär*in, Version 3","title":"Ein kleiner Stich mit großen Folgen – wie das Chikungunya-Virus nach Europa kommt","author":"Slekovec Nikola","role":"Volontär","typ":"wie gefährlich sind tropenviren in europa honorar 20075 special type","id":"t:236fb5202e7a51f9"},
   {"foundAt":"2026-11-10T07:00:28.374Z","notify":true,"reason":"Volontär*in, Version 3","title":"# 300 Karten und eine ganz besondere Erinnerung","author":"varcar adin","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 20076 special type","id":"t:ef6f01a4b38edd9e"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-29T08:00:20.926Z","claimed":true,"reason":"geclaimt","title":"Bargeldlos durch die Zukunft: Stirbt der Geldschein aus?","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:285ca80f641939f9#v3"},
   {"foundAt":"2026-10-28T20:45:29.374Z","claimed":true,"reason":"geclaimt","title":"Wie steht es aktuell um Schwarz-Weiß Bregenz?","author":"Zehenthofer Lilly","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:c98a2834d8f9513b#v1"},
   {"foundAt":"2026-10-28T20:04:48.182Z","claimed":true,"reason":"geclaimt","title":"Eine Woche ohne Handy vor dem Schlafengehen – Mein Selbstversuch","author":"Kallarakkal Navitha","role":"Volontärin","version":1,"typ":"Honorar","id":"t:3ed2369eb7c102f3#v1"},
-  {"foundAt":"2026-10-28T19:00:13.699Z","claimed":true,"reason":"geclaimt","title":"Pflanzen, die Tiere fressen? Das gibt es wirklich!","author":"Schäfer Sandra","role":"Volontärin","version":3,"typ":"Sachpreis","id":"t:24186ae0efc4a750#v3"},
-  {"foundAt":"2026-10-28T18:54:10.303Z","claimed":false,"reason":"Version 7 (> 3)","title":"Ein Leben lang für alle da: Jetzt sagt meine Oma auch mal nein","author":"Callo Kristina","role":"Volontärin","version":7,"typ":"Honorar","id":"t:8fb78f55b92ab563#v7"}
+  {"foundAt":"2026-10-28T19:00:13.699Z","claimed":true,"reason":"geclaimt","title":"Pflanzen, die Tiere fressen? Das gibt es wirklich!","author":"Schäfer Sandra","role":"Volontärin","version":3,"typ":"Sachpreis","id":"t:24186ae0efc4a750#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -978,7 +978,8 @@
   "t:38e685cf5c84729b",
   "t:ef6f01a4b38edd9e",
   "t:236fb5202e7a51f9",
-  "t:200a724b96e02207"
+  "t:200a724b96e02207",
+  "t:1d14ab8a4be3d644"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
