@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-10T15:10:16.912Z","notify":true,"reason":"Volontär*in, Version 1","title":"Veggie-Burger oder Schnitzel: Wie sicher ist unser Essen?","author":"Anwari Jahed","role":"Volontär","typ":"die vetmeduni fragt dich ist der veggie burger besser als das schnitzel honorar 19930 special type","id":"t:b51deda7bde316a1"},
   {"foundAt":"2026-11-10T14:40:33.221Z","notify":true,"reason":"Volontär*in, Version 1","title":"Fleischkonsum und Klimawandel: Wie unsere Ernährung das Klima beeinflusst","author":"Vonblon Valentina","role":"Volontärin","typ":"","id":"t:2b068c1dcc9fb0d3"},
   {"foundAt":"2026-11-10T13:40:23.517Z","notify":true,"reason":"Volontär*in, Version 3","title":"Schnitzel oder Veggie-Burger: Was landet bei uns auf dem Teller?","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"die vetmeduni fragt dich ist der veggie burger besser als das schnitzel honorar 20097 special type","id":"t:65da1a6998d4e198"},
   {"foundAt":"2026-11-10T13:30:17.161Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Brauchen wir in Österreich wirklich Demos?","author":"Teodosievski Vilim","role":"Volontär","typ":"brauchen wir in österreich demos contra nein und warum honorar 20019 special type","id":"t:df384367678638a5"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-29T17:40:39.946Z","claimed":true,"reason":"geclaimt","title":"Eher Strand und Meer oder doch Museen?","author":"Khalaf Yosef","role":"Volontär","version":3,"typ":"Honorar","id":"t:14582ce4b0c159b7#v3"},
   {"foundAt":"2026-10-29T16:40:25.952Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Cat in the Hat: Warum der Trend zu weit geht","author":"Lu Leon","role":"Volontär","version":1,"typ":"Honorar","id":"t:7c142bfd470f105e#v1"},
   {"foundAt":"2026-10-29T16:30:26.167Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Trag.e hier einen Titel ein: Cat in the Hat: Warum ich den Trend witzig finde","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Honorar","id":"t:8dbf9ceda7e34ac3#v1"},
-  {"foundAt":"2026-10-29T16:10:27.871Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Eher Strand und Meer oder doch Museen?","author":"Khalaf Yosef","role":"Volontär","version":1,"typ":"Honorar","id":"t:14582ce4b0c159b7#v1"},
-  {"foundAt":"2026-10-29T15:30:25.043Z","claimed":false,"reason":"Chefredakteur, kein*e Volontär*in","title":"Der Kater stand nie in der Einfahrt","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Honorar","id":"t:900a3706c3aa3029#v1"}
+  {"foundAt":"2026-10-29T16:10:27.871Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Eher Strand und Meer oder doch Museen?","author":"Khalaf Yosef","role":"Volontär","version":1,"typ":"Honorar","id":"t:14582ce4b0c159b7#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -986,7 +986,8 @@
   "t:e816d806491c1256",
   "t:df384367678638a5",
   "t:65da1a6998d4e198",
-  "t:2b068c1dcc9fb0d3"
+  "t:2b068c1dcc9fb0d3",
+  "t:b51deda7bde316a1"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
