@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-10T15:40:15.353Z","notify":true,"reason":"Volontär*in, Version 1","title":"Immer unter Strom: Schulstress, Freizeit und die Frage, was uns wirklich guttut","author":"Kofler Sophie","role":"Volontärin","typ":"","id":"t:5337b74265af6199"},
   {"foundAt":"2026-11-10T15:10:16.912Z","notify":true,"reason":"Volontär*in, Version 1","title":"Veggie-Burger oder Schnitzel: Wie sicher ist unser Essen?","author":"Anwari Jahed","role":"Volontär","typ":"die vetmeduni fragt dich ist der veggie burger besser als das schnitzel honorar 19930 special type","id":"t:b51deda7bde316a1"},
   {"foundAt":"2026-11-10T14:40:33.221Z","notify":true,"reason":"Volontär*in, Version 1","title":"Fleischkonsum und Klimawandel: Wie unsere Ernährung das Klima beeinflusst","author":"Vonblon Valentina","role":"Volontärin","typ":"","id":"t:2b068c1dcc9fb0d3"},
   {"foundAt":"2026-11-10T13:40:23.517Z","notify":true,"reason":"Volontär*in, Version 3","title":"Schnitzel oder Veggie-Burger: Was landet bei uns auf dem Teller?","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"die vetmeduni fragt dich ist der veggie burger besser als das schnitzel honorar 20097 special type","id":"t:65da1a6998d4e198"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-10-29T17:50:21.501Z","claimed":true,"reason":"geclaimt","title":"Schulstress bei Jugendlichen: Wenn Noten und Erwartungen zu viel werden","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:452f990996398b9c#v1"},
   {"foundAt":"2026-10-29T17:40:39.946Z","claimed":true,"reason":"geclaimt","title":"Eher Strand und Meer oder doch Museen?","author":"Khalaf Yosef","role":"Volontär","version":3,"typ":"Honorar","id":"t:14582ce4b0c159b7#v3"},
   {"foundAt":"2026-10-29T16:40:25.952Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Cat in the Hat: Warum der Trend zu weit geht","author":"Lu Leon","role":"Volontär","version":1,"typ":"Honorar","id":"t:7c142bfd470f105e#v1"},
-  {"foundAt":"2026-10-29T16:30:26.167Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Trag.e hier einen Titel ein: Cat in the Hat: Warum ich den Trend witzig finde","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Honorar","id":"t:8dbf9ceda7e34ac3#v1"},
-  {"foundAt":"2026-10-29T16:10:27.871Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Eher Strand und Meer oder doch Museen?","author":"Khalaf Yosef","role":"Volontär","version":1,"typ":"Honorar","id":"t:14582ce4b0c159b7#v1"}
+  {"foundAt":"2026-10-29T16:30:26.167Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Trag.e hier einen Titel ein: Cat in the Hat: Warum ich den Trend witzig finde","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Honorar","id":"t:8dbf9ceda7e34ac3#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -987,7 +987,8 @@
   "t:df384367678638a5",
   "t:65da1a6998d4e198",
   "t:2b068c1dcc9fb0d3",
-  "t:b51deda7bde316a1"
+  "t:b51deda7bde316a1",
+  "t:5337b74265af6199"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
