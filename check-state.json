@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:528783ae192acb13#v3","rowId":"t:528783ae192acb13","at":1794337066359,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gefaehrlich-sind-tropenviren-in-europa-4687","title":"Tropenviren in Europa – eine unterschätzte Gefahr?"},{"key":"t:3059c7374daa42d5#v1","rowId":"t:3059c7374daa42d5","at":1794338724273,"href":"/artikel/edit/kopftuchverbot-in-oesterreich-schutz-oder-einschraenkung-der-selbstbestimmung-732","title":"Kopftuchverbot in Österreich: Schutz oder Einschränkung der Selbstbestimmung?"}],
+"active": [{"key":"t:528783ae192acb13#v3","rowId":"t:528783ae192acb13","at":1794337066359,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gefaehrlich-sind-tropenviren-in-europa-4687","title":"Tropenviren in Europa – eine unterschätzte Gefahr?"},{"key":"t:3059c7374daa42d5#v1","rowId":"t:3059c7374daa42d5","at":1794338724273,"href":"/artikel/edit/kopftuchverbot-in-oesterreich-schutz-oder-einschraenkung-der-selbstbestimmung-732","title":"Kopftuchverbot in Österreich: Schutz oder Einschränkung der Selbstbestimmung?"},{"key":"t:2c202525b3bfe895#v3","rowId":"t:2c202525b3bfe895","at":1794340532171,"href":"/artikel/edit/cristiano-ronaldo-vom-kleinen-jungen-zum-weltstar-3952","title":"Cristiano Ronaldo – Vom kleinen Jungen zum Weltstar"},{"key":"t:f8c6440f7d10fb04#v3","rowId":"t:f8c6440f7d10fb04","at":1794340534174,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-3550","title":"Wie aktiv bin ich wirklich?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,8 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-10T19:55:34.232Z","claimed":true,"reason":"geclaimt","title":"Wie aktiv bin ich wirklich?","author":"Miftari Semra","role":"Volontärin","version":3,"typ":"Honorar","id":"t:f8c6440f7d10fb04#v3"},
+  {"foundAt":"2026-11-10T19:55:32.235Z","claimed":true,"reason":"geclaimt","title":"Cristiano Ronaldo – Vom kleinen Jungen zum Weltstar","author":"Böjtös David","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:2c202525b3bfe895#v3"},
   {"foundAt":"2026-11-10T19:45:25.748Z","claimed":false,"reason":"Version 7 (> 3)","title":"Mein Bruder ist schneller als ich – und das motiviert mich","author":"El-Sedoudi Mohamed","role":"Volontär","version":7,"typ":"Thema/kein Typ","id":"t:fc318069d2629969#v7"},
   {"foundAt":"2026-11-10T19:35:24.863Z","claimed":false,"reason":"Version 5 (> 3)","title":"Veggie-Burger oder Fleischburger: Was steckt wirklich in unserem Essen?","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Honorar","id":"t:dd3fdaac737f83df#v5"},
   {"foundAt":"2026-11-10T19:25:24.344Z","claimed":true,"reason":"geclaimt","title":"Kopftuchverbot in Österreich: Schutz oder Einschränkung der Selbstbestimmung?","author":"Tosun Melda","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:3059c7374daa42d5#v1"},
@@ -208,9 +210,7 @@
   {"foundAt":"2026-10-30T12:20:24.075Z","claimed":true,"reason":"geclaimt","title":"Energy Drinks: Wach durch den Schultag - aber zu welchem Preis?","author":"Brückl Sophie","role":"Volontärin","version":3,"typ":"Honorar","id":"t:237a29b819b3e89e#v3"},
   {"foundAt":"2026-10-30T11:10:28.615Z","claimed":true,"reason":"geclaimt","title":"Der Ticketwahnsinn: Warum Konzertkarten für Jugendliche zum Luxusgut werden","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:b5aefdcb6069095c#v3"},
   {"foundAt":"2026-10-30T10:50:19.230Z","claimed":false,"reason":"Version 5 (> 3)","title":"Fußball-WM 2027: „Kein Traum mehr, sondern eine Motivation“","author":"Schwarz-Kröll Florentina","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:7c96370824973e16#v5"},
-  {"foundAt":"2026-10-30T10:10:20.102Z","claimed":true,"reason":"geclaimt","title":"Gruselfotos und echte Angst: Was hinter dem „Cat in the Hat“-Trend steckt","author":"Callo Kristina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:a7b4ee0d59909842#v1"},
-  {"foundAt":"2026-10-30T09:20:31.172Z","claimed":true,"reason":"geclaimt","title":"Brille mit Kamera: Warum smarte KI-Brillen im Klassenzimmer zum Streitfall werden","author":"Zirnig Jaden","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:147068b993dff0bb#v3"},
-  {"foundAt":"2026-10-30T09:20:29.160Z","claimed":true,"reason":"geclaimt","title":"Der Ticketwahnsinn: Warum Konzertkarten für Jugendliche zum Luxusgut werden","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:b5aefdcb6069095c#v1"}
+  {"foundAt":"2026-10-30T10:10:20.102Z","claimed":true,"reason":"geclaimt","title":"Gruselfotos und echte Angst: Was hinter dem „Cat in the Hat“-Trend steckt","author":"Callo Kristina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:a7b4ee0d59909842#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1258,6 +1258,8 @@
   "t:6533e2e15bb84115#v1",
   "t:5337b74265af6199#v3",
   "t:528783ae192acb13#v3",
-  "t:3059c7374daa42d5#v1"
+  "t:3059c7374daa42d5#v1",
+  "t:2c202525b3bfe895#v3",
+  "t:f8c6440f7d10fb04#v3"
 ]
 }
