@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:7cbfa24fc43618e9#v3","rowId":"t:7cbfa24fc43618e9","at":1793898331230,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einer-beobachtungen-die-du-gemacht-hast-4669","title":"Ein Problem, das wir täglich sehen und trotzdem übersehen"},{"key":"t:f1f40e1afdfbc169#v3","rowId":"t:f1f40e1afdfbc169","at":1793899526138,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-viel-bewegung-steckt-in-meinem-leben-4629","title":"Tanzen für die Gesundheit statt Training im Fitnessstudio"},{"key":"t:61b48362b49f0856#v1","rowId":"t:61b48362b49f0856","at":1793901322499,"href":"/artikel/edit/a2o-lite-talent-kennt-kein-alter-aber-sollte-ein-debuet-es-tun-1377","title":"A2O LITE: Talent kennt kein Alter – aber sollte ein Debüt es tun?"}],
+"active": [{"key":"t:6533e2e15bb84115#v1","rowId":"t:6533e2e15bb84115","at":1794335250054,"href":"/artikel/edit/das-alevitentum-ein-glaube-der-menschlichkeit-in-den-mittelpunkt-stellt-4626","title":"Das Alevitentum – Ein Glaube, der Menschlichkeit in den Mittelpunkt stellt"},{"key":"t:5337b74265af6199#v3","rowId":"t:5337b74265af6199","at":1794335493728,"href":"/artikel/edit/immer-unter-strom-schulstress-freizeit-und-die-frage-was-uns-wirklich-guttut-1074","title":"Immer unter Strom: Schulstress, Freizeit und die Frage, was uns wirklich guttut"},{"key":"t:528783ae192acb13#v3","rowId":"t:528783ae192acb13","at":1794337066359,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-gefaehrlich-sind-tropenviren-in-europa-4687","title":"Tropenviren in Europa – eine unterschätzte Gefahr?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,15 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-10T18:57:46.423Z","claimed":true,"reason":"geclaimt","title":"Tropenviren in Europa – eine unterschätzte Gefahr?","author":"Auernig Nico","role":"Volontär","version":3,"typ":"Honorar","id":"t:528783ae192acb13#v3"},
+  {"foundAt":"2026-11-10T18:56:14.590Z","claimed":false,"reason":"Version 7 (> 3)","title":"300 Karten und eine ganz besondere Erinnerung","author":"varcar adin","role":"Volontär","version":7,"typ":"Honorar","id":"t:475304dce1107d65#v7"},
+  {"foundAt":"2026-11-10T18:31:33.791Z","claimed":true,"reason":"geclaimt","title":"Immer unter Strom: Schulstress, Freizeit und die Frage, was uns wirklich guttut","author":"Kofler Sophie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:5337b74265af6199#v3"},
+  {"foundAt":"2026-11-10T18:27:30.116Z","claimed":true,"reason":"geclaimt","title":"Das Alevitentum – Ein Glaube, der Menschlichkeit in den Mittelpunkt stellt","author":"Sahin Sahset Güney","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:6533e2e15bb84115#v1"},
+  {"foundAt":"2026-11-10T18:19:24.866Z","claimed":true,"reason":"geclaimt","title":"Das unsichtbare Band: Warum sichere Beziehungen die Schlüssel zur Trauma-Aufarbeitung sind","author":"Felsner Sophie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:88a52bcef589a0de#v3"},
+  {"foundAt":"2026-11-10T18:08:19.380Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Pro Jugenddemos: Österreichs Schüler*innen sollten es wie Frankreichs Jugend machen – nur ohne Barrikaden","author":"Hoebe Alexander","role":"Chefredakteur","version":7,"typ":"Honorar","id":"t:5265472cbd5db254#v7"},
+  {"foundAt":"2026-11-10T17:59:14.855Z","claimed":true,"reason":"geclaimt","title":"Tropenviren in Europa – eine unterschätzte Gefahr?","author":"Auernig Nico","role":"Volontär","version":1,"typ":"Honorar","id":"t:528783ae192acb13#v1"},
+  {"foundAt":"2026-11-10T17:48:07.961Z","claimed":true,"reason":"geclaimt","title":"Schnitzel oder Veggie-Burger: Was landet bei uns auf dem Teller?","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Honorar","id":"t:65da1a6998d4e198#v3"},
+  {"foundAt":"2026-11-10T17:47:35.720Z","claimed":true,"reason":"geclaimt","title":"Veggie-Burger oder Schnitzel: Wie sicher ist unser Essen?","author":"Anwari Jahed","role":"Volontär","version":1,"typ":"Honorar","id":"t:b51deda7bde316a1#v1"},
   {"foundAt":"2026-11-10T15:40:15.353Z","notify":true,"reason":"Volontär*in, Version 1","title":"Immer unter Strom: Schulstress, Freizeit und die Frage, was uns wirklich guttut","author":"Kofler Sophie","role":"Volontärin","typ":"","id":"t:5337b74265af6199"},
   {"foundAt":"2026-11-10T15:10:16.912Z","notify":true,"reason":"Volontär*in, Version 1","title":"Veggie-Burger oder Schnitzel: Wie sicher ist unser Essen?","author":"Anwari Jahed","role":"Volontär","typ":"die vetmeduni fragt dich ist der veggie burger besser als das schnitzel honorar 19930 special type","id":"t:b51deda7bde316a1"},
   {"foundAt":"2026-11-10T14:40:33.221Z","notify":true,"reason":"Volontär*in, Version 1","title":"Fleischkonsum und Klimawandel: Wie unsere Ernährung das Klima beeinflusst","author":"Vonblon Valentina","role":"Volontärin","typ":"","id":"t:2b068c1dcc9fb0d3"},
@@ -201,16 +210,7 @@
   {"foundAt":"2026-10-30T09:20:29.160Z","claimed":true,"reason":"geclaimt","title":"Der Ticketwahnsinn: Warum Konzertkarten für Jugendliche zum Luxusgut werden","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:b5aefdcb6069095c#v1"},
   {"foundAt":"2026-10-30T08:20:27.295Z","claimed":true,"reason":"geclaimt","title":"Hat Skifahren Zukunft? Für mich ganz klar: Ja!","author":"Haindl Florentina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:99e1eb303e2719f5#v1"},
   {"foundAt":"2026-10-30T06:35:45.774Z","claimed":true,"reason":"geclaimt","title":"Rom im Oktober, weil der Juli zu heiß ist","author":"Sobielarski Chris Martin","role":"Volontär","version":1,"typ":"Honorar","id":"t:3ad9b765b61aca9a#v1"},
-  {"foundAt":"2026-10-29T20:40:14.230Z","claimed":false,"reason":"Version 5 (> 3)","title":"Sind unsere Pensionen in Gefahr: zwischen Schwarzmalerei und Fakten","author":"Los Maximilian","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:d609d5440c6761ba#v5"},
-  {"foundAt":"2026-10-29T20:30:21.694Z","claimed":true,"reason":"geclaimt","title":"Schulstress: Wenn die Angst vor schlechten Noten den Alltag bestimmt","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:fad613149b499743#v3"},
-  {"foundAt":"2026-10-29T20:00:21.677Z","claimed":true,"reason":"geclaimt","title":"Political Correctness - übertrieben oder notwendig?","author":"Pill Anja","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:8551238f9bfcfb1c#v3"},
-  {"foundAt":"2026-10-29T19:50:25.581Z","claimed":true,"reason":"geclaimt","title":"Ferien, die eigentlich zum Lernen da sind","author":"Al Mashhadani Daniah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:c163899b9225f7c0#v1"},
-  {"foundAt":"2026-10-29T19:30:22.591Z","claimed":true,"reason":"geclaimt","title":"Brille mit Kamera: Warum smarte KI-Brillen im Klassenzimmer zum Streitfall werden","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:147068b993dff0bb#v1"},
-  {"foundAt":"2026-10-29T18:40:20.625Z","claimed":true,"reason":"geclaimt","title":"Fußball WM 2027, “Kein Traum mehr, sondern eine Motivation”","author":"Schwarz-Kröll Florentina","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:d04a26a219a2c2bc#v3"},
-  {"foundAt":"2026-10-29T17:50:21.501Z","claimed":true,"reason":"geclaimt","title":"Schulstress bei Jugendlichen: Wenn Noten und Erwartungen zu viel werden","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:452f990996398b9c#v1"},
-  {"foundAt":"2026-10-29T17:40:39.946Z","claimed":true,"reason":"geclaimt","title":"Eher Strand und Meer oder doch Museen?","author":"Khalaf Yosef","role":"Volontär","version":3,"typ":"Honorar","id":"t:14582ce4b0c159b7#v3"},
-  {"foundAt":"2026-10-29T16:40:25.952Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Cat in the Hat: Warum der Trend zu weit geht","author":"Lu Leon","role":"Volontär","version":1,"typ":"Honorar","id":"t:7c142bfd470f105e#v1"},
-  {"foundAt":"2026-10-29T16:30:26.167Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Trag.e hier einen Titel ein: Cat in the Hat: Warum ich den Trend witzig finde","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Honorar","id":"t:8dbf9ceda7e34ac3#v1"}
+  {"foundAt":"2026-10-29T20:40:14.230Z","claimed":false,"reason":"Version 5 (> 3)","title":"Sind unsere Pensionen in Gefahr: zwischen Schwarzmalerei und Fakten","author":"Los Maximilian","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:d609d5440c6761ba#v5"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -988,7 +988,11 @@
   "t:65da1a6998d4e198",
   "t:2b068c1dcc9fb0d3",
   "t:b51deda7bde316a1",
-  "t:5337b74265af6199"
+  "t:5337b74265af6199",
+  "t:528783ae192acb13",
+  "t:5265472cbd5db254",
+  "t:6533e2e15bb84115",
+  "t:475304dce1107d65"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1243,6 +1247,13 @@
   "t:ec02b94d8dbb3162#v1",
   "t:7cbfa24fc43618e9#v3",
   "t:f1f40e1afdfbc169#v3",
-  "t:61b48362b49f0856#v1"
+  "t:61b48362b49f0856#v1",
+  "t:b51deda7bde316a1#v1",
+  "t:65da1a6998d4e198#v3",
+  "t:528783ae192acb13#v1",
+  "t:88a52bcef589a0de#v3",
+  "t:6533e2e15bb84115#v1",
+  "t:5337b74265af6199#v3",
+  "t:528783ae192acb13#v3"
 ]
 }
