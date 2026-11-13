@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-11-13T14:15:29.188Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/von-bosnien-in-ein-neues-zuhause-3953",
+ "liste": {
+  "author": "varcar adin",
+  "listRole": "Volontär",
+  "profile": "https://www.campus-a-college.at/profil/e589cd385a65805be59c",
+  "submitted": "13.11.2026 15:09",
+  "school": "BRG Oeverseegasse"
+ },
+ "artikel": {
+  "newsId": "20294",
+  "url": "https://www.campus-a-college.at/artikel/edit/von-bosnien-in-ein-neues-zuhause-3953",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend",
+  "titel": "Von Bosnien in ein neues Zuhause",
+  "vorspann": "",
+  "fliesstext": "ll sich Katzen an neue Situationen gewöhnen können. Ihre Schnurrhaare helfen ihnen dabei, Abstände und Hindernisse einzuschätzen. Außerdem hat jede Katze einen einzigartigen Nasenabdruck, ähnlich wie Menschen einen Fingerabdruck. Ein weiterer erstaunlicher Fakt: Katzen können einen großen Teil des Tages schlafen. Gerade für Babykatzen ist das wichtig, weil sie noch wachsen und sich entwickeln.\n\nMit jedem Tag entdeckt die kleine Katze etwas Neues. Ein Karton wird zum Versteck, ein Spielzeug zur größten Beschäftigung und ein gemütlicher Platz zum Lieblingsschlafplatz. Langsam gewöhnt sie sich an die Menschen und fühlt sich immer sicherer.\n\nEine Babykatze aufzunehmen bedeutet aber auch Verantwortung. Sie braucht regelmäßiges Futter, Pflege, Aufmerksamkeit und vor allem Geduld. Schließlich muss sie sich erst an ihr neues Leben gewöhnen.\n\nWas als lange Reise aus Bosnien begann, wird zu einem neuen Kapitel in ihrem Leben. Aus einem kleinen, unsicheren Kätzchen wird langsam eine selbstbewusste Katze, die ihr neues Zuhause mit Leben füllt.",
+  "fliesstextHtml": "<p><span style=\"color: rgb(13, 13, 13);\">ll sich Katzen an neue Situationen gewöhnen können. Ihre Schnurrhaare helfen ihnen dabei, Abstände und Hindernisse einzuschätzen. Außerdem hat jede Katze einen einzigartigen Nasenabdruck, ähnlich wie Menschen einen Fingerabdruck. Ein weiterer erstaunlicher Fakt: Katzen können einen großen Teil des Tages schlafen. Gerade für Babykatzen ist das wichtig, weil sie noch wachsen und sich entwickeln.</span></p><p><span style=\"color: rgb(13, 13, 13);\">Mit jedem Tag entdeckt die kleine Katze etwas Neues. Ein Karton wird zum Versteck, ein Spielzeug zur größten Beschäftigung und ein gemütlicher Platz zum Lieblingsschlafplatz. Langsam gewöhnt sie sich an die Menschen und fühlt sich immer sicherer.</span></p><p><span style=\"color: rgb(13, 13, 13);\">Eine Babykatze aufzunehmen bedeutet aber auch Verantwortung. Sie braucht regelmäßiges Futter, Pflege, Aufmerksamkeit und vor allem Geduld. Schließlich muss sie sich erst an ihr neues Leben gewöhnen.</span></p><p><span style=\"color: rgb(13, 13, 13);\">Was als lange Reise aus Bosnien begann, wird zu einem neuen Kapitel in ihrem Leben. Aus einem kleinen, unsicheren Kätzchen wird langsam eine selbstbewusste Katze, die ihr neues Zuhause mit Leben füllt.</span></p><p><br></p>",
+  "zeichen": 1044,
+  "kategorie": "Kurzgeschichte",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "normal",
+  "kampagne": "",
+  "medUni": false,
+  "honorar": false,
+  "ressort": "",
+  "region": "",
+  "tags": [
+   "Katzen"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/3953/IMG_6513.jpeg",
+    "breite": 4032,
+    "hoehe": 3024,
+    "bildtitel": "Bild von der Katze",
+    "bildtext": "ein Bild von der Katze in meiner Hand",
+    "copyright": "Adin Varcar"
+   }
+  ],
+  "coAutorenVorschlag": "Adin Varcar,Oeversee",
+  "coAutoren": [],
+  "autorUid": "3953",
+  "schule": {
+   "name": "BRG Oeverseegasse",
+   "adresse": "8020 Graz, Oeverseegasse 28",
+   "plz": "8020",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}
