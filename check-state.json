@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-13T09:55:18.507Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Länger zum Bundesheer, lieber zum Zivildienst?","author":"Pell Elias","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:bae0d1153149ac2b#v1"},
   {"foundAt":"2026-11-13T07:00:26.170Z","claimed":false,"reason":"Version 5 (> 3)","title":"Mein kleines Portal in eine andere Welt","author":"Grujic Elena","role":"Volontärin","version":5,"typ":"Honorar","id":"t:d13d4559723e6e6c#v5"},
   {"foundAt":"2026-11-12T18:03:00.238Z","claimed":true,"reason":"geclaimt","title":"Meine Medaille – eine Erinnerung an den Landesliga-Meistertitel","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Honorar","id":"t:a6446f66fa940555#v3"},
   {"foundAt":"2026-11-12T17:33:47.552Z","claimed":false,"reason":"Version 7 (> 3)","title":"Kebab oder Vollkornbrot? Ich habe meine Ernährung eine Woche lang hinterfragt","author":"Zani Dardan","role":"Volontär","version":7,"typ":"Honorar","id":"t:27886ed5413a6888#v7"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-11-02T16:28:05.194Z","notify":true,"reason":"Volontär*in, Version 1","title":"Social Media unter 14 Jahren: Österreichs geplantes Verbot steht vorerst auf Pause","author":"Remschnigg Leo","role":"Volontär","typ":"","id":"t:9d4c1f2c47ce9823"},
   {"foundAt":"2026-11-02T16:28:05.194Z","notify":true,"reason":"Volontär*in, Version 1","title":"Der „Herbst der Ergebnisse“: Viel angekündigt, wenig geliefert?","author":"Brandstötter Wendelin","role":"Volontär","typ":"","id":"t:5533f7eb76a1e414"},
   {"foundAt":"2026-11-02T16:28:05.194Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Abfahrt ins Aus? Warum dem Skifahren die Jugend davonfährt","author":"Urban Tobias","role":"Redakteur","typ":"hat skifahren zukunft contra warum jugendliche sich nicht mehr interessieren honorar 19349 special type","id":"t:2e2326dcaca235b7"},
-  {"foundAt":"2026-11-02T16:28:05.194Z","notify":false,"reason":"Version 5 (> 3)","title":"Katze raus, Beeren tabu? Keine Panik!","author":"Uzsoy Rüya","role":"Volontärin","typ":"die vetmed uni wien fragt dich wie gefährlich sind krankheiten von tieren honorar 19375 special type","id":"t:f02f2aac052ccba9"},
-  {"foundAt":"2026-10-30T13:20:17.134Z","claimed":true,"reason":"geclaimt","title":"Rom im Oktober, weil der Juli zu heiß ist","author":"Sobielarski Chris Martin","role":"Volontär","version":3,"typ":"Honorar","id":"t:3ad9b765b61aca9a#v3"}
+  {"foundAt":"2026-11-02T16:28:05.194Z","notify":false,"reason":"Version 5 (> 3)","title":"Katze raus, Beeren tabu? Keine Panik!","author":"Uzsoy Rüya","role":"Volontärin","typ":"die vetmed uni wien fragt dich wie gefährlich sind krankheiten von tieren honorar 19375 special type","id":"t:f02f2aac052ccba9"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1000,7 +1000,8 @@
   "t:7003d256a539b172",
   "t:27886ed5413a6888",
   "t:a6446f66fa940555",
-  "t:d13d4559723e6e6c"
+  "t:d13d4559723e6e6c",
+  "t:bae0d1153149ac2b"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
