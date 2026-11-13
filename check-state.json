@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:17fadc760a2d2ba1#v1","rowId":"t:17fadc760a2d2ba1","at":1794584730432,"href":"/artikel/edit/segelfliegen-echte-leidenschaft-oder-nur-teureres-hobby-4700","title":"Segelfliegen – echte Leidenschaft oder nur ein teureres Hobby?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-13T15:45:30.504Z","claimed":true,"reason":"geclaimt","title":"Segelfliegen – echte Leidenschaft oder nur ein teureres Hobby?","author":"Wilhelm Lara","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:17fadc760a2d2ba1#v1"},
   {"foundAt":"2026-11-13T14:15:29.188Z","claimed":true,"reason":"geclaimt","title":"Von Bosnien in ein neues Zuhause","author":"varcar adin","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:eaff6c5cf372941d#v1"},
   {"foundAt":"2026-11-13T11:25:20.154Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Wie werde ich Pilot:in?","author":"Vamberger Maximilian","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:4e71a5f5f8b1fb83#v1"},
   {"foundAt":"2026-11-13T09:55:18.507Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Länger zum Bundesheer, lieber zum Zivildienst?","author":"Pell Elias","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:bae0d1153149ac2b#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"Warum gehören Mensch, Tier und Umwelt zusammen?","author":"Reci Arti","role":"Volontär","typ":"die vetmed uni wien fragt dich warum gehören mensch tier und umwelt zusammen honorar 19366 special type","id":"t:58b144451b05486e"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 1","title":"Früher war ich Kapitän – heute habe ich Angst vor Fehlern","author":"Teodosievski Vilim","role":"Volontär","typ":"","id":"t:0b2b3e22890e8fc5"},
   {"foundAt":"2026-11-02T16:28:05.194Z","notify":true,"reason":"Volontär*in, Version 1","title":"Warum Flamingos auf einem Bein schlafen.","author":"varcar adin","role":"Volontär","typ":"","id":"t:384058a45c9248e7"},
-  {"foundAt":"2026-11-02T16:28:05.194Z","notify":true,"reason":"Volontär*in, Version 1","title":"Social Media unter 14 Jahren: Österreichs geplantes Verbot steht vorerst auf Pause","author":"Remschnigg Leo","role":"Volontär","typ":"","id":"t:9d4c1f2c47ce9823"},
-  {"foundAt":"2026-11-02T16:28:05.194Z","notify":true,"reason":"Volontär*in, Version 1","title":"Der „Herbst der Ergebnisse“: Viel angekündigt, wenig geliefert?","author":"Brandstötter Wendelin","role":"Volontär","typ":"","id":"t:5533f7eb76a1e414"}
+  {"foundAt":"2026-11-02T16:28:05.194Z","notify":true,"reason":"Volontär*in, Version 1","title":"Social Media unter 14 Jahren: Österreichs geplantes Verbot steht vorerst auf Pause","author":"Remschnigg Leo","role":"Volontär","typ":"","id":"t:9d4c1f2c47ce9823"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1003,7 +1003,8 @@
   "t:d13d4559723e6e6c",
   "t:bae0d1153149ac2b",
   "t:4e71a5f5f8b1fb83",
-  "t:eaff6c5cf372941d"
+  "t:eaff6c5cf372941d",
+  "t:17fadc760a2d2ba1"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1271,6 +1272,7 @@
   "t:f8c6440f7d10fb04#v3",
   "t:7003d256a539b172#v3",
   "t:a6446f66fa940555#v3",
-  "t:eaff6c5cf372941d#v1"
+  "t:eaff6c5cf372941d#v1",
+  "t:17fadc760a2d2ba1#v1"
 ]
 }
