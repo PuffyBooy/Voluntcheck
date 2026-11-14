@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-14T09:50:21.934Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wir sind nicht allein","author":"Pill Anja","role":"Volontärin","typ":"","id":"t:551114ffbb087c9b"},
   {"foundAt":"2026-11-14T09:20:27.870Z","notify":true,"reason":"Volontär*in, Version 1","title":"Braucht es im Zeitalter von KI überhaupt noch ProgramiererInnen","author":"Burtscher Tanja","role":"Volontärin","typ":"","id":"t:a84b680d731f064f"},
   {"foundAt":"2026-11-13T17:55:22.130Z","notify":false,"reason":"Version 5 (> 3)","title":"Einmal wenden, bitte! Wenn aus Teig Österreichs Klassiker wird","author":"Schäfer Sofie","role":"Volontärin","typ":"koche ein rezept und mache daraus eine story sachpreis 20303 special type","id":"t:23452ad368528a44"},
   {"foundAt":"2026-11-13T15:45:30.504Z","claimed":true,"reason":"geclaimt","title":"Segelfliegen – echte Leidenschaft oder nur ein teureres Hobby?","author":"Wilhelm Lara","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:17fadc760a2d2ba1#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Warum schützt Impfen nicht nur dich?","author":"Vamberger Maximilian","role":"Redakteur","typ":"die vetmed uni wien fragt dich warum schützt impfen nicht nur dich honorar 19363 special type","id":"t:d9c1f25c3af97644"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Version 9 (> 3)","title":"Ist unser Essen wirklich sicher? Worauf wir beim Einkaufen und Kochen achten sollten","author":"Suppan Elena","role":"Volontärin","typ":"die vetmed uni wien fragt dich ist der veggie burger besser als das schnitzel honorar 19364 special type","id":"t:000b695a11458ca2"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Version 5 (> 3)","title":"Bringt der Klimawandel mehr Zecken und Gelsen?","author":"Blecher Rafael","role":"Volontär","typ":"die vetmed uni wien fragt dich bringt der klimawandel mehr zecken und gelsen honorar 19365 special type","id":"t:a99cdabecfcec6c4"},
-  {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"Warum gehören Mensch, Tier und Umwelt zusammen?","author":"Reci Arti","role":"Volontär","typ":"die vetmed uni wien fragt dich warum gehören mensch tier und umwelt zusammen honorar 19366 special type","id":"t:58b144451b05486e"},
-  {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 1","title":"Früher war ich Kapitän – heute habe ich Angst vor Fehlern","author":"Teodosievski Vilim","role":"Volontär","typ":"","id":"t:0b2b3e22890e8fc5"}
+  {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"Warum gehören Mensch, Tier und Umwelt zusammen?","author":"Reci Arti","role":"Volontär","typ":"die vetmed uni wien fragt dich warum gehören mensch tier und umwelt zusammen honorar 19366 special type","id":"t:58b144451b05486e"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1006,7 +1006,8 @@
   "t:eaff6c5cf372941d",
   "t:17fadc760a2d2ba1",
   "t:23452ad368528a44",
-  "t:a84b680d731f064f"
+  "t:a84b680d731f064f",
+  "t:551114ffbb087c9b"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
