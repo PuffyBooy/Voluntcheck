@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:ff12500e2926ee0d#v1","rowId":"t:ff12500e2926ee0d","at":1794673223615,"href":"/artikel/edit/trage-hier-einen-titel-ein-wie-influencer-den-traum-vom-schnellen-geld-verkaufen-4321","title":"Wie Influencer den Traum vom schnellen Geld verkaufen?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-14T16:20:23.680Z","claimed":true,"reason":"geclaimt","title":"Wie Influencer den Traum vom schnellen Geld verkaufen?","author":"Radlinger Otto","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:ff12500e2926ee0d#v1"},
   {"foundAt":"2026-11-14T16:10:32.109Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Schnitzelsemmel, große Pause und kleine Geschenke: Zu Besuch im Schulbuffet","author":"Urban Tobias","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:73e44d08c1f51b51#v1"},
   {"foundAt":"2026-11-14T14:50:25.473Z","claimed":true,"reason":"geclaimt","title":"Wir sind nicht allein","author":"Pill Anja","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:551114ffbb087c9b#v3"},
   {"foundAt":"2026-11-14T14:50:23.556Z","claimed":true,"reason":"geclaimt","title":"Der Baum am Innenrückspiegel","author":"Eccher Carina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:7833797c79056790#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Version 5 (> 3)","title":"Social Media: Wie beeinflusst es unseren Alltag?","author":"Zechner-Serschön Emelie","role":"Volontärin","typ":"","id":"t:c1322249e618574a"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"„Weg da, ich muss jetzt durch!“, heißt es heutzutage.","author":"Hwong Jasmin","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 19348 special type","id":"t:d3367f301972ec8c"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 1","title":"Schweden – mehr als nur ein schönes Urlaubsland","author":"Schäfer Sandra","role":"Volontärin","typ":"was ist dein lieblingsland thema 19350 special type","id":"t:3ea51c7ed8afea9d"},
-  {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"2 Euro extra pro Artikel: Wird Temu jetzt zu teuer für uns?","author":"Vamberger Maximilian","role":"Redakteur","typ":"","id":"t:feae8a90822fea4a"},
-  {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Warum schützt Impfen nicht nur dich?","author":"Vamberger Maximilian","role":"Redakteur","typ":"die vetmed uni wien fragt dich warum schützt impfen nicht nur dich honorar 19363 special type","id":"t:d9c1f25c3af97644"}
+  {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"2 Euro extra pro Artikel: Wird Temu jetzt zu teuer für uns?","author":"Vamberger Maximilian","role":"Redakteur","typ":"","id":"t:feae8a90822fea4a"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1008,7 +1008,8 @@
   "t:23452ad368528a44",
   "t:a84b680d731f064f",
   "t:551114ffbb087c9b",
-  "t:73e44d08c1f51b51"
+  "t:73e44d08c1f51b51",
+  "t:ff12500e2926ee0d"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1279,6 +1280,7 @@
   "t:eaff6c5cf372941d#v1",
   "t:17fadc760a2d2ba1#v1",
   "t:7833797c79056790#v1",
-  "t:551114ffbb087c9b#v3"
+  "t:551114ffbb087c9b#v3",
+  "t:ff12500e2926ee0d#v1"
 ]
 }
