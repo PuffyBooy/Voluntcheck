@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:7833797c79056790#v1","rowId":"t:7833797c79056790","at":1794667823492,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einem-gegenstand-der-dir-wichtig-ist-4351","title":"Der Baum am Innenrückspiegel"},{"key":"t:551114ffbb087c9b#v3","rowId":"t:551114ffbb087c9b","at":1794667825415,"href":"/artikel/edit/wir-sind-nicht-allein-887","title":"Wir sind nicht allein"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,8 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-14T14:50:25.473Z","claimed":true,"reason":"geclaimt","title":"Wir sind nicht allein","author":"Pill Anja","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:551114ffbb087c9b#v3"},
+  {"foundAt":"2026-11-14T14:50:23.556Z","claimed":true,"reason":"geclaimt","title":"Der Baum am Innenrückspiegel","author":"Eccher Carina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:7833797c79056790#v1"},
   {"foundAt":"2026-11-14T09:50:21.934Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wir sind nicht allein","author":"Pill Anja","role":"Volontärin","typ":"","id":"t:551114ffbb087c9b"},
   {"foundAt":"2026-11-14T09:20:27.870Z","notify":true,"reason":"Volontär*in, Version 1","title":"Braucht es im Zeitalter von KI überhaupt noch ProgramiererInnen","author":"Burtscher Tanja","role":"Volontärin","typ":"","id":"t:a84b680d731f064f"},
   {"foundAt":"2026-11-13T17:55:22.130Z","notify":false,"reason":"Version 5 (> 3)","title":"Einmal wenden, bitte! Wenn aus Teig Österreichs Klassiker wird","author":"Schäfer Sofie","role":"Volontärin","typ":"koche ein rezept und mache daraus eine story sachpreis 20303 special type","id":"t:23452ad368528a44"},
@@ -208,9 +210,7 @@
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 1","title":"Schweden – mehr als nur ein schönes Urlaubsland","author":"Schäfer Sandra","role":"Volontärin","typ":"was ist dein lieblingsland thema 19350 special type","id":"t:3ea51c7ed8afea9d"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"2 Euro extra pro Artikel: Wird Temu jetzt zu teuer für uns?","author":"Vamberger Maximilian","role":"Redakteur","typ":"","id":"t:feae8a90822fea4a"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Warum schützt Impfen nicht nur dich?","author":"Vamberger Maximilian","role":"Redakteur","typ":"die vetmed uni wien fragt dich warum schützt impfen nicht nur dich honorar 19363 special type","id":"t:d9c1f25c3af97644"},
-  {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Version 9 (> 3)","title":"Ist unser Essen wirklich sicher? Worauf wir beim Einkaufen und Kochen achten sollten","author":"Suppan Elena","role":"Volontärin","typ":"die vetmed uni wien fragt dich ist der veggie burger besser als das schnitzel honorar 19364 special type","id":"t:000b695a11458ca2"},
-  {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Version 5 (> 3)","title":"Bringt der Klimawandel mehr Zecken und Gelsen?","author":"Blecher Rafael","role":"Volontär","typ":"die vetmed uni wien fragt dich bringt der klimawandel mehr zecken und gelsen honorar 19365 special type","id":"t:a99cdabecfcec6c4"},
-  {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"Warum gehören Mensch, Tier und Umwelt zusammen?","author":"Reci Arti","role":"Volontär","typ":"die vetmed uni wien fragt dich warum gehören mensch tier und umwelt zusammen honorar 19366 special type","id":"t:58b144451b05486e"}
+  {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Version 9 (> 3)","title":"Ist unser Essen wirklich sicher? Worauf wir beim Einkaufen und Kochen achten sollten","author":"Suppan Elena","role":"Volontärin","typ":"die vetmed uni wien fragt dich ist der veggie burger besser als das schnitzel honorar 19364 special type","id":"t:000b695a11458ca2"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1276,6 +1276,8 @@
   "t:7003d256a539b172#v3",
   "t:a6446f66fa940555#v3",
   "t:eaff6c5cf372941d#v1",
-  "t:17fadc760a2d2ba1#v1"
+  "t:17fadc760a2d2ba1#v1",
+  "t:7833797c79056790#v1",
+  "t:551114ffbb087c9b#v3"
 ]
 }
