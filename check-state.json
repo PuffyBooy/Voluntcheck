@@ -12,6 +12,7 @@
 "profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1794765028363}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-15T18:25:23.096Z","claimed":false,"reason":"Version 5 (> 2)","title":"Wie Influencer den Traum vom schnellen Geld verkaufen","author":"Radlinger Otto","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:f076e245a88d01e8#v5"},
   {"foundAt":"2026-11-15T17:50:28.367Z","claimed":false,"reason":"Goldstern-Autor*in (1 Goldstern)","title":"Karlos Nasar: 22 Jahre alt und schon der vierte Weltmeistertitel","author":"Atanassova Kristin","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:7cf286e1539f5d75#v1"},
   {"foundAt":"2026-11-15T16:55:21.494Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wer schützt uns vor unsicheren Lebensmitteln?","author":"Böjtös David","role":"Volontär","version":1,"typ":"Honorar","id":"t:033a8949b1ea3343#v1"},
   {"foundAt":"2026-11-15T16:30:46.848Z","claimed":true,"reason":"geclaimt","title":"Wie es ist, Katzen zu fotografieren","author":"Gianfrate Francesca","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:514b0faca9200a29#v3"},
@@ -210,8 +211,7 @@
   {"foundAt":"2026-11-02T16:41:23.055Z","claimed":true,"reason":"geclaimt","title":"Wir sagen „Tacheles“ – aber hören wir jüdischen Mitschülern zu?","author":"Schmidt Sarah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:f510bfa3cebcbd5d#v1"},
   {"foundAt":"2026-11-02T16:30:29.521Z","claimed":false,"reason":"Version 5 (> 3)","title":"HILFE, Oma wird verwirrt!","author":"Ortner Anna Valentina","role":"Volontärin","version":5,"typ":"Honorar","id":"t:8ec6b4fe3d3619af#v5"},
   {"foundAt":"2026-11-02T16:29:58.542Z","claimed":true,"reason":"geclaimt","title":"Ein „Bitte“ für Fremde, schlechte Laune für die Liebsten","author":"Schäfer Sofie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:943cde74446a35e3#v3"},
-  {"foundAt":"2026-11-02T16:29:56.674Z","claimed":true,"reason":"geclaimt","title":"Fünf Minuten TikTok – und plötzlich ist eine Stunde weg","author":"Teodosievski Vilim","role":"Volontär","version":3,"typ":"Honorar","id":"t:70c3e9ec5feea033#v3"},
-  {"foundAt":"2026-11-02T16:29:54.909Z","claimed":true,"reason":"geclaimt","title":"Fußball – Warum dieser Sport für Jugendliche so besonders ist","author":"Dittrich Louis","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:b58215b6613b6dbf#v3"}
+  {"foundAt":"2026-11-02T16:29:56.674Z","claimed":true,"reason":"geclaimt","title":"Fünf Minuten TikTok – und plötzlich ist eine Stunde weg","author":"Teodosievski Vilim","role":"Volontär","version":3,"typ":"Honorar","id":"t:70c3e9ec5feea033#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1019,7 +1019,8 @@
   "t:ac0191d2e24f8012",
   "t:f95e8f677125ddad",
   "t:033a8949b1ea3343",
-  "t:7cf286e1539f5d75"
+  "t:7cf286e1539f5d75",
+  "t:f076e245a88d01e8"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
