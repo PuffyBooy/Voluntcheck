@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:ac0191d2e24f8012#v3","rowId":"t:ac0191d2e24f8012","at":1794758222225,"href":"/artikel/edit/james-rodriguez-vom-kleinen-fussballtalent-zum-weltstar-3952","title":"James Rodríguez – Vom kleinen Fußballtalent zum Weltstar"},{"key":"t:514b0faca9200a29#v3","rowId":"t:514b0faca9200a29","at":1794760246787,"href":"/artikel/edit/wie-es-ist-katzen-zu-fotografieren-547","title":"Wie es ist, Katzen zu fotografieren"}],
+"active": [{"key":"t:514b0faca9200a29#v3","rowId":"t:514b0faca9200a29","at":1794760246787,"href":"/artikel/edit/wie-es-ist-katzen-zu-fotografieren-547","title":"Wie es ist, Katzen zu fotografieren"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-15T16:55:21.494Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wer schützt uns vor unsicheren Lebensmitteln?","author":"Böjtös David","role":"Volontär","version":1,"typ":"Honorar","id":"t:033a8949b1ea3343#v1"},
   {"foundAt":"2026-11-15T16:30:46.848Z","claimed":true,"reason":"geclaimt","title":"Wie es ist, Katzen zu fotografieren","author":"Gianfrate Francesca","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:514b0faca9200a29#v3"},
   {"foundAt":"2026-11-15T16:01:34.814Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Türkis am Handgelenk","author":"Vamberger Maximilian","role":"Redakteur","version":1,"typ":"Honorar","id":"t:f95e8f677125ddad#v1"},
   {"foundAt":"2026-11-15T15:57:02.284Z","claimed":true,"reason":"geclaimt","title":"James Rodríguez – Vom kleinen Fußballtalent zum Weltstar","author":"Böjtös David","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:ac0191d2e24f8012#v3"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-11-02T16:29:58.542Z","claimed":true,"reason":"geclaimt","title":"Ein „Bitte“ für Fremde, schlechte Laune für die Liebsten","author":"Schäfer Sofie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:943cde74446a35e3#v3"},
   {"foundAt":"2026-11-02T16:29:56.674Z","claimed":true,"reason":"geclaimt","title":"Fünf Minuten TikTok – und plötzlich ist eine Stunde weg","author":"Teodosievski Vilim","role":"Volontär","version":3,"typ":"Honorar","id":"t:70c3e9ec5feea033#v3"},
   {"foundAt":"2026-11-02T16:29:54.909Z","claimed":true,"reason":"geclaimt","title":"Fußball – Warum dieser Sport für Jugendliche so besonders ist","author":"Dittrich Louis","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:b58215b6613b6dbf#v3"},
-  {"foundAt":"2026-11-02T16:29:53.146Z","claimed":true,"reason":"geclaimt","title":"„Weg da, ich muss jetzt durch!“, heißt es heutzutage.","author":"Hwong Jasmin","role":"Volontärin","version":3,"typ":"Honorar","id":"t:d3367f301972ec8c#v3"},
-  {"foundAt":"2026-11-02T16:29:51.380Z","claimed":true,"reason":"geclaimt","title":"Was beim Händeschütteln wirklich den Besitzer wechselt","author":"Eccher Carina","role":"Volontärin","version":3,"typ":"Honorar","id":"t:aa09f1f52a414ef5#v3"}
+  {"foundAt":"2026-11-02T16:29:53.146Z","claimed":true,"reason":"geclaimt","title":"„Weg da, ich muss jetzt durch!“, heißt es heutzutage.","author":"Hwong Jasmin","role":"Volontärin","version":3,"typ":"Honorar","id":"t:d3367f301972ec8c#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1016,7 +1016,8 @@
   "t:514b0faca9200a29",
   "t:7f13b0c1a2964913",
   "t:ac0191d2e24f8012",
-  "t:f95e8f677125ddad"
+  "t:f95e8f677125ddad",
+  "t:033a8949b1ea3343"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
