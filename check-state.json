@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-15T14:00:22.487Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wie es ist, Katzen zu fotografieren","author":"Gianfrate Francesca","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:514b0faca9200a29#v1"},
   {"foundAt":"2026-11-15T13:50:18.205Z","claimed":true,"reason":"geclaimt","title":"Wie Influencer den Traum vom schnellen Geld verkaufen?","author":"Radlinger Otto","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:ff12500e2926ee0d#v3"},
   {"foundAt":"2026-11-15T13:30:18.937Z","claimed":true,"reason":"geclaimt","title":"Endlich scharf sehen!","author":"Al Mashhadani Daniah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:7d384b0df8384ee1#v1"},
   {"foundAt":"2026-11-15T13:20:16.478Z","claimed":true,"reason":"geclaimt","title":"Rauchen und Vapen -Meine persönliche Meinung und Erfahrungen","author":"Fuchs Matthias","role":"Volontär","version":3,"typ":"Honorar","id":"t:ca3b7b4fd25d570f#v3"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"Pflanzen, die mehr können, als man denkt","author":"Schäfer Sandra","role":"Volontärin","typ":"was alle in deiner klasse wissen sollten thema 19319 special type","id":"t:621157b3fb52cff9"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 1","title":"True Crime: was faszioneirt uns daran?","author":"menghin lilli","role":"Volontärin","typ":"","id":"t:0d3941f64a4ee665"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"Was beim Händeschütteln wirklich den Besitzer wechselt","author":"Eccher Carina","role":"Volontärin","typ":"die vetmed uni wien fragt dich was tauschen wir bei jedem handschlag aus honorar 19331 special type","id":"t:aa09f1f52a414ef5"},
-  {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"Fünf Minuten TikTok – und plötzlich ist eine Stunde weg","author":"Teodosievski Vilim","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 19334 special type","id":"t:70c3e9ec5feea033"},
-  {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 1","title":"One Health: Die Gesundheit von Mensch, Tier und Umwelt ist untrennbar","author":"Stregl Jannis","role":"Volontär","typ":"die vetmed uni wien fragt dich warum gehören mensch tier und umwelt zusammen honorar 19328 special type","id":"t:840809aa5a1da922"}
+  {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"Fünf Minuten TikTok – und plötzlich ist eine Stunde weg","author":"Teodosievski Vilim","role":"Volontär","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 19334 special type","id":"t:70c3e9ec5feea033"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1012,7 +1012,8 @@
   "t:ff12500e2926ee0d",
   "t:3901844d5c6c04c2",
   "t:ca3b7b4fd25d570f",
-  "t:7d384b0df8384ee1"
+  "t:7d384b0df8384ee1",
+  "t:514b0faca9200a29"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
