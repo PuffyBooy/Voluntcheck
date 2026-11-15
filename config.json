@@ -8,9 +8,8 @@
     "modell": "claude-opus-5-5",
     "aufwand": "high",
     "richtlinien": [
-      "prompts/ki-textkorrektur-richtlinien.md",
-      "prompts/perfekter-text-campus-a-college.md",
-      "prompts/campus-a-college-textabarbeitung.md"
+      "prompts/kontrollregeln.md",
+      "prompts/perfekter-text-campus-a-college.md"
     ]
   },
   "medUni": {
