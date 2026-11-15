@@ -285,14 +285,25 @@ async function signalReview() {
   const removed = history.prune(STATE_DIR);
   if (removed) console.log(`${removed} alte Textversion(en) gelöscht (älter als 180 Tage)`);
   if (!KORRIGIEREN || !process.env.GITHUB_OUTPUT) return;
-  // Alex' Texte brauchen seinen API-Key (Secret), die von Mitgliedern mit Kontrollieren deren eigenen (aus dem Geldfass)
+  // Alex' Texte brauchen seinen Claude-Key (Secret ANTHROPIC_API_KEY oder im Geldfass gespeichert), die von Mitgliedern
+  // mit Kontrollieren deren eigenen (aus dem Geldfass). Team-Liste noch nicht geladen (Turbo) → jetzt lesen (nur lesen).
   const offen = history.queue(STATE_DIR);
-  const fuerAlex = process.env.HAS_REVIEW_KEY === 'true' && offen.some((x) => !x.owner);
-  const fuerTeam = team.enabled() && offen.some((x) => x.owner);
-  if (!fuerAlex && !fuerTeam) return;
+  if (turboActive && team.enabled() && !team.loaded() && offen.length) await team.load();
+  const alexKey = process.env.HAS_REVIEW_KEY === 'true' || team.hasOwnerAnthropicKey();
+  const fuerAlex = alexKey && offen.some((x) => !x.owner);
   const TK = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8')).textkontrolle;
+  // Alex' Einstellungen aus dem Geldfass (z. B. Dollar-Limit) gehen config.json vor
+  const ALEX = { ...TK, ...team.ownerTextkontrolle() };
+  // Mitglied mit erreichtem eigenem Monatslimit: nur noch anstoßen, solange der Hinweis an die Person aussteht
+  const tkLimit = (id) => {
+    const m = team.mitglied(id);
+    const t = m && team.textkontrolle(m);
+    return !!t && !!budget.personLimitReached(STATE_DIR, id, t.maxDollarProMonat) && budget.personLimitGemeldet(STATE_DIR, id);
+  };
+  const fuerTeam = team.enabled() && offen.some((x) => x.owner && !tkLimit(x.owner));
+  if (!fuerAlex && !fuerTeam) return;
   // Dollar-Limit nur für Alex' Texte, Minuten-Limit für alle (es ist Alex' Runner bzw. Actions-Kontingent)
-  const limit = fuerAlex ? budget.limitReached(STATE_DIR, TK) : '';
+  const limit = fuerAlex ? budget.limitReached(STATE_DIR, ALEX) : '';
   const teamWeiter = fuerTeam && !budget.minutesReached(STATE_DIR, TK);
   if (limit) {
     // Monatslimit: nur noch claimen. Einmal pro Monat Bescheid geben.
@@ -304,7 +315,7 @@ async function signalReview() {
     });
     if (first)
       await notify(
-        { title: '⏸️ Textkontrolle pausiert (Monatslimit)', message: `${limit}. Bis Monatsende wird nur noch geclaimt. Limits in config.json (maxDollarProMonat, maxMinutenProMonat).`, tags: ['pause_button'], priority: 3 },
+        { title: '⏸️ Textkontrolle pausiert (Monatslimit)', message: `${limit}. Bis Monatsende wird nur noch geclaimt. Limits im Geldfass (Steuerzentrale → Einstellungen → Textkontrolle) bzw. config.json (maxDollarProMonat, maxMinutenProMonat).`, tags: ['pause_button'], priority: 3 },
         []
       );
     if (!teamWeiter) return;
@@ -469,7 +480,8 @@ async function claimForTeam(rows, lauf, state, claimed, taken, problems) {
       lauf.login.get(m.id).claims++;
       state.active.push({ key: claimKey(r), rowId: rowId(r), at: Date.now(), href: editHref(r), title: r.title, owner: m.id, ownerName: m.name });
       // Kontrollieren (Recht im Geldfass, eigener Claude-Key): wie bei Alex auslesen und zur Prüfung vormerken – mit owner
-      if (m.korrigieren) remember(r, res, problems, m);
+      // nur mit eigenen Kontroll-Richtlinien (tkPrompt) – Mitglieder werden nie nach Alex' Regeln geprüft
+      if (m.korrigieren && team.textkontrolle(m).promptOk) remember(r, res, problems, m);
     }
     console.log(`${res.ok ? '✅ geclaimt' : '⚠️ nicht geclaimt'} für ${m.name}: ${r.title} – ${JSON.stringify({ status: res.status, path: res.finalPath, notice: res.notice, locked: res.lockedByOther, form: res.hasForm, error: res.error })}`);
     state.articles.unshift({
