@@ -1,7 +1,7 @@
 # Volontärs-Alarm · campus a college
 
 **Auto-Claim:** Sobald in der Artikelverwaltung ein neuer **ausstehender** Text einer **Volontärin oder eines
-Volontärs** liegt (**Version 1–3**, Typ egal – auch Honorar/Sachpreis), ruft die App die Bearbeiten-Seite auf. Damit ist
+Volontärs** liegt (**Version 1–2**, Typ egal – auch Honorar/Sachpreis), ruft die App die Bearbeiten-Seite auf. Damit ist
 der Text **eine Stunde für dich reserviert**. Danach kommt eine Nachricht aufs Handy:
 „✅ Geclaimt: <Titel>“ – oder „⚠️ Nicht geclaimt: <Titel>“ mit Grund (z. B. jemand anders bearbeitet ihn gerade).
 
@@ -9,10 +9,12 @@ der Text **eine Stunde für dich reserviert**. Danach kommt eine Nachricht aufs 
 |---|---|
 | Ausstehende Texte | Artikelverwaltung `/artikel`, Status „Ausstehend“ (Login nötig) |
 | Volontär*in? | Rang in der Spalte Autor (sonst öffentliches Profil) |
-| Version | Titel-Spalte („… \| Version 2“) – ab Version 4 wird nicht geclaimt |
+| Version | Titel-Spalte („… \| Version 2“) – ab Version 3 wird nicht geclaimt (Kontrollregeln: vor allem Erst-, bei Bedarf Zweitversionen; Repo-Variable `MAX_VERSION` ändert das) |
 | Typ | Spalte Typ – wird nur angezeigt, nicht gefiltert |
 
-Nicht geclaimt werden: Redakteur*innen, Version 4+, Personen in `ignored-authors.txt`, unbekannter Rang.
+Nicht geclaimt werden: Redakteur*innen, Version 3+, Personen in `ignored-authors.txt`, unbekannter Rang und
+**Goldstern-Autor*innen** (Redaktionsansage 30.10.2026 – Goldsterne aus dem öffentlichen Profil, 3 Tage gemerkt; ist das
+Profil nicht lesbar, claimt der Bot trotzdem und die Textkontrolle weist darauf hin).
 Texte von Schulen in `ignored-schools.txt` (Schulkolleg*innen, derzeit Sacré Cœur) claimt der Bot für niemanden – auch nicht
 im Turbo und nicht fürs Team – und meldet sie auch nicht.
 Jede Version eines Texts wird höchstens einmal geclaimt.
@@ -30,7 +32,7 @@ Jede Version eines Texts wird höchstens einmal geclaimt.
 ### ⚡ Turbo (auf Knopfdruck)
 
 Für eine Weile (Standard 10 Min., wählbar 5 bis 120 Min.) prüft der Bot **alle 30 Sekunden** und claimt **sofort jeden** passenden
-Text – **ohne Gleichzeitig-Limit** (höchstens 10 pro Turbo). Regeln sonst wie immer (Volontär*in, bis Version 3, Ausschlussliste).
+Text – **ohne Gleichzeitig-Limit** (höchstens 10 pro Turbo). Regeln sonst wie immer (Volontär*in, bis Version 2, Ausschlüsse).
 Du bekommst „⚡ Turbo an“ und am Ende „⚡ Turbo aus – N geclaimt“. Läuft auch außerhalb des Zeitfensters und unabhängig
 vom Prüf-Takt (siehe „⏱️ Prüf-Takt“).
 Kostet so viele GitHub-Minuten, wie er läuft (60 Min. Turbo ≈ 60 Minuten vom Kontingent – die normalen Prüfungen alle
@@ -109,6 +111,21 @@ gespeicherten Token aus dem Browser. Solange Pages noch an ist, leitet sie alte 
 in älteren ntfy-Nachrichten (`…/?id=18182-v1`) öffnet direkt die Prüfung im Geldfass, `?seite=freigabe` /
 `?seite=honorar` den passenden Reiter. Pages kann abgeschaltet werden (siehe „Einmal einrichten“) – danach gehen nur
 diese alten Links nicht mehr.
+
+### 📋 Kontrollregeln (Stand 15.11.2026)
+
+Die Textkontrolle prüft nach `prompts/kontrollregeln.md` (alle Kontroll-, Feedback- und Arbeitsregeln; gehen den älteren
+Richtlinien vor) und `prompts/perfekter-text-campus-a-college.md` (Goldstern-Checkliste). Neu dabei: hohe Schwelle fürs
+Zurückweisen, KI-Nutzung im Feedback nie ansprechen, Vetmeduni-Podcast-Pflicht, Lieblings-Ding nur mit Selfie. Die
+Prüfung schlägt zusätzlich weitere Tags vor (`atbo`, „Das solltet ihr lesen“, „Topstory“) und markiert
+**Aufmacher-Kandidaten** – dafür kommt eine eigene ntfy-Nachricht „📰 Aufmacher-Kandidat“ (Betreff: Aufmacher, Link an die
+Redaktion schicken). Ausgelassen werden Goldstern-Autor*innen, Michelle Schuh und das Sacré Coeur (siehe oben).
+
+**Abrechnung:** Nach jedem ausgeführten Zurückweisen/Veröffentlichen meldet der Bot den Artikel bei
+campus-a-anerkennung.at (`/api/redigiertMelden`, 2 € je Bearbeitung, jeder Artikel zählt pro Monat einmal) und schreibt
+das Ergebnis in die Bestätigung aufs Handy. Dafür einmal den persönlichen Schlüssel als **Secret
+`ANERKENNUNG_SCHLUESSEL`** anlegen (GitHub → Settings → Secrets and variables → Actions). Ohne Secret wird nichts
+gemeldet. Der Schlüssel steht nie im Code oder Log.
 
 ### ✅ Freigabe per Knopf (Zurückweisen / Veröffentlichen)
 

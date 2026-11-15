@@ -11,6 +11,7 @@ const admin = require('./lib/admin');
 const ntfy = require('./lib/ntfy');
 const history = require('./lib/history');
 const honorarnote = require('./lib/honorarnote');
+const anerkennung = require('./lib/anerkennung');
 const execute = require('./lib/execute');
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
@@ -157,11 +158,21 @@ async function main() {
     aktion: aktion === 'veroeffentlichen' ? 'Veröffentlicht' : 'Zurückgewiesen',
   });
   console.log(`✔ ${aktion === 'veroeffentlichen' ? 'Veröffentlicht' : 'Zurückgewiesen'}: ${titel} · ${changes.join(' | ')}`);
+  // Abrechnung bei campus-a-anerkennung.at (ohne Nachfrage, wie in den Kontrollregeln). Fehler stoppen die Freigabe nicht.
+  let gemeldet = '';
+  if (anerkennung.enabled())
+    gemeldet = await anerkennung
+      .melden(review.newsId, titel)
+      .then(({ neu }) => (neu ? '\n💶 Abrechnung gemeldet' : '\n💶 Diesen Monat schon gemeldet'))
+      .catch((e) => {
+        console.error('Abrechnung nicht gemeldet:', e.message);
+        return `\n⚠️ Abrechnung nicht gemeldet (${e.message}) – bitte selbst nachtragen`;
+      });
   if (ntfy.enabled())
     await ntfy
       .send({
         title: `${aktion === 'veroeffentlichen' ? '✅ Veröffentlicht' : '↩️ Zurückgewiesen'}: ${titel}`.slice(0, 200),
-        message: `${review.autor.name} · Runde ${review.version}${korr ? ` · ${korr} Korrektur(en)` : ''}` +
+        message: `${review.autor.name} · Runde ${review.version}${korr ? ` · ${korr} Korrektur(en)` : ''}${gemeldet}` +
           (variante === 'goldstern' ? `\n⭐ Jetzt der Redaktion empfehlen: ${snap.editLink}\n${r.goldstern_empfehlung || ''}` : ''),
         click: stateLink(`pruefungen/${base}.md`),
         tags: ['white_check_mark'],

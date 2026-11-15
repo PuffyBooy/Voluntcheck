@@ -94,6 +94,7 @@ function markdown(p) {
   lines.push(`- Textsorte: ${r.textsorte}`);
   lines.push(`- Co-Autor*innen eintragen: ${r.co_autoren.length ? r.co_autoren.join(', ') : '–'}${a.coAutorenVorschlag ? ` (Vorschlag im Feld: „${a.coAutorenVorschlag}“)` : ''}`);
   lines.push(`- Notizen am Textende (werden vor dem Veröffentlichen gelöscht): ${r.notizen_am_textende.length ? r.notizen_am_textende.map((n) => `„${n}“`).join(' · ') : '–'}`);
+  if ((r.tags_empfehlung || []).length || r.aufmacher_kandidat) lines.push(`- Weitere Tags (Vorschlag): ${(r.tags_empfehlung || []).join(', ') || '–'}${r.aufmacher_kandidat ? ' · 📰 Aufmacher-Kandidat' : ''}`);
   lines.push(`- Tag „Best of campus a college“: ${r.tag_best_of ? 'ja' : 'nein'} · Goldstern: ${({ KANDIDAT: 'Kandidat (siehe oben)', POTENZIAL: 'Potenzial, noch nicht' })[r.goldstern_einschaetzung] || (r.goldstern_kandidat ? 'Kandidat' : 'nein')}`);
   if (r.kategorie_hinweis) lines.push(`- Kategorie: ${r.kategorie_hinweis}`);
   if (p.hinweise.length) lines.push('', '## Hinweise des Bots', '', ...p.hinweise.map((h) => `- ${h}`));
@@ -135,6 +136,8 @@ async function pruefe(item) {
   };
   if (snap.version > 1 && !a.fruehereRueckmeldungen.length && !a.kommentarfelder.zurueckweisen)
     hinweise.push(`Runde ${snap.version}, aber kein früheres Feedback auf der Seite gefunden – bitte eine Bearbeiten-Seite einer Zweitversion mit „Seite erfassen“ schicken, damit es erkannt wird.`);
+  // Kontrollregeln: Goldstern-Autor*innen auslassen (der Bot claimt sie normalerweise gar nicht erst)
+  if (prof && prof.goldsterne > 0) hinweise.push(`Goldstern-Autor*in (${prof.goldsterne} Goldstern${prof.goldsterne === 1 ? '' : 'e'}) – laut Kontrollregeln auslassen, nicht redigieren.`);
   const medUni = medUniInfo(a, prof);
   if (medUni && medUni.teilnahmeberechtigt === null) hinweise.push('Med Uni: Bundesland der Schule unbekannt – bitte selbst prüfen.');
   // Nur Feedback, das wirklich bei der Person angekommen ist. Dry-Run-Vorschläge hat sie nie gesehen.
@@ -208,6 +211,10 @@ async function pruefe(item) {
     if (medUni && medUni.teilnahmeberechtigt === false)
       await ntfy
         .send({ title: `🚫 Med Uni: nicht teilnahmeberechtigt – ${a.titel}`.slice(0, 200), message: `${autor.name} · ${medUni.schule} · ${medUni.bundesland}\nNichts gelöscht – bitte selbst entscheiden.`, click: snap.editLink, tags: ['no_entry'], priority: 4 })
+        .catch((e) => console.error('ntfy:', e.message));
+    if (r.aufmacher_kandidat)
+      await ntfy
+        .send({ title: `📰 Aufmacher-Kandidat: ${a.titel}`.slice(0, 200), message: `Betreff: Aufmacher – ${autor.name}${r.tags_empfehlung.length ? ` · Tag-Vorschlag: ${r.tags_empfehlung.join(', ')}` : ''}\nLink an die Redaktion schicken.`, click: snap.editLink, tags: ['newspaper'], priority: 3, actions: [{ action: 'view', label: 'Text öffnen', url: snap.editLink }, { action: 'view', label: 'Freigabe', url: freigabeLink(base) }] })
         .catch((e) => console.error('ntfy:', e.message));
     if (r.goldstern_kandidat && !(a.honorar ?? /Honorar/.test(a.typ)))
       await ntfy

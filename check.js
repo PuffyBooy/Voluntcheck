@@ -15,6 +15,7 @@ const article = require('./lib/article');
 const history = require('./lib/history');
 const budget = require('./lib/budget');
 const team = require('./lib/team');
+const profile = require('./lib/profile');
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const STATE_FILE = path.join(STATE_DIR, 'check-state.json');
@@ -36,7 +37,7 @@ const MODE = (() => {
 })();
 const AUTO_CLAIM = process.env.AUTO_CLAIM !== 'false' && (MODE === 'korrigieren' || MODE === 'claimen');
 const KORRIGIEREN = MODE === 'korrigieren';
-const MAX_VERSION = +(process.env.MAX_VERSION || 3); // Version 1–3 claimen, ab 4 nicht
+const MAX_VERSION = +(process.env.MAX_VERSION || 2); // Kontrollregeln: vor allem Erstversionen, bei Bedarf Zweitversionen – ab 3 nicht
 // Einstellungen von der Steuerzentrale (einstellungen.json im Branch state, Workflow „Bot-Einstellung“) – einmal lesen.
 const SETTINGS = (() => {
   try {
@@ -105,6 +106,7 @@ function load() {
     teamPause: s.teamPause || {}, // { id: { bis, credUpdatedAt } } – nach Login-Fehler pausiert
     teamNotified: s.teamNotified || [], // claimKeys, die dem Team schon gemeldet wurden
     alexNotified: s.alexNotified || [], // claimKeys, für die du bei „Claimen für dich aus“ den Alarm schon hast
+    profile: s.profile || {}, // { profilUrl: { goldsterne, schule, at } } – aus dem öffentlichen Profil, PROFIL_TTL gemerkt
   };
 }
 
@@ -126,7 +128,7 @@ function save(state) {
 "teamRR": ${JSON.stringify(state.teamRR)},
 "teamPause": ${JSON.stringify(state.teamPause)},
 "teamNotified": ${lines(state.teamNotified)},
-${state.alexNotified.length ? `"alexNotified": ${lines(state.alexNotified)},\n` : ''}"roles": ${JSON.stringify(state.roles, null, 0)},
+${state.alexNotified.length ? `"alexNotified": ${lines(state.alexNotified)},\n` : ''}${Object.keys(state.profile).length ? `"profile": ${JSON.stringify(state.profile, null, 0)},\n` : ''}"roles": ${JSON.stringify(state.roles, null, 0)},
 "articles": ${lines(state.articles)},
 "pendingSeen": ${lines(state.pendingSeen)},
 "claimed": ${lines(state.claimed)}
@@ -192,6 +194,28 @@ const IGNORED_SCHOOLS = (() => {
     return [];
   }
 })();
+const PROFIL_TTL = 3 * 24 * 3600 * 1000; // Goldsterne/Schule aus dem Profil 3 Tage merken
+/**
+ * Goldsterne und Schule aus dem öffentlichen Profil (gemerkt). null = nicht lesbar – dann entscheidet der Bot ohne
+ * (die Textkontrolle sieht das Profil später noch einmal und weist auf eine Goldstern-Autor*in hin).
+ */
+async function profilOf(r, state) {
+  if (!r.profile) return null;
+  for (const [k, v] of Object.entries(state.profile)) if (!(Date.now() - v.at < PROFIL_TTL)) delete state.profile[k];
+  const cached = state.profile[r.profile];
+  if (cached) return cached;
+  const p = await profile.fetchBasics(r.profile).catch(() => null);
+  await new Promise((res) => setTimeout(res, 300)); // Seite nicht belasten
+  if (!p) return null;
+  return (state.profile[r.profile] = { goldsterne: p.goldsterne, schule: p.schule, at: Date.now() });
+}
+/** Auslassen laut Kontrollregeln (gilt für alle): Goldstern-Autor*innen und Schulen aus ignored-schools.txt (auch laut Profil). */
+async function profilAusschluss(r, state) {
+  const p = await profilOf(r, state);
+  if (p && p.goldsterne > 0) return `Goldstern-Autor*in (${p.goldsterne} Goldstern${p.goldsterne === 1 ? '' : 'e'})`;
+  if (p && p.schule && schuleAusgeschlossen({ school: p.schule })) return 'Schule ausgeschlossen (ignored-schools.txt, laut Profil)';
+  return '';
+}
 // Ohne Leerzeichen verglichen, damit auch „Sacrécoeur“ oder „Sacre-Coeur“ passt
 const schuleAusgeschlossen = (r) => !!r.school && IGNORED_SCHOOLS.some((k) => schoolKey(r.school).replace(/ /g, '').includes(k.replace(/ /g, '')));
 
@@ -203,6 +227,8 @@ async function decide(r, state) {
   if (r.version > MAX_VERSION) return { notify: false, reason: `Version ${r.version} (> ${MAX_VERSION})`, role: r.listRole || '' };
   const role = await roleOf(r, state);
   if (role && !/^volont[äa]r/i.test(role)) return { notify: false, reason: `${role}, kein*e Volontär*in`, role };
+  const aus = await profilAusschluss(r, state);
+  if (aus) return { notify: false, reason: aus, role };
   return { notify: true, reason: 'Volontär*in, Version ' + (r.version || '?') + (role ? '' : ' (Rang unbekannt)'), role };
 }
 
@@ -215,6 +241,8 @@ async function claimDecision(r, state) {
   if (!role) return { claim: false, reason: 'Rang unbekannt', role };
   if (!/^volont[äa]r/i.test(role)) return { claim: false, reason: `${role}, kein*e Volontär*in`, role };
   if (!editHref(r)) return { claim: false, reason: 'kein Bearbeiten-Link', role };
+  const aus = await profilAusschluss(r, state);
+  if (aus) return { claim: false, reason: aus, role };
   return { claim: true, reason: 'Volontär*in, Version ' + (r.version || '?'), role };
 }
 
