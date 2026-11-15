@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:a84b680d731f064f#v3","rowId":"t:a84b680d731f064f","at":1794741623915,"href":"/artikel/edit/braucht-es-im-zeitalter-von-ki-ueberhaupt-noch-prgramiererinnen-4337","title":"Braucht es im Zeitalter von KI überhaupt noch ProgramiererInnen"}],
+"active": [{"key":"t:3901844d5c6c04c2#v1","rowId":"t:3901844d5c6c04c2","at":1794745820771,"href":"/artikel/edit/warum-jedermann-ein-lied-fuer-jeden-ist-der-schon-einmal-loslassen-musste-432","title":"Warum ,,Jedermann\" ein Lied für jeden ist, der schon einmal loslassen musste"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -11,6 +11,7 @@
 ],
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-15T12:30:20.836Z","claimed":true,"reason":"geclaimt","title":"Warum ,,Jedermann\" ein Lied für jeden ist, der schon einmal loslassen musste","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:3901844d5c6c04c2#v1"},
   {"foundAt":"2026-11-15T11:20:23.983Z","claimed":true,"reason":"geclaimt","title":"Braucht es im Zeitalter von KI überhaupt noch ProgramiererInnen","author":"Burtscher Tanja","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:a84b680d731f064f#v3"},
   {"foundAt":"2026-11-14T17:30:28.736Z","claimed":true,"reason":"geclaimt","title":"Der Baum am Innenrückspiegel","author":"Eccher Carina","role":"Volontärin","version":3,"typ":"Honorar","id":"t:7833797c79056790#v3"},
   {"foundAt":"2026-11-14T16:20:23.680Z","claimed":true,"reason":"geclaimt","title":"Wie Influencer den Traum vom schnellen Geld verkaufen?","author":"Radlinger Otto","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:ff12500e2926ee0d#v1"},
@@ -209,8 +210,7 @@
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 1","title":"One Health: Die Gesundheit von Mensch, Tier und Umwelt ist untrennbar","author":"Stregl Jannis","role":"Volontär","typ":"die vetmed uni wien fragt dich warum gehören mensch tier und umwelt zusammen honorar 19328 special type","id":"t:840809aa5a1da922"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"Fußball – Warum dieser Sport für Jugendliche so besonders ist","author":"Dittrich Louis","role":"Volontär","typ":"","id":"t:b58215b6613b6dbf"},
   {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"Ein „Bitte“ für Fremde, schlechte Laune für die Liebsten","author":"Schäfer Sofie","role":"Volontärin","typ":"","id":"t:943cde74446a35e3"},
-  {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Version 5 (> 3)","title":"Social Media: Wie beeinflusst es unseren Alltag?","author":"Zechner-Serschön Emelie","role":"Volontärin","typ":"","id":"t:c1322249e618574a"},
-  {"foundAt":"2026-11-02T16:28:05.195Z","notify":true,"reason":"Volontär*in, Version 3","title":"„Weg da, ich muss jetzt durch!“, heißt es heutzutage.","author":"Hwong Jasmin","role":"Volontärin","typ":"erzähle von einer beobachtungen die du gemacht hast honorar 19348 special type","id":"t:d3367f301972ec8c"}
+  {"foundAt":"2026-11-02T16:28:05.195Z","notify":false,"reason":"Version 5 (> 3)","title":"Social Media: Wie beeinflusst es unseren Alltag?","author":"Zechner-Serschön Emelie","role":"Volontärin","typ":"","id":"t:c1322249e618574a"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1009,7 +1009,8 @@
   "t:a84b680d731f064f",
   "t:551114ffbb087c9b",
   "t:73e44d08c1f51b51",
-  "t:ff12500e2926ee0d"
+  "t:ff12500e2926ee0d",
+  "t:3901844d5c6c04c2"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1283,6 +1284,7 @@
   "t:551114ffbb087c9b#v3",
   "t:ff12500e2926ee0d#v1",
   "t:7833797c79056790#v3",
-  "t:a84b680d731f064f#v3"
+  "t:a84b680d731f064f#v3",
+  "t:3901844d5c6c04c2#v1"
 ]
 }
