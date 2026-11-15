@@ -1,6 +1,8 @@
 // Textkontrolle (Dry-Run): geclaimte Texte aus der Warteschlange von Claude prüfen lassen, Ergebnis im Branch "state"
 // unter pruefungen/ ablegen und per ntfy melden. Trägt NICHTS ein und klickt NICHTS – das kommt erst nach deiner Freigabe.
-//   ANTHROPIC_API_KEY=… STATE_DIR=… [ARTIKEL=<artikel-id>] node textkontrolle.js
+// Texte von Team-Mitgliedern mit Kontrollieren (Eintrag mit owner): mit IHREM Claude-Key aus dem Geldfass geprüft, Kosten
+// getrennt (kosten.json → personen), Nachricht nur an IHR ntfy-Thema, Freigabe auf ihrer Seite im Geldfass (/bot/freigabe).
+//   ANTHROPIC_API_KEY=… STATE_DIR=… [TEAM_API_URL=… TEAM_API_TOKEN=… TEAM_PRIVATE_KEY=…] [ARTIKEL=<artikel-id>] node textkontrolle.js
 'use strict';
 
 const fs = require('fs');
@@ -10,6 +12,8 @@ const profile = require('./lib/profile');
 const ntfy = require('./lib/ntfy');
 const { review } = require('./lib/review');
 const budget = require('./lib/budget');
+const team = require('./lib/team');
+const Anthropic = require('@anthropic-ai/sdk').default;
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
@@ -31,6 +35,8 @@ const FREIGABE_BASIS = (() => {
 })();
 const freigabeLink = (id) =>
   FREIGABE_BASIS ? `${FREIGABE_BASIS}/freigabe/${id}` : `https://${REPO.split('/')[0].toLowerCase()}.github.io/${REPO.split('/')[1]}/?id=${id}`;
+// Freigabe-Seite eines Mitglieds im Geldfass („Mein Bot“ → Kontrollieren): <Geldfass>/bot/freigabe/<artikel>-v<n>
+const memberFreigabeLink = (id) => team.url(`/bot/freigabe/${id}`);
 
 const vorname = (name) => String(name || '').trim().split(/\s+/)[0] || '';
 
@@ -101,9 +107,20 @@ function markdown(p) {
   return lines.join('\n') + '\n';
 }
 
-/** Kosten pro Monat mitschreiben (pruefungen/kosten.json). */
+/**
+ * Kosten pro Monat mitschreiben (pruefungen/kosten.json). Texte eines Mitglieds (owner) stehen getrennt unter
+ * personen[<id>] – sie zahlt mit ihrem eigenen Key und das zählt nicht gegen Alex' Dollar-Limit.
+ */
 function logCost(p) {
   return budget.update(STATE_DIR, (m) => {
+    if (p.owner) {
+      m.personen = m.personen && typeof m.personen === 'object' ? m.personen : {};
+      const x = { texte: 0, dollar: 0, ...(m.personen[p.owner] || {}) };
+      x.texte++;
+      x.dollar = +(x.dollar + p.kosten).toFixed(4);
+      m.personen[p.owner] = x;
+      return;
+    }
     m.texte++;
     m.dollar = +(m.dollar + p.kosten).toFixed(4);
     m.suchen += p.usage.searches;
@@ -112,7 +129,18 @@ function logCost(p) {
   });
 }
 
-async function pruefe(item) {
+/**
+ * Nachricht zu einer Prüfung: Alex' Texte an NTFY_TOPIC, die eines Mitglieds NUR an dessen Thema (mit seiner Lautstärke) –
+ * ohne eigenes Thema (oder mit Alex' Thema) bekommt niemand etwas, nie fällt es auf Alex' Thema zurück.
+ */
+function sendFor(member, msg) {
+  if (!member) return ntfy.enabled() ? ntfy.send(msg) : Promise.resolve(false);
+  if (!member.ntfyTopic || ntfy.isOwnTopic(member.ntfyTopic)) return Promise.resolve(false);
+  return ntfy.send({ ...msg, ...(member.prioritaet ? { priority: member.prioritaet } : {}), topic: member.ntfyTopic });
+}
+
+/** item: Eintrag der Warteschlange; member: Team-Mitglied mit Kontrollieren, wenn der Text ihm gehört (item.owner). */
+async function pruefe(item, member = null) {
   const all = history.versions(STATE_DIR, item.newsId);
   const snap = all.find((s) => s.version === item.version);
   if (!snap) throw new Error(`gespeicherte Version v${item.version} nicht gefunden`);
@@ -157,7 +185,20 @@ async function pruefe(item) {
   };
   if (!input.versionsvergleich && snap.version > 1) hinweise.push('Vorige Version nicht gespeichert (der Bot hat sie nicht gelesen) – kein Versionsvergleich.');
 
-  const res = await review(input, { model: TK.modell, effort: TK.aufwand, richtlinien: TK.richtlinien });
+  // Alex: Client aus ANTHROPIC_API_KEY (wie bisher). Mitglied: eigener Client mit SEINEM Key – erst jetzt entschlüsselt,
+  // nur im Speicher; taucht er in einer Fehlermeldung auf, wird er herausgenommen.
+  let res;
+  if (member) {
+    let key = '';
+    try {
+      key = team.anthropicKey(member);
+      res = await review(input, { model: TK.modell, effort: TK.aufwand, richtlinien: TK.richtlinien, client: new Anthropic({ apiKey: key }) });
+    } catch (e) {
+      throw new Error(team.scrub(e.message, { key }));
+    } finally {
+      key = '';
+    }
+  } else res = await review(input, { model: TK.modell, effort: TK.aufwand, richtlinien: TK.richtlinien });
   if (a.honorar ?? /Honorar/.test(a.typ)) {
     // Honorartexte bekommen keinen Goldstern – auch wenn das Modell etwas anderes meint
     Object.assign(res.ergebnis, { goldstern_kandidat: false, goldstern_einschaetzung: 'NEIN', goldstern_check: null, goldstern_feedback: null, goldstern_tipps_feedback: null, goldstern_empfehlung: null });
@@ -179,53 +220,55 @@ async function pruefe(item) {
     kosten: res.kosten,
     repariert: res.repariert,
     status: 'wartet-auf-freigabe',
+    // Prüfung eines Mitglieds: nur es selbst darf sie freigeben (freigabe.yml mit person = owner)
+    ...(member ? { owner: member.id, ownerName: member.name } : {}),
   };
   fs.mkdirSync(OUT, { recursive: true });
   const base = `${a.newsId}-v${snap.version}`;
   fs.writeFileSync(path.join(OUT, base + '.json'), JSON.stringify(p, null, 1) + '\n');
   fs.writeFileSync(path.join(OUT, base + '.md'), markdown({ ...p, artikel: a }));
   const monat = logCost(p);
-  console.log(`✔ ${a.titel} (v${snap.version}) → ${res.ergebnis.entscheidung} · ${res.usage.searches} Suchen · ${res.kosten.toFixed(3)} $ (Monat: ${monat.texte} Texte, ${monat.dollar.toFixed(2)} $)`);
+  const summe = member ? monat.personen[member.id] : monat;
+  console.log(
+    `✔ ${a.titel} (v${snap.version}) → ${res.ergebnis.entscheidung} · ${res.usage.searches} Suchen · ${res.kosten.toFixed(3)} $` +
+      ` (${member ? `für ${member.name}, eigener Key – ` : ''}Monat: ${summe.texte} Texte, ${summe.dollar.toFixed(2)} $)`
+  );
 
-  const link = stateLink(`pruefungen/${base}.md`);
   const r = res.ergebnis;
-  if (ntfy.enabled()) {
-    await ntfy
-      .send({
-        title: `📝 Dry-Run: ${r.goldstern_kandidat ? 'Veröffentlichen + Goldstern' : r.entscheidung === 'VEROEFFENTLICHEN' ? 'Veröffentlichen' : 'Zurückweisen'} – ${a.titel}`.slice(0, 200),
-        // Keine Inhalte/Bewertung über ntfy.sh (fremder Server) – die stehen nur im privaten Repo hinter dem Link.
-        message:
-          `${autor.name} · ${autor.rang} · Runde ${snap.version} · ${r.textsorte}` +
-          (r.goldstern_tipps_feedback ? '\n☆ Goldstern-Potenzial: zwei Knöpfe – Veröffentlichen oder Zurückweisen mit Goldstern-Tipps' : '') +
-          (hinweise.length ? '\n⚠️ ' + hinweise.length + ' Hinweis(e) des Bots' : ''),
-        click: freigabeLink(base),
-        tags: ['memo'],
-        priority: 3,
-        actions: [
-          { action: 'view', label: 'Freigeben', url: freigabeLink(base) },
-          { action: 'view', label: 'Prüfung ansehen', url: link },
-          { action: 'view', label: 'Text öffnen', url: snap.editLink },
-        ],
-      })
-      .catch((e) => console.error('ntfy:', e.message));
+  // Mitglieder: Freigabe auf ihrer Seite im Geldfass; der Link ins private Repo (Branch state) nur für Alex
+  const freigabe = member ? memberFreigabeLink(base) : freigabeLink(base);
+  const pruefLinks = member ? [] : [{ action: 'view', label: 'Prüfung ansehen', url: stateLink(`pruefungen/${base}.md`) }];
+  const send = (msg) => sendFor(member, msg).catch((e) => console.error('ntfy:', e.message));
+  if (member || ntfy.enabled()) {
+    await send({
+      title: `📝 Dry-Run: ${r.goldstern_kandidat ? 'Veröffentlichen + Goldstern' : r.entscheidung === 'VEROEFFENTLICHEN' ? 'Veröffentlichen' : 'Zurückweisen'} – ${a.titel}`.slice(0, 200),
+      // Keine Inhalte/Bewertung über ntfy.sh (fremder Server) – die stehen nur im privaten Repo hinter dem Link.
+      message:
+        `${autor.name} · ${autor.rang} · Runde ${snap.version} · ${r.textsorte}` +
+        (r.goldstern_tipps_feedback ? '\n☆ Goldstern-Potenzial: zwei Knöpfe – Veröffentlichen oder Zurückweisen mit Goldstern-Tipps' : '') +
+        (hinweise.length ? '\n⚠️ ' + hinweise.length + ' Hinweis(e) des Bots' : ''),
+      click: freigabe,
+      tags: ['memo'],
+      priority: 3,
+      actions: [{ action: 'view', label: 'Freigeben', url: freigabe }, ...pruefLinks, { action: 'view', label: 'Text öffnen', url: snap.editLink }],
+    });
     if (medUni && medUni.teilnahmeberechtigt === false)
-      await ntfy
-        .send({ title: `🚫 Med Uni: nicht teilnahmeberechtigt – ${a.titel}`.slice(0, 200), message: `${autor.name} · ${medUni.schule} · ${medUni.bundesland}\nNichts gelöscht – bitte selbst entscheiden.`, click: snap.editLink, tags: ['no_entry'], priority: 4 })
-        .catch((e) => console.error('ntfy:', e.message));
+      await send({ title: `🚫 Med Uni: nicht teilnahmeberechtigt – ${a.titel}`.slice(0, 200), message: `${autor.name} · ${medUni.schule} · ${medUni.bundesland}\nNichts gelöscht – bitte selbst entscheiden.`, click: snap.editLink, tags: ['no_entry'], priority: 4 });
     if (r.aufmacher_kandidat)
-      await ntfy
-        .send({ title: `📰 Aufmacher-Kandidat: ${a.titel}`.slice(0, 200), message: `Betreff: Aufmacher – ${autor.name}${r.tags_empfehlung.length ? ` · Tag-Vorschlag: ${r.tags_empfehlung.join(', ')}` : ''}\nLink an die Redaktion schicken.`, click: snap.editLink, tags: ['newspaper'], priority: 3, actions: [{ action: 'view', label: 'Text öffnen', url: snap.editLink }, { action: 'view', label: 'Freigabe', url: freigabeLink(base) }] })
-        .catch((e) => console.error('ntfy:', e.message));
+      await send({ title: `📰 Aufmacher-Kandidat: ${a.titel}`.slice(0, 200), message: `Betreff: Aufmacher – ${autor.name}${r.tags_empfehlung.length ? ` · Tag-Vorschlag: ${r.tags_empfehlung.join(', ')}` : ''}\nLink an die Redaktion schicken.`, click: snap.editLink, tags: ['newspaper'], priority: 3, actions: [{ action: 'view', label: 'Text öffnen', url: snap.editLink }, { action: 'view', label: 'Freigabe', url: freigabe }] });
     if (r.goldstern_kandidat && !(a.honorar ?? /Honorar/.test(a.typ)))
-      await ntfy
-        .send({ title: `⭐ Goldstern-Kandidat: ${a.titel}`.slice(0, 200), message: `${autor.name} – Vorschlag: Veröffentlichen + Goldstern-Empfehlung`, click: freigabeLink(base), tags: ['star'], priority: 4, actions: [{ action: 'view', label: 'Ansehen & freigeben', url: freigabeLink(base) }, { action: 'view', label: 'Text öffnen', url: snap.editLink }] })
-        .catch((e) => console.error('ntfy:', e.message));
+      await send({ title: `⭐ Goldstern-Kandidat: ${a.titel}`.slice(0, 200), message: `${autor.name} – Vorschlag: Veröffentlichen + Goldstern-Empfehlung`, click: freigabe, tags: ['star'], priority: 4, actions: [{ action: 'view', label: 'Ansehen & freigeben', url: freigabe }, { action: 'view', label: 'Text öffnen', url: snap.editLink }] });
   }
   return p;
 }
 
 async function main() {
-  if (!process.env.ANTHROPIC_API_KEY) {
+  let q = history.queue(STATE_DIR);
+  const alexKey = !!process.env.ANTHROPIC_API_KEY;
+  // Texte von Mitgliedern (owner) brauchen keinen Key von Alex, aber die Team-Liste aus dem Geldfass (ihr eigener Key)
+  const teamTexte = team.enabled() && q.some((x) => x.owner);
+  // Von Hand (ARTIKEL) prüft immer Alex mit seinem Key
+  if (!alexKey && (!teamTexte || process.env.ARTIKEL)) {
     console.log('ANTHROPIC_API_KEY fehlt – keine Prüfung. Gelesene Versionen bleiben gespeichert.');
     return;
   }
@@ -245,14 +288,20 @@ async function main() {
   charge();
   setInterval(charge, 30000).unref();
   process.on('exit', charge);
+  // Minuten-Limit (Alex' Runner) gilt für alle, Dollar-Limit nur für Alex' Texte
+  const minuten = budget.minutesReached(STATE_DIR, TK);
+  if (minuten && !process.env.ARTIKEL) {
+    console.log(`Monatslimit erreicht (${minuten}) – keine Prüfung, auch nicht fürs Team. Limits in config.json.`);
+    return;
+  }
   const limit = budget.limitReached(STATE_DIR, TK);
-  if (limit && !process.env.ARTIKEL) {
+  if (limit && !process.env.ARTIKEL && !teamTexte) {
     console.log(`Monatslimit erreicht (${limit}) – keine Prüfung. Limits in config.json.`);
     return;
   }
-  let q = history.queue(STATE_DIR);
   if (process.env.ARTIKEL) {
-    // Von Hand: einen bestimmten Artikel (neueste gespeicherte Version) prüfen, auch wenn er schon geprüft wurde.
+    // Von Hand (Alex): einen bestimmten Artikel (neueste gespeicherte Version) prüfen, auch wenn er schon geprüft wurde.
+    // Mit Alex' Key – auch wenn der Text einem Mitglied gehört (die Prüfung gehört dann Alex).
     const v = history.versions(STATE_DIR, process.env.ARTIKEL).pop();
     if (!v) throw new Error(`Artikel ${process.env.ARTIKEL}: keine gespeicherte Version`);
     q = [{ newsId: v.artikel.newsId, version: v.version, titel: v.artikel.titel, at: new Date().toISOString(), vonHand: true }, ...q.filter((x) => x.newsId !== v.artikel.newsId)];
@@ -263,15 +312,39 @@ async function main() {
   const exhausted = q.filter((x) => !x.vonHand && (x.versuche || 0) >= 2); // zweimal abgebrochen (z. B. Zeitlimit)
   for (const x of exhausted) console.log(`aufgegeben nach ${x.versuche} Versuchen: ${x.titel} v${x.version}`);
   q = q.filter((x) => !stale.includes(x) && !exhausted.includes(x));
-  const batch = q.slice(0, Math.max(1, TK.maxTexteProLauf));
+
+  // Team: Mitglied zu jedem Eintrag mit owner. Liste nicht geladen (Geldfass weg) → Einträge liegen lassen, nächster Lauf.
+  // Mitglied weg oder Kontrollieren aus (Recht entzogen, ausgeschaltet, Key gelöscht) → Eintrag verwerfen, mit Hinweis.
+  const members = new Map();
+  if (q.some((x) => x.owner && !x.vonHand) && team.enabled()) for (const m of await team.load()) members.set(m.id, m);
+  const dropped = q.filter((x) => x.owner && !x.vonHand && team.loaded() && !(members.get(x.owner) || {}).korrigieren);
+  for (const x of dropped)
+    console.log(`verworfen: ${x.titel} v${x.version} – ${members.has(x.owner) ? `Kontrollieren für ${x.ownerName || 'die Person'} nicht (mehr) aktiv` : `${x.ownerName || 'Person'} nicht mehr im Team`}`);
+  q = q.filter((x) => !dropped.includes(x));
+  // Wer kommt jetzt dran? Alex: nur mit Key und unter seinem Dollar-Limit (oder von Hand). Mitglied: Team-Liste geladen.
+  const darf = (x) => (x.vonHand ? true : x.owner ? team.loaded() && members.has(x.owner) : alexKey && !budget.limitReached(STATE_DIR, TK));
+  const warten = q.filter((x) => !darf(x));
+  if (warten.length)
+    console.log(
+      `${warten.length} Text(e) warten: ` +
+        [!alexKey && warten.some((x) => !x.owner) && 'ohne ANTHROPIC_API_KEY keine Prüfung deiner Texte', limit && warten.some((x) => !x.owner) && `dein Monatslimit erreicht (${limit})`, warten.some((x) => x.owner) && 'Team-Liste nicht geladen']
+          .filter(Boolean)
+          .join(' · ')
+    );
+  const batch = q.filter(darf).slice(0, Math.max(1, TK.maxTexteProLauf));
   console.log(`Zu prüfen: ${q.length} · jetzt: ${batch.length} · Modell ${TK.modell} · Dry-Run`);
   const clean = (list) => list.map(({ vonHand, ...x }) => x);
   history.setQueue(STATE_DIR, clean(q));
   for (const item of batch) {
-    const l = budget.limitReached(STATE_DIR, TK);
-    if (l && !item.vonHand) {
-      console.log(`Monatslimit erreicht (${l}) – Rest bleibt in der Warteschlange.`);
+    const member = item.owner && !item.vonHand ? members.get(item.owner) : null;
+    if (budget.minutesReached(STATE_DIR, TK) && !item.vonHand) {
+      console.log(`Monatslimit erreicht (${budget.minutesReached(STATE_DIR, TK)}) – Rest bleibt in der Warteschlange.`);
       break;
+    }
+    const l = budget.limitReached(STATE_DIR, TK);
+    if (l && !item.vonHand && !member) {
+      console.log(`Monatslimit erreicht (${l}) – ${item.titel} bleibt in der Warteschlange.`);
+      continue;
     }
     // Zeitrahmen: nach 10 Min. keine neue Prüfung mehr anfangen (je Prüfung max. 12 Min.) – passt mit 20 Min. Turbo
     // ins Job-Zeitlimit von 45 Min. Der Rest kommt im nächsten Lauf dran.
@@ -284,14 +357,13 @@ async function main() {
     item.versuche = (item.versuche || 0) + 1;
     history.setQueue(STATE_DIR, clean(q));
     try {
-      await pruefe(item);
+      await pruefe(item, member);
       q = q.filter((x) => x !== item);
     } catch (e) {
       console.error(`✖ ${item.titel} (v${item.version}): ${e.message}`);
       if (item.versuche >= 2) {
         q = q.filter((x) => x !== item);
-        if (ntfy.enabled())
-          await ntfy.send({ title: `⚠️ Prüfung fehlgeschlagen: ${item.titel}`.slice(0, 200), message: e.message.slice(0, 300), tags: ['warning'], priority: 3 }).catch(() => {});
+        await sendFor(member, { title: `⚠️ Prüfung fehlgeschlagen: ${item.titel}`.slice(0, 200), message: e.message.slice(0, 300), tags: ['warning'], priority: 3 }).catch(() => {});
       }
     }
     history.setQueue(STATE_DIR, clean(q));

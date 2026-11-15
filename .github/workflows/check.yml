@@ -172,7 +172,8 @@ jobs:
           AUTO_CLAIM: ${{ vars.AUTO_CLAIM }}
           # Zufällige Wartezeit vor dem Claim in Minuten (leer/0 = aus, z. B. 20 = 0–20 Min.)
           CLAIM_DELAY_MAX: ${{ vars.CLAIM_DELAY_MAX }}
-          # Textkontrolle: nur im Bot-Modus „korrigieren“ und nur, wenn ein API-Key hinterlegt ist
+          # Textkontrolle: nur im Bot-Modus „korrigieren“ und nur, wenn ein API-Key hinterlegt ist (für Texte von
+          # Mitgliedern mit Kontrollieren reicht deren eigener Key aus dem Geldfass)
           HAS_REVIEW_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
           # Team (Rechte im Geldfass unter Admin → Bot, siehe README „Team“) – ohne diese drei läuft der Bot wie bisher
           TEAM_API_URL: ${{ vars.TEAM_API_URL }}
@@ -180,8 +181,8 @@ jobs:
           TEAM_PRIVATE_KEY: ${{ secrets.TEAM_PRIVATE_KEY }}
         run: node check.js
 
-      # Textkontrolle (Dry-Run): nur wenn oben ein Text geclaimt und ausgelesen wurde (Modus „korrigieren“, API-Key da,
-      # Monatslimit nicht erreicht). Im selben Job statt in einem zweiten – das spart pro Prüfung Actions-Minuten.
+      # Textkontrolle (Dry-Run): nur wenn oben ein Text geclaimt und ausgelesen wurde (Modus „korrigieren“, API-Key da –
+      # deiner oder der eines Mitglieds mit Kontrollieren –, Monatslimit nicht erreicht). Im selben Job statt in einem zweiten – das spart pro Prüfung Actions-Minuten.
       - name: Abhängigkeiten für die Textkontrolle
         if: steps.pruefen.outputs.zu_pruefen == 'true'
         run: npm ci --omit=dev --no-audit --no-fund
@@ -197,6 +198,9 @@ jobs:
           # Knopf „Freigeben“ → Steuerzentrale im Geldfass (STEUERZENTRALE_URL, sonst TEAM_API_URL + /admin/bot)
           STEUERZENTRALE_URL: ${{ vars.STEUERZENTRALE_URL }}
           TEAM_API_URL: ${{ vars.TEAM_API_URL }}
+          # Texte von Team-Mitgliedern mit Kontrollieren: mit IHREM Claude-Key aus dem Geldfass prüfen
+          TEAM_API_TOKEN: ${{ secrets.TEAM_API_TOKEN }}
+          TEAM_PRIVATE_KEY: ${{ secrets.TEAM_PRIVATE_KEY }}
         run: node textkontrolle.js
 
       - name: Zustand speichern

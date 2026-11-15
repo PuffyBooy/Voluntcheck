@@ -123,9 +123,12 @@ Redaktion schicken). Ausgelassen werden Goldstern-Autor*innen, Michelle Schuh un
 
 **Abrechnung:** Nach jedem ausgeführten Zurückweisen/Veröffentlichen meldet der Bot den Artikel bei
 campus-a-anerkennung.at (`/api/redigiertMelden`, 2 € je Bearbeitung, jeder Artikel zählt pro Monat einmal) und schreibt
-das Ergebnis in die Bestätigung aufs Handy. Dafür einmal den persönlichen Schlüssel als **Secret
-`ANERKENNUNG_SCHLUESSEL`** anlegen (GitHub → Settings → Secrets and variables → Actions). Ohne Secret wird nichts
-gemeldet. Der Schlüssel steht nie im Code oder Log.
+das Ergebnis in die Bestätigung aufs Handy. Den persönlichen Schlüssel (campus-a-anerkennung.at → Profil → Schlüssel
+für die Chrome-Erweiterung, `hn_…`) trägst du am einfachsten im Geldfass ein: **Steuerzentrale → Einstellungen →
+Abrechnung** (wird verschlüsselt gespeichert, nur „gesetzt am …“). Ohne Eintrag dort nimmt der Bot das **Secret
+`ANERKENNUNG_SCHLUESSEL`** (GitHub → Settings → Secrets and variables → Actions); ohne beides wird nichts gemeldet.
+Der Schlüssel steht nie im Code oder Log. Mitglieder mit Kontrollieren melden mit ihrem eigenen Schlüssel (siehe
+„🔎 Kontrollieren fürs Team“).
 
 ### ✅ Freigabe per Knopf (Zurückweisen / Veröffentlichen)
 
@@ -206,7 +209,7 @@ Vergeben wird im **Geldfass** unter **Admin → Bot → Team**:
 Der **Bot-Modus gilt für alle**: `benachrichtigen` = nur Benachrichtigungen (auch fürs Team); `claimen`/`korrigieren` =
 Claimen (wer Benachrichtigungen hat, bekommt die Texte gemeldet, die dabei übrig bleiben); `aus` = auch fürs Team
 nichts. **Turbo** claimt nur für dich. Texte, die für andere geclaimt werden, werden weder ausgelesen noch geprüft –
-Textkontrolle und Freigabe gibt es nur für dich.
+außer die Person hat **Kontrollieren** (siehe unten).
 
 **Einmal einrichten:**
 1. Am eigenen Rechner im Repo `node scripts/team-schluessel.js` starten. Es gibt ein neues Schlüsselpaar und ein
@@ -269,6 +272,31 @@ Ein älteres Geldfass nimmt davon einfach nur den Login-Status.
 - Ist das Geldfass nicht erreichbar oder das Token falsch, läuft der Bot ohne Team weiter und meldet es als Problem
   (höchstens einmal am Tag).
 - Neues Schlüsselpaar = alle Mitglieder müssen ihre Zugangsdaten im Geldfass neu speichern.
+
+### 🔎 Kontrollieren fürs Team (eigener Claude-Key)
+
+Mit dem dritten Recht **Kontrollieren** (Steuerzentrale → Team, nur zusammen mit Claimen) bekommen Mitglieder für ihre
+Claims dieselbe Textkontrolle und Freigabe wie du – **auf eigene Kosten**: Unter „Mein Bot → Kontrollieren“ tragen sie
+ihren **Claude-API-Key** (`sk-ant-…`) und ihren **Abrechnungs-Schlüssel** (`hn_…`) ein und schalten es ein. Das
+Geldfass schickt dann `korrigieren: true` und beide Schlüssel nur verschlüsselt (wie die Zugangsdaten).
+
+- **Im Modus `korrigieren`** liest der Bot ihre Claims aus und merkt sie zur Prüfung vor (`texte/offen.json` mit
+  `owner`). Die Textkontrolle prüft sie mit **ihrem** Key (eigener Client, Key erst direkt davor entschlüsselt), legt
+  die Prüfung mit `owner`/`ownerName` ab und schickt „📝 Dry-Run …“ **nur an ihr ntfy-Thema** – der Knopf
+  „Freigeben“ führt auf ihre Seite im Geldfass (`/bot/freigabe/<artikel>-v<n>`), dort sehen sie nur ihre Prüfungen.
+- **Kosten** stehen getrennt in `pruefungen/kosten.json` unter `personen: { <id>: { texte, dollar } }` und zählen nicht
+  gegen dein `maxDollarProMonat`. Das **Minuten-Limit** gilt für alle (es ist dein Runner): ist es erreicht, pausieren
+  auch die Prüfungen fürs Team.
+- **Freigabe:** Das Geldfass startet `freigabe.yml` mit `person` = ihre id. `ausfuehren.js` führt nur Prüfungen aus,
+  deren `owner` genau diese id ist (sonst „Prüfung gehört jemand anderem“ – ohne `person` nur deine eigenen), meldet
+  sich mit **ihren** campus-Zugangsdaten an, rechnet mit **ihrem** Abrechnungs-Schlüssel ab (ohne Schlüssel: Hinweis,
+  nie mit deinem), schickt die Bestätigung an **ihr** Thema und schreibt nichts in deine Honorarnote.
+- Recht entzogen, ausgeschaltet oder Key gelöscht: wartende Texte der Person werden verworfen (Hinweis im Log).
+  Geldfass nicht erreichbar: sie bleiben liegen bis zum nächsten Lauf. „Textkontrolle von Hand“ mit Artikel-ID prüft
+  immer mit deinem Key (die Prüfung gehört dann dir).
+- Dafür brauchen die Schritte „Texte prüfen“ (`check.yml`, `textkontrolle.yml`) und „Ausführen“ (`freigabe.yml`) die
+  Team-Werte (`TEAM_API_URL`, `TEAM_API_TOKEN`, `TEAM_PRIVATE_KEY`) – schon eingetragen. Ohne Kontrollieren-Recht im
+  Geldfass (oder mit einem älteren Geldfass) ändert sich nichts.
 
 ### 🙋 Wer claimt?
 
@@ -577,7 +605,8 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 - `server.js` – Variante B: Abfrage, Filter, Push, kleine API
 - `lib/ntfy.js` – Versand über ntfy
 - `lib/admin.js` – Artikelverwaltung lesen: Login, Liste der ausstehenden Texte, Typ-Spalte (nur Variante A)
-- `lib/team.js` – Team aus dem Geldfass laden (mit den „Mein Bot“-Einstellungen), Zugangsdaten entschlüsseln,
+- `lib/team.js` – Team aus dem Geldfass laden (mit den „Mein Bot“-Einstellungen), Zugangsdaten und Schlüssel
+  (Claude-Key, Abrechnungs-Schlüssel – auch deinen) erst bei Bedarf entschlüsseln,
   Selbst-Sperre, Login-Status, Reservierungen und Bot-Puls melden
 - `.github/workflows/einstellung.yml` – Bot-Einstellung: gleichzeitig, Claimen für dich / fürs Team, Prüf-Takt
   (Intervall, Zeitfenster, Wochentage)

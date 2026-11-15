@@ -260,15 +260,18 @@ async function notify(msg, problems) {
 
 const hhmm = (d) => d.toLocaleTimeString('de-AT', { timeZone: 'Europe/Vienna', hour: '2-digit', minute: '2-digit' });
 
-/** Textkontrolle: geclaimte Bearbeiten-Seite auslesen, Version speichern und zur Prüfung vormerken. */
-function remember(r, res, problems) {
+/**
+ * Textkontrolle: geclaimte Bearbeiten-Seite auslesen, Version speichern und zur Prüfung vormerken. m: Team-Mitglied mit
+ * Kontrollieren, für das geclaimt wurde – dann gehört die Prüfung ihm (owner), sonst Alex.
+ */
+function remember(r, res, problems, m = null) {
   if (!res.html) return;
   try {
     const a = article.parseEditPage(res.html, { url: new URL(editHref(r), scraper.BASE).href });
     const liste = { author: r.author, listRole: r.listRole, profile: r.profile ? new URL(r.profile, scraper.BASE).href : '', submitted: r.submitted, school: r.school };
     // Version immer speichern (für den Vergleich später), zur Prüfung vormerken nur im Modus „korrigieren“
     history.saveVersion(STATE_DIR, { version: r.version || 0, gelesenAm: new Date().toISOString(), editLink: a.url, liste, artikel: a });
-    if (KORRIGIEREN) history.enqueue(STATE_DIR, { newsId: a.newsId, version: r.version || 0, titel: a.titel });
+    if (KORRIGIEREN) history.enqueue(STATE_DIR, { newsId: a.newsId, version: r.version || 0, titel: a.titel, ...(m ? { owner: m.id, ownerName: m.name } : {}) });
     console.log(`    ausgelesen: Artikel ${a.newsId} · ${a.kategorie} · ${a.typ} · ${a.zeichen} Zeichen · ${a.bilder.length} Bild(er)`);
   } catch (e) {
     console.log('    Auslesen fehlgeschlagen:', e.message);
@@ -281,10 +284,16 @@ async function signalReview() {
   // Alte Versionen (Texte von Schüler*innen) nach 180 Tagen löschen – bei jedem Lauf, auch ohne Textkontrolle.
   const removed = history.prune(STATE_DIR);
   if (removed) console.log(`${removed} alte Textversion(en) gelöscht (älter als 180 Tage)`);
-  if (!KORRIGIEREN || !process.env.GITHUB_OUTPUT || process.env.HAS_REVIEW_KEY !== 'true') return;
-  if (!history.queue(STATE_DIR).length) return;
+  if (!KORRIGIEREN || !process.env.GITHUB_OUTPUT) return;
+  // Alex' Texte brauchen seinen API-Key (Secret), die von Mitgliedern mit Kontrollieren deren eigenen (aus dem Geldfass)
+  const offen = history.queue(STATE_DIR);
+  const fuerAlex = process.env.HAS_REVIEW_KEY === 'true' && offen.some((x) => !x.owner);
+  const fuerTeam = team.enabled() && offen.some((x) => x.owner);
+  if (!fuerAlex && !fuerTeam) return;
   const TK = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8')).textkontrolle;
-  const limit = budget.limitReached(STATE_DIR, TK);
+  // Dollar-Limit nur für Alex' Texte, Minuten-Limit für alle (es ist Alex' Runner bzw. Actions-Kontingent)
+  const limit = fuerAlex ? budget.limitReached(STATE_DIR, TK) : '';
+  const teamWeiter = fuerTeam && !budget.minutesReached(STATE_DIR, TK);
   if (limit) {
     // Monatslimit: nur noch claimen. Einmal pro Monat Bescheid geben.
     console.log(`Textkontrolle pausiert – Monatslimit erreicht (${limit})`);
@@ -298,6 +307,10 @@ async function signalReview() {
         { title: '⏸️ Textkontrolle pausiert (Monatslimit)', message: `${limit}. Bis Monatsende wird nur noch geclaimt. Limits in config.json (maxDollarProMonat, maxMinutenProMonat).`, tags: ['pause_button'], priority: 3 },
         []
       );
+    if (!teamWeiter) return;
+  }
+  if (!fuerAlex && !teamWeiter) {
+    console.log(`Textkontrolle fürs Team pausiert – Monatslimit erreicht (${budget.minutesReached(STATE_DIR, TK)})`);
     return;
   }
   fs.appendFileSync(process.env.GITHUB_OUTPUT, 'zu_pruefen=true\n');
@@ -409,7 +422,8 @@ async function memberSession(m, lauf, state, problems) {
 
 /**
  * Team: Texte, für die Alex keinen Platz mehr hat, reihum (Zeiger state.teamRR, Reihenfolge nach id) an Mitglieder mit
- * Claimen und freiem Platz. Ohne remember() – keine Textversion, keine Textkontrolle. Gibt zurück, was niemand bekommen hat.
+ * Claimen und freiem Platz. remember() (Textversion + Textkontrolle) nur für Mitglieder mit Kontrollieren (m.korrigieren),
+ * die Prüfung gehört dann ihnen (owner). Gibt zurück, was niemand bekommen hat.
  * Folgeversionen (Version 2/3) nur an Personen, die auch die claimen wollen (m.claimFolge); „✅ Für dich geclaimt“ nur,
  * wenn die Person die Meldung will (m.claimMeldung). Pause, eigene Zeiten und eigenes Limit rechnet das Geldfass ein.
  */
@@ -454,6 +468,8 @@ async function claimForTeam(rows, lauf, state, claimed, taken, problems) {
     if (res.ok) {
       lauf.login.get(m.id).claims++;
       state.active.push({ key: claimKey(r), rowId: rowId(r), at: Date.now(), href: editHref(r), title: r.title, owner: m.id, ownerName: m.name });
+      // Kontrollieren (Recht im Geldfass, eigener Claude-Key): wie bei Alex auslesen und zur Prüfung vormerken – mit owner
+      if (m.korrigieren) remember(r, res, problems, m);
     }
     console.log(`${res.ok ? '✅ geclaimt' : '⚠️ nicht geclaimt'} für ${m.name}: ${r.title} – ${JSON.stringify({ status: res.status, path: res.finalPath, notice: res.notice, locked: res.lockedByOther, form: res.hasForm, error: res.error })}`);
     state.articles.unshift({

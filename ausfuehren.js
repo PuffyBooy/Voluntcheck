@@ -1,8 +1,12 @@
 // Freigabe ausführen: eine Prüfung (pruefungen/<id>-v<n>.json) auf der Plattform umsetzen – Feedback eintragen und
 // Zurückweisen bzw. Veröffentlichen drücken. Läuft im unsichtbaren Browser auf der echten Bearbeiten-Seite.
-// Danach: Prüfung als „ausgeführt“ markieren, Zeile in die Honorarnote, Nachricht aufs Handy.
+// Danach: Prüfung als „ausgeführt“ markieren, Zeile in die Honorarnote, Abrechnung melden, Nachricht aufs Handy.
+// PERSON = BotAccess-id eines Team-Mitglieds mit Kontrollieren (Freigabe von seiner Seite im Geldfass): nur dessen eigene
+// Prüfungen (owner), Login mit SEINEN campus-Zugangsdaten, Abrechnung mit SEINEM Schlüssel, Nachricht an SEIN Thema,
+// keine Zeile in Alex' Honorarnote. Ohne PERSON: Alex wie bisher (Abrechnungs-Schlüssel aus dem Geldfass, sonst Secret).
 //   CAC_USER=… CAC_PASSWORD=… STATE_DIR=… ARTIKEL=18182[-v1] [AKTION=vorschlag|zurueckweisen|veroeffentlichen]
-//   [VARIANTE=normal|goldstern|tipps] [FEEDBACK=…] [KORREKTUREN=alle|keine|0,2] [PROBELAUF=true] node ausfuehren.js
+//   [VARIANTE=normal|goldstern|tipps] [FEEDBACK=…] [KORREKTUREN=alle|keine|0,2] [PROBELAUF=true]
+//   [PERSON=<id> TEAM_API_URL=… TEAM_API_TOKEN=… TEAM_PRIVATE_KEY=…] node ausfuehren.js
 'use strict';
 
 const fs = require('fs');
@@ -13,6 +17,7 @@ const history = require('./lib/history');
 const honorarnote = require('./lib/honorarnote');
 const anerkennung = require('./lib/anerkennung');
 const execute = require('./lib/execute');
+const team = require('./lib/team');
 
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const OUT = path.join(STATE_DIR, 'pruefungen');
@@ -20,6 +25,51 @@ const PROBELAUF = process.env.PROBELAUF === 'true';
 const REPO = process.env.GITHUB_REPOSITORY || 'PuffyBooy/Voluntcheck';
 const stateLink = (rel) => `https://github.com/${REPO}/blob/state/${rel}`;
 let abgeschickt = false; // Formular in diesem Lauf schon an die Plattform geschickt?
+// Freigabe eines Mitglieds (leer = Alex). Nur eine id, wie das Geldfass sie vergibt.
+const PERSON = String(process.env.PERSON || '').trim();
+let member = null; // Mitglied aus dem Geldfass, sobald geladen (für Nachrichten an sein Thema)
+let fremd = false; // Prüfung gehört jemand anderem → nichts daran ändern, auch keinen Fehlversuch vermerken
+
+/**
+ * Nachricht: Alex an NTFY_TOPIC; bei einer Freigabe eines Mitglieds NUR an dessen Thema (ohne Thema, mit Alex' Thema
+ * oder wenn das Mitglied nicht geladen werden konnte: an niemanden – nie an Alex).
+ */
+function melde(msg) {
+  if (!PERSON) return ntfy.enabled() ? ntfy.send(msg) : Promise.resolve(false);
+  if (!member || !member.ntfyTopic || ntfy.isOwnTopic(member.ntfyTopic)) return Promise.resolve(false);
+  return ntfy.send({ ...msg, ...(member.prioritaet ? { priority: member.prioritaet } : {}), topic: member.ntfyTopic });
+}
+
+/** Mitglied mit Kontrollieren aus dem Geldfass – sonst Abbruch. */
+async function loadMember() {
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(PERSON)) throw new execute.Abbruch('Ungültige Person');
+  if (!team.enabled()) throw new execute.Abbruch('Team nicht eingerichtet (TEAM_API_URL / TEAM_API_TOKEN / TEAM_PRIVATE_KEY fehlen)');
+  const problems = [];
+  const list = await team.load(problems);
+  if (!team.loaded()) throw new Error(problems[0] || 'Team-Liste aus dem Geldfass nicht geladen');
+  const m = list.find((x) => x.id === PERSON);
+  if (!m) throw new execute.Abbruch('Person nicht im Team');
+  member = m;
+  if (!m.korrigieren) throw new execute.Abbruch('Kontrollieren ist für dich nicht (mehr) aktiv – im Geldfass unter „Mein Bot → Kontrollieren“ prüfen');
+  // Selbst-Sperre wie beim Claimen: nie mit dem campus-Konto des Bots für jemand anderen einloggen
+  if (team.ownAccount(m, process.env.CAC_USER)) throw new execute.Abbruch(admin.LOGIN_FAILED);
+  return m;
+}
+
+/** Abrechnungs-Schlüssel: Mitglied → seiner (oder keiner); Alex → aus dem Geldfass, sonst Secret ANERKENNUNG_SCHLUESSEL. */
+async function abrechnungsSchluessel() {
+  if (PERSON) return team.anerkennungKey(member);
+  if (team.enabled()) {
+    await team.load();
+    try {
+      const k = team.ownerAnerkennungKey();
+      if (k) return k;
+    } catch (e) {
+      console.error(`Abrechnungs-Schlüssel aus dem Geldfass: ${e.message} – nehme das Secret`);
+    }
+  }
+  return process.env.ANERKENNUNG_SCHLUESSEL || '';
+}
 
 /** Prüfung finden: „18182-v1“ oder nur „18182“ (dann die neueste Version). */
 function findReview(arg) {
@@ -48,6 +98,12 @@ function save(review) {
 
 async function main() {
   const review = findReview(process.env.ARTIKEL);
+  // Eine Freigabe mit person darf nur eine Prüfung mit genau diesem owner ausführen – und ohne person nur Alex' Prüfungen
+  if (String(review.owner || '') !== PERSON) {
+    fremd = true;
+    throw new execute.Abbruch('Prüfung gehört jemand anderem');
+  }
+  if (PERSON) await loadMember();
   const base = `${review.newsId}-v${review.version}`;
   const titel = review.artikel.titel;
   if (review.status === 'ausgefuehrt') throw new execute.Abbruch(`„${titel}“ wurde schon ausgeführt (${review.ausgefuehrt && review.ausgefuehrt.aktion})`);
@@ -83,9 +139,17 @@ async function main() {
 
   console.log(`${PROBELAUF ? 'Probelauf' : 'Ausführen'}: ${aktion} – „${titel}“ (Artikel ${review.newsId}, Runde ${review.version}) · ${plan.korrekturen.length} Korrektur(en)`);
 
-  const session = admin.createSession();
-  if (!session.enabled) throw new Error('CAC_USER / CAC_PASSWORD fehlen');
-  await session.login();
+  // Mitglied: Sitzung mit SEINEN Zugangsdaten (erst jetzt entschlüsselt, nur im Speicher), Fehlermeldung ohne Inhalt
+  let cred = PERSON ? team.credentials(member) : undefined;
+  const session = admin.createSession(cred);
+  if (!session.enabled) throw new Error(PERSON ? 'Zugangsdaten fehlen – bitte im Geldfass speichern' : 'CAC_USER / CAC_PASSWORD fehlen');
+  try {
+    await session.login();
+  } catch (e) {
+    throw new Error(team.scrub(e.message, cred || {}));
+  } finally {
+    cred = null;
+  }
   const { chromium } = require('playwright-core');
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   let result;
@@ -114,8 +178,7 @@ async function main() {
     console.log('Würde senden:', JSON.stringify({ submitAction: get('submitAction'), autor: get(`${P}[author]`), coAutoren: get('coAuthors[]'), kategorie: get(`${P}[news][categories]`), tags: get(`${P}[tags][]`) }));
     console.log('Felder:', result.felder.map(([k]) => k.replace(P, 'tx')).join(', '));
     console.log('Änderungen:', changes.join(' | '));
-    if (ntfy.enabled())
-      await ntfy.send({ title: `🧪 Probelauf ok: ${aktion === 'veroeffentlichen' ? 'Veröffentlichen' : 'Zurückweisen'} – ${titel}`.slice(0, 200), message: `Nichts gesendet. ${changes.length} Schritt(e) vorbereitet.`, tags: ['test_tube'], priority: 3 }).catch(() => {});
+    await melde({ title: `🧪 Probelauf ok: ${aktion === 'veroeffentlichen' ? 'Veröffentlichen' : 'Zurückweisen'} – ${titel}`.slice(0, 200), message: `Nichts gesendet. ${changes.length} Schritt(e) vorbereitet.`, tags: ['test_tube'], priority: 3 }).catch(() => {});
     return;
   }
 
@@ -144,53 +207,63 @@ async function main() {
       (review.ausgefuehrt.feedbackGeaendert ? `\nEingetragenes Feedback (von dir geändert):\n\n${feedback}\n` : '')
   );
   const korr = plan.korrekturen.length;
-  honorarnote.add(path.join(STATE_DIR, 'honorarnote', 'honorarnote-textbearbeitung.md'), {
-    titel,
-    details: [
-      `Runde ${review.version}`,
-      korr ? `selbst ausgebessert: ${korr} Kleinigkeit${korr > 1 ? 'en' : ''}` : '',
-      plan.notizen.length ? 'Notiz gelöscht' : '',
-      plan.bestOf ? 'Tag: Best of campus a college' : '',
-      variante === 'goldstern' ? 'Goldstern-Empfehlung' : '',
-      variante === 'tipps' ? 'mit Goldstern-Tipps' : '',
-    ].filter(Boolean),
-    autor: review.autor.name,
-    aktion: aktion === 'veroeffentlichen' ? 'Veröffentlicht' : 'Zurückgewiesen',
-  });
+  // Honorarnote nur für Alex – Mitglieder rechnen selbst ab (Abrechnung mit ihrem Schlüssel unten)
+  if (!PERSON)
+    honorarnote.add(path.join(STATE_DIR, 'honorarnote', 'honorarnote-textbearbeitung.md'), {
+      titel,
+      details: [
+        `Runde ${review.version}`,
+        korr ? `selbst ausgebessert: ${korr} Kleinigkeit${korr > 1 ? 'en' : ''}` : '',
+        plan.notizen.length ? 'Notiz gelöscht' : '',
+        plan.bestOf ? 'Tag: Best of campus a college' : '',
+        variante === 'goldstern' ? 'Goldstern-Empfehlung' : '',
+        variante === 'tipps' ? 'mit Goldstern-Tipps' : '',
+      ].filter(Boolean),
+      autor: review.autor.name,
+      aktion: aktion === 'veroeffentlichen' ? 'Veröffentlicht' : 'Zurückgewiesen',
+    });
   console.log(`✔ ${aktion === 'veroeffentlichen' ? 'Veröffentlicht' : 'Zurückgewiesen'}: ${titel} · ${changes.join(' | ')}`);
-  // Abrechnung bei campus-a-anerkennung.at (ohne Nachfrage, wie in den Kontrollregeln). Fehler stoppen die Freigabe nicht.
+  // Abrechnung bei campus-a-anerkennung.at (ohne Nachfrage, wie in den Kontrollregeln) mit dem Schlüssel der Person, die
+  // freigegeben hat – erst jetzt entschlüsselt. Fehler stoppen die Freigabe nicht.
   let gemeldet = '';
-  if (anerkennung.enabled())
-    gemeldet = await anerkennung
-      .melden(review.newsId, titel)
-      .then(({ neu }) => (neu ? '\n💶 Abrechnung gemeldet' : '\n💶 Diesen Monat schon gemeldet'))
-      .catch((e) => {
-        console.error('Abrechnung nicht gemeldet:', e.message);
-        return `\n⚠️ Abrechnung nicht gemeldet (${e.message}) – bitte selbst nachtragen`;
-      });
-  if (ntfy.enabled())
-    await ntfy
-      .send({
-        title: `${aktion === 'veroeffentlichen' ? '✅ Veröffentlicht' : '↩️ Zurückgewiesen'}: ${titel}`.slice(0, 200),
-        message: `${review.autor.name} · Runde ${review.version}${korr ? ` · ${korr} Korrektur(en)` : ''}${gemeldet}` +
-          (variante === 'goldstern' ? `\n⭐ Jetzt der Redaktion empfehlen: ${snap.editLink}\n${r.goldstern_empfehlung || ''}` : ''),
-        click: stateLink(`pruefungen/${base}.md`),
-        tags: ['white_check_mark'],
-        priority: 3,
-      })
-      .catch(() => {});
+  let schluessel = '';
+  try {
+    schluessel = await abrechnungsSchluessel();
+    if (schluessel)
+      gemeldet = await anerkennung
+        .melden(review.newsId, titel, schluessel)
+        .then(({ neu }) => (neu ? '\n💶 Abrechnung gemeldet' : '\n💶 Diesen Monat schon gemeldet'));
+    else if (PERSON) gemeldet = '\n💶 Kein Abrechnungs-Schlüssel im Geldfass – bitte selbst melden';
+  } catch (e) {
+    const grund = team.scrub(e.message, { key: schluessel });
+    console.error('Abrechnung nicht gemeldet:', grund);
+    gemeldet = `\n⚠️ Abrechnung nicht gemeldet (${grund}) – bitte selbst nachtragen`;
+  } finally {
+    schluessel = '';
+  }
+  await melde({
+    title: `${aktion === 'veroeffentlichen' ? '✅ Veröffentlicht' : '↩️ Zurückgewiesen'}: ${titel}`.slice(0, 200),
+    message: `${review.autor.name} · Runde ${review.version}${korr ? ` · ${korr} Korrektur(en)` : ''}${gemeldet}` +
+      (variante === 'goldstern' ? `\n⭐ Jetzt der Redaktion empfehlen: ${snap.editLink}\n${r.goldstern_empfehlung || ''}` : ''),
+    // Mitglied: seine Freigabe-Seite im Geldfass (das private Repo sieht es nicht)
+    click: PERSON ? team.url(`/bot/freigabe/${base}`) : stateLink(`pruefungen/${base}.md`),
+    tags: ['white_check_mark'],
+    priority: 3,
+  }).catch(() => {});
 }
 
 main().catch(async (e) => {
   const abbruch = e instanceof execute.Abbruch;
   console.error(`${abbruch ? 'Abgebrochen' : 'Fehler'}${abgeschickt ? ' (nach dem Abschicken)' : ''}: ${e.message}`);
-  // Letzten Versuch in der Prüfung vermerken (die Freigabe-Seite zeigt ihn an)
+  // Letzten Versuch in der Prüfung vermerken (die Freigabe-Seite zeigt ihn an) – nicht bei einer fremden Prüfung
   try {
     const review = findReview(process.env.ARTIKEL);
-    review.letzterVersuch = { am: new Date().toISOString(), probelauf: PROBELAUF, fehler: e.message, ...(abgeschickt ? { abgeschickt: true } : {}) };
-    save(review);
+    if (!fremd && String(review.owner || '') === PERSON) {
+      review.letzterVersuch = { am: new Date().toISOString(), probelauf: PROBELAUF, fehler: e.message, ...(abgeschickt ? { abgeschickt: true } : {}) };
+      save(review);
+    }
   } catch {}
   const title = abgeschickt ? '⚠️ Abgeschickt, aber nicht bestätigt – bitte auf der Plattform nachsehen' : `⚠️ Nicht ausgeführt${PROBELAUF ? ' (Probelauf)' : ''}`;
-  if (ntfy.enabled()) await ntfy.send({ title, message: e.message.slice(0, 300), tags: ['warning'], priority: 4 }).catch(() => {});
+  await melde({ title, message: e.message.slice(0, 300), tags: ['warning'], priority: 4 }).catch(() => {});
   process.exit(1);
 });

@@ -53,6 +53,9 @@ jobs:
           # Knopf „Freigeben“ → Steuerzentrale im Geldfass (STEUERZENTRALE_URL, sonst TEAM_API_URL + /admin/bot)
           STEUERZENTRALE_URL: ${{ vars.STEUERZENTRALE_URL }}
           TEAM_API_URL: ${{ vars.TEAM_API_URL }}
+          # Texte von Team-Mitgliedern mit Kontrollieren: mit IHREM Claude-Key aus dem Geldfass prüfen
+          TEAM_API_TOKEN: ${{ secrets.TEAM_API_TOKEN }}
+          TEAM_PRIVATE_KEY: ${{ secrets.TEAM_PRIVATE_KEY }}
         run: node textkontrolle.js
 
       - name: Zustand speichern
