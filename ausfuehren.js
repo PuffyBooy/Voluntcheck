@@ -232,7 +232,7 @@ async function main() {
     if (schluessel)
       gemeldet = await anerkennung
         .melden(review.newsId, titel, schluessel)
-        .then(({ neu }) => (neu ? '\n💶 Abrechnung gemeldet' : '\n💶 Diesen Monat schon gemeldet'));
+        .then(({ neu, anzahl }) => (neu ? '\n💶 Abrechnung gemeldet' : '\n💶 Diesen Monat schon gemeldet') + (anzahl !== null ? ` (${anzahl} Text${anzahl === 1 ? '' : 'e'} diesen Monat)` : ''));
     else if (PERSON) gemeldet = '\n💶 Kein Abrechnungs-Schlüssel im Geldfass – bitte selbst melden';
   } catch (e) {
     const grund = team.scrub(e.message, { key: schluessel });

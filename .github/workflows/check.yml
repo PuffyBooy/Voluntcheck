@@ -172,8 +172,9 @@ jobs:
           AUTO_CLAIM: ${{ vars.AUTO_CLAIM }}
           # Zufällige Wartezeit vor dem Claim in Minuten (leer/0 = aus, z. B. 20 = 0–20 Min.)
           CLAIM_DELAY_MAX: ${{ vars.CLAIM_DELAY_MAX }}
-          # Textkontrolle: nur im Bot-Modus „korrigieren“ und nur, wenn ein API-Key hinterlegt ist (für Texte von
-          # Mitgliedern mit Kontrollieren reicht deren eigener Key aus dem Geldfass)
+          # Textkontrolle: nur im Bot-Modus „korrigieren“ und nur, wenn ein API-Key hinterlegt ist – als Secret oder im
+          # Geldfass (Steuerzentrale → Einstellungen → Textkontrolle); für Texte von Mitgliedern mit Kontrollieren reicht
+          # deren eigener Key aus dem Geldfass
           HAS_REVIEW_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
           # Team (Rechte im Geldfass unter Admin → Bot, siehe README „Team“) – ohne diese drei läuft der Bot wie bisher
           TEAM_API_URL: ${{ vars.TEAM_API_URL }}

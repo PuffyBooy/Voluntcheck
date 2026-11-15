@@ -64,7 +64,7 @@ jobs:
           [ -n "$NTFY_TOPIC" ] || exit 0
           case "$MODUS" in
             korrigieren) text="Bot claimt und lässt die Texte von Claude prüfen (Dry-Run)."
-                         [ "$HAS_KEY" = "true" ] || text="$text ACHTUNG: Secret ANTHROPIC_API_KEY fehlt – es wird nur geclaimt." ;;
+                         [ "$HAS_KEY" = "true" ] || text="$text Hinweis: Secret ANTHROPIC_API_KEY fehlt – ohne Claude-Key im Geldfass (Einstellungen → Textkontrolle) wird nur geclaimt." ;;
             claimen) text="Bot claimt und meldet, aber ohne Textkontrolle." ;;
             benachrichtigen) text="Bot meldet nur noch, claimt nichts." ;;
             aus) text="Bot ist AUS – prüft nichts mehr (Test/Turbo gehen trotzdem)." ;;

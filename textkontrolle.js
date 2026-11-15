@@ -1,8 +1,13 @@
 // Textkontrolle (Dry-Run): geclaimte Texte aus der Warteschlange von Claude prüfen lassen, Ergebnis im Branch "state"
 // unter pruefungen/ ablegen und per ntfy melden. Trägt NICHTS ein und klickt NICHTS – das kommt erst nach deiner Freigabe.
-// Texte von Team-Mitgliedern mit Kontrollieren (Eintrag mit owner): mit IHREM Claude-Key aus dem Geldfass geprüft, Kosten
-// getrennt (kosten.json → personen), Nachricht nur an IHR ntfy-Thema, Freigabe auf ihrer Seite im Geldfass (/bot/freigabe).
-//   ANTHROPIC_API_KEY=… STATE_DIR=… [TEAM_API_URL=… TEAM_API_TOKEN=… TEAM_PRIVATE_KEY=…] [ARTIKEL=<artikel-id>] node textkontrolle.js
+// Alex' Texte: Claude-Key aus dem Geldfass (Steuerzentrale → Einstellungen → Textkontrolle) vor dem Secret
+// ANTHROPIC_API_KEY, Einstellungen (Modell, Aufwand, Suchen, Texte pro Lauf, Dollar-Limit) von dort vor config.json,
+// Richtlinien aus config.json (prompts/kontrollregeln.md …) + prompts/aufgabe-textkontrolle.md.
+// Texte von Team-Mitgliedern mit Kontrollieren (Eintrag mit owner): mit IHREM Claude-Key aus dem Geldfass geprüft, nach
+// IHREN eigenen Kontroll-Richtlinien (tkPrompt, nie Alex' Dateien) + prompts/aufgabe-format.md, mit ihrem Modell/Aufwand
+// und ihrem Monatslimit; Kosten getrennt (kosten.json → personen), Nachricht nur an IHR ntfy-Thema, Freigabe auf ihrer
+// Seite im Geldfass (/bot/freigabe).
+//   [ANTHROPIC_API_KEY=…] STATE_DIR=… [TEAM_API_URL=… TEAM_API_TOKEN=… TEAM_PRIVATE_KEY=…] [ARTIKEL=<artikel-id>] node textkontrolle.js
 'use strict';
 
 const fs = require('fs');
@@ -18,6 +23,9 @@ const Anthropic = require('@anthropic-ai/sdk').default;
 const STATE_DIR = process.env.STATE_DIR || path.join(__dirname, 'data');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
 const TK = CONFIG.textkontrolle;
+// Alex' Einstellungen: config.json, überschrieben von dem, was im Geldfass gesetzt ist (nach dem Laden der Team-Liste)
+let ALEX = { ...TK };
+const maxSuchen = (t) => (Number.isInteger(t.maxSuchen) && t.maxSuchen >= 1 ? t.maxSuchen : 8);
 const OUT = path.join(STATE_DIR, 'pruefungen');
 const MAX_AGE_H = 24; // ältere Einträge in der Warteschlange werden nicht mehr geprüft (Text ist längst weiter)
 const REPO = process.env.GITHUB_REPOSITORY || 'PuffyBooy/Voluntcheck';
@@ -139,6 +147,21 @@ function sendFor(member, msg) {
   return ntfy.send({ ...msg, ...(member.prioritaet ? { priority: member.prioritaet } : {}), topic: member.ntfyTopic });
 }
 
+/**
+ * Alex' Claude-Key: aus dem Geldfass (erst jetzt entschlüsselt), sonst '' → der Client nimmt ANTHROPIC_API_KEY.
+ * Ist der Key im Geldfass nicht lesbar, gilt das Secret (falls da), sonst Fehler.
+ */
+function alexKey() {
+  if (!team.hasOwnerAnthropicKey()) return '';
+  try {
+    return team.ownerAnthropicKey();
+  } catch (e) {
+    if (!process.env.ANTHROPIC_API_KEY) throw e;
+    console.error(`Claude-API-Key aus dem Geldfass: ${e.message} – nehme das Secret ANTHROPIC_API_KEY`);
+    return '';
+  }
+}
+
 /** item: Eintrag der Warteschlange; member: Team-Mitglied mit Kontrollieren, wenn der Text ihm gehört (item.owner). */
 async function pruefe(item, member = null) {
   const all = history.versions(STATE_DIR, item.newsId);
@@ -185,20 +208,26 @@ async function pruefe(item, member = null) {
   };
   if (!input.versionsvergleich && snap.version > 1) hinweise.push('Vorige Version nicht gespeichert (der Bot hat sie nicht gelesen) – kein Versionsvergleich.');
 
-  // Alex: Client aus ANTHROPIC_API_KEY (wie bisher). Mitglied: eigener Client mit SEINEM Key – erst jetzt entschlüsselt,
-  // nur im Speicher; taucht er in einer Fehlermeldung auf, wird er herausgenommen.
+  // Alex: Key aus dem Geldfass, sonst Client aus ANTHROPIC_API_KEY; seine Richtlinien-Dateien. Mitglied: eigener Client
+  // mit SEINEM Key und NUR seinen eigenen Richtlinien (tkPrompt). Keys erst jetzt entschlüsselt, nur im Speicher; taucht
+  // einer in einer Fehlermeldung auf, wird er herausgenommen.
   let res;
-  if (member) {
-    let key = '';
-    try {
+  let key = '';
+  try {
+    if (member) {
+      const tk = team.textkontrolle(member);
+      if (!tk || !tk.promptOk) throw new Error('keine eigenen Kontroll-Richtlinien gespeichert (Mein Bot → Kontrollieren)');
       key = team.anthropicKey(member);
-      res = await review(input, { model: TK.modell, effort: TK.aufwand, richtlinien: TK.richtlinien, client: new Anthropic({ apiKey: key }) });
-    } catch (e) {
-      throw new Error(team.scrub(e.message, { key }));
-    } finally {
-      key = '';
+      res = await review(input, { model: tk.modell, effort: tk.aufwand, maxSearches: maxSuchen(TK), richtlinien: { text: tk.prompt }, client: new Anthropic({ apiKey: key }) });
+    } else {
+      key = alexKey();
+      res = await review(input, { model: ALEX.modell, effort: ALEX.aufwand, maxSearches: maxSuchen(ALEX), richtlinien: TK.richtlinien, ...(key ? { client: new Anthropic({ apiKey: key }) } : {}) });
     }
-  } else res = await review(input, { model: TK.modell, effort: TK.aufwand, richtlinien: TK.richtlinien });
+  } catch (e) {
+    throw new Error(team.scrub(e.message, { key }));
+  } finally {
+    key = '';
+  }
   if (a.honorar ?? /Honorar/.test(a.typ)) {
     // Honorartexte bekommen keinen Goldstern – auch wenn das Modell etwas anderes meint
     Object.assign(res.ergebnis, { goldstern_kandidat: false, goldstern_einschaetzung: 'NEIN', goldstern_check: null, goldstern_feedback: null, goldstern_tipps_feedback: null, goldstern_empfehlung: null });
@@ -262,14 +291,39 @@ async function pruefe(item, member = null) {
   return p;
 }
 
+/** Eigenes Monatslimit eines Mitglieds erreicht? Dann einmal im Monat Hinweis an sein Thema. Liefert den Grund oder ''. */
+async function memberLimit(member) {
+  const tk = team.textkontrolle(member) || {};
+  const grund = budget.personLimitReached(STATE_DIR, member.id, tk.maxDollarProMonat);
+  if (!grund || budget.personLimitGemeldet(STATE_DIR, member.id)) return grund;
+  budget.update(STATE_DIR, (m) => {
+    m.personen = m.personen && typeof m.personen === 'object' ? m.personen : {};
+    m.personen[member.id] = { texte: 0, dollar: 0, ...(m.personen[member.id] || {}), limitGemeldet: true };
+  });
+  console.log(`Monatslimit von ${member.name} erreicht (${grund}) – Hinweis an die Person`);
+  await sendFor(member, {
+    title: '⏸️ Textkontrolle pausiert (dein Monatslimit)',
+    message: `${grund}. Bis Monatsende werden deine Texte nicht mehr geprüft. Limit im Geldfass unter „Mein Bot → Kontrollieren“.`,
+    click: team.url('/bot'),
+    tags: ['pause_button'],
+    priority: 3,
+  }).catch((e) => console.error('ntfy:', e.message));
+  return grund;
+}
+
 async function main() {
   let q = history.queue(STATE_DIR);
-  const alexKey = !!process.env.ANTHROPIC_API_KEY;
+  // Team-Liste aus dem Geldfass: Mitglieder mit Kontrollieren und Alex' Key/Einstellungen (Steuerzentrale → Einstellungen →
+  // Textkontrolle). Nicht erreichbar → Alex wie bisher mit Secret und config.json, Mitglieder-Texte bleiben liegen.
+  const members = new Map();
+  if (team.enabled() && (q.length || process.env.ARTIKEL)) for (const m of await team.load()) members.set(m.id, m);
+  ALEX = { ...TK, ...team.ownerTextkontrolle() };
+  const alexHatKey = !!process.env.ANTHROPIC_API_KEY || team.hasOwnerAnthropicKey();
   // Texte von Mitgliedern (owner) brauchen keinen Key von Alex, aber die Team-Liste aus dem Geldfass (ihr eigener Key)
   const teamTexte = team.enabled() && q.some((x) => x.owner);
   // Von Hand (ARTIKEL) prüft immer Alex mit seinem Key
-  if (!alexKey && (!teamTexte || process.env.ARTIKEL)) {
-    console.log('ANTHROPIC_API_KEY fehlt – keine Prüfung. Gelesene Versionen bleiben gespeichert.');
+  if (!alexHatKey && (!teamTexte || process.env.ARTIKEL)) {
+    console.log('ANTHROPIC_API_KEY fehlt und im Geldfass ist kein Claude-API-Key gespeichert – keine Prüfung. Gelesene Versionen bleiben gespeichert.');
     return;
   }
   // Verbrauchte Actions-Minuten laufend mitzählen (aufgerundet, plus 1 Minute für Node/npm-Installation). Laufend statt
@@ -288,15 +342,15 @@ async function main() {
   charge();
   setInterval(charge, 30000).unref();
   process.on('exit', charge);
-  // Minuten-Limit (Alex' Runner) gilt für alle, Dollar-Limit nur für Alex' Texte
+  // Minuten-Limit (Alex' Runner) gilt für alle, Dollar-Limit nur für Alex' Texte (Mitglieder haben ihr eigenes)
   const minuten = budget.minutesReached(STATE_DIR, TK);
   if (minuten && !process.env.ARTIKEL) {
     console.log(`Monatslimit erreicht (${minuten}) – keine Prüfung, auch nicht fürs Team. Limits in config.json.`);
     return;
   }
-  const limit = budget.limitReached(STATE_DIR, TK);
+  const limit = budget.limitReached(STATE_DIR, ALEX);
   if (limit && !process.env.ARTIKEL && !teamTexte) {
-    console.log(`Monatslimit erreicht (${limit}) – keine Prüfung. Limits in config.json.`);
+    console.log(`Monatslimit erreicht (${limit}) – keine Prüfung. Limits im Geldfass (Steuerzentrale → Einstellungen → Textkontrolle) bzw. config.json.`);
     return;
   }
   if (process.env.ARTIKEL) {
@@ -314,25 +368,41 @@ async function main() {
   q = q.filter((x) => !stale.includes(x) && !exhausted.includes(x));
 
   // Team: Mitglied zu jedem Eintrag mit owner. Liste nicht geladen (Geldfass weg) → Einträge liegen lassen, nächster Lauf.
-  // Mitglied weg oder Kontrollieren aus (Recht entzogen, ausgeschaltet, Key gelöscht) → Eintrag verwerfen, mit Hinweis.
-  const members = new Map();
-  if (q.some((x) => x.owner && !x.vonHand) && team.enabled()) for (const m of await team.load()) members.set(m.id, m);
-  const dropped = q.filter((x) => x.owner && !x.vonHand && team.loaded() && !(members.get(x.owner) || {}).korrigieren);
-  for (const x of dropped)
-    console.log(`verworfen: ${x.titel} v${x.version} – ${members.has(x.owner) ? `Kontrollieren für ${x.ownerName || 'die Person'} nicht (mehr) aktiv` : `${x.ownerName || 'Person'} nicht mehr im Team`}`);
+  // Mitglied weg oder Kontrollieren aus (Recht entzogen, ausgeschaltet, Key gelöscht) oder keine eigenen
+  // Kontroll-Richtlinien → Eintrag verwerfen, mit Hinweis (nie mit Alex' Richtlinien prüfen).
+  const grundWeg = (x) => {
+    const m = members.get(x.owner);
+    if (!m) return `${x.ownerName || 'Person'} nicht mehr im Team`;
+    if (!m.korrigieren) return `Kontrollieren für ${x.ownerName || 'die Person'} nicht (mehr) aktiv`;
+    if (!team.textkontrolle(m).promptOk) return `${x.ownerName || 'die Person'} hat keine eigenen Kontroll-Richtlinien gespeichert`;
+    return '';
+  };
+  const dropped = q.filter((x) => x.owner && !x.vonHand && team.loaded() && grundWeg(x));
+  for (const x of dropped) console.log(`verworfen: ${x.titel} v${x.version} – ${grundWeg(x)}`);
   q = q.filter((x) => !dropped.includes(x));
-  // Wer kommt jetzt dran? Alex: nur mit Key und unter seinem Dollar-Limit (oder von Hand). Mitglied: Team-Liste geladen.
-  const darf = (x) => (x.vonHand ? true : x.owner ? team.loaded() && members.has(x.owner) : alexKey && !budget.limitReached(STATE_DIR, TK));
+  // Eigenes Monatslimit der Mitglieder (Mein Bot → Kontrollieren): erreicht → ihre Texte warten, einmal Hinweis
+  const memberGesperrt = new Set();
+  for (const id of new Set(q.filter((x) => x.owner && !x.vonHand && members.has(x.owner)).map((x) => x.owner)))
+    if (await memberLimit(members.get(id))) memberGesperrt.add(id);
+  // Wer kommt jetzt dran? Alex: nur mit Key und unter seinem Dollar-Limit (oder von Hand). Mitglied: Team-Liste geladen,
+  // unter seinem eigenen Limit.
+  const darf = (x) =>
+    x.vonHand ? true : x.owner ? team.loaded() && members.has(x.owner) && !memberGesperrt.has(x.owner) : alexHatKey && !budget.limitReached(STATE_DIR, ALEX);
   const warten = q.filter((x) => !darf(x));
   if (warten.length)
     console.log(
       `${warten.length} Text(e) warten: ` +
-        [!alexKey && warten.some((x) => !x.owner) && 'ohne ANTHROPIC_API_KEY keine Prüfung deiner Texte', limit && warten.some((x) => !x.owner) && `dein Monatslimit erreicht (${limit})`, warten.some((x) => x.owner) && 'Team-Liste nicht geladen']
+        [
+          !alexHatKey && warten.some((x) => !x.owner) && 'ohne Claude-API-Key (Geldfass oder ANTHROPIC_API_KEY) keine Prüfung deiner Texte',
+          limit && warten.some((x) => !x.owner) && `dein Monatslimit erreicht (${limit})`,
+          warten.some((x) => x.owner && memberGesperrt.has(x.owner)) && 'Monatslimit einer Person erreicht',
+          warten.some((x) => x.owner && !memberGesperrt.has(x.owner)) && 'Team-Liste nicht geladen',
+        ]
           .filter(Boolean)
           .join(' · ')
     );
-  const batch = q.filter(darf).slice(0, Math.max(1, TK.maxTexteProLauf));
-  console.log(`Zu prüfen: ${q.length} · jetzt: ${batch.length} · Modell ${TK.modell} · Dry-Run`);
+  const batch = q.filter(darf).slice(0, Math.max(1, ALEX.maxTexteProLauf));
+  console.log(`Zu prüfen: ${q.length} · jetzt: ${batch.length} · Modell ${ALEX.modell} · Dry-Run`);
   const clean = (list) => list.map(({ vonHand, ...x }) => x);
   history.setQueue(STATE_DIR, clean(q));
   for (const item of batch) {
@@ -341,9 +411,15 @@ async function main() {
       console.log(`Monatslimit erreicht (${budget.minutesReached(STATE_DIR, TK)}) – Rest bleibt in der Warteschlange.`);
       break;
     }
-    const l = budget.limitReached(STATE_DIR, TK);
+    const l = budget.limitReached(STATE_DIR, ALEX);
     if (l && !item.vonHand && !member) {
       console.log(`Monatslimit erreicht (${l}) – ${item.titel} bleibt in der Warteschlange.`);
+      continue;
+    }
+    // Eigenes Limit des Mitglieds kann mitten im Lauf erreicht werden
+    const ml = member ? await memberLimit(member) : '';
+    if (ml) {
+      console.log(`Monatslimit von ${member.name} erreicht (${ml}) – ${item.titel} bleibt in der Warteschlange.`);
       continue;
     }
     // Zeitrahmen: nach 10 Min. keine neue Prüfung mehr anfangen (je Prüfung max. 12 Min.) – passt mit 20 Min. Turbo

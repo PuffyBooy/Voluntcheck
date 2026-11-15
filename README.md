@@ -66,14 +66,21 @@ zweiter Schritt im selben Lauf den Text von Claude prüfen – mit Websuche für
 eine ntfy-Nachricht „📝 Dry-Run: Zurückweisen/Veröffentlichen – <Titel>“ mit Link zur Prüfung.
 **Im Dry-Run wird nichts eingetragen und nichts geklickt.** Freigeben und Ausführen kommt im nächsten Schritt.
 
-**Einrichten:** GitHub → Settings → Secrets and variables → Actions → Secret `ANTHROPIC_API_KEY` anlegen. Ohne Key wird
-nur ausgelesen und gespeichert, nicht geprüft. Ein- und ausschalten über den **Bot-Schalter** (Modus `korrigieren` bzw.
+**Einrichten:** Deinen Claude-API-Key (`sk-ant-…`) am einfachsten im Geldfass eintragen: **Steuerzentrale →
+Einstellungen → Textkontrolle** (verschlüsselt gespeichert, nur „gesetzt am …“, mit Prüf-Knopf). Ohne Eintrag dort nimmt
+der Bot das Secret `ANTHROPIC_API_KEY` (GitHub → Settings → Secrets and variables → Actions). Ohne beides wird nur
+ausgelesen und gespeichert, nicht geprüft. Ein- und ausschalten über den **Bot-Schalter** (Modus `korrigieren` bzw.
 `claimen`, siehe unten).
 
 **Von Hand prüfen:** Actions → **Textkontrolle** → Run workflow. Leer = wartende Texte; mit Artikel-ID = diesen Text
 (neueste gespeicherte Version) noch einmal prüfen, z. B. nachdem du die Richtlinien geändert hast.
 
-- **Einstellungen** in `config.json`: Modell (`claude-opus-5-5`), Aufwand, max. Texte pro Lauf (3), Med-Uni-Themen.
+- **Einstellungen** in der Steuerzentrale (Einstellungen → Textkontrolle): Modell, Aufwand, max. Websuchen pro Text,
+  max. Texte pro Lauf, Dollar-Limit pro Monat. Was dort gesetzt ist, gilt vor `config.json` (dort die Standardwerte:
+  `claude-opus-5-5`, `high`, 8 Suchen, 3 Texte, 50 $, dazu Minuten-Limit und Med-Uni-Themen). Modelle (`lib/modelle.js`,
+  gleiche Liste wie im Geldfass; $ pro Mio. Tokens Input/Output): Opus 5.5 (Standard, 4/20), Sonnet 5.5 (2/10), Haiku
+  5.5 (0,10/0,50 – billig, aber schwächer; nutzt die ältere Websuche `web_search_20250305`), Fable 5.2 (8/40 – teuer,
+  am stärksten). Aufwand `low`/`medium`/`high`/`xhigh`/`max`. Unbekannte Werte → Standard.
   Die Aufgabe für Claude steht in `prompts/aufgabe-textkontrolle.md`, die Richtlinien daneben – Änderungen dort wirken
   ab dem nächsten Lauf. Blockliste bleibt `ignored-authors.txt`.
 - **Kosten** pro Monat: `pruefungen/kosten.json` im Branch `state` (Texte, Dollar, Suchen, Tokens, Actions-Minuten).
@@ -284,6 +291,14 @@ Geldfass schickt dann `korrigieren: true` und beide Schlüssel nur verschlüssel
   `owner`). Die Textkontrolle prüft sie mit **ihrem** Key (eigener Client, Key erst direkt davor entschlüsselt), legt
   die Prüfung mit `owner`/`ownerName` ab und schickt „📝 Dry-Run …“ **nur an ihr ntfy-Thema** – der Knopf
   „Freigeben“ führt auf ihre Seite im Geldfass (`/bot/freigabe/<artikel>-v<n>`), dort sehen sie nur ihre Prüfungen.
+- **Eigene Kontroll-Richtlinien:** `prompts/kontrollregeln.md` und `perfekter-text-…` sind deine Regeln – Mitglieder
+  werden NIE danach geprüft. Kontrollieren lässt sich im Geldfass nur einschalten, wenn die Person unter „Mein Bot →
+  Kontrollieren“ eigene Richtlinien (mind. 200 Zeichen, `tkPrompt`) gespeichert hat. Der Systemprompt für ihre Texte ist
+  nur dieser Text + der neutrale `prompts/aufgabe-format.md` (Aufgabe und Ausgabeformat ohne deine Regeln). Ohne eigene
+  Richtlinien (z. B. älteres Geldfass) werden ihre Claims nicht ausgelesen und wartende Texte verworfen.
+- **Modell, Aufwand, Monatslimit** wählt jede Person selbst (gleiche Liste wie oben, sonst Standard). Ist ihr Limit
+  (`maxDollarProMonat`, ihre Kosten in `personen`) erreicht, werden ihre Texte bis Monatsende nicht geprüft – einmal
+  Hinweis „⏸️ Textkontrolle pausiert (dein Monatslimit)“ an ihr Thema.
 - **Kosten** stehen getrennt in `pruefungen/kosten.json` unter `personen: { <id>: { texte, dollar } }` und zählen nicht
   gegen dein `maxDollarProMonat`. Das **Minuten-Limit** gilt für alle (es ist dein Runner): ist es erreicht, pausieren
   auch die Prüfungen fürs Team.
@@ -605,8 +620,9 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 - `server.js` – Variante B: Abfrage, Filter, Push, kleine API
 - `lib/ntfy.js` – Versand über ntfy
 - `lib/admin.js` – Artikelverwaltung lesen: Login, Liste der ausstehenden Texte, Typ-Spalte (nur Variante A)
-- `lib/team.js` – Team aus dem Geldfass laden (mit den „Mein Bot“-Einstellungen), Zugangsdaten und Schlüssel
-  (Claude-Key, Abrechnungs-Schlüssel – auch deinen) erst bei Bedarf entschlüsseln,
+- `lib/team.js` – Team aus dem Geldfass laden (mit den „Mein Bot“-Einstellungen, eigenen Kontroll-Richtlinien und
+  deinen Textkontrolle-Einstellungen), Zugangsdaten und Schlüssel (Claude-Key, Abrechnungs-Schlüssel – auch deine) erst
+  bei Bedarf entschlüsseln,
   Selbst-Sperre, Login-Status, Reservierungen und Bot-Puls melden
 - `.github/workflows/einstellung.yml` – Bot-Einstellung: gleichzeitig, Claimen für dich / fürs Team, Prüf-Takt
   (Intervall, Zeitfenster, Wochentage)
@@ -615,6 +631,9 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 - `docs/index.html` – nur noch der Hinweis „Steuerzentrale umgezogen“ und die Weiterleitung alter Links (frühere
   GitHub-Pages-Seite)
 - `scripts/team-schluessel.js` – Schlüsselpaar und API-Token für die Team-Funktion erzeugen
+- `lib/review.js` + `lib/modelle.js` – Prüfung durch Claude; Modelle, Preise, Aufwand, Websuche-Tool je Modell
+- `prompts/aufgabe-textkontrolle.md` (deine Aufgabe mit deinen Regeln) · `prompts/aufgabe-format.md` (neutrale Aufgabe
+  + Ausgabeformat für Mitglieder mit eigenen Richtlinien)
 - `lib/scraper.js` – liest Sitemap und Artikelseiten; Schnelltest: `node lib/scraper.js <artikel-url>`
 - `public/` – die Web-App (PWA) mit Service Worker
 - `data/` – Zustand von Variante B (wird automatisch angelegt)

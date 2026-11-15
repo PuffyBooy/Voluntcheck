@@ -7,6 +7,7 @@
     "maxMinutenProMonat": 300,
     "modell": "claude-opus-5-5",
     "aufwand": "high",
+    "maxSuchen": 8,
     "richtlinien": [
       "prompts/kontrollregeln.md",
       "prompts/perfekter-text-campus-a-college.md"
