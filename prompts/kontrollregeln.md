@@ -20,6 +20,8 @@ Kooperation Med Uni Innsbruck: Nur Schülerinnen aus Tirol und Vorarlberg dürfe
 
 Kooperation Vetmeduni Wien: Podcast hören ist Pflicht, gilt für alle Bundesländer.
 
+Kooperation IKB (Innsbrucker Kommunalbetriebe, seit 16.11.2026): Mitmachen dürfen nur Schüler*innen aus Innsbruck und Umgebung. Es gibt nur wenige Schüler*innen aus Innsbruck, und Alex ist in den kommenden Wochen viel dort unterwegs. Deshalb im Zweifelsfall immer Alex fragen, ob zurückgewiesen werden muss – den Wohnort/die Schule nie selbst als Zurückweisungsgrund nehmen, sondern in der Begründung für Alex vermerken.
+
 Weitere Projekte (Info): Recycling-Kooperation (Klassen machen zwei Wochen eine Reportage übers Sammeln von Flaschen/Dosen, bester Beitrag 500 Euro). Tourismusministerium-Projekt mit Jury aus 50 Jugendlichen, Start 1. Quartal 2027, höhere Standards.
 
 ## 3. Entscheidung: Veröffentlichen oder Zurückweisen
