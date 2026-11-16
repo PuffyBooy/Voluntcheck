@@ -28,6 +28,7 @@ Prüfe die wichtigsten überprüfbaren Aussagen (Zahlen, Studien, Zitate bekannt
 - `faktencheck`: siehe oben.
 - `textsorte`: z. B. Faktenstory, Meinung, Kurzgeschichte, Beobachtung, Porträt, Selbstversuch, Gedicht.
 - `ikb` in den Eingabedaten (Kooperation Innsbrucker Kommunalbetriebe, nur Innsbruck und Umgebung): Wohnort/Schule nie selbst als Zurückweisungsgrund nehmen – nach dem Text entscheiden und in der Begründung vermerken; ob die Person mitmachen darf, entscheidet die Redaktion.
+- IKB-Zitate: Ein IKB-Beitrag braucht ein Zitat einer Expertin bzw. eines Experten der IKB mit vollem Namen und Funktion bei der IKB. Zitat ohne Namen oder nur Zitate von Personen außerhalb der IKB (z. B. Bürgermeister*in, Politik) statt einer IKB-Expertin → im Feedback konkret benennen, was fehlt, und zurückweisen; in der Begründung die gefundenen Zitate mit Sprecher*in auflisten.
 - `med_uni`: nur wenn die Eingabedaten `medUni` enthalten (Kooperation Med Uni Innsbruck mit Themen und Expert*innen), sonst null.
 
 ## Ausgabe
