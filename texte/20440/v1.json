@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-11-16T21:20:24.547Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einem-gegenstand-der-dir-wichtig-ist-4711",
+ "liste": {
+  "author": "Alphonsus Chinedu",
+  "listRole": "Volontär",
+  "profile": "https://www.campus-a-college.at/profil/6a0b6514668c6359f83e",
+  "submitted": "16.11.2026 22:17",
+  "school": "Sigmund-Freud-Gymnasium"
+ },
+ "artikel": {
+  "newsId": "20440",
+  "url": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einem-gegenstand-der-dir-wichtig-ist-4711",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend Honorar-Artikel \"Erzähle von einem Gegenstand, der dir wichtig ist\"",
+  "titel": "Mein Fußball - Ein Teil meines Leben",
+  "vorspann": "Fußball begleitet mich schon fast mein ganzes Leben. Besonders mein erster Fußball hat für mich eine große Bedeutung, weil er mich an meine Kindheit und meine ersten Erfahrungen mit diesem Sport erinnert.",
+  "fliesstext": "Schon seit ich klein bin, war ich sehr sportlich und hatte viel Freude an Bewegung. Zu meinem fünften Geburtstag bekam ich von meinem Papa meinen ersten eigenen Fußball geschenkt. Ich habe mich damals riesig darüber gefreut und wollte ihn gar nicht mehr weglegen. Von diesem Tag an habe ich ständig mit dem Ball gespielt, egal ob im Garten, draußen mit Freunden oder einfach alleine. Ich habe versucht, so viel wie möglich zu kicken und immer neue Tricks zu lernen. Mit der Zeit wurde Fußball zu einem festen Teil meines Lebens. Heute spiele ich immer noch Fußball und kann mir kaum vorstellen, ohne diesen Sport zu sein. Deshalb bedeutet mir mein erster Fußball besonders viel, denn er erinnert mich daran, wie alles angefangen hat.",
+  "fliesstextHtml": "<p><br></p><p><br></p><p>Schon seit ich klein bin, war ich sehr sportlich und hatte viel Freude an Bewegung. Zu meinem fünften Geburtstag bekam ich von meinem Papa meinen ersten eigenen Fußball geschenkt. Ich habe mich damals riesig darüber gefreut und wollte ihn gar nicht mehr weglegen. Von diesem Tag an habe ich ständig mit dem Ball gespielt, egal ob im Garten, draußen mit Freunden oder einfach alleine. Ich habe versucht, so viel wie möglich zu kicken und immer neue Tricks zu lernen. Mit der Zeit wurde Fußball zu einem festen Teil meines Lebens. Heute spiele ich immer noch Fußball und kann mir kaum vorstellen, ohne diesen Sport zu sein. Deshalb bedeutet mir mein erster Fußball besonders viel, denn er erinnert mich daran, wie alles angefangen hat.</p><p><br></p><p><br></p>",
+  "zeichen": 733,
+  "kategorie": "Meinung",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "Honorar",
+  "kampagne": "Erzähle von einem Gegenstand, der dir wichtig ist",
+  "medUni": false,
+  "ikb": false,
+  "honorar": true,
+  "ressort": "Panorama",
+  "region": "Wien",
+  "tags": [
+   "Gegenstand KW47"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/4711/BF92AB9C-B5C8-4DBF-94A1-FCA5E5C38E21.png",
+    "breite": 1672,
+    "hoehe": 941,
+    "bildtitel": "Mein Junges ich beim fußball spielen",
+    "bildtext": "Seit meinem fünften Lebensjahr ist Fußball meine Leidenschaft und begleitet mich bis heute.",
+    "copyright": "Luka Stanislavjevic"
+   }
+  ],
+  "coAutorenVorschlag": "",
+  "coAutoren": [],
+  "autorUid": "4711",
+  "schule": {
+   "name": "Sigmund-Freud-Gymnasium",
+   "adresse": "1020 Wien, Wohlmutstraße 3",
+   "plz": "1020",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}
