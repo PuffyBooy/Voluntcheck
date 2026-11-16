@@ -49,6 +49,24 @@ const memberFreigabeLink = (id) => team.url(`/bot/freigabe/${id}`);
 const vorname = (name) => String(name || '').trim().split(/\s+/)[0] || '';
 
 /** Med-Uni-Regel: Bundesland der Schule (aus der Bearbeiten-Seite, sonst aus dem Profil). */
+/**
+ * Kooperation IKB (Innsbrucker Kommunalbetriebe): nur Schüler*innen aus Innsbruck und Umgebung. Der Bot entscheidet das nie
+ * selbst – nur Innsbruck-Stadt (PLZ 6020) gilt als klar, alles andere fragt Alex (Kontrollregeln 16.11.2026).
+ */
+function ikbInfo(a, prof) {
+  if (!a.ikb) return null;
+  const plz = (a.schule && a.schule.plz) || (prof && prof.plz) || '';
+  const ort = (a.schule && a.schule.adresse) || (prof ? `${prof.plz || ''} ${prof.ort || ''}` : '');
+  const schule = a.schule ? `${a.schule.name} (${a.schule.adresse})` : prof ? `${prof.schule} (${prof.plz} ${prof.ort})` : 'unbekannt';
+  const n = +plz;
+  let einschaetzung;
+  if (plz === '6020' || /\binnsbruck\b/i.test(ort)) einschaetzung = 'Innsbruck – teilnahmeberechtigt';
+  else if (n >= 6000 && n <= 6199) einschaetzung = 'vermutlich Innsbruck-Umgebung – bitte Alex fragen';
+  else if (!plz) einschaetzung = 'Wohnort/Schule unbekannt – bitte Alex fragen';
+  else einschaetzung = 'eher nicht Innsbruck und Umgebung – bitte Alex fragen, nicht selbst zurückweisen';
+  return { schule, plz, klar: plz === '6020' || /\binnsbruck\b/i.test(ort), einschaetzung };
+}
+
 function medUniInfo(a, prof) {
   if (!a.medUni) return null;
   const bl = (a.schule && a.schule.bundesland) || (prof && prof.bundesland) || null;
@@ -190,6 +208,8 @@ async function pruefe(item, member = null) {
   // Kontrollregeln: Goldstern-Autor*innen auslassen (der Bot claimt sie normalerweise gar nicht erst)
   if (prof && prof.goldsterne > 0) hinweise.push(`Goldstern-Autor*in (${prof.goldsterne} Goldstern${prof.goldsterne === 1 ? '' : 'e'}) – laut Kontrollregeln auslassen, nicht redigieren.`);
   const medUni = medUniInfo(a, prof);
+  const ikb = ikbInfo(a, prof);
+  if (ikb && !ikb.klar) hinweise.push(`IKB-Kooperation (nur Innsbruck und Umgebung): ${ikb.schule} – ${ikb.einschaetzung}.`);
   if (medUni && medUni.teilnahmeberechtigt === null) hinweise.push('Med Uni: Bundesland der Schule unbekannt – bitte selbst prüfen.');
   // Nur Feedback, das wirklich bei der Person angekommen ist. Dry-Run-Vorschläge hat sie nie gesehen.
   const frueher = history.reviews(STATE_DIR, a.newsId).filter((r) => r.version < snap.version && r.status === 'ausgefuehrt');
@@ -205,6 +225,7 @@ async function pruefe(item, member = null) {
     fruehereBotPruefungen: frueher.map((r) => ({ version: r.version, aktion: r.ausgefuehrt ? r.ausgefuehrt.aktion : r.ergebnis.entscheidung, feedback: (r.ausgefuehrt && r.ausgefuehrt.feedback) || r.ergebnis.feedback })),
     versionsvergleich: history.compare(prev, snap),
     medUni,
+    ikb,
   };
   if (!input.versionsvergleich && snap.version > 1) hinweise.push('Vorige Version nicht gespeichert (der Bot hat sie nicht gelesen) – kein Versionsvergleich.');
 
@@ -281,6 +302,11 @@ async function pruefe(item, member = null) {
       priority: 3,
       actions: [{ action: 'view', label: 'Freigeben', url: freigabe }, ...pruefLinks, { action: 'view', label: 'Text öffnen', url: snap.editLink }],
     });
+    // IKB: Alex entscheidet selbst, ob zurückgewiesen wird – die Frage geht immer an ihn (auch bei Texten fürs Team)
+    if (ikb && !ikb.klar && ntfy.enabled())
+      await ntfy
+        .send({ title: `🏔️ IKB – bitte entscheiden: ${a.titel}`.slice(0, 200), message: `${autor.name} · ${ikb.schule}\n${ikb.einschaetzung}\nNur Innsbruck und Umgebung dürfen mitmachen. Zurückweisen oder nicht?`, click: snap.editLink, tags: ['mountain'], priority: 4, actions: [{ action: 'view', label: 'Text öffnen', url: snap.editLink }] })
+        .catch((e) => console.error('ntfy:', e.message));
     if (medUni && medUni.teilnahmeberechtigt === false)
       await send({ title: `🚫 Med Uni: nicht teilnahmeberechtigt – ${a.titel}`.slice(0, 200), message: `${autor.name} · ${medUni.schule} · ${medUni.bundesland}\nNichts gelöscht – bitte selbst entscheiden.`, click: snap.editLink, tags: ['no_entry'], priority: 4 });
     if (r.aufmacher_kandidat)
