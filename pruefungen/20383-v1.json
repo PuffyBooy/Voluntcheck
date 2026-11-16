@@ -121,5 +121,15 @@
  },
  "kosten": 0.5007,
  "repariert": false,
- "status": "wartet-auf-freigabe"
+ "status": "ausgefuehrt",
+ "ausgefuehrt": {
+  "aktion": "zurueckweisen",
+  "variante": "normal",
+  "am": "2026-11-16T09:29:31.575Z",
+  "feedback": "Du hast dich richtig gut ins Thema eingelesen, Nikola: Die Fassaden-Photovoltaik am Umspannwerk Ost, die Sonnenkraft-Pakete und die Energiegemeinschaft rund um die Kulturbackstube sind starke, konkrete Beispiele. Die Zitate hast du sauber als Aussagen aus einem IKB-Beitrag und einer Presseinformation gekennzeichnet, super! Beim Hochladen ist aber etwas schiefgegangen: Fast der ganze Text steht zweimal drin, einmal mit richtigen Zwischenüberschriften und einmal mit nur fett gesetzten, und dein Schluss bricht beim ersten Mal mitten im Satz ab. Bitte lass nur eine Fassung stehen und formatiere alle Zwischenüberschriften mit dem Button „Zwischenüberschrift“. Die erste Zwischenüberschrift direkt nach dem Vorspann kommt bitte weg, der Text soll mit einem Absatz starten. Du hast eine Meinung eingereicht, und die Frage der Aktion lautet: Wo würdest du Solaranlagen bauen? Damit dein Text richtig reinzieht, fehlt noch ein Einstieg mit einer echten Szene und mehr von dir selbst. Im Moment liest er sich wie eine allgemeine Übersicht, wir wollen aber was von dir hören. Du gehst auf ein Bautechnikum, Nikola: Was lernst du dort übers Bauen und über Dächer? Wo ist dir schon einmal eine Fläche aufgefallen, auf der du dir Solarmodule vorgestellt hast? Ich zeig dir mal vor, wie so ein Einstieg aussehen könnte, natürlich mit deinem eigenen Erlebnis: „‚Da oben liegt ja nur Kies!' Ich stehe mit meiner Klasse im Hof und schaue auf das riesige flache Dach unseres Nachbargebäudes …“ etc etc. Mein Vorschlag: Nenne danach zwei, drei ganz konkrete Orte in Innsbruck mit Namen, zum Beispiel eine bestimmte Schule, einen Parkplatz oder eine Lärmschutzwand. Erkläre jeweils genau, warum du dort bauen würdest und was das bringen könnte. Nimm dir dafür ruhig noch eine halbe Stunde Zeit und geh ins Detail. Das Foto vom Mond passt leider nicht zum Thema Sonnenstrom. Ein eigenes Foto kommt viel besser, etwa von einer Solaranlage oder von einem Dach, auf das du welche bauen würdest. Bildtitel und Bildtext sollten dann beschreiben, was darauf zu sehen ist. Noch zwei Kleinigkeiten: Firmen wie die *IKB* oder die *Kulturbackstube* bitte kursiv setzen, so wie du es bei *MeinBezirk* schon gemacht hast. Und Lukas Giner ist laut IKB Geschäftsführer der Tochterfirma IKB Sonnenstrom GmbH, bitte bessere das aus. Du hast eine richtig gute Grundlage, mit deinem eigenen Blick wird daraus ein starker Text. Versuch es bitte! Bei Fragen melde dich :)",
+  "aenderungen": [
+   "Feedback eingetragen (2437 Zeichen)"
+  ],
+  "feedbackGeaendert": false
+ }
 }

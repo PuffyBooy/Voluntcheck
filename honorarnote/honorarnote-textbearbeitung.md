@@ -2,6 +2,12 @@
 
 Eine Zeile pro Klick auf „Zurückweisen“ oder „Veröffentlichen“. Wird vom Bot geführt.
 
+## November 2026 – gesamt: 1
+
+| Datum | Titel | Autor*in | Aktion |
+|---|---|---|---|
+| 16.11.2026 | Innsbruck unter Strom: Die Sonne hat noch viel Platz (Runde 1) | Nikola Slekovec | Zurückgewiesen |
+
 ## Oktober 2026 – gesamt: 2
 
 | Datum | Titel | Autor*in | Aktion |
