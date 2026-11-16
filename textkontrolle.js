@@ -64,7 +64,8 @@ function ikbInfo(a, prof) {
   else if (n >= 6000 && n <= 6199) einschaetzung = 'vermutlich Innsbruck-Umgebung – bitte Alex fragen';
   else if (!plz) einschaetzung = 'Wohnort/Schule unbekannt – bitte Alex fragen';
   else einschaetzung = 'eher nicht Innsbruck und Umgebung – bitte Alex fragen, nicht selbst zurückweisen';
-  return { schule, plz, klar: plz === '6020' || /\binnsbruck\b/i.test(ort), einschaetzung };
+  const zitate = 'Pflicht: Zitat einer IKB-Expertin bzw. eines IKB-Experten mit vollem Namen und Funktion bei der IKB – Zitate ohne Namen oder von Bürgermeister*in/Politik zählen nicht';
+  return { schule, plz, klar: plz === '6020' || /\binnsbruck\b/i.test(ort), einschaetzung, zitate };
 }
 
 function medUniInfo(a, prof) {
