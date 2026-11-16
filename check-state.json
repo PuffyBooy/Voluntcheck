@@ -12,6 +12,7 @@
 "profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1794765028363},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1794808821436},"/profil/5d6f93af454fee3cf5c1":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794808822126},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794820224051},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1794827722346},"/profil/c97665592bfb962b4eed":{"goldsterne":0,"schule":"BRG Kufstein","at":1794832533324},"/profil/380ccc0232ffc0d6a02e":{"goldsterne":0,"schule":"Hernalser Gymnasium Geblergasse","at":1794851420502},"/profil/67fb4cc88ade1770680d":{"goldsterne":1,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1794852620687}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-16T18:20:20.710Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Matura 2027: Diese fünf Regeln ändern sich","author":"Hoebe Alexander","role":"Chefredakteur","version":3,"typ":"Thema/kein Typ","id":"t:825b4e032ff43861#v3"},
   {"foundAt":"2026-11-16T18:10:20.693Z","claimed":false,"reason":"Goldstern-Autor*in (1 Goldstern)","title":"Braucht es in Zeiten von KI noch Programmierer*Innen?","author":"Burtscher Tanja","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:c3ea73ad5660a405#v1"},
   {"foundAt":"2026-11-16T17:50:21.665Z","claimed":true,"reason":"geclaimt","title":"Ein Messer, das mehr als nur schneidet","author":"Radlinger Otto","role":"Volontär","version":1,"typ":"Honorar","id":"t:6fde8cee210b6e77#v1"},
   {"foundAt":"2026-11-16T12:35:34.455Z","claimed":true,"reason":"geclaimt","title":"Der Strom ist da – aber was, wenn ihn gerade niemand braucht?","author":"Potisk Vanessa","role":"Volontärin","version":1,"typ":"Honorar","id":"t:2838ce79a9212b99#v1"},
@@ -210,8 +211,7 @@
   {"foundAt":"2026-11-02T19:15:33.101Z","claimed":true,"reason":"geclaimt","title":"Schweden – mehr als nur ein schönes Urlaubsland","author":"Schäfer Sandra","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:3ea51c7ed8afea9d#v3"},
   {"foundAt":"2026-11-02T18:45:32.383Z","claimed":true,"reason":"geclaimt","title":"Wir lernen für die Prüfung – aber fürs Leben?","author":"Kathrein Johanna","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:912f7c117ca8fa9c#v3"},
   {"foundAt":"2026-11-02T18:45:30.372Z","claimed":true,"reason":"geclaimt","title":"Betonmauer","author":"Dietrich Elena","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:67c481e21f811aa7#v1"},
-  {"foundAt":"2026-11-02T18:35:21.665Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wir sagen Tacheles, aber hören wir jüdischen Jugendlichen zu?","author":"Schmidt Sarah","role":"Volontärin","version":3,"typ":"Honorar","id":"t:033eba1e1a087473#v3"},
-  {"foundAt":"2026-11-02T17:25:07.726Z","claimed":true,"reason":"geclaimt","title":"One Health: Die Gesundheit von Mensch, Tier und Umwelt ist untrennbar","author":"Stregl Jannis","role":"Volontär","version":1,"typ":"Honorar","id":"t:840809aa5a1da922#v1"}
+  {"foundAt":"2026-11-02T18:35:21.665Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wir sagen Tacheles, aber hören wir jüdischen Jugendlichen zu?","author":"Schmidt Sarah","role":"Volontärin","version":3,"typ":"Honorar","id":"t:033eba1e1a087473#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1030,7 +1030,8 @@
   "t:2838ce79a9212b99",
   "t:a872114b81c3a645",
   "t:6fde8cee210b6e77",
-  "t:c3ea73ad5660a405"
+  "t:c3ea73ad5660a405",
+  "t:825b4e032ff43861"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
