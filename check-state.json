@@ -2,16 +2,18 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:5ebb3aa1e4afeeab#v1","rowId":"t:5ebb3aa1e4afeeab","at":1794808823274,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einem-gegenstand-der-dir-wichtig-ist-4677","title":"Meine Gitarre – mehr als nur ein Instrument"},{"key":"t:b86928141306303c#v1","rowId":"t:b86928141306303c","at":1794808825516,"href":"/artikel/edit/kino-tipp-der-perfekte-urlaub-warum-sich-die-fortsetzung-von-das-perfekte-geheimnis-richtig-lohnt-432","title":"Kino-Tipp „Der perfekte Urlaub“: Warum sich die Fortsetzung von „Das perfekte Geheimnis“ richtig lohnt!"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
 "teamNotified": [
 
 ],
-"profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1794765028363}},
+"profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1794765028363},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1794808821436},"/profil/5d6f93af454fee3cf5c1":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794808822126}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-16T06:00:25.575Z","claimed":true,"reason":"geclaimt","title":"Kino-Tipp „Der perfekte Urlaub“: Warum sich die Fortsetzung von „Das perfekte Geheimnis“ richtig lohnt!","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:b86928141306303c#v1"},
+  {"foundAt":"2026-11-16T06:00:23.338Z","claimed":true,"reason":"geclaimt","title":"Meine Gitarre – mehr als nur ein Instrument","author":"Stanisavljevic Luka","role":"Volontär","version":1,"typ":"Honorar","id":"t:5ebb3aa1e4afeeab#v1"},
   {"foundAt":"2026-11-15T18:25:23.096Z","claimed":false,"reason":"Version 5 (> 2)","title":"Wie Influencer den Traum vom schnellen Geld verkaufen","author":"Radlinger Otto","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:f076e245a88d01e8#v5"},
   {"foundAt":"2026-11-15T17:50:28.367Z","claimed":false,"reason":"Goldstern-Autor*in (1 Goldstern)","title":"Karlos Nasar: 22 Jahre alt und schon der vierte Weltmeistertitel","author":"Atanassova Kristin","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:7cf286e1539f5d75#v1"},
   {"foundAt":"2026-11-15T16:55:21.494Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wer schützt uns vor unsicheren Lebensmitteln?","author":"Böjtös David","role":"Volontär","version":1,"typ":"Honorar","id":"t:033a8949b1ea3343#v1"},
@@ -209,9 +211,7 @@
   {"foundAt":"2026-11-02T17:21:23.920Z","claimed":true,"reason":"geclaimt","title":"Social Media unter 14 Jahren: Österreichs geplantes Verbot steht vorerst auf Pause","author":"Remschnigg Leo","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:9d4c1f2c47ce9823#v1"},
   {"foundAt":"2026-11-02T17:10:45.259Z","claimed":true,"reason":"geclaimt","title":"Unsichtbar. Überall. Auf uns.","author":"Schäfer Sofie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:06407c31ac0417ad#v1"},
   {"foundAt":"2026-11-02T16:41:23.055Z","claimed":true,"reason":"geclaimt","title":"Wir sagen „Tacheles“ – aber hören wir jüdischen Mitschülern zu?","author":"Schmidt Sarah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:f510bfa3cebcbd5d#v1"},
-  {"foundAt":"2026-11-02T16:30:29.521Z","claimed":false,"reason":"Version 5 (> 3)","title":"HILFE, Oma wird verwirrt!","author":"Ortner Anna Valentina","role":"Volontärin","version":5,"typ":"Honorar","id":"t:8ec6b4fe3d3619af#v5"},
-  {"foundAt":"2026-11-02T16:29:58.542Z","claimed":true,"reason":"geclaimt","title":"Ein „Bitte“ für Fremde, schlechte Laune für die Liebsten","author":"Schäfer Sofie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:943cde74446a35e3#v3"},
-  {"foundAt":"2026-11-02T16:29:56.674Z","claimed":true,"reason":"geclaimt","title":"Fünf Minuten TikTok – und plötzlich ist eine Stunde weg","author":"Teodosievski Vilim","role":"Volontär","version":3,"typ":"Honorar","id":"t:70c3e9ec5feea033#v3"}
+  {"foundAt":"2026-11-02T16:30:29.521Z","claimed":false,"reason":"Version 5 (> 3)","title":"HILFE, Oma wird verwirrt!","author":"Ortner Anna Valentina","role":"Volontärin","version":5,"typ":"Honorar","id":"t:8ec6b4fe3d3619af#v5"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1020,7 +1020,9 @@
   "t:f95e8f677125ddad",
   "t:033a8949b1ea3343",
   "t:7cf286e1539f5d75",
-  "t:f076e245a88d01e8"
+  "t:f076e245a88d01e8",
+  "t:b86928141306303c",
+  "t:5ebb3aa1e4afeeab"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1303,6 +1305,8 @@
   "t:7f13b0c1a2964913#v1",
   "t:ac0191d2e24f8012#v1",
   "t:ac0191d2e24f8012#v3",
-  "t:514b0faca9200a29#v3"
+  "t:514b0faca9200a29#v3",
+  "t:5ebb3aa1e4afeeab#v1",
+  "t:b86928141306303c#v1"
 ]
 }

@@ -8,11 +8,11 @@
   "minuten": 5
  },
  "2026-11": {
-  "texte": 0,
-  "dollar": 0,
-  "suchen": 0,
-  "tokensIn": 0,
-  "tokensOut": 0,
-  "minuten": 2
+  "texte": 2,
+  "dollar": 0.7851,
+  "suchen": 11,
+  "tokensIn": 383374,
+  "tokensOut": 15990,
+  "minuten": 6
  }
 }
