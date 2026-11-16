@@ -2,16 +2,17 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:2838ce79a9212b99#v1","rowId":"t:2838ce79a9212b99","at":1794832534388,"href":"/artikel/edit/trage-hier-einen-titel-ein-ikb-fragt-dich-wohin-mit-dem-strom-wenn-ihn-gerade-niemand-braucht-956","title":"Der Strom ist da – aber was, wenn ihn gerade niemand braucht?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
 "teamNotified": [
 
 ],
-"profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1794765028363},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1794808821436},"/profil/5d6f93af454fee3cf5c1":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794808822126},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794820224051},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1794827722346}},
+"profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1794765028363},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1794808821436},"/profil/5d6f93af454fee3cf5c1":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794808822126},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794820224051},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1794827722346},"/profil/c97665592bfb962b4eed":{"goldsterne":0,"schule":"BRG Kufstein","at":1794832533324}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-16T12:35:34.455Z","claimed":true,"reason":"geclaimt","title":"Der Strom ist da – aber was, wenn ihn gerade niemand braucht?","author":"Potisk Vanessa","role":"Volontärin","version":1,"typ":"Honorar","id":"t:2838ce79a9212b99#v1"},
   {"foundAt":"2026-11-16T11:29:55.227Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"# Unser Stromhunger wächst – wer liefert eigentlich die Energie für morgen?","author":"Michlmayr David","role":"Volontär","version":1,"typ":"Honorar","id":"t:a872114b81c3a645#v1"},
   {"foundAt":"2026-11-16T11:29:55.227Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Der Strom ist da – aber was, wenn ihn gerade niemand braucht?","author":"Potisk Vanessa","role":"Volontärin","version":1,"typ":"Honorar","id":"t:2838ce79a9212b99#v1"},
   {"foundAt":"2026-11-16T11:15:25.526Z","claimed":true,"reason":"geclaimt","title":"Innsbruck hat mehr Sonnenplätze, als man denkt","author":"Michlmayr Hanna","role":"Volontärin","version":1,"typ":"Honorar","id":"t:71540d5a355272db#v1"},
@@ -210,8 +211,7 @@
   {"foundAt":"2026-11-02T18:35:21.665Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wir sagen Tacheles, aber hören wir jüdischen Jugendlichen zu?","author":"Schmidt Sarah","role":"Volontärin","version":3,"typ":"Honorar","id":"t:033eba1e1a087473#v3"},
   {"foundAt":"2026-11-02T17:25:07.726Z","claimed":true,"reason":"geclaimt","title":"One Health: Die Gesundheit von Mensch, Tier und Umwelt ist untrennbar","author":"Stregl Jannis","role":"Volontär","version":1,"typ":"Honorar","id":"t:840809aa5a1da922#v1"},
   {"foundAt":"2026-11-02T17:25:05.745Z","claimed":true,"reason":"geclaimt","title":"True Crime: was faszioneirt uns daran?","author":"menghin lilli","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:0d3941f64a4ee665#v1"},
-  {"foundAt":"2026-11-02T17:23:02.440Z","claimed":true,"reason":"geclaimt","title":"Schweden – mehr als nur ein schönes Urlaubsland","author":"Schäfer Sandra","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:3ea51c7ed8afea9d#v1"},
-  {"foundAt":"2026-11-02T17:21:59.961Z","claimed":true,"reason":"geclaimt","title":"Warum gehören Mensch, Tier und Umwelt zusammen?","author":"Reci Arti","role":"Volontär","version":3,"typ":"Honorar","id":"t:58b144451b05486e#v3"}
+  {"foundAt":"2026-11-02T17:23:02.440Z","claimed":true,"reason":"geclaimt","title":"Schweden – mehr als nur ein schönes Urlaubsland","author":"Schäfer Sandra","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:3ea51c7ed8afea9d#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1315,6 +1315,7 @@
   "t:5ebb3aa1e4afeeab#v1",
   "t:b86928141306303c#v1",
   "t:c3dee9fa6182c7e8#v1",
-  "t:71540d5a355272db#v1"
+  "t:71540d5a355272db#v1",
+  "t:2838ce79a9212b99#v1"
 ]
 }
