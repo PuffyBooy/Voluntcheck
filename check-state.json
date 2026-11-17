@@ -12,6 +12,7 @@
 "profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1794765028363},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1794808821436},"/profil/5d6f93af454fee3cf5c1":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794808822126},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794820224051},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1794827722346},"/profil/c97665592bfb962b4eed":{"goldsterne":0,"schule":"BRG Kufstein","at":1794832533324},"/profil/380ccc0232ffc0d6a02e":{"goldsterne":0,"schule":"Hernalser Gymnasium Geblergasse","at":1794851420502},"/profil/67fb4cc88ade1770680d":{"goldsterne":1,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1794852620687},"/profil/f63dde7b60d84a4cd1a4":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794853815311},"/profil/8a2adbae6d203bef2cb1":{"goldsterne":0,"schule":"BHAK Lienz","at":1794853815920},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1794854120339},"/profil/6a0b6514668c6359f83e":{"goldsterne":0,"schule":"Sigmund-Freud-Gymnasium","at":1794864023390},"/profil/8dbed907c65a2c21675e":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794911728360},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794915028409}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-17T14:15:33.180Z","claimed":false,"reason":"Version 3 (> 2)","title":"Die Rettung vor der Mathe-Schularbeit","author":"Kriss Alessia","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:779f79a89acea824#v3"},
   {"foundAt":"2026-11-17T14:05:28.627Z","claimed":false,"reason":"Version 3 (> 2)","title":"88 Tasten gegen den Lärm: Warum mein Klavier nicht nur ein Möbelstück ist","author":"Bischof Nicolas","role":"Volontär","version":3,"typ":"Honorar","id":"t:d2ac2cc1d8351abb#v3"},
   {"foundAt":"2026-11-17T13:55:24.342Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Mathe-Lehrer auf YouTube","author":"Kriss Alessia","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:740a82dfd6dc4e4c#v1"},
   {"foundAt":"2026-11-17T11:30:29.838Z","claimed":true,"reason":"geclaimt","title":"Ein Jahr Pause nach der Matura: Erholung oder verlorene Zeit?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:78f90f71739fb866#v1"},
@@ -210,8 +211,7 @@
   {"foundAt":"2026-11-05T13:10:30.149Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Blaue Welle über Washington","author":"Vamberger Maximilian","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:2fa740145b8aa6bd#v1"},
   {"foundAt":"2026-11-05T13:10:29.260Z","claimed":true,"reason":"geclaimt","title":"Klimakrise-aber bin ich wirklich verantwortlich?","author":"Monz Annika","role":"Volontär*in","version":3,"typ":"Thema/kein Typ","id":"t:7a8d210160c2cac6#v3"},
   {"foundAt":"2026-11-05T12:50:31.913Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Warum ist Gewinnen im Fußball nicht alles?","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:73a9b6a71bd55e7a#v3"},
-  {"foundAt":"2026-11-05T12:50:31.913Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Ohne Vertrauen ist Freundschaft nichts wert","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:6acaaec6b9930133#v3"},
-  {"foundAt":"2026-11-05T12:50:31.913Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Der Kick aus der Dose: Warum Energy Drinks unseren Alltagsrhythmus steuern","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:f4aa33925902a9f6#v1"}
+  {"foundAt":"2026-11-05T12:50:31.913Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Ohne Vertrauen ist Freundschaft nichts wert","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:6acaaec6b9930133#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1044,7 +1044,8 @@
   "t:eadaa964f0465caf",
   "t:78f90f71739fb866",
   "t:740a82dfd6dc4e4c",
-  "t:d2ac2cc1d8351abb"
+  "t:d2ac2cc1d8351abb",
+  "t:779f79a89acea824"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
