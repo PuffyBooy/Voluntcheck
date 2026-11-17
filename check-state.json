@@ -12,6 +12,7 @@
 "profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1794765028363},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1794808821436},"/profil/5d6f93af454fee3cf5c1":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794808822126},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794820224051},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1794827722346},"/profil/c97665592bfb962b4eed":{"goldsterne":0,"schule":"BRG Kufstein","at":1794832533324},"/profil/380ccc0232ffc0d6a02e":{"goldsterne":0,"schule":"Hernalser Gymnasium Geblergasse","at":1794851420502},"/profil/67fb4cc88ade1770680d":{"goldsterne":1,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1794852620687},"/profil/f63dde7b60d84a4cd1a4":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794853815311},"/profil/8a2adbae6d203bef2cb1":{"goldsterne":0,"schule":"BHAK Lienz","at":1794853815920},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1794854120339},"/profil/6a0b6514668c6359f83e":{"goldsterne":0,"schule":"Sigmund-Freud-Gymnasium","at":1794864023390},"/profil/8dbed907c65a2c21675e":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794911728360},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794915028409},"/profil/a90c9397d8a9ec193273":{"goldsterne":0,"schule":"Höhere Technische Bundeslehranstalt Jenbach","at":1794936328317}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-17T18:55:28.163Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Rückkehrzentrum in Ruanda: Paradigmenwechsel oder teurer Irrweg?","author":"Efrosinin Anton","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:b585b8d233929ce8#v1"},
   {"foundAt":"2026-11-17T18:40:23.436Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Meine Häkelnadel","author":"Wilhelm Lara","role":"Volontärin","version":1,"typ":"Honorar","id":"t:d57fab6e65ad4691#v1"},
   {"foundAt":"2026-11-17T18:25:29.634Z","claimed":false,"reason":"Version 5 (> 2)","title":"Ein Tag ohne Handy und PlayStation – plötzlich wird der Abend ganz schön lang","author":"Michlmayr David","role":"Volontär","version":5,"typ":"Honorar","id":"t:cb2bc856c6b82eb0#v5"},
   {"foundAt":"2026-11-17T17:25:29.464Z","claimed":true,"reason":"geclaimt","title":"Grüner Strom statt heißem Asphalt","author":"Grahl Enrico","role":"Volontär","version":1,"typ":"Honorar","id":"t:78d6bdba1e02b19c#v1"},
@@ -210,8 +211,7 @@
   {"foundAt":"2026-11-05T13:55:39.236Z","claimed":true,"reason":"geclaimt","title":"Ohne Vertrauen ist Freundschaft nichts wert","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:6acaaec6b9930133#v3"},
   {"foundAt":"2026-11-05T13:40:28.614Z","claimed":true,"reason":"geclaimt","title":"True Crime: was faszioneirt uns daran?","author":"Menghin Lilli","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8b85cf1ee3e3e7e2#v1"},
   {"foundAt":"2026-11-05T13:40:26.895Z","claimed":true,"reason":"geclaimt","title":"Der Kick aus der Dose: Warum Energy Drinks unseren Alltagsrhythmus steuern","author":"Zirnig Jaden","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:f4aa33925902a9f6#v1"},
-  {"foundAt":"2026-11-05T13:40:25.119Z","claimed":true,"reason":"geclaimt","title":"Was dein Körper verrät, bevor du überhaupt etwas sagst – kannst du Menschen wirklich lesen?","author":"Bischof Emma","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:e11bd12dc7133060#v1"},
-  {"foundAt":"2026-11-05T13:10:30.149Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Blaue Welle über Washington","author":"Vamberger Maximilian","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:2fa740145b8aa6bd#v1"}
+  {"foundAt":"2026-11-05T13:40:25.119Z","claimed":true,"reason":"geclaimt","title":"Was dein Körper verrät, bevor du überhaupt etwas sagst – kannst du Menschen wirklich lesen?","author":"Bischof Emma","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:e11bd12dc7133060#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1048,7 +1048,8 @@
   "t:779f79a89acea824",
   "t:78d6bdba1e02b19c",
   "t:cb2bc856c6b82eb0",
-  "t:d57fab6e65ad4691"
+  "t:d57fab6e65ad4691",
+  "t:b585b8d233929ce8"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
