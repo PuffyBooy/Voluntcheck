@@ -12,6 +12,7 @@
 "profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1794765028363},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1794808821436},"/profil/5d6f93af454fee3cf5c1":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794808822126},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794820224051},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1794827722346},"/profil/c97665592bfb962b4eed":{"goldsterne":0,"schule":"BRG Kufstein","at":1794832533324},"/profil/380ccc0232ffc0d6a02e":{"goldsterne":0,"schule":"Hernalser Gymnasium Geblergasse","at":1794851420502},"/profil/67fb4cc88ade1770680d":{"goldsterne":1,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1794852620687},"/profil/f63dde7b60d84a4cd1a4":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794853815311},"/profil/8a2adbae6d203bef2cb1":{"goldsterne":0,"schule":"BHAK Lienz","at":1794853815920},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1794854120339},"/profil/6a0b6514668c6359f83e":{"goldsterne":0,"schule":"Sigmund-Freud-Gymnasium","at":1794864023390},"/profil/8dbed907c65a2c21675e":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794911728360},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794915028409},"/profil/a90c9397d8a9ec193273":{"goldsterne":0,"schule":"Höhere Technische Bundeslehranstalt Jenbach","at":1794936328317},"/profil/266773f91281933ba710":{"goldsterne":0,"schule":"BRG solarCity Linz","at":1794942031692},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1794984628769},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795018228755}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-18T17:20:28.172Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Mit 12 vor Gericht? Warum Österreich über das Strafalter streitet","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:20058566731daffe"},
   {"foundAt":"2026-11-18T16:10:28.756Z","notify":true,"reason":"Volontär*in, Version 1","title":"Sport ohne großes Budget: Wie ich trotz Schulstress in Bewegung bleibe","author":"Bartl Sahra","role":"Volontärin","typ":"wie viel bewegung steckt in meinem leben honorar 20490 special type","id":"t:d029ac4eafc771ae"},
   {"foundAt":"2026-11-18T15:10:25.301Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Ausweis, bitte: Was eine Trafik-Mitarbeiterin an der Kassa erlebt","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:596d0e5110a41c43"},
   {"foundAt":"2026-11-18T14:00:28.450Z","claimed":true,"reason":"geclaimt","title":"Macht ChatGPT unsere Hausübungen, während wir gerade das eigene Denken verlernen?","author":"Bischof Nicolas","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:b8c3702e1fd2dc81#v1"},
@@ -210,8 +211,7 @@
   {"foundAt":"2026-11-05T16:15:35.188Z","claimed":true,"reason":"geclaimt","title":"# Müde in der ersten Stunde: Warum Jugendliche zu wenig schlafen.","author":"varcar adin","role":"Volontär","version":1,"typ":"Honorar","id":"t:ec02b94d8dbb3162#v1"},
   {"foundAt":"2026-11-05T16:05:35.972Z","claimed":true,"reason":"geclaimt","title":"KI in der Schule: Hilfe oder Denkfalle?","author":"Shtylla Edelfa","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:6a7008a575afff0f#v3"},
   {"foundAt":"2026-11-05T15:55:24.615Z","claimed":true,"reason":"geclaimt","title":"Gesund leben? Viele Jugendliche vergessen auf ihre Gesundheit","author":"Zani Dardan","role":"Volontär","version":1,"typ":"Honorar","id":"t:3b046aea2b02dce8#v1"},
-  {"foundAt":"2026-11-05T15:45:35.303Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Unsichtbare Überkünstler: Warum nicht alle Bakterien in unserem Essen Feinde sind","author":"Lu Leon","role":"Volontär","version":3,"typ":"Honorar","id":"t:ad189f4a11b2866f#v3"},
-  {"foundAt":"2026-11-05T15:45:34.406Z","claimed":true,"reason":"geclaimt","title":"Tanzen für die Gesundheit statt Training im Fitnessstudio","author":"Mehmedovik Nejir","role":"Volontär","version":1,"typ":"Honorar","id":"t:f1f40e1afdfbc169#v1"}
+  {"foundAt":"2026-11-05T15:45:35.303Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Unsichtbare Überkünstler: Warum nicht alle Bakterien in unserem Essen Feinde sind","author":"Lu Leon","role":"Volontär","version":3,"typ":"Honorar","id":"t:ad189f4a11b2866f#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1059,7 +1059,8 @@
   "t:3bd8166115462a9d",
   "t:b8c3702e1fd2dc81",
   "t:596d0e5110a41c43",
-  "t:d029ac4eafc771ae"
+  "t:d029ac4eafc771ae",
+  "t:20058566731daffe"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
