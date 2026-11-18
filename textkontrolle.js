@@ -407,6 +407,14 @@ async function main() {
   const dropped = q.filter((x) => x.owner && !x.vonHand && team.loaded() && grundWeg(x));
   for (const x of dropped) console.log(`verworfen: ${x.titel} v${x.version} – ${grundWeg(x)}`);
   q = q.filter((x) => !dropped.includes(x));
+  // IKB-Beiträge redigiert nur Max Langer – keine Prüfung (auch nicht für schon vorgemerkte Einträge)
+  const istIkb = (x) => {
+    const v = history.versions(STATE_DIR, x.newsId).find((s) => s.version === x.version);
+    return !!(v && v.artikel && v.artikel.ikb);
+  };
+  const ikbWeg = q.filter((x) => !x.vonHand && istIkb(x));
+  for (const x of ikbWeg) console.log(`verworfen: ${x.titel} v${x.version} – Kooperation IKB, redigiert nur Max Langer`);
+  q = q.filter((x) => !ikbWeg.includes(x));
   // Eigenes Monatslimit der Mitglieder (Mein Bot → Kontrollieren): erreicht → ihre Texte warten, einmal Hinweis
   const memberGesperrt = new Set();
   for (const id of new Set(q.filter((x) => x.owner && !x.vonHand && members.has(x.owner)).map((x) => x.owner)))
