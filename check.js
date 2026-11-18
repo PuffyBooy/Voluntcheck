@@ -219,8 +219,15 @@ async function profilAusschluss(r, state) {
 // Ohne Leerzeichen verglichen, damit auch „Sacrécoeur“ oder „Sacre-Coeur“ passt
 const schuleAusgeschlossen = (r) => !!r.school && IGNORED_SCHOOLS.some((k) => schoolKey(r.school).replace(/ /g, '').includes(k.replace(/ /g, '')));
 
+// IKB-Beiträge redigiert ausschließlich Max Langer (Sponsor) – nicht claimen, niemanden benachrichtigen. Erkannt an
+// der Zeile der Artikelliste (Typ samt Tooltip, Titel, Ressort, Spalten); was da nicht steht, fängt remember() ab.
+const IKB_REDAKTEUR = 'Max Langer';
+const ikbZeile = (r) => article.IKB.test([r.typ, r.title, r.ressort, ...(r.cells || [])].join(' '));
+const IKB_GRUND = `Kooperation IKB – redigiert nur ${IKB_REDAKTEUR}`;
+
 /** Entscheidung für eine ausstehende Zeile. */
 async function decide(r, state) {
+  if (ikbZeile(r)) return { notify: false, reason: IKB_GRUND, role: r.listRole || '' };
   if (IGNORED.has(nameKey(r.author))) return { notify: false, reason: 'ausgeschlossen (ignored-authors.txt)', role: r.listRole || '' };
   if (schuleAusgeschlossen(r)) return { notify: false, reason: 'Schule ausgeschlossen (ignored-schools.txt)', role: r.listRole || '' };
   // Gleiche Regeln wie beim Claimen (Typ egal, Version ≤ MAX_VERSION) – nur ohne Claim.
@@ -234,6 +241,7 @@ async function decide(r, state) {
 
 /** Soll dieser Text geclaimt werden? Volontär*in, Version ≤ MAX_VERSION, nicht ausgeschlossen. Typ egal. */
 async function claimDecision(r, state) {
+  if (ikbZeile(r)) return { claim: false, reason: IKB_GRUND };
   if (IGNORED.has(nameKey(r.author))) return { claim: false, reason: 'ausgeschlossen (ignored-authors.txt)' };
   if (schuleAusgeschlossen(r)) return { claim: false, reason: 'Schule ausgeschlossen (ignored-schools.txt)' };
   if (r.version > MAX_VERSION) return { claim: false, reason: `Version ${r.version} (> ${MAX_VERSION})` };
@@ -271,12 +279,42 @@ function remember(r, res, problems, m = null) {
     const liste = { author: r.author, listRole: r.listRole, profile: r.profile ? new URL(r.profile, scraper.BASE).href : '', submitted: r.submitted, school: r.school };
     // Version immer speichern (für den Vergleich später), zur Prüfung vormerken nur im Modus „korrigieren“
     history.saveVersion(STATE_DIR, { version: r.version || 0, gelesenAm: new Date().toISOString(), editLink: a.url, liste, artikel: a });
+    // IKB erst auf der Bearbeiten-Seite erkannt (stand nicht in der Liste): nicht prüfen, Alex warnen
+    if (a.ikb) {
+      console.log(`    IKB-Beitrag – redigiert nur ${IKB_REDAKTEUR}, keine Textkontrolle`);
+      return true;
+    }
     if (KORRIGIEREN) history.enqueue(STATE_DIR, { newsId: a.newsId, version: r.version || 0, titel: a.titel, ...(m ? { owner: m.id, ownerName: m.name } : {}) });
     console.log(`    ausgelesen: Artikel ${a.newsId} · ${a.kategorie} · ${a.typ} · ${a.zeichen} Zeichen · ${a.bilder.length} Bild(er)`);
   } catch (e) {
     console.log('    Auslesen fehlgeschlagen:', e.message);
     problems.push(`„${r.title}“: ${e.message}`);
   }
+  return false;
+}
+
+/** Ist die geclaimte Bearbeiten-Seite ein IKB-Beitrag? (ohne Speichern, für Mitglieder ohne Kontrollieren) */
+function ikbAusSeite(res) {
+  if (!res.html) return false;
+  try {
+    return article.parseEditPage(res.html, { url: scraper.BASE }).ikb;
+  } catch {
+    return false;
+  }
+}
+
+/** Warnung an Alex: IKB-Text wurde geclaimt, obwohl ihn nur Max Langer redigiert (stand nicht in der Artikelliste). */
+async function ikbGeclaimt(r, wer, problems) {
+  await notify(
+    {
+      title: `⚠️ IKB-Text geclaimt: ${r.title}`.slice(0, 200),
+      message: `${r.author} · geclaimt für ${wer}\nIKB-Beiträge redigiert nur ${IKB_REDAKTEUR} – die Liste zeigte die Kooperation nicht an. Bitte nicht bearbeiten; die Reservierung läuft nach einer Stunde aus (oder ${IKB_REDAKTEUR} Bescheid geben). Keine Textkontrolle.`,
+      click: new URL(editHref(r), scraper.BASE).href,
+      tags: ['warning', 'mountain'],
+      priority: 4,
+    },
+    problems
+  );
 }
 
 /** Gibt es Texte, die die Textkontrolle prüfen soll? → Ausgabe für den nächsten Job im Workflow. */
@@ -481,7 +519,9 @@ async function claimForTeam(rows, lauf, state, claimed, taken, problems) {
       state.active.push({ key: claimKey(r), rowId: rowId(r), at: Date.now(), href: editHref(r), title: r.title, owner: m.id, ownerName: m.name });
       // Kontrollieren (Recht im Geldfass, eigener Claude-Key): wie bei Alex auslesen und zur Prüfung vormerken – mit owner
       // nur mit eigenen Kontroll-Richtlinien (tkPrompt) – Mitglieder werden nie nach Alex' Regeln geprüft
-      if (m.korrigieren && team.textkontrolle(m).promptOk) remember(r, res, problems, m);
+      if (m.korrigieren && team.textkontrolle(m).promptOk) {
+        if (remember(r, res, problems, m)) await ikbGeclaimt(r, m.name, problems);
+      } else if (ikbAusSeite(res)) await ikbGeclaimt(r, m.name, problems);
     }
     console.log(`${res.ok ? '✅ geclaimt' : '⚠️ nicht geclaimt'} für ${m.name}: ${r.title} – ${JSON.stringify({ status: res.status, path: res.finalPath, notice: res.notice, locked: res.lockedByOther, form: res.hasForm, error: res.error })}`);
     state.articles.unshift({
@@ -722,7 +762,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
         if (res.ok) {
           claimedNow++;
           state.active.push({ key: claimKey(r), rowId: rowId(r), at: Date.now(), href: editHref(r), title: r.title });
-          remember(r, res, problems);
+          if (remember(r, res, problems)) await ikbGeclaimt(r, 'dich', problems);
         }
         console.log(`${res.ok ? '✅ geclaimt' : '⚠️ nicht geclaimt'}: ${r.title} – ${JSON.stringify({ status: res.status, path: res.finalPath, title: res.title, notice: res.notice, locked: res.lockedByOther, form: res.hasForm, error: res.error })}`);
         state.articles.unshift({
