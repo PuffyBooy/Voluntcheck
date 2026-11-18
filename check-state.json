@@ -12,6 +12,7 @@
 "profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1794765028363},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1794808821436},"/profil/5d6f93af454fee3cf5c1":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794808822126},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1794820224051},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1794827722346},"/profil/c97665592bfb962b4eed":{"goldsterne":0,"schule":"BRG Kufstein","at":1794832533324},"/profil/380ccc0232ffc0d6a02e":{"goldsterne":0,"schule":"Hernalser Gymnasium Geblergasse","at":1794851420502},"/profil/67fb4cc88ade1770680d":{"goldsterne":1,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1794852620687},"/profil/f63dde7b60d84a4cd1a4":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794853815311},"/profil/8a2adbae6d203bef2cb1":{"goldsterne":0,"schule":"BHAK Lienz","at":1794853815920},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1794854120339},"/profil/6a0b6514668c6359f83e":{"goldsterne":0,"schule":"Sigmund-Freud-Gymnasium","at":1794864023390},"/profil/8dbed907c65a2c21675e":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794911728360},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794915028409},"/profil/a90c9397d8a9ec193273":{"goldsterne":0,"schule":"Höhere Technische Bundeslehranstalt Jenbach","at":1794936328317},"/profil/266773f91281933ba710":{"goldsterne":0,"schule":"BRG solarCity Linz","at":1794942031692},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1794984628769}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-18T08:25:25.428Z","claimed":false,"reason":"Goldstern-Autor*in (2 Goldsterne)","title":"Neonpinkes Glück am Handgelenk","author":"Pavlov Mathilda","role":"Volontärin","version":1,"typ":"Honorar","id":"t:bf302a38b809fecc#v1"},
   {"foundAt":"2026-11-18T06:50:28.774Z","claimed":false,"reason":"Goldstern-Autor*in (2 Goldsterne)","title":"24 Stunden ohne Strom: Ein ganz normaler Tag wird zur Herausforderung","author":"Pavlov Mathilda","role":"Volontärin","version":1,"typ":"Honorar","id":"t:54ba2e821c9160b7#v1"},
   {"foundAt":"2026-11-17T19:30:23.709Z","claimed":false,"reason":"Version 3 (> 2)","title":"Zwischen Inspiration und Irreführung – Der Einfluss von Influencer auf unsere Ernährung","author":"Bartl Sahra","role":"Volontärin","version":3,"typ":"Sachpreis","id":"t:384f30690cba62be#v3"},
   {"foundAt":"2026-11-17T19:00:32.729Z","claimed":true,"reason":"geclaimt","title":"Rückkehrzentrum in Ruanda: Paradigmenwechsel oder teurer Irrweg?","author":"Efrosinin Anton","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:b585b8d233929ce8#v1"},
@@ -210,8 +211,7 @@
   {"foundAt":"2026-11-05T15:25:27.365Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Heldinnen und Helden im Einsatz: Die Feuerwehr rettet Leben","author":"Kreuzhuber Felix","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:45166fdecfad361b#v3"},
   {"foundAt":"2026-11-05T15:05:24.353Z","claimed":true,"reason":"geclaimt","title":"Wenn Parasiten die Kontrolle übernehmen - Wie kleine Lebewesen ihre Wirte austricksen","author":"Schall Nicolas","role":"Volontär","version":3,"typ":"Honorar","id":"t:d0d57e37641aabe8#v3"},
   {"foundAt":"2026-11-05T14:15:34.728Z","claimed":true,"reason":"geclaimt","title":"Einmal piepsen, einmal ärmer: Verlieren wir den Überblick über unser Geld?","author":"Schäfer Sofie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:3bd3529e259c80d7#v3"},
-  {"foundAt":"2026-11-05T14:05:28.906Z","claimed":false,"reason":"Version 7 (> 3)","title":"Ein Blick auf die kleinen Dinge","author":"Mehmedovik Nejir","role":"Volontär","version":7,"typ":"Honorar","id":"t:4ae5403fa35dbb8d#v7"},
-  {"foundAt":"2026-11-05T13:55:39.236Z","claimed":true,"reason":"geclaimt","title":"Ohne Vertrauen ist Freundschaft nichts wert","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:6acaaec6b9930133#v3"}
+  {"foundAt":"2026-11-05T14:05:28.906Z","claimed":false,"reason":"Version 7 (> 3)","title":"Ein Blick auf die kleinen Dinge","author":"Mehmedovik Nejir","role":"Volontär","version":7,"typ":"Honorar","id":"t:4ae5403fa35dbb8d#v7"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1051,7 +1051,8 @@
   "t:d57fab6e65ad4691",
   "t:b585b8d233929ce8",
   "t:384f30690cba62be",
-  "t:54ba2e821c9160b7"
+  "t:54ba2e821c9160b7",
+  "t:bf302a38b809fecc"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
