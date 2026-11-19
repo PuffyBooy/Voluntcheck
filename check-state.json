@@ -12,6 +12,7 @@
 "profile": {"/profil/c97665592bfb962b4eed":{"goldsterne":0,"schule":"BRG Kufstein","at":1794832533324},"/profil/380ccc0232ffc0d6a02e":{"goldsterne":0,"schule":"Hernalser Gymnasium Geblergasse","at":1794851420502},"/profil/67fb4cc88ade1770680d":{"goldsterne":1,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1794852620687},"/profil/f63dde7b60d84a4cd1a4":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794853815311},"/profil/8a2adbae6d203bef2cb1":{"goldsterne":0,"schule":"BHAK Lienz","at":1794853815920},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1794854120339},"/profil/6a0b6514668c6359f83e":{"goldsterne":0,"schule":"Sigmund-Freud-Gymnasium","at":1794864023390},"/profil/8dbed907c65a2c21675e":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794911728360},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1794915028409},"/profil/a90c9397d8a9ec193273":{"goldsterne":0,"schule":"Höhere Technische Bundeslehranstalt Jenbach","at":1794936328317},"/profil/266773f91281933ba710":{"goldsterne":0,"schule":"BRG solarCity Linz","at":1794942031692},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1794984628769},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795018228755},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-19T19:40:27.725Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Bei Nvidia hatte ich mit den Zahlen recht. Beim Kauf war ich mir zu sicher","author":"Rubenser Diego","role":"Chefredakteur","typ":"","id":"t:c71c38025b7b73df"},
   {"foundAt":"2026-11-19T18:20:23.762Z","notify":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"Stecker raus, Alltag an","author":"Biasi-Bosin Liv-Grete","role":"Volontärin","typ":"ikb fragt dich ein tag ohne strom und dann honorar 20392 special type","id":"t:27c8d96f609af157"},
   {"foundAt":"2026-11-19T11:15:23.545Z","notify":true,"reason":"Volontär*in, Version 1","title":"Warum Jugendliche ständig erreichbar sein wollen","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"","id":"t:19c0de9020c01a91"},
   {"foundAt":"2026-11-19T08:35:15.621Z","notify":true,"reason":"Volontär*in, Version 1","title":"Fünf Stunden müssen reichen: Warum wir uns jeden Morgen durch die Schule quälen","author":"Bischof Nicolas","role":"Volontär","typ":"wie gesund ist mein alltag wirklich honorar 20538 special type","id":"t:2110d537d35e4848"},
@@ -210,8 +211,7 @@
   {"foundAt":"2026-11-05T18:05:33.690Z","notify":true,"reason":"Volontär*in, Version 3","title":"Erst die Zukunft, dann das Abenteuer?","author":"Leuthner Yvonne","role":"Volontärin","typ":"ein jahr pause oder gleich an die uni thema 19751 special type","id":"t:8cc607106ca3cac6"},
   {"foundAt":"2026-11-05T17:55:22.564Z","claimed":true,"reason":"geclaimt","title":"A2O LITE: Talent kennt kein Alter – aber sollte ein Debüt es tun?","author":"Dobner Emilia","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:61b48362b49f0856#v1"},
   {"foundAt":"2026-11-05T17:25:27.104Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Ein Tag vegan im Selbstversuch","author":"Vamberger Maximilian","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:7d5de0286b24f18c#v1"},
-  {"foundAt":"2026-11-05T17:25:26.201Z","claimed":true,"reason":"geclaimt","title":"Tanzen für die Gesundheit statt Training im Fitnessstudio","author":"Mehmedovik Nejir","role":"Volontär","version":3,"typ":"Honorar","id":"t:f1f40e1afdfbc169#v3"},
-  {"foundAt":"2026-11-05T17:05:31.297Z","claimed":true,"reason":"geclaimt","title":"Ein Problem, das wir täglich sehen und trotzdem übersehen","author":"Pascali Gabriel","role":"Volontär","version":3,"typ":"Honorar","id":"t:7cbfa24fc43618e9#v3"}
+  {"foundAt":"2026-11-05T17:25:26.201Z","claimed":true,"reason":"geclaimt","title":"Tanzen für die Gesundheit statt Training im Fitnessstudio","author":"Mehmedovik Nejir","role":"Volontär","version":3,"typ":"Honorar","id":"t:f1f40e1afdfbc169#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1065,7 +1065,8 @@
   "t:7d508d394168a366",
   "t:2110d537d35e4848",
   "t:19c0de9020c01a91",
-  "t:27c8d96f609af157"
+  "t:27c8d96f609af157",
+  "t:c71c38025b7b73df"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
