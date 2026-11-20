@@ -37,7 +37,7 @@ const MODE = (() => {
 })();
 const AUTO_CLAIM = process.env.AUTO_CLAIM !== 'false' && (MODE === 'korrigieren' || MODE === 'claimen');
 const KORRIGIEREN = MODE === 'korrigieren';
-const MAX_VERSION = +(process.env.MAX_VERSION || 2); // Kontrollregeln: vor allem Erstversionen, bei Bedarf Zweitversionen – ab 3 nicht
+const MAX_VERSION = +(process.env.MAX_VERSION || 5); // Kontrollregeln (ab 20.11.2026): Version 1 bis einschließlich 5 – ab 6 nicht
 // Einstellungen von der Steuerzentrale (einstellungen.json im Branch state, Workflow „Bot-Einstellung“) – einmal lesen.
 const SETTINGS = (() => {
   try {
@@ -473,7 +473,7 @@ async function memberSession(m, lauf, state, problems) {
  * Team: Texte, für die Alex keinen Platz mehr hat, reihum (Zeiger state.teamRR, Reihenfolge nach id) an Mitglieder mit
  * Claimen und freiem Platz. remember() (Textversion + Textkontrolle) nur für Mitglieder mit Kontrollieren (m.korrigieren),
  * die Prüfung gehört dann ihnen (owner). Gibt zurück, was niemand bekommen hat.
- * Folgeversionen (Version 2/3) nur an Personen, die auch die claimen wollen (m.claimFolge); „✅ Für dich geclaimt“ nur,
+ * Folgeversionen (Version 2–5) nur an Personen, die auch die claimen wollen (m.claimFolge); „✅ Für dich geclaimt“ nur,
  * wenn die Person die Meldung will (m.claimMeldung). Pause, eigene Zeiten und eigenes Limit rechnet das Geldfass ein.
  */
 async function claimForTeam(rows, lauf, state, claimed, taken, problems) {
@@ -544,7 +544,7 @@ async function claimForTeam(rows, lauf, state, claimed, taken, problems) {
 
 /**
  * Team-Alarm: dieselbe Nachricht wie Alex' „Volontärs-Alarm“, pro Text einmal an alle Mitglieder mit Benachrichtigung,
- * die neue Texte gemeldet haben wollen (m.alarm); Folgeversionen (Version 2/3) nur mit m.folgeversionen. Die Zählung
+ * die neue Texte gemeldet haben wollen (m.alarm); Folgeversionen (Version 2–5) nur mit m.folgeversionen. Die Zählung
  * „(i/n)“ gilt für das, was die Person bekommt.
  */
 async function alarmTeam(rows, lauf, state, problems) {

@@ -9,7 +9,7 @@ der Text **eine Stunde für dich reserviert**. Danach kommt eine Nachricht aufs 
 |---|---|
 | Ausstehende Texte | Artikelverwaltung `/artikel`, Status „Ausstehend“ (Login nötig) |
 | Volontär*in? | Rang in der Spalte Autor (sonst öffentliches Profil) |
-| Version | Titel-Spalte („… \| Version 2“) – ab Version 3 wird nicht geclaimt (Kontrollregeln: vor allem Erst-, bei Bedarf Zweitversionen; Repo-Variable `MAX_VERSION` ändert das) |
+| Version | Titel-Spalte („… \| Version 2“) – ab Version 6 wird nicht geclaimt (Kontrollregeln: Version 1 bis einschließlich 5; Umgebungsvariable `MAX_VERSION` ändert das) |
 | Typ | Spalte Typ – wird nur angezeigt, nicht gefiltert |
 
 Nicht geclaimt werden: Redakteur*innen, Version 3+, Personen in `ignored-authors.txt`, unbekannter Rang und
