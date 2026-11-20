@@ -9,9 +9,10 @@
 "teamNotified": [
 
 ],
-"profile": {"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1794984628769},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795018228755},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766}},
+"profile": {"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1794984628769},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795018228755},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-20T20:05:28.381Z","claimed":false,"reason":"Goldstern-Autor*in (3 Goldsterne)","title":"1.532 Salmonellen-Erkrankungen in Österreich: Wie sicher ist unser Essen?","author":"Anwari Jahed","role":"Volontär","version":5,"typ":"Honorar","id":"t:5f737cbd4cea6546#v5"},
   {"foundAt":"2026-11-20T17:40:27.322Z","claimed":true,"reason":"geclaimt für Diego69","title":"GTA 6-Ein Blick hinter dem Hype","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:118789f728555a1f#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-20T15:50:22.800Z","claimed":false,"reason":"Version 5 (> 2)","title":"Wie viel Zeit verbringen wir eigentlich am Handy?","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:c2e53ce1c174f94a#v5"},
   {"foundAt":"2026-11-20T12:40:18.436Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Pattinson wird Bond. Ich hätte Cavill genommen.","author":"Pell Elias","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:26bca051c06b5dc2#v1"},
@@ -210,8 +211,7 @@
   {"foundAt":"2026-11-06T07:00:29.077Z","notify":true,"reason":"Volontär*in, Version 3","title":"Mehr als nur Fußballschuhe","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19816 special type","id":"t:726bda90ed04accd"},
   {"foundAt":"2026-11-06T02:30:55.217Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein T-Shirt aus meiner Kindheit","author":"Mehmedovik Nejir","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19813 special type","id":"t:37615ca40ddc194e"},
   {"foundAt":"2026-11-05T20:55:35.746Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Mein erster Eishockeyschläger – Ein Gegenstand mit besonderer Bedeutung","author":"Suppan Amelie","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19785 special type","id":"t:625398b13d2fbca8"},
-  {"foundAt":"2026-11-05T20:55:35.746Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mehr als nur ein Trikot","author":"Tekin Artemis","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19784 special type","id":"t:4e3d60eb12e6ccab"},
-  {"foundAt":"2026-11-05T20:25:22.619Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Meine PS5 – mehr als nur eine Spielkonsole","author":"Teodosievski Vilim","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19752 special type","id":"t:8f3d749783367cdc"}
+  {"foundAt":"2026-11-05T20:55:35.746Z","notify":true,"reason":"Volontär*in, Version 1","title":"Mehr als nur ein Trikot","author":"Tekin Artemis","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19784 special type","id":"t:4e3d60eb12e6ccab"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1072,7 +1072,8 @@
   "t:5053f2dbfde4ff68",
   "t:26bca051c06b5dc2",
   "t:c2e53ce1c174f94a",
-  "t:118789f728555a1f"
+  "t:118789f728555a1f",
+  "t:5f737cbd4cea6546"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
