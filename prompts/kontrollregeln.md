@@ -6,7 +6,7 @@ Diese Regeln gehen allen anderen Richtlinien vor. Wo sich Regeln früher widersp
 - Lektorat ist seit der Redaktionssitzung vom 30.10.2026 nur noch bei Bedarf: Die Redaktion meldet sich in der Gruppe, wenn sie Unterstützung braucht.
 - Ablauf auf der Plattform: eingereichten Text auslesen, Profil der Autor*in ansehen (Sterne/Goldsterne, Schule), altes Feedback lesen (steht oben auf der Bearbeiten-Seite), Feedback schreiben, einfügen, dann „Veröffentlichen“ oder „Zurückweisen“.
 - Feedback geht immer zuerst an Alex. Erst nach seiner Freigabe wird es eingetragen und geklickt.
-- Priorität: vor allem Erstversionen; wenn viel los ist, auch Zweitversionen.
+- Redigiert werden alle eingereichten Texte von Version 1 bis einschließlich Version 5 (Erst- bis Fünftversionen, ab 20.11.2026). Erstversionen zuerst. IKB-Beiträge weiterhin komplett auslassen – die redigiert ausschließlich Max Langer.
 
 ## 2. Welche Texte – und welche nicht
 Bearbeiten: nur Texte von Volontär*innen – auch Gedichte und Kurzgeschichten, auch Honorar- und Sachpreis-Artikel (dort höheres Niveau verlangen).

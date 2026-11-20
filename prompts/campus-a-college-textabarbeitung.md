@@ -21,7 +21,7 @@ Gilt für das automatische Abarbeiten eingereichter Texte auf https://www.campus
 - Quellen müssen im Text nur genannt werden, verlinken ist nicht Pflicht.
 - Immer auf Plausibilität achten: Ist realistisch, was die Autorin/der Autor in der Zeit gemacht haben kann (z. B. wie schnell neue Zitate/Stimmen zwischen zwei Versionen gefunden wurden)?
 - Bei wenigen Sternen/Goldsternen nicht so streng sein.
-- Priorität: vor allem Erstversionen bearbeiten; wenn viel los ist, auch Zweitversionen.
+- Redigiert werden Version 1 bis einschließlich Version 5 (Erstversionen zuerst). IKB-Beiträge auslassen – die redigiert ausschließlich Max Langer.
 - Goldstern-Autor*innen dürfen bei Erstversionen ebenfalls redigiert/zurückgewiesen werden.
 
 ## Plattform-Hinweise
