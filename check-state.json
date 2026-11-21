@@ -15,6 +15,7 @@
 "profile": {"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795018228755},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376},"/profil/ffaebe54994d7e471f82":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795262722053},"/profil/19c338490a4747a14dad":{"goldsterne":0,"schule":"Gartenbauschule Langenlois","at":1795264825147}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-21T15:25:15.965Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Arme Länder, Luxusresorts – ein großer Gegensatz","author":"Hausner Simon","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:963bdaf79204feb3#v3"},
   {"foundAt":"2026-11-21T15:20:20.062Z","claimed":false,"reason":"Version 7 (> 5)","title":"Mein Besuch im Secondhand-Laden","author":"Schäfer Sandra","role":"Volontärin","version":7,"typ":"Thema/kein Typ","id":"t:9d0ca6dea0c532a3#v7"},
   {"foundAt":"2026-11-21T12:15:30.720Z","claimed":true,"reason":"geclaimt für Diego69","title":"Weihnachten, wie es wirklich ist: Warum ENKAYs „Merry was weiß ich schon“ einen Nerv trifft","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:82a9f92b18df3da1#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-21T12:05:27.759Z","claimed":true,"reason":"geclaimt für Diego69","title":"Macht Schmerz empathischer?","author":"Janser-Castorina Sofia","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:3c76864d858d03d0#v1","ownerName":"Diego69"},
@@ -213,8 +214,7 @@
   {"foundAt":"2026-11-06T12:10:20.259Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wieso mir ein ganz normales Paar Air-Force 1 so wichtig ist","author":"Tiamiou Claire","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19814 special type","id":"t:86efbcf1ca33e41d"},
   {"foundAt":"2026-11-06T09:20:27.848Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Der Sinn des Lebens ist 42","author":"Vamberger Maximilian","role":"Redakteur","typ":"was ist der sinn des lebens thema 19831 special type","id":"t:abfede72daf0506e"},
   {"foundAt":"2026-11-06T09:10:23.304Z","notify":true,"reason":"Volontär*in, Version 1","title":"Klimaproteste: Muss man stören, um etwas zu verändern?","author":"Nalbandian Arsen","role":"Volontär","typ":"stören sie uns weil sie recht haben die unbequeme wahrheit hinter den klimaprotesten thema 19832 special type","id":"t:5654ab085687644d"},
-  {"foundAt":"2026-11-06T08:20:32.989Z","notify":true,"reason":"Volontär*in, Version 3","title":"Bakterien in Lebensmitteln: Warum befinden sich in unserem Käse Löcher?","author":"Luhova Alexandra","role":"Volontärin","typ":"die vetmeduni fragt dich welche unsichtbaren bewohner stecken in unserem essen honorar 19820 special type","id":"t:f9068c485c1711b8"},
-  {"foundAt":"2026-11-06T07:30:30.156Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein Fußball, drei Fakten und viele Erinnerungen","author":"varcar adin","role":"Volontär","typ":"","id":"t:ba5463467a3903c6"}
+  {"foundAt":"2026-11-06T08:20:32.989Z","notify":true,"reason":"Volontär*in, Version 3","title":"Bakterien in Lebensmitteln: Warum befinden sich in unserem Käse Löcher?","author":"Luhova Alexandra","role":"Volontärin","typ":"die vetmeduni fragt dich welche unsichtbaren bewohner stecken in unserem essen honorar 19820 special type","id":"t:f9068c485c1711b8"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1083,7 +1083,8 @@
   "t:8ba507fa1243552a",
   "t:3c76864d858d03d0",
   "t:82a9f92b18df3da1",
-  "t:9d0ca6dea0c532a3"
+  "t:9d0ca6dea0c532a3",
+  "t:963bdaf79204feb3"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
