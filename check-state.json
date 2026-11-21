@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:66cdb11a057e1d2a#v5","rowId":"t:66cdb11a057e1d2a","at":1795282218395,"href":"/artikel/edit/der-ukraine-krieg-ist-in-den-hintergrund-geraten-4471","title":"Der Ukraine-Krieg ist in den Hintergrund geraten?","owner":"cmvqre7nl0003lgb1vu6rdcaj","ownerName":"Diego69"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -12,9 +12,10 @@
 "alexNotified": [
   "t:36397f6c554e9c14#v5"
 ],
-"profile": {"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376},"/profil/ffaebe54994d7e471f82":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795262722053},"/profil/19c338490a4747a14dad":{"goldsterne":0,"schule":"Gartenbauschule Langenlois","at":1795264825147},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795280715555}},
+"profile": {"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376},"/profil/ffaebe54994d7e471f82":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795262722053},"/profil/19c338490a4747a14dad":{"goldsterne":0,"schule":"Gartenbauschule Langenlois","at":1795264825147},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795280715555},"/profil/d3a866e21520d1cc38d5":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795282215801}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-21T17:30:18.459Z","claimed":true,"reason":"geclaimt für Diego69","title":"Der Ukraine-Krieg ist in den Hintergrund geraten?","author":"hausner Luis","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:66cdb11a057e1d2a#v5","ownerName":"Diego69"},
   {"foundAt":"2026-11-21T17:05:15.560Z","claimed":false,"reason":"Goldstern-Autor*in (1 Goldstern)","title":"Die Tragödie, die ganz Bulgarien erschütterte","author":"Atanassova Kristin","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:0c8fb82e9708285e#v1"},
   {"foundAt":"2026-11-21T16:55:17.605Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Trump, Xi und Putin: Die Welt gehört euch nicht","author":"Pell Elias","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:e8f906c4c9b202c5#v1"},
   {"foundAt":"2026-11-21T16:25:21.508Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wenn die Vergangenheit nicht loslässt – kann man Kindheitstraumata heilen?","author":"Hausner Simon","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:0b08a5600247bb6b#v1"},
@@ -213,8 +214,7 @@
   {"foundAt":"2026-11-06T14:50:22.316Z","notify":true,"reason":"Volontär*in, Version 1","title":"Welche historische Persönlichkeit hättest du gerne getroffen?","author":"Glantschnig Marina","role":"Volontärin","typ":"welche historische persönlichkeit hättest du gerne getroffen thema 19863 special type","id":"t:207a28e5c8ad9ae1"},
   {"foundAt":"2026-11-06T14:50:22.316Z","notify":true,"reason":"Volontär*in, Version 1","title":"Selbstexperiment: Eine Woche ohne Smartphone vor dem Schlafengehen","author":"Zirnig Jaden","role":"Volontär","typ":"schulstress und freizeit was tut mir wirklich gut honorar 19722 special type","id":"t:473bc7e70b91790e"},
   {"foundAt":"2026-11-06T14:10:23.023Z","notify":true,"reason":"Volontär*in, Version 1","title":"Notizbuch","author":"Slekovec Nikola","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19859 special type","id":"t:3836c94aa5e0f358"},
-  {"foundAt":"2026-11-06T13:50:21.071Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein kleiner Schlüssel mit großer Bedeutung","author":"varcar adin","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19775 special type","id":"t:1211c590fc7c83a6"},
-  {"foundAt":"2026-11-06T13:00:23.998Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wenn Maschinen unsere Gefühle verstehen – wie Chatbots unser Denken verändern","author":"Slekovec Nikola","role":"Volontär","typ":"wie ki unser denken und fühlen beeinflusst honorar 19854 special type","id":"t:5754b699f807a051"}
+  {"foundAt":"2026-11-06T13:50:21.071Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein kleiner Schlüssel mit großer Bedeutung","author":"varcar adin","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19775 special type","id":"t:1211c590fc7c83a6"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1392,6 +1392,7 @@
   "t:650ddb35196b645b#v1",
   "t:68c6310f607089ce#v1",
   "t:3c76864d858d03d0#v1",
-  "t:82a9f92b18df3da1#v1"
+  "t:82a9f92b18df3da1#v1",
+  "t:66cdb11a057e1d2a#v5"
 ]
 }
