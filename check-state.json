@@ -2,16 +2,17 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:3c76864d858d03d0#v1","rowId":"t:3c76864d858d03d0","at":1795262727694,"href":"/artikel/edit/macht-schmerz-empathischer-4473","title":"Macht Schmerz empathischer?","owner":"cmvqre7nl0003lgb1vu6rdcaj","ownerName":"Diego69"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
 "teamNotified": [
 
 ],
-"profile": {"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795018228755},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376}},
+"profile": {"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795018228755},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376},"/profil/ffaebe54994d7e471f82":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795262722053}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-21T12:05:27.759Z","claimed":true,"reason":"geclaimt für Diego69","title":"Macht Schmerz empathischer?","author":"Janser-Castorina Sofia","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:3c76864d858d03d0#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-21T10:45:27.457Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"„Deck the Halls“-Trend: Wie ein alberner Pyjama-Tanz zum weltweiten KI-Meme wurde","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8ba507fa1243552a#v1"},
   {"foundAt":"2026-11-21T10:30:23.440Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Nachhaltige Mode – mehr als nur ein Trend","author":"Schäfer Sandra","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:36397f6c554e9c14#v1"},
   {"foundAt":"2026-11-21T09:40:27.872Z","claimed":true,"reason":"geclaimt für Diego69","title":"Mein Handy – ein Schatz voller Erinnerungen","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Honorar","id":"t:68c6310f607089ce#v1","ownerName":"Diego69"},
@@ -210,8 +211,7 @@
   {"foundAt":"2026-11-06T08:20:32.989Z","notify":true,"reason":"Volontär*in, Version 3","title":"Bakterien in Lebensmitteln: Warum befinden sich in unserem Käse Löcher?","author":"Luhova Alexandra","role":"Volontärin","typ":"die vetmeduni fragt dich welche unsichtbaren bewohner stecken in unserem essen honorar 19820 special type","id":"t:f9068c485c1711b8"},
   {"foundAt":"2026-11-06T07:30:30.156Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein Fußball, drei Fakten und viele Erinnerungen","author":"varcar adin","role":"Volontär","typ":"","id":"t:ba5463467a3903c6"},
   {"foundAt":"2026-11-06T07:10:27.630Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Gen Z und die Weltpolitik: interessiert, aber ungehört","author":"Vamberger Maximilian","role":"Redakteur","typ":"ist gen z an der weltpolitik interessiert und kann sie sie überhaupt beeinflussen thema 19817 special type","id":"t:c4f08fdacd899e92"},
-  {"foundAt":"2026-11-06T07:00:29.078Z","notify":true,"reason":"Volontär*in, Version 1","title":"Abgelaufen, aber noch gut? Warum wir unserem eigenen Bauchgefühl vertrauen müssen","author":"Schmidt Sarah","role":"Volontärin","typ":"die vetmeduni fragt dich abgelaufen aber noch gut honorar 19480 special type","id":"t:1a6cffe86813f531"},
-  {"foundAt":"2026-11-06T07:00:29.077Z","notify":false,"reason":"Version 9 (> 3)","title":"Katze, Fuchs und Co.: Wie gefährlich sind Krankheiten, die Tiere übertragen?","author":"Dittrich Louis","role":"Volontär","typ":"die vetmeduni fragt dich wie gefährlich sind krankheiten von tieren honorar 19815 special type","id":"t:342d7bf802063e0e"}
+  {"foundAt":"2026-11-06T07:00:29.078Z","notify":true,"reason":"Volontär*in, Version 1","title":"Abgelaufen, aber noch gut? Warum wir unserem eigenen Bauchgefühl vertrauen müssen","author":"Schmidt Sarah","role":"Volontärin","typ":"die vetmeduni fragt dich abgelaufen aber noch gut honorar 19480 special type","id":"t:1a6cffe86813f531"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1077,7 +1077,8 @@
   "t:68c6310f607089ce",
   "t:650ddb35196b645b",
   "t:36397f6c554e9c14",
-  "t:8ba507fa1243552a"
+  "t:8ba507fa1243552a",
+  "t:3c76864d858d03d0"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1378,6 +1379,7 @@
   "t:b8c3702e1fd2dc81#v1",
   "t:118789f728555a1f#v1",
   "t:650ddb35196b645b#v1",
-  "t:68c6310f607089ce#v1"
+  "t:68c6310f607089ce#v1",
+  "t:3c76864d858d03d0#v1"
 ]
 }
