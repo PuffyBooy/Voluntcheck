@@ -12,6 +12,7 @@
 "profile": {"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795018228755},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-21T10:30:23.440Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Nachhaltige Mode – mehr als nur ein Trend","author":"Schäfer Sandra","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:36397f6c554e9c14#v1"},
   {"foundAt":"2026-11-21T09:40:27.872Z","claimed":true,"reason":"geclaimt für Diego69","title":"Mein Handy – ein Schatz voller Erinnerungen","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Honorar","id":"t:68c6310f607089ce#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-21T09:40:25.789Z","claimed":true,"reason":"geclaimt für Diego69","title":"Neues Kapitel, alte Narben: Ein Blick auf die 4. Staffel von „Ginny & Georgia“","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:650ddb35196b645b#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-20T20:05:28.381Z","claimed":false,"reason":"Goldstern-Autor*in (3 Goldsterne)","title":"1.532 Salmonellen-Erkrankungen in Österreich: Wie sicher ist unser Essen?","author":"Anwari Jahed","role":"Volontär","version":5,"typ":"Honorar","id":"t:5f737cbd4cea6546#v5"},
@@ -210,8 +211,7 @@
   {"foundAt":"2026-11-06T07:10:27.630Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Gen Z und die Weltpolitik: interessiert, aber ungehört","author":"Vamberger Maximilian","role":"Redakteur","typ":"ist gen z an der weltpolitik interessiert und kann sie sie überhaupt beeinflussen thema 19817 special type","id":"t:c4f08fdacd899e92"},
   {"foundAt":"2026-11-06T07:00:29.078Z","notify":true,"reason":"Volontär*in, Version 1","title":"Abgelaufen, aber noch gut? Warum wir unserem eigenen Bauchgefühl vertrauen müssen","author":"Schmidt Sarah","role":"Volontärin","typ":"die vetmeduni fragt dich abgelaufen aber noch gut honorar 19480 special type","id":"t:1a6cffe86813f531"},
   {"foundAt":"2026-11-06T07:00:29.077Z","notify":false,"reason":"Version 9 (> 3)","title":"Katze, Fuchs und Co.: Wie gefährlich sind Krankheiten, die Tiere übertragen?","author":"Dittrich Louis","role":"Volontär","typ":"die vetmeduni fragt dich wie gefährlich sind krankheiten von tieren honorar 19815 special type","id":"t:342d7bf802063e0e"},
-  {"foundAt":"2026-11-06T07:00:29.077Z","notify":true,"reason":"Volontär*in, Version 3","title":"Mehr als nur Fußballschuhe","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19816 special type","id":"t:726bda90ed04accd"},
-  {"foundAt":"2026-11-06T02:30:55.217Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein T-Shirt aus meiner Kindheit","author":"Mehmedovik Nejir","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19813 special type","id":"t:37615ca40ddc194e"}
+  {"foundAt":"2026-11-06T07:00:29.077Z","notify":true,"reason":"Volontär*in, Version 3","title":"Mehr als nur Fußballschuhe","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19816 special type","id":"t:726bda90ed04accd"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1075,7 +1075,8 @@
   "t:118789f728555a1f",
   "t:5f737cbd4cea6546",
   "t:68c6310f607089ce",
-  "t:650ddb35196b645b"
+  "t:650ddb35196b645b",
+  "t:36397f6c554e9c14"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
