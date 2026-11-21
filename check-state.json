@@ -3,13 +3,16 @@
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
 "active": [{"key":"t:3c76864d858d03d0#v1","rowId":"t:3c76864d858d03d0","at":1795262727694,"href":"/artikel/edit/macht-schmerz-empathischer-4473","title":"Macht Schmerz empathischer?","owner":"cmvqre7nl0003lgb1vu6rdcaj","ownerName":"Diego69"},{"key":"t:82a9f92b18df3da1#v1","rowId":"t:82a9f92b18df3da1","at":1795263330657,"href":"/artikel/edit/weihnachten-wie-es-wirklich-ist-warum-enkays-merry-was-weiss-ich-schon-einen-nerv-trifft-432","title":"Weihnachten, wie es wirklich ist: Warum ENKAYs „Merry was weiß ich schon“ einen Nerv trifft","owner":"cmvqre7nl0003lgb1vu6rdcaj","ownerName":"Diego69"}],
-"queue": {},
+"queue": {"t:36397f6c554e9c14#v5":{"after":1795264825152,"waitNotified":true}},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
 "teamNotified": [
-
+  "t:36397f6c554e9c14#v5"
 ],
-"profile": {"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795018228755},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376},"/profil/ffaebe54994d7e471f82":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795262722053}},
+"alexNotified": [
+  "t:36397f6c554e9c14#v5"
+],
+"profile": {"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795018228755},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376},"/profil/ffaebe54994d7e471f82":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795262722053},"/profil/19c338490a4747a14dad":{"goldsterne":0,"schule":"Gartenbauschule Langenlois","at":1795264825147}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
   {"foundAt":"2026-11-21T12:15:30.720Z","claimed":true,"reason":"geclaimt für Diego69","title":"Weihnachten, wie es wirklich ist: Warum ENKAYs „Merry was weiß ich schon“ einen Nerv trifft","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:82a9f92b18df3da1#v1","ownerName":"Diego69"},
