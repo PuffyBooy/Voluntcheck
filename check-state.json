@@ -15,6 +15,7 @@
 "profile": {"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795018228755},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376},"/profil/ffaebe54994d7e471f82":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795262722053},"/profil/19c338490a4747a14dad":{"goldsterne":0,"schule":"Gartenbauschule Langenlois","at":1795264825147}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-21T16:25:21.508Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Wenn die Vergangenheit nicht loslässt – kann man Kindheitstraumata heilen?","author":"Hausner Simon","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:0b08a5600247bb6b#v1"},
   {"foundAt":"2026-11-21T16:05:20.146Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Kann ein Erlebnis einen Menschen für immer verändern?","author":"hausner Luis","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:9acbc1e6f6e0f8f7#v1"},
   {"foundAt":"2026-11-21T16:05:20.146Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Fast Fashion – Billige Mode mit einem hohen Preis","author":"Zechner-Serschön Emelie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:37526000efd1cd59#v1"},
   {"foundAt":"2026-11-21T15:25:15.965Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Arme Länder, Luxusresorts – ein großer Gegensatz","author":"Hausner Simon","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:963bdaf79204feb3#v3"},
@@ -213,8 +214,7 @@
   {"foundAt":"2026-11-06T13:50:21.071Z","notify":true,"reason":"Volontär*in, Version 1","title":"Ein kleiner Schlüssel mit großer Bedeutung","author":"varcar adin","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19775 special type","id":"t:1211c590fc7c83a6"},
   {"foundAt":"2026-11-06T13:00:23.998Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wenn Maschinen unsere Gefühle verstehen – wie Chatbots unser Denken verändern","author":"Slekovec Nikola","role":"Volontär","typ":"wie ki unser denken und fühlen beeinflusst honorar 19854 special type","id":"t:5754b699f807a051"},
   {"foundAt":"2026-11-06T13:00:23.998Z","notify":false,"reason":"Version 5 (> 3)","title":"Bakterien am Werk: Warum der Käse Löcher hat","author":"Luhova Alexandra","role":"Volontärin","typ":"die vetmeduni fragt dich welche unsichtbaren bewohner stecken in unserem essen honorar 19855 special type","id":"t:80d5533ab20cb399"},
-  {"foundAt":"2026-11-06T12:10:20.259Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wieso mir ein ganz normales Paar Air-Force 1 so wichtig ist","author":"Tiamiou Claire","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19814 special type","id":"t:86efbcf1ca33e41d"},
-  {"foundAt":"2026-11-06T09:20:27.848Z","notify":false,"reason":"Redakteur, kein*e Volontär*in","title":"Der Sinn des Lebens ist 42","author":"Vamberger Maximilian","role":"Redakteur","typ":"was ist der sinn des lebens thema 19831 special type","id":"t:abfede72daf0506e"}
+  {"foundAt":"2026-11-06T12:10:20.259Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wieso mir ein ganz normales Paar Air-Force 1 so wichtig ist","author":"Tiamiou Claire","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19814 special type","id":"t:86efbcf1ca33e41d"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1086,7 +1086,8 @@
   "t:9d0ca6dea0c532a3",
   "t:963bdaf79204feb3",
   "t:37526000efd1cd59",
-  "t:9acbc1e6f6e0f8f7"
+  "t:9acbc1e6f6e0f8f7",
+  "t:0b08a5600247bb6b"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
