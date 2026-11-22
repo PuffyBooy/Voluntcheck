@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:2ff3be6cad76d014#v3","rowId":"t:2ff3be6cad76d014","at":1795347349769,"href":"/artikel/edit/wenn-die-kindheit-spuren-hinterlaesst-wie-man-als-erwachsener-frieden-finden-kann-4475","title":"Wenn die Kindheit Spuren hinterlässt: Wie man als Erwachsener Frieden finden kann","owner":"cmvqre7nl0003lgb1vu6rdcaj","ownerName":"Diego69"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -12,9 +12,10 @@
 "alexNotified": [
   "t:36397f6c554e9c14#v5"
 ],
-"profile": {"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795086923545},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376},"/profil/ffaebe54994d7e471f82":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795262722053},"/profil/19c338490a4747a14dad":{"goldsterne":0,"schule":"Gartenbauschule Langenlois","at":1795264825147},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795280715555},"/profil/d3a866e21520d1cc38d5":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795282215801},"/profil/0d5d75b5aca0729a8371":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795290324686}},
+"profile": {"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376},"/profil/ffaebe54994d7e471f82":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795262722053},"/profil/19c338490a4747a14dad":{"goldsterne":0,"schule":"Gartenbauschule Langenlois","at":1795264825147},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795280715555},"/profil/d3a866e21520d1cc38d5":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795282215801},"/profil/0d5d75b5aca0729a8371":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795290324686},"/profil/bc33c0af06b26b8d6f4f":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795347347268}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-22T11:35:49.833Z","claimed":true,"reason":"geclaimt für Diego69","title":"Wenn die Kindheit Spuren hinterlässt: Wie man als Erwachsener Frieden finden kann","author":"Melchior Judith","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:2ff3be6cad76d014#v3","ownerName":"Diego69"},
   {"foundAt":"2026-11-22T08:20:24.889Z","claimed":true,"reason":"geclaimt für Diego69","title":"Wenn aus einer Baustelle mehr als nur eine Brücke wird","author":"Schäfer Sandra","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:61665f489f48c951#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-21T21:15:22.289Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Sind Wirtschaftswachstum und Klimaschutz wirklich miteinander vereinbar?","author":"Bousardo Salomé","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8bea798937a169fe#v1"},
   {"foundAt":"2026-11-21T20:35:15.479Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Mein Lieblingsgegenstand – Meine Kaffeetasse","author":"Zechner-Serschön Emelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:93c799cfbd908c69#v1"},
@@ -213,8 +214,7 @@
   {"foundAt":"2026-11-06T17:25:22.876Z","notify":true,"reason":"Volontär*in, Version 1","title":"Der Baum am Innenrückspiegel","author":"Eccher Carina","role":"Volontärin","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19792 special type","id":"t:7833797c79056790"},
   {"foundAt":"2026-11-06T17:05:13.608Z","notify":true,"reason":"Volontär*in, Version 1","title":"„Erst verstehen, dann urteilen – Verantwortung und Menschenwürde“","author":"Stanisavljevic Luka","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19876 special type","id":"t:26ee02d09f6f408d"},
   {"foundAt":"2026-11-06T16:55:36.048Z","notify":true,"reason":"Volontär*in, Version 1","title":"Fake News – Nicht alles im Internet stimmt","author":"Schäfer Sandra","role":"Volontärin","typ":"wie erkennst du fake news thema 19878 special type","id":"t:07cc7716b052ace2"},
-  {"foundAt":"2026-11-06T15:45:19.613Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wer kontrolliert unser Essen?","author":"Glantschnig Marina","role":"Volontärin","typ":"die vetmeduni fragt dich wer kontrolliert unser essen honorar 19843 special type","id":"t:51101ea974980fdc"},
-  {"foundAt":"2026-11-06T15:30:20.935Z","notify":false,"reason":"Version 7 (> 3)","title":"Ein Freund aus Papier – mein Notizbuch","author":"Slekovec Nikola","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19873 special type","id":"t:e428b5f7c1d04980"}
+  {"foundAt":"2026-11-06T15:45:19.613Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wer kontrolliert unser Essen?","author":"Glantschnig Marina","role":"Volontärin","typ":"die vetmeduni fragt dich wer kontrolliert unser essen honorar 19843 special type","id":"t:51101ea974980fdc"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1093,7 +1093,8 @@
   "t:70a5daf61d791ff3",
   "t:93c799cfbd908c69",
   "t:8bea798937a169fe",
-  "t:61665f489f48c951"
+  "t:61665f489f48c951",
+  "t:2ff3be6cad76d014"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1401,6 +1402,7 @@
   "t:650ddb35196b645b#v3",
   "t:82a9f92b18df3da1#v3",
   "t:37526000efd1cd59#v5",
-  "t:61665f489f48c951#v1"
+  "t:61665f489f48c951#v1",
+  "t:2ff3be6cad76d014#v3"
 ]
 }
