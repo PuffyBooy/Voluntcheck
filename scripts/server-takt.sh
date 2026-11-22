@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Start-Takt auf dem eigenen Server statt cron-job.org: ein systemd-Timer startet den Volontärs-Check (check.yml) alle
-# 5 Minuten rund um die Uhr über die GitHub-API. Wann wirklich geprüft wird (Intervall, Zeitfenster, Wochentage), stellst
+# Start-Takt auf dem eigenen Server statt cron-job.org: ein systemd-Timer startet den Volontärs-Check (check.yml) jede
+# Minute rund um die Uhr über die GitHub-API. Wann wirklich geprüft wird (Intervall, Zeitfenster, Wochentage), stellst
 # du weiter in der Steuerzentrale ein – der erste Schritt von check.yml überspringt einen Lauf in Sekunden.
 #
 #   sudo bash scripts/server-takt.sh                 einrichten (fragt einmal nach dem GitHub-Token)
@@ -116,7 +116,7 @@ case "$code" in
   404) tipp="Token hat keinen Zugriff auf das Repo Voluntcheck, oder check.yml fehlt" ;;
   422) tipp="Workflow deaktiviert (Actions → Volontärs-Check → Enable) oder Eingabe test unbekannt" ;;
   000) tipp="keine Verbindung zu GitHub (Netz, DNS, Zeitüberschreitung)" ;;
-  *) tipp="GitHub gestört? Der nächste Start kommt in 5 Min." ;;
+  *) tipp="GitHub gestört? Der nächste Start kommt in einer Minute." ;;
 esac
 echo "Start fehlgeschlagen: HTTP $code${meldung:+ ($meldung)} – $tipp" >&2
 exit 1
@@ -124,7 +124,7 @@ START_ENDE
 chmod 755 "$START.neu"
 mv -f "$START.neu" "$START"
 
-info "3/4 systemd: $SERVICE + $TIMER (alle 5 Min., rund um die Uhr)"
+info "3/4 systemd: $SERVICE + $TIMER (jede Minute, rund um die Uhr)"
 cat > "$UNIT_DIR/$SERVICE" <<UNIT_ENDE
 [Unit]
 Description=Volontärs-Bot: Volontärs-Check über die GitHub-API starten (Start-Takt)
@@ -145,10 +145,10 @@ TimeoutStartSec=60
 UNIT_ENDE
 cat > "$UNIT_DIR/$TIMER" <<UNIT_ENDE
 [Unit]
-Description=Volontärs-Bot: alle 5 Minuten starten (Start-Takt, statt cron-job.org)
+Description=Volontärs-Bot: jede Minute starten (Start-Takt, statt cron-job.org)
 
 [Timer]
-OnCalendar=*:0/5
+OnCalendar=*:*:00
 AccuracySec=10s
 Persistent=false
 Unit=$SERVICE
@@ -170,13 +170,13 @@ if systemctl start "$SERVICE"; then
 else
   ausgabe 2
   echo -e "\033[31mDer Test-Start hat nicht geklappt\033[0m (siehe oben). Der Timer ist trotzdem eingerichtet und versucht es"
-  echo "alle 5 Min. wieder. Token neu setzen: sudo bash $0 --neuer-token"
+  echo "jede Minute wieder. Token neu setzen: sudo bash $0 --neuer-token"
   exit 1
 fi
 
 echo
 echo "Jetzt bei cron-job.org den Cronjob für den Volontärs-Check deaktivieren – sonst startet der Bot doppelt (schadet nicht,"
 echo "der Prüf-Takt überspringt den zweiten Start, kostet aber Läufe). Den Turbo-Cronjob (ohne Zeitplan) kannst du lassen."
-echo "Die Zeitumstellung erledigt sich damit von selbst: der Timer startet alle 5 Min., Zeitfenster und Wochentage rechnet"
+echo "Die Zeitumstellung erledigt sich damit von selbst: der Timer startet jede Minute, Zeitfenster und Wochentage rechnet"
 echo "der Bot in Wiener Zeit."
 echo "Log: journalctl -u $SERVICE · nächste Starts: systemctl list-timers $TIMER · entfernen: sudo bash $0 --entfernen"

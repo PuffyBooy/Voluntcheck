@@ -411,14 +411,14 @@ systemd-Timer – ohne fremden Dienst, ohne E-Mail-Konto, ohne Zeitzonen-Einstel
    Das Skript fragt einmal nach dem Token (Eingabe unsichtbar) und speichert es nur für root lesbar in
    `/etc/voluntbot/takt.env`. Es legt `voluntbot-takt.service` (startet `check.yml` über die GitHub-API mit
    `{"ref":"main","inputs":{"test":"false"}}`, läuft als eigener, rechteloser Benutzer) und `voluntbot-takt.timer`
-   (alle 5 Min., `OnCalendar=*:0/5`) an, schaltet den Timer ein und startet einmal sofort zum Test – „Volontärs-Check
+   (jede Minute, `OnCalendar=*:*:00`) an, schaltet den Timer ein und startet einmal sofort zum Test – „Volontärs-Check
    gestartet (HTTP 204)“ = alles gut.
 3. **Bei cron-job.org den Cronjob für den Volontärs-Check deaktivieren** (der Turbo-Cronjob ohne Zeitplan kann bleiben).
 
 Mehrfach ausführbar ohne Schaden. Token erneuern: `sudo bash scripts/server-takt.sh --neuer-token`. Wieder entfernen
 (Timer aus, Dateien weg): `sudo bash scripts/server-takt.sh --entfernen`. Log: `journalctl -u voluntbot-takt.service`,
 nächste Starts: `systemctl list-timers voluntbot-takt.timer`. Die **Zeitumstellung** erledigt sich damit von selbst: der
-Timer startet stur alle 5 Minuten, Zeitfenster und Wochentage rechnet der Bot in Wiener Zeit. Fehlermeldungen im Log
+Timer startet stur jede Minute, Zeitfenster und Wochentage rechnet der Bot in Wiener Zeit. Fehlermeldungen im Log
 (HTTP 401/403/404/422) bedeuten dasselbe wie unten bei cron-job.org.
 
 #### Variante B: cron-job.org
@@ -459,8 +459,8 @@ Timer startet stur alle 5 Minuten, Zeitfenster und Wochentage rechnet der Bot in
 
 ### ⏱️ Prüf-Takt (wie oft und wann geprüft wird)
 
-In der Steuerzentrale (Übersicht → **Prüf-Takt**) stellst du ein, **in welchem Intervall** (alle 5, 10, 15, 20, 30, 45
-oder 60 Min.), **an welchen Wochentagen** (Schalter Mo … So, Schnellwahl „täglich“ / „Mo–Fr“) und **in welchem
+In der Steuerzentrale (Übersicht → **Prüf-Takt**) stellst du ein, **in welchem Intervall** (alle 1, 2, 3, 5, 10, 15, 20, 30, 45
+oder 60 Min.; 1–3 Min. = Schnell-Takt, nur mit Server-Timer jede Minute), **an welchen Wochentagen** (Schalter Mo … So, Schnellwahl „täglich“ / „Mo–Fr“) und **in welchem
 Zeitfenster** (von–bis Uhr, Wien; „bis“ zählt nicht mehr dazu, 0–24 = rund um die Uhr) der Bot prüft. Standard: alle
 10 Min. von 8 bis 22 Uhr, jeden Tag. Gespeichert wird das wie „Wer claimt?“ vom Workflow **Bot-Einstellung**
 (`einstellungen.json` im Branch `state`: `intervallMin`, `vonStunde`, `bisStunde`, `tage` = Liste der Wochentage
@@ -474,15 +474,16 @@ Der erste Schritt **„Zeitfenster und Takt“** liest `einstellungen.json` und 
 Checkout – ein übersprungener Lauf dauert nur Sekunden) und überspringt den Lauf,
 - wenn heute in Wien kein eingestellter Wochentag ist („Prüft nur Mo–Fr: in Wien ist heute Sa – Lauf übersprungen“),
 - wenn es in Wien außerhalb des Zeitfensters ist, oder
-- wenn die letzte echte Prüfung (`lauf.json`, schreibt `check.js` mit der Startzeit) weniger als Intervall − 90 s her ist
-  („Takt: letzte Prüfung vor 4 Min., Intervall 10 Min. – übersprungen“). Die 90 s fangen kleine Verspätungen ab.
+- wenn die letzte echte Prüfung (`lauf.json`, schreibt `check.js` mit der Startzeit) weniger als Intervall − 30 s her ist
+  („Takt: letzte Prüfung vor 4 Min., Intervall 10 Min. – übersprungen“). Die 30 s fangen kleine Verspätungen ab.
 
 Test-Läufe, **Turbo** und **▶️ Jetzt prüfen** (Eingabe `sofort`) laufen immer. Fehlen die Dateien oder sind sie kaputt,
 gilt der Standard; ist die GitHub-API gestört, wird lieber einmal zu viel geprüft. Test-Läufe und der Modus `aus`
 zählen nicht als Prüfung.
 
-**Start-Takt dafür:** **alle 5 Minuten, rund um die Uhr** (Server-Timer von selbst, bei cron-job.org Stunden 0–23) –
-dann steuert die Steuerzentrale alles, und das kürzeste Intervall (5 Min.) geht auch. Öfter als der Start-Takt startet,
+**Start-Takt dafür:** Server-Timer **jede Minute, rund um die Uhr** (von selbst; nach einem Update einmal
+`sudo bash scripts/server-takt.sh` neu ausführen – das Token bleibt) – dann steuert die Steuerzentrale alles, auch der
+Schnell-Takt (1–3 Min.). Mit cron-job.org (alle 5 Min., Stunden 0–23) ist 5 Min. das kürzeste Intervall. Öfter als der Start-Takt startet,
 kann der Bot nicht prüfen; die Steuerzentrale zeigt, wie oft er zurzeit gestartet wird, und warnt, wenn das Intervall
 kürzer ist.
 
@@ -627,7 +628,7 @@ Siehe `.env.example`. `APP_PASSWORD` ist Pflicht.
 - `.github/workflows/einstellung.yml` – Bot-Einstellung: gleichzeitig, Claimen für dich / fürs Team, Prüf-Takt
   (Intervall, Zeitfenster, Wochentage)
 - `scripts/server-runner.sh` – eigenen GitHub-Runner auf einem Ubuntu-Server einrichten
-- `scripts/server-takt.sh` – Start-Takt auf dem eigenen Server (systemd-Timer alle 5 Min., statt cron-job.org)
+- `scripts/server-takt.sh` – Start-Takt auf dem eigenen Server (systemd-Timer jede Minute, statt cron-job.org)
 - `docs/index.html` – nur noch der Hinweis „Steuerzentrale umgezogen“ und die Weiterleitung alter Links (frühere
   GitHub-Pages-Seite)
 - `scripts/team-schluessel.js` – Schlüsselpaar und API-Token für die Team-Funktion erzeugen
