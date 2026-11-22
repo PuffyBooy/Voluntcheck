@@ -62,7 +62,7 @@ const TEAM_CLAIMEN = SETTINGS.teamClaimen !== false;
 // dieselben Standardwerte) – hier nur für lauf.json und den Bot-Puls im Geldfass. Fehlt ein Wert oder passt er nicht: alle
 // 10 Min. von 8 bis 22 Uhr, jeden Tag, wie bisher.
 const TAKT = (() => {
-  const intervallMin = [5, 10, 15, 20, 30, 45, 60].includes(SETTINGS.intervallMin) ? SETTINGS.intervallMin : 10;
+  const intervallMin = [1, 2, 3, 5, 10, 15, 20, 30, 45, 60].includes(SETTINGS.intervallMin) ? SETTINGS.intervallMin : 10;
   const stunde = (h, min, max, std) => (Number.isInteger(h) && h >= min && h <= max ? h : std);
   const vonStunde = stunde(SETTINGS.vonStunde, 0, 23, 8);
   const bisStunde = stunde(SETTINGS.bisStunde, 1, 24, 22);
@@ -248,7 +248,12 @@ async function claimDecision(r, state) {
   const role = await roleOf(r, state);
   if (!role) return { claim: false, reason: 'Rang unbekannt', role };
   if (!/^volont[äa]r/i.test(role)) return { claim: false, reason: `${role}, kein*e Volontär*in`, role };
-  if (!editHref(r)) return { claim: false, reason: 'kein Bearbeiten-Link', role };
+  if (!editHref(r)) {
+    // Ohne Bearbeiten-Knopf: meist hat ihn schon jemand anderes geöffnet („Der User 'X' hat mit der Bearbeitung dieses
+    // Artikels vor N Minuten begonnen.“) – dann war die Person schneller. Nächster Lauf versucht es wieder.
+    const lock = /User\s+['‘’"„“]([^'‘’"“”]{1,60})['‘’"“”]\s+hat mit der Bearbeitung[^.]*?vor\s+(\d+)\s+Minute/i.exec(r.cells[r.cells.length - 1] || '');
+    return { claim: false, reason: lock ? `schon in Bearbeitung von ${lock[1]} (seit ${lock[2]} Min.)` : 'kein Bearbeiten-Link', role };
+  }
   const aus = await profilAusschluss(r, state);
   if (aus) return { claim: false, reason: aus, role };
   return { claim: true, reason: 'Volontär*in, Version ' + (r.version || '?'), role };
