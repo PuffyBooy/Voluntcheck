@@ -1,8 +1,8 @@
 {
   "ichClaimen": false,
-  "at": "2026-11-20T10:04:09Z",
+  "at": "2026-11-22T21:17:12Z",
   "maxGleichzeitig": 4,
-  "intervallMin": 5,
+  "intervallMin": 1,
   "vonStunde": 7,
   "bisStunde": 23
 }
