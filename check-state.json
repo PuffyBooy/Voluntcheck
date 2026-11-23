@@ -17,6 +17,7 @@
 "profile": {"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376},"/profil/ffaebe54994d7e471f82":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795262722053},"/profil/19c338490a4747a14dad":{"goldsterne":0,"schule":"Gartenbauschule Langenlois","at":1795264825147},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795280715555},"/profil/d3a866e21520d1cc38d5":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795282215801},"/profil/0d5d75b5aca0729a8371":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795290324686},"/profil/bc33c0af06b26b8d6f4f":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795347347268},"/profil/d296bfff4bb4e7b0935d":{"goldsterne":1,"schule":"Bundesgymnasium Gwiku 18 Haizingergasse","at":1795349716759},"/profil/cf30061d0965c232bb12":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795360528481},"/profil/d56bbbbba8c6cfa37e77":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795360529111},"/profil/dcbe3b8903434e7bd37e":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795364415709},"/profil/ab3d9a95ba9d4f803ac5":{"goldsterne":0,"schule":"BHAK Lienz","at":1795367719095},"/profil/f7d9f7b6e9a4d758e78e":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795414019040},"/profil/03bb6fed7b7b92029d1e":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1795414019643},"/profil/9f493dfb928d77ae60b3":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1795414020158}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-23T06:29:44.247Z","claimed":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"Solarstrom für Innsbruck: Auf welchen Flächen noch viel Potenzial steckt","author":"Wiltschnig Julian","role":"Volontär","version":1,"typ":"Honorar","id":"t:84ea36ce388c3fc9#v1"},
   {"foundAt":"2026-11-23T06:07:04.877Z","claimed":true,"reason":"geclaimt für Diego69","title":"GTA 6: Zeitverschwendung?","author":"Deutsch Arina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9fce0ec45b3671e3#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-23T06:07:02.864Z","claimed":true,"reason":"geclaimt für Diego69","title":"Schule ab 9 Uhr – Brauchen Jugendliche morgens mehr Schlaf?","author":"Sahin Sahset Güney","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:21554fa125e20e86#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-22T21:05:22.203Z","claimed":true,"reason":"geclaimt für Diego69","title":"Bleiben unsere Erinnerungen für immer?","author":"Jammernegg Paula","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:8086d9bf770ad13e#v5","ownerName":"Diego69"},
@@ -215,8 +216,7 @@
   {"foundAt":"2026-11-07T19:20:18.045Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Auch der Veggie-Burger ist nicht keimfrei","author":"Prinz Simon","role":"Chefredakteur","typ":"die vetmeduni fragt dich ist der veggie burger besser als das schnitzel honorar 19206 special type","id":"t:9f1d69d965e491d6"},
   {"foundAt":"2026-11-07T18:40:27.199Z","notify":true,"reason":"Volontär*in, Version 1","title":"Olivia Rodrigo stürmt mit neuer Weihnachtsmusik „take me home (4 christmas)” die Charts","author":"Schuh Michelle","role":"Volontärin","typ":"","id":"t:cab1424a5112bf7a"},
   {"foundAt":"2026-11-07T16:20:32.181Z","notify":true,"reason":"Volontär*in, Version 1","title":"US-Midterms","author":"Soravia Elena","role":"Volontärin","typ":"","id":"t:dcf7828d05e196e3"},
-  {"foundAt":"2026-11-07T11:40:28.775Z","notify":false,"reason":"Version 11 (> 3)","title":"Ein Freund aus Papier: mein Notizbuch","author":"Slekovec Nikola","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19911 special type","id":"t:f8c0b0c81af8c393"},
-  {"foundAt":"2026-11-07T08:30:31.971Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Vier Pfoten gegen den Physik-Schock: Warum wir nach der Schule Lilly, die Hündin unseres Freundes Mihajlo, besuchen","author":"Lu Leon","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19899 special type","id":"t:263ea5cf31fa2770"}
+  {"foundAt":"2026-11-07T11:40:28.775Z","notify":false,"reason":"Version 11 (> 3)","title":"Ein Freund aus Papier: mein Notizbuch","author":"Slekovec Nikola","role":"Volontär","typ":"erzähle von einem gegenstand der dir wichtig ist honorar 19911 special type","id":"t:f8c0b0c81af8c393"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1107,7 +1107,8 @@
   "t:f836ed11ba4f8538",
   "t:9fce0ec45b3671e3",
   "t:21554fa125e20e86",
-  "t:cb9c4cde68955362"
+  "t:cb9c4cde68955362",
+  "t:84ea36ce388c3fc9"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
