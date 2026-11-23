@@ -3,16 +3,18 @@
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
 "active": [{"key":"t:da5e08e6f5071815#v1","rowId":"t:da5e08e6f5071815","at":1795450047190,"href":"/artikel/edit/trage-hier-einen-titel-ein-koche-ein-rezept-und-mache-daraus-eine-story-1396","title":"Wenn Lasagne auf Wraps trifft – mein Küchenexperiment","owner":"cmvqre7nl0003lgb1vu6rdcaj","ownerName":"Diego69"},{"key":"t:bd5c344247944baf#v3","rowId":"t:bd5c344247944baf","at":1795450960411,"href":"/artikel/edit/warum-jeder-einen-sicheren-ort-braucht-4488","title":"Warum jeder einen sicheren Ort braucht","owner":"cmvqre7nl0003lgb1vu6rdcaj","ownerName":"Diego69"}],
-"queue": {},
+"queue": {"t:bc5738fb04a3c31b#v1":{"after":1795451248817,"waitNotified":true}},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
 "teamNotified": [
   "t:36397f6c554e9c14#v5",
-  "t:cb9c4cde68955362#v1"
+  "t:cb9c4cde68955362#v1",
+  "t:bc5738fb04a3c31b#v1"
 ],
 "alexNotified": [
   "t:36397f6c554e9c14#v5",
-  "t:cb9c4cde68955362#v1"
+  "t:cb9c4cde68955362#v1",
+  "t:bc5738fb04a3c31b#v1"
 ],
 "profile": {"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795196424766},"/profil/bc5ad25403b5143b9405":{"goldsterne":3,"schule":"BRG Oeverseegasse","at":1795205128376},"/profil/ffaebe54994d7e471f82":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795262722053},"/profil/19c338490a4747a14dad":{"goldsterne":0,"schule":"Gartenbauschule Langenlois","at":1795264825147},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795280715555},"/profil/d3a866e21520d1cc38d5":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795282215801},"/profil/0d5d75b5aca0729a8371":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795290324686},"/profil/bc33c0af06b26b8d6f4f":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795347347268},"/profil/d296bfff4bb4e7b0935d":{"goldsterne":1,"schule":"Bundesgymnasium Gwiku 18 Haizingergasse","at":1795349716759},"/profil/cf30061d0965c232bb12":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795360528481},"/profil/d56bbbbba8c6cfa37e77":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795360529111},"/profil/dcbe3b8903434e7bd37e":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795364415709},"/profil/ab3d9a95ba9d4f803ac5":{"goldsterne":0,"schule":"BHAK Lienz","at":1795367719095},"/profil/f7d9f7b6e9a4d758e78e":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795414019040},"/profil/03bb6fed7b7b92029d1e":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1795414019643},"/profil/9f493dfb928d77ae60b3":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1795414020158},"/profil/1a1f1d1ec7b6206ed776":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795419023012},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795421599432},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1795436128141},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795450043670}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
@@ -1112,7 +1114,8 @@
   "t:779ff2de0af59dc1",
   "t:bd5c344247944baf",
   "t:b1bd55cc3e445cfb",
-  "t:da5e08e6f5071815"
+  "t:da5e08e6f5071815",
+  "t:bc5738fb04a3c31b"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
