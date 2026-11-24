@@ -415,6 +415,13 @@ systemd-Timer – ohne fremden Dienst, ohne E-Mail-Konto, ohne Zeitzonen-Einstel
    gestartet (HTTP 204)“ = alles gut.
 3. **Bei cron-job.org den Cronjob für den Volontärs-Check deaktivieren** (der Turbo-Cronjob ohne Zeitplan kann bleiben).
 
+**Runner-Wache** (richtet dasselbe Skript mit ein): `voluntbot-wache.timer` schaut alle 2 Min. nach, ob ein Lauf seit über
+4 Min. auf den Server wartet („queued“) und gerade nichts läuft – dann ist der GitHub-Runner nicht verbunden (z. B. nach
+der nächtlichen Zwangstrennung des Internets) und sie startet den Runner-Dienst neu (höchstens alle 10 Min.). Der
+Runner-Dienst bekommt außerdem `Restart=always` (startet nach einem Absturz von selbst). Solange ein Lauf wartet, startet
+der Takt keinen weiteren – sonst stauen sich Hunderte Läufe, und GitHub meldet jeden neuen als „failed“ (Mail-Flut).
+Log: `journalctl -u voluntbot-wache.service`.
+
 Mehrfach ausführbar ohne Schaden. Token erneuern: `sudo bash scripts/server-takt.sh --neuer-token`. Wieder entfernen
 (Timer aus, Dateien weg): `sudo bash scripts/server-takt.sh --entfernen`. Log: `journalctl -u voluntbot-takt.service`,
 nächste Starts: `systemctl list-timers voluntbot-takt.timer`. Die **Zeitumstellung** erledigt sich damit von selbst: der

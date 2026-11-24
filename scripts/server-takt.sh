@@ -2,6 +2,9 @@
 # Start-Takt auf dem eigenen Server statt cron-job.org: ein systemd-Timer startet den Volontärs-Check (check.yml) jede
 # Minute rund um die Uhr über die GitHub-API. Wann wirklich geprüft wird (Intervall, Zeitfenster, Wochentage), stellst
 # du weiter in der Steuerzentrale ein – der erste Schritt von check.yml überspringt einen Lauf in Sekunden.
+# Dazu eine Runner-Wache (alle 2 Min.): wartet ein Lauf seit über 4 Min. auf den Server (z. B. nach der nächtlichen
+# Zwangstrennung des Internets), startet sie den GitHub-Runner-Dienst neu. Solange ein Lauf wartet, startet der Takt
+# keinen weiteren – sonst stauen sich Hunderte Läufe und GitHub meldet jeden neuen als „failed“ (Mail-Flut).
 #
 #   sudo bash scripts/server-takt.sh                 einrichten (fragt einmal nach dem GitHub-Token)
 #   sudo bash scripts/server-takt.sh --neuer-token   Token neu setzen (z. B. abgelaufen)
@@ -20,6 +23,10 @@ START="$LIB_DIR/takt-start.sh"
 UNIT_DIR="/etc/systemd/system"
 SERVICE="voluntbot-takt.service"
 TIMER="voluntbot-takt.timer"
+WACHE="$LIB_DIR/runner-wache.sh"
+WSERVICE="voluntbot-wache.service"
+WTIMER="voluntbot-wache.timer"
+OVERRIDE="voluntbot-neustart.conf" # Drop-in für den Runner-Dienst: nach Absturz von selbst neu starten
 
 info() { echo -e "\033[1m==>\033[0m $*"; }
 fail() { echo -e "\033[31mFehler:\033[0m $*" >&2; exit 1; }
@@ -40,9 +47,10 @@ command -v systemctl >/dev/null || fail "systemctl fehlt – das Skript braucht 
 
 if [ "$ENTFERNEN" = true ]; then
   info "Start-Takt entfernen"
-  systemctl disable --now "$TIMER" 2>/dev/null || true
-  systemctl stop "$SERVICE" 2>/dev/null || true
-  rm -f "$UNIT_DIR/$SERVICE" "$UNIT_DIR/$TIMER" "$START" "$ENV_FILE"
+  systemctl disable --now "$TIMER" "$WTIMER" 2>/dev/null || true
+  systemctl stop "$SERVICE" "$WSERVICE" 2>/dev/null || true
+  rm -f "$UNIT_DIR/$SERVICE" "$UNIT_DIR/$TIMER" "$UNIT_DIR/$WSERVICE" "$UNIT_DIR/$WTIMER" "$START" "$WACHE" "$ENV_FILE"
+  rm -f "$UNIT_DIR"/actions.runner.*.service.d/"$OVERRIDE" 2>/dev/null || true
   rmdir "$LIB_DIR" "$ENV_DIR" 2>/dev/null || true
   systemctl daemon-reload
   systemctl reset-failed "$SERVICE" 2>/dev/null || true
@@ -53,14 +61,14 @@ if [ "$ENTFERNEN" = true ]; then
   exit 0
 fi
 
-if ! command -v curl >/dev/null; then
-  command -v apt-get >/dev/null || fail "curl fehlt"
-  info "curl installieren"
+if ! command -v curl >/dev/null || ! command -v jq >/dev/null; then
+  command -v apt-get >/dev/null || fail "curl/jq fehlen"
+  info "curl und jq installieren"
   apt-get update -qq
-  env DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 NEEDRESTART_MODE=l apt-get install -y -qq curl ca-certificates >/dev/null
+  env DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 NEEDRESTART_MODE=l apt-get install -y -qq curl jq ca-certificates >/dev/null
 fi
 
-info "1/4 GitHub-Token"
+info "1/5 GitHub-Token"
 install -d -m 700 -o root -g root "$ENV_DIR"
 if [ -f "$ENV_FILE" ] && [ "$NEUER_TOKEN" = false ]; then
   echo "   schon gespeichert ($ENV_FILE) – überspringe die Abfrage (neues Token: --neuer-token)"
@@ -85,7 +93,7 @@ else
 fi
 chmod 600 "$ENV_FILE"
 
-info "2/4 Start-Skript $START"
+info "2/5 Start-Skript $START"
 install -d -m 755 "$LIB_DIR"
 cat > "$START.neu" <<'START_ENDE'
 #!/usr/bin/env bash
@@ -99,6 +107,21 @@ API="${TAKT_API:-https://api.github.com}"
 URL="$API/repos/PuffyBooy/Voluntcheck/actions/workflows/check.yml/dispatches"
 antwort="$(mktemp)"
 trap 'rm -f "$antwort"' EXIT
+# Wartet schon ein Lauf (Server weg oder ein langer Lauf mit Textkontrolle)? Dann keinen weiteren anstellen – die
+# Runner-Wache kümmert sich um den Server. API gestört → lieber starten.
+wartend=0
+for st in queued pending; do
+  n="$(printf 'Authorization: Bearer %s\n' "$GITHUB_TOKEN" |
+    curl -fsS --connect-timeout 10 --max-time 20 -H @- -H "Accept: application/vnd.github+json" \
+      "$API/repos/PuffyBooy/Voluntcheck/actions/workflows/check.yml/runs?status=$st&per_page=1" |
+    jq -r '.total_count // 0')" || n=0
+  [[ "$n" =~ ^[0-9]+$ ]] || n=0
+  wartend=$(( wartend + n ))
+done
+if [ "$wartend" -gt 0 ]; then
+  echo "Übersprungen: $wartend Lauf/Läufe warten schon (Server beschäftigt oder nicht verbunden)"
+  exit 0
+fi
 # Header mit dem Token über stdin (-H @-), nicht als Argument – sonst stünde es in der Prozessliste
 code="$(printf 'Authorization: Bearer %s\n' "$GITHUB_TOKEN" |
   curl -sS -o "$antwort" -w '%{http_code}' --connect-timeout 10 --max-time 30 -X POST -H @- \
@@ -124,7 +147,7 @@ START_ENDE
 chmod 755 "$START.neu"
 mv -f "$START.neu" "$START"
 
-info "3/4 systemd: $SERVICE + $TIMER (jede Minute, rund um die Uhr)"
+info "3/5 systemd: $SERVICE + $TIMER (jede Minute, rund um die Uhr)"
 cat > "$UNIT_DIR/$SERVICE" <<UNIT_ENDE
 [Unit]
 Description=Volontärs-Bot: Volontärs-Check über die GitHub-API starten (Start-Takt)
@@ -161,7 +184,91 @@ systemctl daemon-reload
 systemctl enable --now "$TIMER"
 systemctl list-timers "$TIMER" --no-pager | sed -n '1,3p' || true
 
-info "4/4 Test-Start (jetzt einmal sofort)"
+info "4/5 Runner-Wache: $WSERVICE + $WTIMER (alle 2 Min.) und Neustart nach Absturz"
+cat > "$WACHE.neu" <<'WACHE_ENDE'
+#!/usr/bin/env bash
+# Runner-Wache (eingerichtet von scripts/server-takt.sh, läuft als root alle 2 Min.): wartet ein Lauf von Voluntcheck seit
+# über 4 Min. auf einen Server („queued“), ist der GitHub-Runner nicht verbunden – z. B. nach der nächtlichen
+# Zwangstrennung des Internets. Dann den Runner-Dienst neu starten (höchstens alle 10 Min.). Token wie beim Takt aus
+# /etc/voluntbot/takt.env, nie in Befehlszeile oder Log.
+set -euo pipefail
+: "${GITHUB_TOKEN:?GITHUB_TOKEN fehlt – sudo bash scripts/server-takt.sh --neuer-token}"
+API="${TAKT_API:-https://api.github.com}"
+MARKE=/run/voluntbot-wache.letzter-neustart
+json="$(printf 'Authorization: Bearer %s\n' "$GITHUB_TOKEN" |
+  curl -fsS --connect-timeout 10 --max-time 30 -H @- -H "Accept: application/vnd.github+json" \
+    "$API/repos/PuffyBooy/Voluntcheck/actions/runs?status=queued&per_page=20")" || { echo "GitHub nicht erreichbar – nichts zu tun"; exit 0; }
+alt="$(jq -r --argjson jetzt "$(date +%s)" '[.workflow_runs[]? | $jetzt - (.created_at | fromdateiso8601)] | max // 0 | floor' <<< "$json")"
+[ "${alt:-0}" -gt 240 ] || exit 0
+# Läuft gerade etwas (z. B. ein langer Lauf mit Textkontrolle, dahinter wartet eine Freigabe), ist der Runner verbunden –
+# dann nicht neu starten, das würde den laufenden Lauf abbrechen.
+laeuft="$(printf 'Authorization: Bearer %s\n' "$GITHUB_TOKEN" |
+  curl -fsS --connect-timeout 10 --max-time 30 -H @- -H "Accept: application/vnd.github+json" \
+    "$API/repos/PuffyBooy/Voluntcheck/actions/runs?status=in_progress&per_page=1" | jq -r '.total_count // 0')" || exit 0
+if [ "${laeuft:-0}" != 0 ]; then
+  echo "Ein Lauf wartet seit $(( alt / 60 )) Min., ein anderer läuft gerade – Runner ist verbunden, nichts zu tun"
+  exit 0
+fi
+if [ -f "$MARKE" ] && [ $(( $(date +%s) - $(stat -c %Y "$MARKE") )) -lt 600 ]; then
+  echo "Ein Lauf wartet seit $(( alt / 60 )) Min. – Runner wurde vor Kurzem neu gestartet, warte noch"
+  exit 0
+fi
+mapfile -t dienste < <(systemctl list-unit-files --no-legend --plain 'actions.runner.*.service' | awk '{print $1}')
+if [ "${#dienste[@]}" -eq 0 ]; then
+  echo "Ein Lauf wartet seit $(( alt / 60 )) Min., aber kein Runner-Dienst gefunden – sudo bash scripts/server-runner.sh" >&2
+  exit 1
+fi
+touch "$MARKE"
+for d in "${dienste[@]}"; do
+  echo "Ein Lauf wartet seit $(( alt / 60 )) Min. auf den Server – starte $d neu"
+  systemctl restart "$d" || echo "Neustart von $d fehlgeschlagen" >&2
+done
+WACHE_ENDE
+chmod 755 "$WACHE.neu"
+mv -f "$WACHE.neu" "$WACHE"
+cat > "$UNIT_DIR/$WSERVICE" <<UNIT_ENDE
+[Unit]
+Description=Volontärs-Bot: Runner-Wache (GitHub-Runner neu starten, wenn Läufe auf den Server warten)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=$ENV_FILE
+ExecStart=$WACHE
+TimeoutStartSec=120
+UNIT_ENDE
+cat > "$UNIT_DIR/$WTIMER" <<UNIT_ENDE
+[Unit]
+Description=Volontärs-Bot: Runner-Wache alle 2 Minuten
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=2min
+AccuracySec=10s
+Unit=$WSERVICE
+
+[Install]
+WantedBy=timers.target
+UNIT_ENDE
+chmod 644 "$UNIT_DIR/$WSERVICE" "$UNIT_DIR/$WTIMER"
+# Runner-Dienst (von scripts/server-runner.sh): nach einem Absturz von selbst neu starten und beim Hochfahren starten
+mapfile -t RUNNER_DIENSTE < <(systemctl list-unit-files --no-legend --plain 'actions.runner.*.service' | awk '{print $1}')
+for d in "${RUNNER_DIENSTE[@]}"; do
+  install -d -m 755 "$UNIT_DIR/$d.d"
+  printf '[Service]\nRestart=always\nRestartSec=30\n' > "$UNIT_DIR/$d.d/$OVERRIDE"
+  chmod 644 "$UNIT_DIR/$d.d/$OVERRIDE"
+done
+systemctl daemon-reload
+for d in "${RUNNER_DIENSTE[@]}"; do
+  systemctl enable "$d" >/dev/null 2>&1 || true
+  systemctl is-active --quiet "$d" || systemctl restart "$d" || true
+  echo "   Runner-Dienst $d: $(systemctl is-active "$d" 2>/dev/null || true), startet nach Absturz und Neustart von selbst"
+done
+[ "${#RUNNER_DIENSTE[@]}" -gt 0 ] || echo -e "   \033[33mKein Runner-Dienst gefunden\033[0m – zuerst sudo bash scripts/server-runner.sh ausführen, dann dieses Skript noch einmal."
+systemctl enable --now "$WTIMER"
+
+info "5/5 Test-Start (jetzt einmal sofort)"
 # Ausgabe des Start-Skripts (ohne die Zeilen von systemd selbst): „Volontärs-Check gestartet (HTTP 204)“ bzw. der Fehler
 ausgabe() { journalctl _SYSTEMD_UNIT="$SERVICE" -n "$1" --no-pager -o cat 2>/dev/null | sed 's/^/   /' || true; }
 if systemctl start "$SERVICE"; then
@@ -179,4 +286,5 @@ echo "Jetzt bei cron-job.org den Cronjob für den Volontärs-Check deaktivieren 
 echo "der Prüf-Takt überspringt den zweiten Start, kostet aber Läufe). Den Turbo-Cronjob (ohne Zeitplan) kannst du lassen."
 echo "Die Zeitumstellung erledigt sich damit von selbst: der Timer startet jede Minute, Zeitfenster und Wochentage rechnet"
 echo "der Bot in Wiener Zeit."
+echo "Runner-Wache: journalctl -u $WSERVICE (Neustarts des Runners stehen dort)."
 echo "Log: journalctl -u $SERVICE · nächste Starts: systemctl list-timers $TIMER · entfernen: sudo bash $0 --entfernen"
