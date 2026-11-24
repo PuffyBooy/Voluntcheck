@@ -215,7 +215,12 @@ jobs:
           mv neu.json einstellungen.json
           git add einstellungen.json
           git commit -q -m "Bot-Einstellung: $(join "${titel[@]}")"
-          git push -q origin HEAD:state
+          # GitHub lehnt Pushes selten kurz ab („fatal error in commit_refs_rules“) – bis zu 3 Versuche
+          for i in 1 2 3; do
+            git push -q origin HEAD:state && break
+            [ "$i" = 3 ] && exit 1
+            echo "Speichern fehlgeschlagen (GitHub) – neuer Versuch in 10 s"; sleep 10
+          done
           echo "Gespeichert: $(join "${titel[@]}")"
           { echo "titel=Bot-Einstellung: $(join "${titel[@]}")"; echo "text<<TEXT_ENDE"; printf '%s\n' "${saetze[@]}"; echo "TEXT_ENDE"; } >> "$GITHUB_OUTPUT"
 
