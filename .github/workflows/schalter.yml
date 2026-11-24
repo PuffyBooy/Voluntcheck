@@ -50,7 +50,12 @@ jobs:
           git add mode.json
           git diff --cached --quiet && { echo "Modus war schon: $MODUS"; exit 0; }
           git commit -q -m "Bot-Schalter: $MODUS"
-          git push -q origin HEAD:state
+          # GitHub lehnt Pushes selten kurz ab („fatal error in commit_refs_rules“) – bis zu 3 Versuche
+          for i in 1 2 3; do
+            git push -q origin HEAD:state && break
+            [ "$i" = 3 ] && exit 1
+            echo "Speichern fehlgeschlagen (GitHub) – neuer Versuch in 10 s"; sleep 10
+          done
           echo "Bot-Schalter steht jetzt auf: $MODUS"
 
       - name: Bestätigung aufs Handy

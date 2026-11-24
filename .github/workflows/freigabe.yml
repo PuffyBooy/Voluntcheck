@@ -103,4 +103,9 @@ jobs:
           git add -A
           git diff --cached --quiet && exit 0
           git commit -q -m "Freigabe ${ARTIKEL//[^0-9v-]/} $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q origin HEAD:state
+          # GitHub lehnt Pushes selten kurz ab („fatal error in commit_refs_rules“) – bis zu 3 Versuche
+          for i in 1 2 3; do
+            git push -q origin HEAD:state && break
+            [ "$i" = 3 ] && exit 1
+            echo "Speichern fehlgeschlagen (GitHub) – neuer Versuch in 10 s"; sleep 10
+          done
