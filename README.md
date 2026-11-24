@@ -420,7 +420,8 @@ systemd-Timer – ohne fremden Dienst, ohne E-Mail-Konto, ohne Zeitzonen-Einstel
 der nächtlichen Zwangstrennung des Internets) und sie startet den Runner-Dienst neu (höchstens alle 10 Min.). Der
 Runner-Dienst bekommt außerdem `Restart=always` (startet nach einem Absturz von selbst). Solange ein Lauf wartet, startet
 der Takt keinen weiteren – sonst stauen sich Hunderte Läufe, und GitHub meldet jeden neuen als „failed“ (Mail-Flut).
-Log: `journalctl -u voluntbot-wache.service`.
+Die Wache löscht außerdem Runner-Protokolle (`_diag`) älter als 2 Tage – bei einem Start pro Minute läuft sonst
+mit der Zeit die Platte voll („No space left on device“). Log: `journalctl -u voluntbot-wache.service`.
 
 Mehrfach ausführbar ohne Schaden. Token erneuern: `sudo bash scripts/server-takt.sh --neuer-token`. Wieder entfernen
 (Timer aus, Dateien weg): `sudo bash scripts/server-takt.sh --entfernen`. Log: `journalctl -u voluntbot-takt.service`,

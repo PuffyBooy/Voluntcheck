@@ -3,7 +3,7 @@
 # Minute rund um die Uhr über die GitHub-API. Wann wirklich geprüft wird (Intervall, Zeitfenster, Wochentage), stellst
 # du weiter in der Steuerzentrale ein – der erste Schritt von check.yml überspringt einen Lauf in Sekunden.
 # Dazu eine Runner-Wache (alle 2 Min.): wartet ein Lauf seit über 4 Min. auf den Server (z. B. nach der nächtlichen
-# Zwangstrennung des Internets), startet sie den GitHub-Runner-Dienst neu. Solange ein Lauf wartet, startet der Takt
+# Zwangstrennung des Internets), startet sie den GitHub-Runner-Dienst neu; sie räumt auch alte Runner-Protokolle weg. Solange ein Lauf wartet, startet der Takt
 # keinen weiteren – sonst stauen sich Hunderte Läufe und GitHub meldet jeden neuen als „failed“ (Mail-Flut).
 #
 #   sudo bash scripts/server-takt.sh                 einrichten (fragt einmal nach dem GitHub-Token)
@@ -195,6 +195,17 @@ set -euo pipefail
 : "${GITHUB_TOKEN:?GITHUB_TOKEN fehlt – sudo bash scripts/server-takt.sh --neuer-token}"
 API="${TAKT_API:-https://api.github.com}"
 MARKE=/run/voluntbot-wache.letzter-neustart
+# Aufräumen: jeder Lauf schreibt Protokolle in _diag des Runners – bei einem Start pro Minute über 1.400 am Tag, das
+# füllt mit der Zeit die Platte („No space left on device“). Protokolle älter als 2 Tage und Temp-Reste älter als 1 Tag
+# löschen (laufende Läufe sind jünger). Warnung, wenn weniger als 1 GB frei ist.
+while read -r d; do
+  wd="$(systemctl show -p WorkingDirectory --value "$d" 2>/dev/null || true)"
+  [ -n "$wd" ] && [ -d "$wd/_diag" ] || continue
+  find "$wd/_diag" -maxdepth 2 -type f -name '*.log' -mmin +2880 -delete 2>/dev/null || true
+  if [ -d "$wd/_work/_temp" ]; then find "$wd/_work/_temp" -mindepth 1 -maxdepth 1 -mmin +1440 -exec rm -rf {} + 2>/dev/null || true; fi
+done < <(systemctl list-unit-files --no-legend --plain 'actions.runner.*.service' | awk '{print $1}')
+frei="$(df -Pm / | awk 'NR == 2 { print $4 }')"
+if [ "${frei:-99999}" -lt 1024 ]; then echo "Warnung: nur noch ${frei} MB frei – sudo du -xh / --max-depth=3 | sort -h | tail -20" >&2; fi
 json="$(printf 'Authorization: Bearer %s\n' "$GITHUB_TOKEN" |
   curl -fsS --connect-timeout 10 --max-time 30 -H @- -H "Accept: application/vnd.github+json" \
     "$API/repos/PuffyBooy/Voluntcheck/actions/runs?status=queued&per_page=20")" || { echo "GitHub nicht erreichbar – nichts zu tun"; exit 0; }
