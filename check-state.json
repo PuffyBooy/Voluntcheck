@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:d12d21e4d6058cd6#v5","rowId":"t:d12d21e4d6058cd6","at":1795634010656,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einem-gegenstand-der-dir-wichtig-ist-3970","title":"Ein Duft, der zu mir gehört"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -19,6 +19,7 @@
 "profile": {"/profil/f7d9f7b6e9a4d758e78e":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795414019040},"/profil/03bb6fed7b7b92029d1e":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1795414019643},"/profil/9f493dfb928d77ae60b3":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1795414020158},"/profil/1a1f1d1ec7b6206ed776":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795419023012},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795421599432},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1795436128141},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795450043670},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1795454840463},"/profil/b2da5fbdc044c656b0b2":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795460421043},"/profil/3a7c0f7911ac3522cb9a":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795462288707},"/profil/f55f3d94986ebc087d26":{"goldsterne":0,"schule":"Vienna Business School Floridsdorf","at":1795467208985},"/profil/7dd0e83de166fbec79dd":{"goldsterne":0,"schule":"HLW Hollabrunn","at":1795506869422},"/profil/01ca084adf8aa4119f9f":{"goldsterne":0,"schule":"Höhere Technische Bundeslehranstalt Jenbach","at":1795522109442},"/profil/09062f2ca56af52e73d2":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1795525041624},"/profil/40d0062550d45f038d08":{"goldsterne":0,"schule":"Abteigymnasium der Benediktiner Höhere Schule","at":1795528287862},"/profil/e589cd385a65805be59c":{"goldsterne":0,"schule":"BRG Oeverseegasse","at":1795536744201},"/profil/8dbed907c65a2c21675e":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795546108992},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795553903782},"/profil/a90c9397d8a9ec193273":{"goldsterne":0,"schule":"Höhere Technische Bundeslehranstalt Jenbach","at":1795586417766},"/profil/58227154ff8199f0c78f":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Wolfsberg","at":1795586418423},"/profil/1c47b3f75bf813757166":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795600225063},"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795602856060},"/profil/4cd6c4ae92b12474f02b":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795603044403},"/profil/2a8c8c65a47811b9b6f0":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795603164528},"/profil/8b8cf1ecc68e7be71beb":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795606406085},"/profil/50e709d16ad0b1fbe61d":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795606763784},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1795616731224},"/profil/0d08f1fe6bd52b917abd":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795629720268}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-25T19:13:30.726Z","claimed":true,"reason":"geclaimt","title":"Ein Duft, der zu mir gehört","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Honorar","id":"t:d12d21e4d6058cd6#v5"},
   {"foundAt":"2026-11-25T18:49:25.274Z","claimed":true,"reason":"geclaimt","title":"Ein Duft, der zu mir gehört","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Honorar","id":"t:d12d21e4d6058cd6#v3"},
   {"foundAt":"2026-11-25T18:04:33.453Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Zweimal zu früh gejubelt: Stadioncheck bei der Austria","author":"Chirkovski Alexander","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:dcf0ba5279d247a8#v1"},
   {"foundAt":"2026-11-25T18:02:01.417Z","claimed":true,"reason":"geclaimt","title":"Mein größter Erfolg als Sportler: Ein Tag den ich nicht so schnell vergessen werde!","author":"Pichler Annika","role":"Volontärin","version":1,"typ":"Honorar","id":"t:2f657749155a4b0a#v1"},
@@ -217,8 +218,7 @@
   {"foundAt":"2026-11-10T18:27:30.116Z","claimed":true,"reason":"geclaimt","title":"Das Alevitentum – Ein Glaube, der Menschlichkeit in den Mittelpunkt stellt","author":"Sahin Sahset Güney","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:6533e2e15bb84115#v1"},
   {"foundAt":"2026-11-10T18:19:24.866Z","claimed":true,"reason":"geclaimt","title":"Das unsichtbare Band: Warum sichere Beziehungen die Schlüssel zur Trauma-Aufarbeitung sind","author":"Felsner Sophie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:88a52bcef589a0de#v3"},
   {"foundAt":"2026-11-10T18:08:19.380Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Pro Jugenddemos: Österreichs Schüler*innen sollten es wie Frankreichs Jugend machen – nur ohne Barrikaden","author":"Hoebe Alexander","role":"Chefredakteur","version":7,"typ":"Honorar","id":"t:5265472cbd5db254#v7"},
-  {"foundAt":"2026-11-10T17:59:14.855Z","claimed":true,"reason":"geclaimt","title":"Tropenviren in Europa – eine unterschätzte Gefahr?","author":"Auernig Nico","role":"Volontär","version":1,"typ":"Honorar","id":"t:528783ae192acb13#v1"},
-  {"foundAt":"2026-11-10T17:48:07.961Z","claimed":true,"reason":"geclaimt","title":"Schnitzel oder Veggie-Burger: Was landet bei uns auf dem Teller?","author":"El-Sedoudi Mohamed","role":"Volontär","version":3,"typ":"Honorar","id":"t:65da1a6998d4e198#v3"}
+  {"foundAt":"2026-11-10T17:59:14.855Z","claimed":true,"reason":"geclaimt","title":"Tropenviren in Europa – eine unterschätzte Gefahr?","author":"Auernig Nico","role":"Volontär","version":1,"typ":"Honorar","id":"t:528783ae192acb13#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1522,6 +1522,7 @@
   "t:70eac79988995a8c#v5",
   "t:d12d21e4d6058cd6#v1",
   "t:2f657749155a4b0a#v1",
-  "t:d12d21e4d6058cd6#v3"
+  "t:d12d21e4d6058cd6#v3",
+  "t:d12d21e4d6058cd6#v5"
 ]
 }
