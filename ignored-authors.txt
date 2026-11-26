@@ -1,6 +1,11 @@
-# Autor*innen, deren ausstehende Texte KEINE Benachrichtigung auslösen.
+# Autor*innen, deren Texte der Bot komplett auslässt: nicht claimen, nicht öffnen, keine Benachrichtigung, keine Prüfung.
 # Ein Name pro Zeile. Reihenfolge von Vor- und Nachname ist egal, Groß-/Kleinschreibung auch.
 # Zeilen mit # werden ignoriert.
 
 # Michelle Schuh – steht auf der Plattform als „Chu Michelle“
 Chu Michelle
+
+# Bearbeiten ausschließlich Silvia und Bernhard (Redaktionsansage 26.11.2026)
+Annalena Fantur
+Anton Efrosinin
+Erdemir Medet

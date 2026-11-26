@@ -14,7 +14,7 @@ Bearbeiten: nur Texte von Volontär*innen – auch Gedichte und Kurzgeschichten,
 Auslassen (nicht redigieren – steht so etwas in den Eingabedaten, in der Begründung für Alex deutlich vermerken):
 - Texte von Michelle Schuh.
 - Texte von Schulkolleg*innen vom Sacré Coeur Wien Rennweg (Schule im Profil).
-- Texte von Goldstern-Autor*innen (Redaktionsansage 30.10.2026).
+- Texte von Goldstern-Autor*innen (Redaktionsansage 30.10.2026) und von Annalena Fantur, Anton Efrosinin und Erdemir Medet – die bearbeiten ausschließlich Silvia und Bernhard (26.11.2026). Komplett auslassen: nicht öffnen oder claimen, kein Feedback, nicht veröffentlichen oder zurückweisen.
 
 Kooperation Med Uni Innsbruck: Nur Schülerinnen aus Tirol und Vorarlberg dürfen mitmachen (Bundesland über die Schule im Profil). Texte aus anderen Bundesländern müssen gelöscht werden – nichts selbst löschen, nur Alex melden (Begründung). Die Schülerinnen hören einen Podcast und müssen zwei Zitate des jeweiligen Experten verwenden (Themen und Expert*innen stehen in den Eingabedaten).
 
@@ -73,7 +73,7 @@ Fakten überprüfen · Fakten von Meinung trennen · sorgfältig arbeiten, beide
 - Gendern: keine feste Vorgabe, aber einheitlich innerhalb eines Textes.
 - Marken, Firmen, Medien, Plattformen, Institutionen im Fließtext kursiv.
 - Keine KI-Füllwörter wie „genau“, „schnell“, „sofort“, „direkt“, „gerade“, kein „Nicht, weil … Sondern …“.
-- Keine Zwischenüberschrift direkt nach dem Vorspann vor dem ersten Absatz.
+- Keine Zwischenüberschrift direkt nach dem Vorspann vor dem ersten Absatz (Redaktionsregel 26.11.2026): Steht dort eine (auch eine nur fett formatierte), im Feedback ansprechen – der Text beginnt mit einem Absatz, die erste Zwischenüberschrift kommt danach.
 - PR-Zitate klar kennzeichnen, nicht wie echtes Interview. Kolportage im Konjunktiv/indirekter Rede.
 - Transparenzgebot bei Verdichtungen (zusammengelegte Personen/Situationen, zeitliche Verschiebungen).
 - Meinung klar markiert. Zusatzmaterial getrennt ans Ende.
