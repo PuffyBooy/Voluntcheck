@@ -181,6 +181,15 @@ function alexKey() {
   }
 }
 
+/** Erster Block des Fließtexts (Bilder übersprungen) ist eine Zwischenüberschrift – richtig formatiert oder nur fett? */
+function zwischentitelAmAnfang(text) {
+  const erster = String(text || '')
+    .split(/\n\s*\n/)
+    .map((b) => b.trim())
+    .find((b) => b && !/^\[Bild im Text/.test(b)) || '';
+  return /^#{2,}\s/.test(erster) || /⟵ \[nur fett formatiert/.test(erster);
+}
+
 /** item: Eintrag der Warteschlange; member: Team-Mitglied mit Kontrollieren, wenn der Text ihm gehört (item.owner). */
 async function pruefe(item, member = null) {
   const all = history.versions(STATE_DIR, item.newsId);
@@ -207,7 +216,12 @@ async function pruefe(item, member = null) {
   if (snap.version > 1 && !a.fruehereRueckmeldungen.length && !a.kommentarfelder.zurueckweisen)
     hinweise.push(`Runde ${snap.version}, aber kein früheres Feedback auf der Seite gefunden – bitte eine Bearbeiten-Seite einer Zweitversion mit „Seite erfassen“ schicken, damit es erkannt wird.`);
   // Kontrollregeln: Goldstern-Autor*innen auslassen (der Bot claimt sie normalerweise gar nicht erst)
-  if (prof && prof.goldsterne > 0) hinweise.push(`Goldstern-Autor*in (${prof.goldsterne} Goldstern${prof.goldsterne === 1 ? '' : 'e'}) – laut Kontrollregeln auslassen, nicht redigieren.`);
+  // Goldstern-Autor*innen bearbeiten nur Silvia und Bernhard (26.11.2026): keine Prüfung, kein Feedback, nichts melden.
+  // Der Bot claimt sie normalerweise gar nicht erst – das hier fängt ab, was trotzdem in der Warteschlange landet.
+  if (prof && prof.goldsterne > 0) {
+    console.log(`übersprungen: ${a.titel} v${snap.version} – Goldstern-Autor*in, bearbeiten nur Silvia und Bernhard`);
+    return;
+  }
   const medUni = medUniInfo(a, prof);
   const ikb = ikbInfo(a, prof);
   if (ikb && !ikb.klar) hinweise.push(`IKB-Kooperation (nur Innsbruck und Umgebung): ${ikb.schule} – ${ikb.einschaetzung}.`);
@@ -227,6 +241,8 @@ async function pruefe(item, member = null) {
     versionsvergleich: history.compare(prev, snap),
     medUni,
     ikb,
+    // Redaktionsregel 26.11.2026: keine Zwischenüberschrift direkt nach dem Vorspann vor dem ersten Absatz
+    zwischentitelAmAnfang: zwischentitelAmAnfang(a.fliesstext),
   };
   if (!input.versionsvergleich && snap.version > 1) hinweise.push('Vorige Version nicht gespeichert (der Bot hat sie nicht gelesen) – kein Versionsvergleich.');
 

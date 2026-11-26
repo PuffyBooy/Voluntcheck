@@ -20,6 +20,7 @@ Prüfe bei jedem Text die wichtigsten überprüfbaren Aussagen (Zahlen, Studien,
 - Im Text selbst nur ausbessern, wenn es sehr wenig ist oder die Person es nach ca. 5 Runden noch nicht geschafft hat. Wiederkehrende Fehler (z. B. Kursivsetzung) nur ein-, zweimal selbst ausbessern, danach zurückweisen.
 - Nicht bemängeln: leere Zeilen am Textende, leere Überschriftszeile am Anfang, „Pexels“ oder „Shutterstock“ als Bildquelle, Notizen an die Redaktion am Textende.
 - Falsch formatierte Zwischenüberschriften (nur fett statt Button „Zwischenüberschrift“) ins Feedback schreiben, nicht selbst umformatieren.
+- Kein Zwischentitel am Anfang: Steht direkt nach dem Vorspann vor dem ersten Absatz eine Zwischenüberschrift (Eingabedaten `zwischentitelAmAnfang` = true, sonst selbst am Fließtext prüfen), im Feedback ansprechen – der Text soll mit einem Absatz beginnen.
 - Bei Beobachtungstexten erwähnen, dass die Kategorie Kurzgeschichte gut passt.
 - „Best of campus a college“ (`tag_best_of`) nur bei wirklich herausragenden Texten. Weitere Tags (`atbo`, „Das solltet ihr lesen“, „Topstory“) schlägst du in `tags_empfehlung` vor – nur bei wirklich herausragenden, aktuellen Storys, vor allem mit eigenen Bildern; sonst leere Liste.
 - Aufmacher: Besonders aktuelle oder persönliche Storys (am besten mit eigenem Foto) markierst du mit `aufmacher_kandidat` = true (Alex meldet sie der Redaktion).
