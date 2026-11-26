@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:7b9a5c90bf0a6541#v3","rowId":"t:7b9a5c90bf0a6541","at":1795686859850,"href":"/artikel/edit/sport-und-mentale-gesundheit-4541","title":"Sport und mentale Gesundheit – warum Bewegung auch unserer Psyche guttut","owner":"cmvqre7nl0003lgb1vu6rdcaj","ownerName":"Diego69"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -17,9 +17,10 @@
   "t:cb9c4cde68955362#v1",
   "t:bc5738fb04a3c31b#v1"
 ],
-"profile": {"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795421599432},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1795436128141},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795450043670},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1795454840463},"/profil/b2da5fbdc044c656b0b2":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795460421043},"/profil/3a7c0f7911ac3522cb9a":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795462288707},"/profil/f55f3d94986ebc087d26":{"goldsterne":0,"schule":"Vienna Business School Floridsdorf","at":1795467208985},"/profil/7dd0e83de166fbec79dd":{"goldsterne":0,"schule":"HLW Hollabrunn","at":1795506869422},"/profil/01ca084adf8aa4119f9f":{"goldsterne":0,"schule":"Höhere Technische Bundeslehranstalt Jenbach","at":1795522109442},"/profil/09062f2ca56af52e73d2":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1795525041624},"/profil/40d0062550d45f038d08":{"goldsterne":0,"schule":"Abteigymnasium der Benediktiner Höhere Schule","at":1795528287862},"/profil/e589cd385a65805be59c":{"goldsterne":0,"schule":"BRG Oeverseegasse","at":1795536744201},"/profil/8dbed907c65a2c21675e":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795546108992},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795553903782},"/profil/a90c9397d8a9ec193273":{"goldsterne":0,"schule":"Höhere Technische Bundeslehranstalt Jenbach","at":1795586417766},"/profil/58227154ff8199f0c78f":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Wolfsberg","at":1795586418423},"/profil/1c47b3f75bf813757166":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795600225063},"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795602856060},"/profil/4cd6c4ae92b12474f02b":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795603044403},"/profil/2a8c8c65a47811b9b6f0":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795603164528},"/profil/8b8cf1ecc68e7be71beb":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795606406085},"/profil/50e709d16ad0b1fbe61d":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795606763784},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1795616731224},"/profil/0d08f1fe6bd52b917abd":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795629720268},"/profil/125da6e63eb5a1b7909c":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795634604734},"/profil/cd98cb34d730c9226535":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795635449654},"/profil/5cebfe8f0fe19d78b77e":{"goldsterne":0,"schule":"HTL Bregenz","at":1795641622623},"/profil/266773f91281933ba710":{"goldsterne":1,"schule":"BRG solarCity Linz","at":1795643716111}},
+"profile": {"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1795436128141},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795450043670},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1795454840463},"/profil/b2da5fbdc044c656b0b2":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795460421043},"/profil/3a7c0f7911ac3522cb9a":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795462288707},"/profil/f55f3d94986ebc087d26":{"goldsterne":0,"schule":"Vienna Business School Floridsdorf","at":1795467208985},"/profil/7dd0e83de166fbec79dd":{"goldsterne":0,"schule":"HLW Hollabrunn","at":1795506869422},"/profil/01ca084adf8aa4119f9f":{"goldsterne":0,"schule":"Höhere Technische Bundeslehranstalt Jenbach","at":1795522109442},"/profil/09062f2ca56af52e73d2":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1795525041624},"/profil/40d0062550d45f038d08":{"goldsterne":0,"schule":"Abteigymnasium der Benediktiner Höhere Schule","at":1795528287862},"/profil/e589cd385a65805be59c":{"goldsterne":0,"schule":"BRG Oeverseegasse","at":1795536744201},"/profil/8dbed907c65a2c21675e":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795546108992},"/profil/005571171a32549f2d2e":{"goldsterne":0,"schule":"Mittelschule Graz Algersdorf","at":1795553903782},"/profil/a90c9397d8a9ec193273":{"goldsterne":0,"schule":"Höhere Technische Bundeslehranstalt Jenbach","at":1795586417766},"/profil/58227154ff8199f0c78f":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Wolfsberg","at":1795586418423},"/profil/1c47b3f75bf813757166":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795600225063},"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795602856060},"/profil/4cd6c4ae92b12474f02b":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795603044403},"/profil/2a8c8c65a47811b9b6f0":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795603164528},"/profil/8b8cf1ecc68e7be71beb":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795606406085},"/profil/50e709d16ad0b1fbe61d":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795606763784},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1795616731224},"/profil/0d08f1fe6bd52b917abd":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795629720268},"/profil/125da6e63eb5a1b7909c":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795634604734},"/profil/cd98cb34d730c9226535":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795635449654},"/profil/5cebfe8f0fe19d78b77e":{"goldsterne":0,"schule":"HTL Bregenz","at":1795641622623},"/profil/266773f91281933ba710":{"goldsterne":1,"schule":"BRG solarCity Linz","at":1795643716111}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-26T09:54:19.915Z","claimed":true,"reason":"geclaimt für Diego69","title":"Sport und mentale Gesundheit – warum Bewegung auch unserer Psyche guttut","author":"barth xaver","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:7b9a5c90bf0a6541#v3","ownerName":"Diego69"},
   {"foundAt":"2026-11-26T08:12:22.802Z","claimed":true,"reason":"geclaimt für Diego69","title":"Ein Blick auf Baustellen im unteren Rheintal (Vorarlberg)","author":"Erdemir Medet","role":"Volontär","version":1,"typ":"Sachpreis","id":"t:ddf6f84851a84566#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-26T07:02:18.822Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Mein erstes Fan-Plakat – eine unvergessliche Erinnerung","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:a6edefb8d46ffb94#v1"},
   {"foundAt":"2026-11-26T06:24:29.634Z","claimed":true,"reason":"geclaimt","title":"Mein größter Erfolg als Sportler: Ein Tag den ich nicht so schnell vergessen werde!","author":"Pichler Annika","role":"Volontärin","version":5,"typ":"Honorar","id":"t:2f657749155a4b0a#v5"},
@@ -218,8 +219,7 @@
   {"foundAt":"2026-11-12T17:33:47.551Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Der Ukraine-Krieg ist in den Hintergrund geraten?","author":"hausner Luis","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:66cdb11a057e1d2a#v3"},
   {"foundAt":"2026-11-12T17:33:46.919Z","claimed":true,"reason":"geclaimt","title":"Ein Stück meiner Kindheit","author":"Sahingöz Nehir","role":"Volontärin","version":3,"typ":"Honorar","id":"t:7003d256a539b172#v3"},
   {"foundAt":"2026-11-10T19:55:34.232Z","claimed":true,"reason":"geclaimt","title":"Wie aktiv bin ich wirklich?","author":"Miftari Semra","role":"Volontärin","version":3,"typ":"Honorar","id":"t:f8c6440f7d10fb04#v3"},
-  {"foundAt":"2026-11-10T19:55:32.235Z","claimed":true,"reason":"geclaimt","title":"Cristiano Ronaldo – Vom kleinen Jungen zum Weltstar","author":"Böjtös David","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:2c202525b3bfe895#v3"},
-  {"foundAt":"2026-11-10T19:45:25.748Z","claimed":false,"reason":"Version 7 (> 3)","title":"Mein Bruder ist schneller als ich – und das motiviert mich","author":"El-Sedoudi Mohamed","role":"Volontär","version":7,"typ":"Thema/kein Typ","id":"t:fc318069d2629969#v7"}
+  {"foundAt":"2026-11-10T19:55:32.235Z","claimed":true,"reason":"geclaimt","title":"Cristiano Ronaldo – Vom kleinen Jungen zum Weltstar","author":"Böjtös David","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:2c202525b3bfe895#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1168,7 +1168,8 @@
   "t:312f5c7f6e5611b1",
   "t:cc7aedd804221e2a",
   "t:a6edefb8d46ffb94",
-  "t:ddf6f84851a84566"
+  "t:ddf6f84851a84566",
+  "t:7b9a5c90bf0a6541"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1537,6 +1538,7 @@
   "t:8aad6a30648365b4#v1",
   "t:312f5c7f6e5611b1#v1",
   "t:2f657749155a4b0a#v5",
-  "t:ddf6f84851a84566#v1"
+  "t:ddf6f84851a84566#v1",
+  "t:7b9a5c90bf0a6541#v3"
 ]
 }
