@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:bd6f1f2d0e741c7a#v3","rowId":"t:bd6f1f2d0e741c7a","at":1795886250458,"href":"/artikel/edit/trage-hier-einen-titel-ein-vetmeduni-austria-fragt-dich-was-passiert-wenn-tierseuchen-bauernhoefe-treffen-4605","title":"Wenn Tierseuchen in den Stall kommen: Warum frühes Melden so wichtig ist"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -22,9 +22,10 @@
   "t:c4f03c8a7253c5ed#v3",
   "t:1e5b7cb506570761#v1"
 ],
-"profile": {"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1795616731224},"/profil/0d08f1fe6bd52b917abd":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795629720268},"/profil/125da6e63eb5a1b7909c":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795634604734},"/profil/cd98cb34d730c9226535":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795635449654},"/profil/5cebfe8f0fe19d78b77e":{"goldsterne":0,"schule":"HTL Bregenz","at":1795641622623},"/profil/266773f91281933ba710":{"goldsterne":1,"schule":"BRG solarCity Linz","at":1795643716111},"/profil/e8291652d30f9ae343cd":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795688176266},"/profil/69afc29d85a2f9d759e5":{"goldsterne":0,"schule":"GRG10 Laaerberg Gymnasium","at":1795688236332},"/profil/a1ebb82dc396d911ab88":{"goldsterne":1,"schule":"Christian-Doppler-Gymnasium","at":1795688236864},"/profil/483c9d46f20ac3f03cdf":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795689261748},"/profil/ee0a66a33fe31a3f1928":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795689381734},"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795698630289},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795698630915},"/profil/8e2b24122a97bb251a52":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795700487647},"/profil/ed6c51b2743bb3747469":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795700731439},"/profil/7689b644b9a56f5cb1f9":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795702048039},"/profil/b667efd47bffe8dd78b8":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795702346138},"/profil/9ab03b2a8267015bbd22":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795713744835},"/profil/1bf9e9f3bdf14c83f4db":{"goldsterne":0,"schule":"BG|BRG Mössinger","at":1795759230850},"/profil/837158ad3f0b1bf914fc":{"goldsterne":2,"schule":"FMS Schaumburgergasse","at":1795787296629},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795788199085},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1795793070749},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1795816642642},"/profil/9f493dfb928d77ae60b3":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1795845627900},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795853905148},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795867404834},"/profil/cba3a1a0673b350dedfa":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795868238974}},
+"profile": {"/profil/0d08f1fe6bd52b917abd":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1795629720268},"/profil/125da6e63eb5a1b7909c":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795634604734},"/profil/cd98cb34d730c9226535":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795635449654},"/profil/5cebfe8f0fe19d78b77e":{"goldsterne":0,"schule":"HTL Bregenz","at":1795641622623},"/profil/266773f91281933ba710":{"goldsterne":1,"schule":"BRG solarCity Linz","at":1795643716111},"/profil/e8291652d30f9ae343cd":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795688176266},"/profil/69afc29d85a2f9d759e5":{"goldsterne":0,"schule":"GRG10 Laaerberg Gymnasium","at":1795688236332},"/profil/a1ebb82dc396d911ab88":{"goldsterne":1,"schule":"Christian-Doppler-Gymnasium","at":1795688236864},"/profil/483c9d46f20ac3f03cdf":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795689261748},"/profil/ee0a66a33fe31a3f1928":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795689381734},"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795698630289},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795698630915},"/profil/8e2b24122a97bb251a52":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795700487647},"/profil/ed6c51b2743bb3747469":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795700731439},"/profil/7689b644b9a56f5cb1f9":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795702048039},"/profil/b667efd47bffe8dd78b8":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795702346138},"/profil/9ab03b2a8267015bbd22":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795713744835},"/profil/1bf9e9f3bdf14c83f4db":{"goldsterne":0,"schule":"BG|BRG Mössinger","at":1795759230850},"/profil/837158ad3f0b1bf914fc":{"goldsterne":2,"schule":"FMS Schaumburgergasse","at":1795787296629},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795788199085},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1795793070749},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1795816642642},"/profil/9f493dfb928d77ae60b3":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1795845627900},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795853905148},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795867404834},"/profil/cba3a1a0673b350dedfa":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795868238974}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-28T17:17:30.522Z","claimed":true,"reason":"geclaimt","title":"Wenn Tierseuchen in den Stall kommen: Warum frühes Melden so wichtig ist","author":"Slekovec Nikola","role":"Volontär","version":3,"typ":"Honorar","id":"t:bd6f1f2d0e741c7a#v3"},
   {"foundAt":"2026-11-28T15:48:29.156Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Die Milliardenwette im Wohnzimmer","author":"Urban Tobias","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:695ad6a974d3160a#v1"},
   {"foundAt":"2026-11-28T15:25:25.892Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Wenn der Schnee einen nicht mehr aus den Socken haut","author":"Urban Tobias","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:4c2d44f5e416f053#v1"},
   {"foundAt":"2026-11-28T12:17:20.456Z","claimed":true,"reason":"geclaimt","title":"Wie viel Bewegung steckt in meinem Leben?","author":"Glantschnig Marina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:50270f160d0e7769#v1"},
@@ -223,8 +224,7 @@
   {"foundAt":"2026-11-16T18:30:20.445Z","claimed":true,"reason":"geclaimt","title":"Ein Tag ohne Strom: Wie abhängig sind wir wirklich?","author":"Auernig Nico","role":"Volontär","version":1,"typ":"Honorar","id":"t:32a98de180996b24#v1"},
   {"foundAt":"2026-11-16T18:30:17.185Z","claimed":true,"reason":"geclaimt","title":"Der Preis der echten Freiheit","author":"Hossain Nihad","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:4aceca2367a11e15#v1"},
   {"foundAt":"2026-11-16T18:20:20.710Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Matura 2027: Diese fünf Regeln ändern sich","author":"Hoebe Alexander","role":"Chefredakteur","version":3,"typ":"Thema/kein Typ","id":"t:825b4e032ff43861#v3"},
-  {"foundAt":"2026-11-16T18:10:20.693Z","claimed":false,"reason":"Goldstern-Autor*in (1 Goldstern)","title":"Braucht es in Zeiten von KI noch Programmierer*Innen?","author":"Burtscher Tanja","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:c3ea73ad5660a405#v1"},
-  {"foundAt":"2026-11-16T17:50:21.665Z","claimed":true,"reason":"geclaimt","title":"Ein Messer, das mehr als nur schneidet","author":"Radlinger Otto","role":"Volontär","version":1,"typ":"Honorar","id":"t:6fde8cee210b6e77#v1"}
+  {"foundAt":"2026-11-16T18:10:20.693Z","claimed":false,"reason":"Goldstern-Autor*in (1 Goldstern)","title":"Braucht es in Zeiten von KI noch Programmierer*Innen?","author":"Burtscher Tanja","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:c3ea73ad5660a405#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1209,7 +1209,8 @@
   "t:790a9066026beaa2",
   "t:50270f160d0e7769",
   "t:4c2d44f5e416f053",
-  "t:695ad6a974d3160a"
+  "t:695ad6a974d3160a",
+  "t:bd6f1f2d0e741c7a"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1600,6 +1601,7 @@
   "t:cd940da5c1bbc413#v1",
   "t:9cd159e383fe210e#v3",
   "t:790a9066026beaa2#v1",
-  "t:50270f160d0e7769#v1"
+  "t:50270f160d0e7769#v1",
+  "t:bd6f1f2d0e741c7a#v3"
 ]
 }
