@@ -25,6 +25,7 @@
 "profile": {"/profil/e8291652d30f9ae343cd":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795688176266},"/profil/69afc29d85a2f9d759e5":{"goldsterne":0,"schule":"GRG10 Laaerberg Gymnasium","at":1795688236332},"/profil/a1ebb82dc396d911ab88":{"goldsterne":1,"schule":"Christian-Doppler-Gymnasium","at":1795688236864},"/profil/483c9d46f20ac3f03cdf":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795689261748},"/profil/ee0a66a33fe31a3f1928":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795689381734},"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795698630289},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795698630915},"/profil/8e2b24122a97bb251a52":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795700487647},"/profil/ed6c51b2743bb3747469":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795700731439},"/profil/7689b644b9a56f5cb1f9":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795702048039},"/profil/b667efd47bffe8dd78b8":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795702346138},"/profil/9ab03b2a8267015bbd22":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795713744835},"/profil/1bf9e9f3bdf14c83f4db":{"goldsterne":0,"schule":"BG|BRG Mössinger","at":1795759230850},"/profil/837158ad3f0b1bf914fc":{"goldsterne":2,"schule":"FMS Schaumburgergasse","at":1795787296629},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795788199085},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1795793070749},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1795816642642},"/profil/9f493dfb928d77ae60b3":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1795845627900},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795853905148},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795867404834},"/profil/cba3a1a0673b350dedfa":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795868238974}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-29T12:11:29.239Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Social-Media-Verbot unter 14: Brüssel drückt auf Pause","author":"Vamberger Maximilian","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:4bede5fc779eb8a3#v1"},
   {"foundAt":"2026-11-29T09:02:19.397Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 0 Min.)","title":"Lime, Uber oder Öffis: Wie komme ich am liebsten durch Wien?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Sachpreis","id":"t:8b5d4558d159b66e#v1"},
   {"foundAt":"2026-11-29T08:09:23.252Z","claimed":true,"reason":"geclaimt","title":"Wie viel Bewegung steckt in meinem Leben?","author":"Glantschnig Marina","role":"Volontärin","version":3,"typ":"Honorar","id":"t:50270f160d0e7769#v3"},
   {"foundAt":"2026-11-29T06:50:24.073Z","claimed":false,"reason":"Goldstern-Autor*in (1 Goldstern)","title":"Eine Tradition geht verloren: Unsere Klek-Kioske","author":"Atanassova Kristin","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:a8548275bb022a01#v1"},
@@ -223,8 +224,7 @@
   {"foundAt":"2026-11-17T10:35:29.515Z","claimed":true,"reason":"geclaimt","title":"88 Tasten gegen den Lärm: Warum mein Klavier mehr als ein Möbelstück ist","author":"Bischof Nicolas","role":"Volontär","version":1,"typ":"Honorar","id":"t:f8b85d77316d096d#v1"},
   {"foundAt":"2026-11-17T07:30:24.410Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Strom auf Vorrat: Wie Innsbruck Energie für später speichert","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:50061c38fec0b484#v1"},
   {"foundAt":"2026-11-16T21:20:24.547Z","claimed":true,"reason":"geclaimt","title":"Mein Fußball - Ein Teil meines Leben","author":"Alphonsus Chinedu","role":"Volontär","version":1,"typ":"Honorar","id":"t:e60573d7813a71d3#v1"},
-  {"foundAt":"2026-11-16T20:45:22.612Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Influencer statt Ernährungsberater – Wie vertrauenswürdig sind Ernährungstipps in den sozialen Medien?","author":"Bartl Sahra","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:6e2317f0f61313e9#v1"},
-  {"foundAt":"2026-11-16T18:35:20.341Z","claimed":false,"reason":"Goldstern-Autor*in (1 Goldstern)","title":"UEFA Nations League: Kroatien darf nicht zu früh jubeln, Relegation trotz Sieg","author":"Gruber Lea","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:4f978c0c4c0e824d#v1"}
+  {"foundAt":"2026-11-16T20:45:22.612Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Influencer statt Ernährungsberater – Wie vertrauenswürdig sind Ernährungstipps in den sozialen Medien?","author":"Bartl Sahra","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:6e2317f0f61313e9#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1214,7 +1214,8 @@
   "t:621e8cd56da6d1f8",
   "t:16348e5fff170adc",
   "t:a8548275bb022a01",
-  "t:8b5d4558d159b66e"
+  "t:8b5d4558d159b66e",
+  "t:4bede5fc779eb8a3"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
