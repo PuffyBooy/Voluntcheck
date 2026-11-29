@@ -25,6 +25,7 @@
 "profile": {"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795698630289},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795698630915},"/profil/8e2b24122a97bb251a52":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795700487647},"/profil/ed6c51b2743bb3747469":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795700731439},"/profil/7689b644b9a56f5cb1f9":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795702048039},"/profil/b667efd47bffe8dd78b8":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1795702346138},"/profil/9ab03b2a8267015bbd22":{"goldsterne":0,"schule":"KLEX - Klusemann Extern","at":1795713744835},"/profil/1bf9e9f3bdf14c83f4db":{"goldsterne":0,"schule":"BG|BRG Mössinger","at":1795759230850},"/profil/837158ad3f0b1bf914fc":{"goldsterne":2,"schule":"FMS Schaumburgergasse","at":1795787296629},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795788199085},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1795793070749},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1795816642642},"/profil/9f493dfb928d77ae60b3":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1795845627900},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795853905148},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795867404834},"/profil/cba3a1a0673b350dedfa":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795868238974},"/profil/2cc8a8d5861b9653db88":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1795955785372}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-29T13:53:29.752Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Autotest: VW Golf Plus um 2.800 Euro – robuster Diesel, viel Rost","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:828bec42a8215814#v1"},
   {"foundAt":"2026-11-29T12:36:26.522Z","claimed":true,"reason":"geclaimt","title":"ist es zu früh ?","author":"Skoff Sarah","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:b227f8d77f072fc8#v1"},
   {"foundAt":"2026-11-29T12:11:29.239Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Social-Media-Verbot unter 14: Brüssel drückt auf Pause","author":"Vamberger Maximilian","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:4bede5fc779eb8a3#v1"},
   {"foundAt":"2026-11-29T09:02:19.397Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 0 Min.)","title":"Lime, Uber oder Öffis: Wie komme ich am liebsten durch Wien?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Sachpreis","id":"t:8b5d4558d159b66e#v1"},
@@ -223,8 +224,7 @@
   {"foundAt":"2026-11-17T11:20:27.470Z","claimed":false,"reason":"Version 3 (> 2)","title":"Ein Tag ohne Strom – plötzlich ist alles anders!","author":"Michlmayr David","role":"Volontär","version":3,"typ":"Honorar","id":"t:eadaa964f0465caf#v3"},
   {"foundAt":"2026-11-17T11:00:14.235Z","claimed":false,"reason":"Version 3 (> 2)","title":"Die Sonne liefert den Strom – warum Innsbruck noch mehr daraus machen könnte","author":"Michlmayr Hanna","role":"Volontärin","version":3,"typ":"Honorar","id":"t:49cd50a8971e3ea1#v3"},
   {"foundAt":"2026-11-17T10:35:29.515Z","claimed":true,"reason":"geclaimt","title":"88 Tasten gegen den Lärm: Warum mein Klavier mehr als ein Möbelstück ist","author":"Bischof Nicolas","role":"Volontär","version":1,"typ":"Honorar","id":"t:f8b85d77316d096d#v1"},
-  {"foundAt":"2026-11-17T07:30:24.410Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Strom auf Vorrat: Wie Innsbruck Energie für später speichert","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:50061c38fec0b484#v1"},
-  {"foundAt":"2026-11-16T21:20:24.547Z","claimed":true,"reason":"geclaimt","title":"Mein Fußball - Ein Teil meines Leben","author":"Alphonsus Chinedu","role":"Volontär","version":1,"typ":"Honorar","id":"t:e60573d7813a71d3#v1"}
+  {"foundAt":"2026-11-17T07:30:24.410Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Strom auf Vorrat: Wie Innsbruck Energie für später speichert","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:50061c38fec0b484#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1216,7 +1216,8 @@
   "t:a8548275bb022a01",
   "t:8b5d4558d159b66e",
   "t:4bede5fc779eb8a3",
-  "t:b227f8d77f072fc8"
+  "t:b227f8d77f072fc8",
+  "t:828bec42a8215814"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
