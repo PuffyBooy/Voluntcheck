@@ -1,7 +1,7 @@
 {
   "ichClaimen": true,
-  "at": "2026-11-26T20:52:30Z",
-  "maxGleichzeitig": 5,
+  "at": "2026-11-30T16:06:02Z",
+  "maxGleichzeitig": 3,
   "intervallMin": 1,
   "vonStunde": 7,
   "bisStunde": 23,
