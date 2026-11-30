@@ -25,6 +25,7 @@
 "profile": {"/profil/837158ad3f0b1bf914fc":{"goldsterne":2,"schule":"FMS Schaumburgergasse","at":1795787296629},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795788199085},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1795793070749},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1795816642642},"/profil/9f493dfb928d77ae60b3":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1795845627900},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795853905148},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795867404834},"/profil/cba3a1a0673b350dedfa":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795868238974},"/profil/2cc8a8d5861b9653db88":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1795955785372},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795974983783},"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796021602529}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-30T07:07:21.444Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Mit dem Handy zahlen: Warum wir den Überblick über unser Geld verlieren","author":"Vamberger Maximilian","role":"Redakteur","version":3,"typ":"Thema/kein Typ","id":"t:21b9a08554207ac0#v3"},
   {"foundAt":"2026-11-30T06:53:23.668Z","claimed":true,"reason":"geclaimt","title":"Mein größter Moment als Turnerin","author":"Röthlin Emma","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:1f53c4c65b065a36#v3"},
   {"foundAt":"2026-11-29T20:02:18.081Z","claimed":true,"reason":"geclaimt","title":"Mehr als nur ein Abschied: Jessie Bluegrey setzt ein starkes Zeichen","author":"Schuh Michelle","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:9319cc55085a66b0#v3"},
   {"foundAt":"2026-11-29T17:56:25.031Z","claimed":true,"reason":"geclaimt","title":"Lime, Uber oder Öffis: Wie komme ich am liebsten durch Wien?","author":"Nalbandian Arsen","role":"Volontär","version":5,"typ":"Sachpreis","id":"t:8b5d4558d159b66e#v5"},
@@ -223,8 +224,7 @@
   {"foundAt":"2026-11-17T14:15:33.180Z","claimed":false,"reason":"Version 3 (> 2)","title":"Die Rettung vor der Mathe-Schularbeit","author":"Kriss Alessia","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:779f79a89acea824#v3"},
   {"foundAt":"2026-11-17T14:05:28.627Z","claimed":false,"reason":"Version 3 (> 2)","title":"88 Tasten gegen den Lärm: Warum mein Klavier nicht nur ein Möbelstück ist","author":"Bischof Nicolas","role":"Volontär","version":3,"typ":"Honorar","id":"t:d2ac2cc1d8351abb#v3"},
   {"foundAt":"2026-11-17T13:55:24.342Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Mathe-Lehrer auf YouTube","author":"Kriss Alessia","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:740a82dfd6dc4e4c#v1"},
-  {"foundAt":"2026-11-17T11:30:29.838Z","claimed":true,"reason":"geclaimt","title":"Ein Jahr Pause nach der Matura: Erholung oder verlorene Zeit?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:78f90f71739fb866#v1"},
-  {"foundAt":"2026-11-17T11:20:27.470Z","claimed":false,"reason":"Version 3 (> 2)","title":"Ein Tag ohne Strom – plötzlich ist alles anders!","author":"Michlmayr David","role":"Volontär","version":3,"typ":"Honorar","id":"t:eadaa964f0465caf#v3"}
+  {"foundAt":"2026-11-17T11:30:29.838Z","claimed":true,"reason":"geclaimt","title":"Ein Jahr Pause nach der Matura: Erholung oder verlorene Zeit?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:78f90f71739fb866#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1217,7 +1217,8 @@
   "t:8b5d4558d159b66e",
   "t:4bede5fc779eb8a3",
   "t:b227f8d77f072fc8",
-  "t:828bec42a8215814"
+  "t:828bec42a8215814",
+  "t:21b9a08554207ac0"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
