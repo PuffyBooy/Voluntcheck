@@ -26,6 +26,7 @@
 "profile": {"/profil/837158ad3f0b1bf914fc":{"goldsterne":2,"schule":"FMS Schaumburgergasse","at":1795787296629},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1795788199085},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1795793070749},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1795816642642},"/profil/9f493dfb928d77ae60b3":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1795845627900},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795853905148},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795867404834},"/profil/cba3a1a0673b350dedfa":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795868238974},"/profil/2cc8a8d5861b9653db88":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1795955785372},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795974983783},"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796021602529},"/profil/e6eac7d6fe10a2c8a6e2":{"goldsterne":0,"schule":"Mittelschule Fels am Wagram","at":1796033305806}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-11-30T14:21:24.590Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Fast jede*r Zweite unter 30 spart beim Essen: So hart trifft uns die Teuerung","author":"Hoebe Alexander","role":"Chefredakteur","typ":"","id":"t:906e2d51275e9fb0"},
   {"foundAt":"2026-11-30T12:19:20.863Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Shopify knackt am Black Friday einen Rekord, die Aktie liegt trotzdem unter ihrem Hoch","author":"Hoebe Alexander","role":"Chefredakteur","typ":"","id":"t:374277ad9a4e2e81"},
   {"foundAt":"2026-11-30T11:27:22.718Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Zwei Prozent mehr fürs Klimaticket: Gute Bremse, falsches Signal?","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:da4f7f15b2aedbb9"},
   {"foundAt":"2026-11-30T11:21:16.714Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Endlos scrollen, bis die EU einschreitet","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:10775f045d021e58"},
@@ -224,8 +225,7 @@
   {"foundAt":"2026-11-17T19:00:32.729Z","claimed":true,"reason":"geclaimt","title":"Rückkehrzentrum in Ruanda: Paradigmenwechsel oder teurer Irrweg?","author":"Efrosinin Anton","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:b585b8d233929ce8#v1"},
   {"foundAt":"2026-11-17T18:55:28.163Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Rückkehrzentrum in Ruanda: Paradigmenwechsel oder teurer Irrweg?","author":"Efrosinin Anton","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:b585b8d233929ce8#v1"},
   {"foundAt":"2026-11-17T18:40:23.436Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Meine Häkelnadel","author":"Wilhelm Lara","role":"Volontärin","version":1,"typ":"Honorar","id":"t:d57fab6e65ad4691#v1"},
-  {"foundAt":"2026-11-17T18:25:29.634Z","claimed":false,"reason":"Version 5 (> 2)","title":"Ein Tag ohne Handy und PlayStation – plötzlich wird der Abend ganz schön lang","author":"Michlmayr David","role":"Volontär","version":5,"typ":"Honorar","id":"t:cb2bc856c6b82eb0#v5"},
-  {"foundAt":"2026-11-17T17:25:29.464Z","claimed":true,"reason":"geclaimt","title":"Grüner Strom statt heißem Asphalt","author":"Grahl Enrico","role":"Volontär","version":1,"typ":"Honorar","id":"t:78d6bdba1e02b19c#v1"}
+  {"foundAt":"2026-11-17T18:25:29.634Z","claimed":false,"reason":"Version 5 (> 2)","title":"Ein Tag ohne Handy und PlayStation – plötzlich wird der Abend ganz schön lang","author":"Michlmayr David","role":"Volontär","version":5,"typ":"Honorar","id":"t:cb2bc856c6b82eb0#v5"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1223,7 +1223,8 @@
   "t:732acde1a8f10eb3",
   "t:10775f045d021e58",
   "t:da4f7f15b2aedbb9",
-  "t:374277ad9a4e2e81"
+  "t:374277ad9a4e2e81",
+  "t:906e2d51275e9fb0"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
