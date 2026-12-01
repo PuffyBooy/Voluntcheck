@@ -3,7 +3,7 @@
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
 "active": [{"key":"t:25a312d01cf1b1ab#v3","rowId":"t:25a312d01cf1b1ab","at":1796111658202,"href":"/artikel/edit/warum-die-liebesgeschichte-von-james-beaufort-und-ruby-bell-millionen-von-menschen-begeistert-4841","title":"Warum die Liebesgeschichte von James Beaufort und Ruby Bell Millionen von Menschen begeistert."},{"key":"t:0b7c24b8c640fbcd#v3","rowId":"t:0b7c24b8c640fbcd","at":1796111897848,"href":"/artikel/edit/alkoholkonsum-und-fortgehkultur-bei-jugendlichen-im-burgenland-4761","title":"Alkoholkonsum und Fortgehkultur bei Jugendlichen im Burgenland"},{"key":"t:771ec33ba210860d#v3","rowId":"t:771ec33ba210860d","at":1796112137972,"href":"/artikel/edit/online-aber-keine-zeit-fuer-mich-was-snapchat-mit-den-jugendlichen-anrichtet-4854","title":"Online - aber keine Zeit für mich? Was Snapchat mit den Jugendlichen anrichtet"}],
-"queue": {},
+"queue": {"t:22bc59318a4065a1#v5":{"after":1796112258161,"waitNotified":true}},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
 "teamNotified": [
@@ -15,7 +15,8 @@
   "t:1e5b7cb506570761#v1",
   "t:64ed8f7a882b372a#v1",
   "t:732acde1a8f10eb3#v1",
-  "t:258469e082eccd7f#v1"
+  "t:258469e082eccd7f#v1",
+  "t:22bc59318a4065a1#v5"
 ],
 "alexNotified": [
   "t:36397f6c554e9c14#v5",
@@ -24,7 +25,7 @@
   "t:c4f03c8a7253c5ed#v3",
   "t:1e5b7cb506570761#v1"
 ],
-"profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795853905148},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795867404834},"/profil/cba3a1a0673b350dedfa":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795868238974},"/profil/2cc8a8d5861b9653db88":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1795955785372},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795974983783},"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796021602529},"/profil/e6eac7d6fe10a2c8a6e2":{"goldsterne":0,"schule":"Mittelschule Fels am Wagram","at":1796033305806},"/profil/ab3d9a95ba9d4f803ac5":{"goldsterne":0,"schule":"BHAK Lienz","at":1796053345211},"/profil/15da0d51dd52ec7873db":{"goldsterne":0,"schule":"BG / BRG Schwechat","at":1796064886892},"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111410105},"/profil/66619b0b5d501910adea":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111657110},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111896745},"/profil/03695896d42c7595f718":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112136871}},
+"profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795853905148},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795867404834},"/profil/cba3a1a0673b350dedfa":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795868238974},"/profil/2cc8a8d5861b9653db88":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1795955785372},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795974983783},"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796021602529},"/profil/e6eac7d6fe10a2c8a6e2":{"goldsterne":0,"schule":"Mittelschule Fels am Wagram","at":1796033305806},"/profil/ab3d9a95ba9d4f803ac5":{"goldsterne":0,"schule":"BHAK Lienz","at":1796053345211},"/profil/15da0d51dd52ec7873db":{"goldsterne":0,"schule":"BG / BRG Schwechat","at":1796064886892},"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111410105},"/profil/66619b0b5d501910adea":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111657110},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111896745},"/profil/03695896d42c7595f718":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112136871},"/profil/7689b644b9a56f5cb1f9":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112258154}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
   {"foundAt":"2026-12-01T08:02:18.039Z","claimed":true,"reason":"geclaimt","title":"Online - aber keine Zeit für mich? Was Snapchat mit den Jugendlichen anrichtet","author":"Jandrisits Anna","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:771ec33ba210860d#v3"},
