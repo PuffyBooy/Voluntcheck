@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:64ed8f7a882b372a#v5","rowId":"t:64ed8f7a882b372a","at":1796111411217,"href":"/artikel/edit/zwischen-notendruck-und-zukunftsangst-wie-viel-muessen-jugendliche-leisten-4760","title":"Zwischen Notendruck und Zukunftsangst – wie viel müssen Jugendliche leisten?"},{"key":"t:25a312d01cf1b1ab#v3","rowId":"t:25a312d01cf1b1ab","at":1796111658202,"href":"/artikel/edit/warum-die-liebesgeschichte-von-james-beaufort-und-ruby-bell-millionen-von-menschen-begeistert-4841","title":"Warum die Liebesgeschichte von James Beaufort und Ruby Bell Millionen von Menschen begeistert."}],
+"active": [{"key":"t:64ed8f7a882b372a#v5","rowId":"t:64ed8f7a882b372a","at":1796111411217,"href":"/artikel/edit/zwischen-notendruck-und-zukunftsangst-wie-viel-muessen-jugendliche-leisten-4760","title":"Zwischen Notendruck und Zukunftsangst – wie viel müssen Jugendliche leisten?"},{"key":"t:25a312d01cf1b1ab#v3","rowId":"t:25a312d01cf1b1ab","at":1796111658202,"href":"/artikel/edit/warum-die-liebesgeschichte-von-james-beaufort-und-ruby-bell-millionen-von-menschen-begeistert-4841","title":"Warum die Liebesgeschichte von James Beaufort und Ruby Bell Millionen von Menschen begeistert."},{"key":"t:0b7c24b8c640fbcd#v3","rowId":"t:0b7c24b8c640fbcd","at":1796111897848,"href":"/artikel/edit/alkoholkonsum-und-fortgehkultur-bei-jugendlichen-im-burgenland-4761","title":"Alkoholkonsum und Fortgehkultur bei Jugendlichen im Burgenland"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -24,9 +24,10 @@
   "t:c4f03c8a7253c5ed#v3",
   "t:1e5b7cb506570761#v1"
 ],
-"profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795853905148},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795867404834},"/profil/cba3a1a0673b350dedfa":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795868238974},"/profil/2cc8a8d5861b9653db88":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1795955785372},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795974983783},"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796021602529},"/profil/e6eac7d6fe10a2c8a6e2":{"goldsterne":0,"schule":"Mittelschule Fels am Wagram","at":1796033305806},"/profil/ab3d9a95ba9d4f803ac5":{"goldsterne":0,"schule":"BHAK Lienz","at":1796053345211},"/profil/15da0d51dd52ec7873db":{"goldsterne":0,"schule":"BG / BRG Schwechat","at":1796064886892},"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111410105},"/profil/66619b0b5d501910adea":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111657110}},
+"profile": {"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1795853905148},"/profil/6f733362ad4c9fdbdbec":{"goldsterne":0,"schule":"College Rookie Team","at":1795867404834},"/profil/cba3a1a0673b350dedfa":{"goldsterne":0,"schule":"Peraugymnasium Villach","at":1795868238974},"/profil/2cc8a8d5861b9653db88":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1795955785372},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795974983783},"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796021602529},"/profil/e6eac7d6fe10a2c8a6e2":{"goldsterne":0,"schule":"Mittelschule Fels am Wagram","at":1796033305806},"/profil/ab3d9a95ba9d4f803ac5":{"goldsterne":0,"schule":"BHAK Lienz","at":1796053345211},"/profil/15da0d51dd52ec7873db":{"goldsterne":0,"schule":"BG / BRG Schwechat","at":1796064886892},"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111410105},"/profil/66619b0b5d501910adea":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111657110},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111896745}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-01T07:58:17.914Z","claimed":true,"reason":"geclaimt","title":"Alkoholkonsum und Fortgehkultur bei Jugendlichen im Burgenland","author":"Tukovits Marie","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:0b7c24b8c640fbcd#v3"},
   {"foundAt":"2026-12-01T07:54:18.267Z","claimed":true,"reason":"geclaimt","title":"Warum die Liebesgeschichte von James Beaufort und Ruby Bell Millionen von Menschen begeistert.","author":"Stipsits Milena","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:25a312d01cf1b1ab#v3"},
   {"foundAt":"2026-12-01T07:50:11.282Z","claimed":true,"reason":"geclaimt","title":"Zwischen Notendruck und Zukunftsangst – wie viel müssen Jugendliche leisten?","author":"Ederer Sarah","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:64ed8f7a882b372a#v5"},
   {"foundAt":"2026-11-30T18:54:47.226Z","claimed":false,"reason":"Claim fehlgeschlagen","title":"Kuss auf den Kaiser: Wenn aus einem Punsch-Souvenir ein heißes Lieblingsstück wird","author":"Eccher Carina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:b9e124f6632f6508#v1"},
@@ -225,8 +226,7 @@
   {"foundAt":"2026-11-18T13:40:32.530Z","claimed":true,"reason":"geclaimt","title":"Alleine oder gemeinsam – wie macht mir Bewegung am meisten Spaß?","author":"Alphonsus Chinedu","role":"Volontär","version":1,"typ":"Honorar","id":"t:3bd8166115462a9d#v1"},
   {"foundAt":"2026-11-18T13:35:28.498Z","claimed":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"IKB fragt dich: Wohin mit dem Strom, wenn ihn gerade niemand braucht?","author":"Radlinger Otto","role":"Volontär","version":1,"typ":"Honorar","id":"t:152a7eada808eeb1#v1"},
   {"foundAt":"2026-11-18T13:15:27.524Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Jugendstreik in Wien: „Mehr für den Kopf als für Gewalt“","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:450bc86aa45c0161#v1"},
-  {"foundAt":"2026-11-18T12:15:28.161Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Mein Auto - ein Geschenk mit dem ich nie gerechnet hätte","author":"Kriss Alessia","role":"Volontärin","version":1,"typ":"Honorar","id":"t:036c6b6c457b6aad#v1"},
-  {"foundAt":"2026-11-18T08:25:25.428Z","claimed":false,"reason":"Goldstern-Autor*in (2 Goldsterne)","title":"Neonpinkes Glück am Handgelenk","author":"Pavlov Mathilda","role":"Volontärin","version":1,"typ":"Honorar","id":"t:bf302a38b809fecc#v1"}
+  {"foundAt":"2026-11-18T12:15:28.161Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Mein Auto - ein Geschenk mit dem ich nie gerechnet hätte","author":"Kriss Alessia","role":"Volontärin","version":1,"typ":"Honorar","id":"t:036c6b6c457b6aad#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1629,6 +1629,7 @@
   "t:1f53c4c65b065a36#v3",
   "t:b9e124f6632f6508#v1",
   "t:64ed8f7a882b372a#v5",
-  "t:25a312d01cf1b1ab#v3"
+  "t:25a312d01cf1b1ab#v3",
+  "t:0b7c24b8c640fbcd#v3"
 ]
 }
