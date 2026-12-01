@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:c5baf7ac020e5189#v3","rowId":"t:c5baf7ac020e5189","at":1796135903569,"href":"/artikel/edit/winter-bucketlist-fuer-dich-und-deine-freunde-4331","title":"Winter-Bucketlist für dich und deine Freunde"},{"key":"t:732acde1a8f10eb3#v3","rowId":"t:732acde1a8f10eb3","at":1796138251278,"href":"/artikel/edit/regeln-beim-fahren-mit-dem-e-scooter-in-oesterreich-3933","title":"Regeln beim Fahren mit dem E-Scooter in Österreich"}],
+"active": [{"key":"t:c5baf7ac020e5189#v3","rowId":"t:c5baf7ac020e5189","at":1796135903569,"href":"/artikel/edit/winter-bucketlist-fuer-dich-und-deine-freunde-4331","title":"Winter-Bucketlist für dich und deine Freunde"},{"key":"t:732acde1a8f10eb3#v3","rowId":"t:732acde1a8f10eb3","at":1796138251278,"href":"/artikel/edit/regeln-beim-fahren-mit-dem-e-scooter-in-oesterreich-3933","title":"Regeln beim Fahren mit dem E-Scooter in Österreich"},{"key":"t:310bee3ebcb1e6f6#v1","rowId":"t:310bee3ebcb1e6f6","at":1796139146461,"href":"/artikel/edit/trage-hier-einen-titel-ein-koche-ein-rezept-und-mache-daraus-eine-story-3933","title":"Spekulatius-Tiramisu – ein weihnachtlicher Dessertgenuss"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -28,6 +28,7 @@
 "profile": {"/profil/2cc8a8d5861b9653db88":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1795955785372},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795974983783},"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796021602529},"/profil/e6eac7d6fe10a2c8a6e2":{"goldsterne":0,"schule":"Mittelschule Fels am Wagram","at":1796033305806},"/profil/ab3d9a95ba9d4f803ac5":{"goldsterne":0,"schule":"BHAK Lienz","at":1796053345211},"/profil/15da0d51dd52ec7873db":{"goldsterne":0,"schule":"BG / BRG Schwechat","at":1796064886892},"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111410105},"/profil/66619b0b5d501910adea":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111657110},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111896745},"/profil/03695896d42c7595f718":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112136871},"/profil/7689b644b9a56f5cb1f9":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112258154},"/profil/ed6c51b2743bb3747469":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796113277900},"/profil/8e2b24122a97bb251a52":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796115801594},"/profil/09062f2ca56af52e73d2":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1796135902425}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-01T15:32:26.526Z","claimed":true,"reason":"geclaimt","title":"Spekulatius-Tiramisu – ein weihnachtlicher Dessertgenuss","author":"Leuthner Yannick","role":"Volontär","version":1,"typ":"Sachpreis","id":"t:310bee3ebcb1e6f6#v1"},
   {"foundAt":"2026-12-01T15:17:31.342Z","claimed":true,"reason":"geclaimt","title":"Regeln beim Fahren mit dem E-Scooter in Österreich","author":"Leuthner Yannick","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:732acde1a8f10eb3#v3"},
   {"foundAt":"2026-12-01T14:38:23.634Z","claimed":true,"reason":"geclaimt","title":"Winter-Bucketlist für dich und deine Freunde","author":"Handle Matilda","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:c5baf7ac020e5189#v3"},
   {"foundAt":"2026-12-01T14:32:22.410Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 0 Min.)","title":"Spekulatius-Tiramisu – ein weihnachtlicher Dessertgenuss","author":"Leuthner Yannick","role":"Volontär","version":1,"typ":"Sachpreis","id":"t:310bee3ebcb1e6f6#v1"},
@@ -226,8 +227,7 @@
   {"foundAt":"2026-11-19T11:15:23.545Z","notify":true,"reason":"Volontär*in, Version 1","title":"Warum Jugendliche ständig erreichbar sein wollen","author":"El-Sedoudi Mohamed","role":"Volontär","typ":"","id":"t:19c0de9020c01a91"},
   {"foundAt":"2026-11-19T08:35:15.621Z","notify":true,"reason":"Volontär*in, Version 1","title":"Fünf Stunden müssen reichen: Warum wir uns jeden Morgen durch die Schule quälen","author":"Bischof Nicolas","role":"Volontär","typ":"wie gesund ist mein alltag wirklich honorar 20538 special type","id":"t:2110d537d35e4848"},
   {"foundAt":"2026-11-19T07:45:20.334Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"120.000 in Deutschland, 100 in Wien: Zündet der Gen-Z-Protest am Freitag auch bei uns?","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:7d508d394168a366"},
-  {"foundAt":"2026-11-19T06:00:23.356Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wenn die Schule zu viel wird","author":"Slekovec Nikola","role":"Volontär","typ":"schulstress und freizeit was tut mir wirklich gut honorar 20544 special type","id":"t:30b6cd76155875a7"},
-  {"foundAt":"2026-11-18T17:20:28.172Z","notify":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Mit 12 vor Gericht? Warum Österreich über das Strafalter streitet","author":"Prinz Simon","role":"Chefredakteur","typ":"","id":"t:20058566731daffe"}
+  {"foundAt":"2026-11-19T06:00:23.356Z","notify":true,"reason":"Volontär*in, Version 1","title":"Wenn die Schule zu viel wird","author":"Slekovec Nikola","role":"Volontär","typ":"schulstress und freizeit was tut mir wirklich gut honorar 20544 special type","id":"t:30b6cd76155875a7"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1638,6 +1638,7 @@
   "t:fb45aef9724dee43#v3",
   "t:e910f0c2453cee08#v3",
   "t:c5baf7ac020e5189#v3",
-  "t:732acde1a8f10eb3#v3"
+  "t:732acde1a8f10eb3#v3",
+  "t:310bee3ebcb1e6f6#v1"
 ]
 }
