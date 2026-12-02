@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-12-02T21:14:23.524Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/schoenheit-660",
+ "liste": {
+  "author": "Al Dahi Sara",
+  "listRole": "Volontärin",
+  "profile": "https://www.campus-a-college.at/profil/800e9f5eb3c2647a86db",
+  "submitted": "02.12.2026 21:13",
+  "school": "ÖKO MS Mäder"
+ },
+ "artikel": {
+  "newsId": "21246",
+  "url": "https://www.campus-a-college.at/artikel/edit/schoenheit-660",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend",
+  "titel": "Schönheit",
+  "vorspann": "",
+  "fliesstext": "Won Allen Menschen gibts viele Besonderheit,\n\nund eine davon heißt die Schönheit bei jeden Mensch ist es anders\n\ndie Schönheit ist nicht von der ausigkeit sondern drin ins Herz,\n\nes ist auch kein Scherz.\n\nJedes Mal, wenn du in den Spiegel schaust, sagst du dir:\n\n*„Was wirklich zählt, das trage ich in mir.“*",
+  "fliesstextHtml": "<p>Won Allen Menschen gibts viele Besonderheit, </p><p>und eine davon heißt die Schönheit bei jeden Mensch ist es anders</p><p>die Schönheit ist nicht von der ausigkeit sondern drin ins Herz,</p><p>es ist auch kein Scherz.</p><p><span style=\"color: rgb(0, 0, 0);\">Jedes Mal, wenn du in den Spiegel schaust, sagst du dir:</span></p><p><em style=\"color: rgb(0, 0, 0);\">„Was wirklich zählt, das trage ich in mir.“</em><br></p><p><br></p><p><br></p><p><br></p>",
+  "zeichen": 301,
+  "kategorie": "Gedicht",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "normal",
+  "kampagne": "",
+  "medUni": false,
+  "ikb": false,
+  "honorar": false,
+  "ressort": "",
+  "region": "",
+  "tags": [
+   "Apple",
+   "Berühmt"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/660/IMG_0719.jpeg",
+    "breite": 1495,
+    "hoehe": 1083,
+    "bildtitel": "Eine rotes herz",
+    "bildtext": "Glaub an dich nicht auf andere",
+    "copyright": "Usplash"
+   }
+  ],
+  "coAutorenVorschlag": "Sara Al Dahi Ökomittelschule Mäder",
+  "coAutoren": [],
+  "autorUid": "660",
+  "schule": {
+   "name": "ÖKO MS Mäder",
+   "adresse": "6841 Mäder, Neue Landstraße 29, 6841 Mäder",
+   "plz": "6841",
+   "bundesland": "Vorarlberg"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}
