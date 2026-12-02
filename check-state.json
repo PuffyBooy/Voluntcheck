@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:a23dd8a5a66a17c9#v3","rowId":"t:a23dd8a5a66a17c9","at":1796239758619,"href":"/artikel/edit/billig-gekauft-teuer-bezahlt-4605","title":"Billig gekauft, teuer bezahlt"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -25,9 +25,10 @@
   "t:c4f03c8a7253c5ed#v3",
   "t:1e5b7cb506570761#v1"
 ],
-"profile": {"/profil/2cc8a8d5861b9653db88":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1795955785372},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795974983783},"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796021602529},"/profil/e6eac7d6fe10a2c8a6e2":{"goldsterne":0,"schule":"Mittelschule Fels am Wagram","at":1796033305806},"/profil/ab3d9a95ba9d4f803ac5":{"goldsterne":0,"schule":"BHAK Lienz","at":1796053345211},"/profil/15da0d51dd52ec7873db":{"goldsterne":0,"schule":"BG / BRG Schwechat","at":1796064886892},"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111410105},"/profil/66619b0b5d501910adea":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111657110},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111896745},"/profil/03695896d42c7595f718":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112136871},"/profil/7689b644b9a56f5cb1f9":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112258154},"/profil/ed6c51b2743bb3747469":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796113277900},"/profil/8e2b24122a97bb251a52":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796115801594},"/profil/09062f2ca56af52e73d2":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1796135902425},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1796148618937},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1796159724368},"/profil/1c47b3f75bf813757166":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796191240458},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1796199147261},"/profil/19a7e6e1e55397c9bbe4":{"goldsterne":0,"schule":"Mittelschule Kufstein I","at":1796200170809}},
+"profile": {"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796021602529},"/profil/e6eac7d6fe10a2c8a6e2":{"goldsterne":0,"schule":"Mittelschule Fels am Wagram","at":1796033305806},"/profil/ab3d9a95ba9d4f803ac5":{"goldsterne":0,"schule":"BHAK Lienz","at":1796053345211},"/profil/15da0d51dd52ec7873db":{"goldsterne":0,"schule":"BG / BRG Schwechat","at":1796064886892},"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111410105},"/profil/66619b0b5d501910adea":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111657110},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111896745},"/profil/03695896d42c7595f718":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112136871},"/profil/7689b644b9a56f5cb1f9":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112258154},"/profil/ed6c51b2743bb3747469":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796113277900},"/profil/8e2b24122a97bb251a52":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796115801594},"/profil/09062f2ca56af52e73d2":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1796135902425},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1796148618937},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1796159724368},"/profil/1c47b3f75bf813757166":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796191240458},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1796199147261},"/profil/19a7e6e1e55397c9bbe4":{"goldsterne":0,"schule":"Mittelschule Kufstein I","at":1796200170809}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-02T19:29:18.684Z","claimed":true,"reason":"geclaimt","title":"Billig gekauft, teuer bezahlt","author":"Slekovec Nikola","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:a23dd8a5a66a17c9#v3"},
   {"foundAt":"2026-12-02T18:13:19.982Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Taugt ein Familienvan um 3.190 Euro als erstes Auto?","author":"Rubenser Diego","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:1b00f7fe355469cf#v1"},
   {"foundAt":"2026-12-02T17:50:28.059Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Wie viel bringt „High Protein“ bei Salami-Sticks?","author":"Rubenser Diego","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:6f3a4cca9352bba6#v1"},
   {"foundAt":"2026-12-02T17:31:25.740Z","claimed":false,"reason":"ausgeschlossen (ignored-authors.txt)","title":"Bregenz fehlt auf den ÖBB-Zügen: Warum trägt sogar der Kanton St. Gallen einen eigenen Zugnamen?","author":"Erdemir Medet","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:59da4c9094a4059c#v1"},
@@ -226,8 +227,7 @@
   {"foundAt":"2026-11-21T16:05:20.146Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Fast Fashion – Billige Mode mit einem hohen Preis","author":"Zechner-Serschön Emelie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:37526000efd1cd59#v1"},
   {"foundAt":"2026-11-21T15:25:15.965Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Arme Länder, Luxusresorts – ein großer Gegensatz","author":"Hausner Simon","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:963bdaf79204feb3#v3"},
   {"foundAt":"2026-11-21T15:20:20.062Z","claimed":false,"reason":"Version 7 (> 5)","title":"Mein Besuch im Secondhand-Laden","author":"Schäfer Sandra","role":"Volontärin","version":7,"typ":"Thema/kein Typ","id":"t:9d0ca6dea0c532a3#v7"},
-  {"foundAt":"2026-11-21T12:15:30.720Z","claimed":true,"reason":"geclaimt für Diego69","title":"Weihnachten, wie es wirklich ist: Warum ENKAYs „Merry was weiß ich schon“ einen Nerv trifft","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:82a9f92b18df3da1#v1","ownerName":"Diego69"},
-  {"foundAt":"2026-11-21T12:05:27.759Z","claimed":true,"reason":"geclaimt für Diego69","title":"Macht Schmerz empathischer?","author":"Janser-Castorina Sofia","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:3c76864d858d03d0#v1","ownerName":"Diego69"}
+  {"foundAt":"2026-11-21T12:15:30.720Z","claimed":true,"reason":"geclaimt für Diego69","title":"Weihnachten, wie es wirklich ist: Warum ENKAYs „Merry was weiß ich schon“ einen Nerv trifft","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:82a9f92b18df3da1#v1","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1659,6 +1659,7 @@
   "t:7ff97432a4be80a0#v1",
   "t:bfbe23e95a46f0a3#v3",
   "t:258469e082eccd7f#v5",
-  "t:48f37d649f29c766#v3"
+  "t:48f37d649f29c766#v3",
+  "t:a23dd8a5a66a17c9#v3"
 ]
 }
