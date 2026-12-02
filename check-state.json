@@ -28,6 +28,7 @@
 "profile": {"/profil/2cc8a8d5861b9653db88":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1795955785372},"/profil/adbf8ce1f6f47308909b":{"goldsterne":0,"schule":"HTL Spengergasse","at":1795974983783},"/profil/274a90234ccddb5ed8ce":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796021602529},"/profil/e6eac7d6fe10a2c8a6e2":{"goldsterne":0,"schule":"Mittelschule Fels am Wagram","at":1796033305806},"/profil/ab3d9a95ba9d4f803ac5":{"goldsterne":0,"schule":"BHAK Lienz","at":1796053345211},"/profil/15da0d51dd52ec7873db":{"goldsterne":0,"schule":"BG / BRG Schwechat","at":1796064886892},"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111410105},"/profil/66619b0b5d501910adea":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111657110},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111896745},"/profil/03695896d42c7595f718":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112136871},"/profil/7689b644b9a56f5cb1f9":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112258154},"/profil/ed6c51b2743bb3747469":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796113277900},"/profil/8e2b24122a97bb251a52":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796115801594},"/profil/09062f2ca56af52e73d2":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1796135902425},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1796148618937},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1796159724368},"/profil/1c47b3f75bf813757166":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796191240458},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1796199147261},"/profil/19a7e6e1e55397c9bbe4":{"goldsterne":0,"schule":"Mittelschule Kufstein I","at":1796200170809}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-02T14:15:31.534Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Ein Auspuff, der mehr bedeutet als nur Sound","author":"Stregl Jannis","role":"Volontär","version":3,"typ":"Honorar","id":"t:672d10000605eca5#v3"},
   {"foundAt":"2026-12-02T09:11:31.622Z","claimed":true,"reason":"geclaimt","title":"Chikungunya-Virus in Europa: Wird der Klimawandel zur Gesundheitsgefahr?","author":"Scheyer Ella","role":"Volontärin","version":3,"typ":"Honorar","id":"t:48f37d649f29c766#v3"},
   {"foundAt":"2026-12-02T09:03:26.421Z","claimed":true,"reason":"geclaimt","title":"Wie es ist, Hunde zu fotografieren","author":"Gianfrate Francesca","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:258469e082eccd7f#v5"},
   {"foundAt":"2026-12-02T08:33:28.726Z","claimed":true,"reason":"geclaimt","title":"Ein kleines Stück Barcelona – mein Glücksbringer aus dem Meer","author":"Michlmayr Hanna","role":"Volontärin","version":3,"typ":"Honorar","id":"t:bfbe23e95a46f0a3#v3"},
@@ -226,8 +227,7 @@
   {"foundAt":"2026-11-21T09:40:25.789Z","claimed":true,"reason":"geclaimt für Diego69","title":"Neues Kapitel, alte Narben: Ein Blick auf die 4. Staffel von „Ginny & Georgia“","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:650ddb35196b645b#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-20T20:05:28.381Z","claimed":false,"reason":"Goldstern-Autor*in (3 Goldsterne)","title":"1.532 Salmonellen-Erkrankungen in Österreich: Wie sicher ist unser Essen?","author":"Anwari Jahed","role":"Volontär","version":5,"typ":"Honorar","id":"t:5f737cbd4cea6546#v5"},
   {"foundAt":"2026-11-20T17:40:27.322Z","claimed":true,"reason":"geclaimt für Diego69","title":"GTA 6-Ein Blick hinter dem Hype","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:118789f728555a1f#v1","ownerName":"Diego69"},
-  {"foundAt":"2026-11-20T15:50:22.800Z","claimed":false,"reason":"Version 5 (> 2)","title":"Wie viel Zeit verbringen wir eigentlich am Handy?","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:c2e53ce1c174f94a#v5"},
-  {"foundAt":"2026-11-20T12:40:18.436Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Pattinson wird Bond. Ich hätte Cavill genommen.","author":"Pell Elias","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:26bca051c06b5dc2#v1"}
+  {"foundAt":"2026-11-20T15:50:22.800Z","claimed":false,"reason":"Version 5 (> 2)","title":"Wie viel Zeit verbringen wir eigentlich am Handy?","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:c2e53ce1c174f94a#v5"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1236,7 +1236,8 @@
   "t:a23dd8a5a66a17c9",
   "t:48f37d649f29c766",
   "t:bfbe23e95a46f0a3",
-  "t:7ff97432a4be80a0"
+  "t:7ff97432a4be80a0",
+  "t:672d10000605eca5"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
