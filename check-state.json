@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:13f95f17449c1410#v1","rowId":"t:13f95f17449c1410","at":1796298197880,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einem-gegenstand-der-dir-wichtig-ist-660","title":"Mein kleine pinker Barbie-Kamm - ein cooler Gegenstand, oder?!"},{"key":"t:4bad534460c4eaab#v1","rowId":"t:4bad534460c4eaab","at":1796300788155,"href":"/artikel/edit/andrea-kimi-antonelli-ist-weltmeister-2026-aber-was-steckt-dahinter-4912","title":"Andrea Kimi Antonelli ist Weltmeister 2026 – Aber was steckt dahinter?"}],
+"active": [{"key":"t:13f95f17449c1410#v1","rowId":"t:13f95f17449c1410","at":1796298197880,"href":"/artikel/edit/trage-hier-einen-titel-ein-erzaehle-von-einem-gegenstand-der-dir-wichtig-ist-660","title":"Mein kleine pinker Barbie-Kamm - ein cooler Gegenstand, oder?!"},{"key":"t:4bad534460c4eaab#v1","rowId":"t:4bad534460c4eaab","at":1796300788155,"href":"/artikel/edit/andrea-kimi-antonelli-ist-weltmeister-2026-aber-was-steckt-dahinter-4912","title":"Andrea Kimi Antonelli ist Weltmeister 2026 – Aber was steckt dahinter?"},{"key":"t:37fc7ce95763af34#v3","rowId":"t:37fc7ce95763af34","at":1796301391293,"href":"/artikel/edit/schoenheit-660","title":"Schönheit"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -28,6 +28,7 @@
 "profile": {"/profil/ab3d9a95ba9d4f803ac5":{"goldsterne":0,"schule":"BHAK Lienz","at":1796053345211},"/profil/15da0d51dd52ec7873db":{"goldsterne":0,"schule":"BG / BRG Schwechat","at":1796064886892},"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111410105},"/profil/66619b0b5d501910adea":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111657110},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111896745},"/profil/03695896d42c7595f718":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112136871},"/profil/7689b644b9a56f5cb1f9":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112258154},"/profil/ed6c51b2743bb3747469":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796113277900},"/profil/8e2b24122a97bb251a52":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796115801594},"/profil/09062f2ca56af52e73d2":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1796135902425},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1796148618937},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1796159724368},"/profil/1c47b3f75bf813757166":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796191240458},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1796199147261},"/profil/19a7e6e1e55397c9bbe4":{"goldsterne":0,"schule":"Mittelschule Kufstein I","at":1796200170809},"/profil/800e9f5eb3c2647a86db":{"goldsterne":0,"schule":"ÖKO MS Mäder","at":1796246062363},"/profil/76e62283c1d2b04ef245":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796285846703},"/profil/fe08f884f0e0025ff4db":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796285905704},"/profil/7b4c8aa15afe1d670912":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796293293089},"/profil/c61f0f2cb35d6a1c5600":{"goldsterne":0,"schule":"BAfEP Liezen","at":1796300787036}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-03T12:36:31.359Z","claimed":true,"reason":"geclaimt","title":"Schönheit","author":"Al Dahi Sara","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:37fc7ce95763af34#v3"},
   {"foundAt":"2026-12-03T12:26:28.245Z","claimed":true,"reason":"geclaimt","title":"Andrea Kimi Antonelli ist Weltmeister 2026 – Aber was steckt dahinter?","author":"Kraberger Teresa","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:4bad534460c4eaab#v1"},
   {"foundAt":"2026-12-03T11:43:17.946Z","claimed":true,"reason":"geclaimt","title":"Mein kleine pinker Barbie-Kamm - ein cooler Gegenstand, oder?!","author":"Al Dahi Sara","role":"Volontärin","version":1,"typ":"Honorar","id":"t:13f95f17449c1410#v1"},
   {"foundAt":"2026-12-03T11:26:20.980Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 0 Min.)","title":"Andrea Kimi Antonelli ist Weltmeister 2026 – Aber was steckt dahinter?","author":"Kraberger Teresa","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:4bad534460c4eaab#v1"},
@@ -226,8 +227,7 @@
   {"foundAt":"2026-11-21T21:15:22.289Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Sind Wirtschaftswachstum und Klimaschutz wirklich miteinander vereinbar?","author":"Bousardo Salomé","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8bea798937a169fe#v1"},
   {"foundAt":"2026-11-21T20:35:15.479Z","claimed":false,"reason":"kein Bearbeiten-Link","title":"Mein Lieblingsgegenstand – Meine Kaffeetasse","author":"Zechner-Serschön Emelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:93c799cfbd908c69#v1"},
   {"foundAt":"2026-11-21T19:45:29.392Z","claimed":true,"reason":"geclaimt für Diego69","title":"Fast Fashion – Billige Mode mit einem hohen Preis","author":"Zechner-Serschön Emelie","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:37526000efd1cd59#v5","ownerName":"Diego69"},
-  {"foundAt":"2026-11-21T18:50:29.846Z","claimed":true,"reason":"geclaimt für Diego69","title":"Weihnachten, wie es wirklich ist: Warum ENKAYs „Merry was weiß ich schon“ einen Nerv trifft","author":"Schuh Michelle","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:82a9f92b18df3da1#v3","ownerName":"Diego69"},
-  {"foundAt":"2026-11-21T18:20:22.508Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Protein, Kreatin, Magnesium: Meine Erfahrungen im Faktencheck","author":"Pell Elias","role":"Chefredakteur","version":1,"typ":"Honorar","id":"t:70a5daf61d791ff3#v1"}
+  {"foundAt":"2026-11-21T18:50:29.846Z","claimed":true,"reason":"geclaimt für Diego69","title":"Weihnachten, wie es wirklich ist: Warum ENKAYs „Merry was weiß ich schon“ einen Nerv trifft","author":"Schuh Michelle","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:82a9f92b18df3da1#v3","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1673,6 +1673,7 @@
   "t:98e576d59dcb06c4#v1",
   "t:2f5bcab810d680b0#v1",
   "t:13f95f17449c1410#v1",
-  "t:4bad534460c4eaab#v1"
+  "t:4bad534460c4eaab#v1",
+  "t:37fc7ce95763af34#v3"
 ]
 }
