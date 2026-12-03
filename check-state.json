@@ -28,6 +28,7 @@
 "profile": {"/profil/528fb53e9d562980b128":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111410105},"/profil/66619b0b5d501910adea":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111657110},"/profil/28ba84be6099da9d11f0":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796111896745},"/profil/03695896d42c7595f718":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112136871},"/profil/7689b644b9a56f5cb1f9":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796112258154},"/profil/ed6c51b2743bb3747469":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796113277900},"/profil/8e2b24122a97bb251a52":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796115801594},"/profil/09062f2ca56af52e73d2":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1796135902425},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1796148618937},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1796159724368},"/profil/1c47b3f75bf813757166":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796191240458},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1796199147261},"/profil/19a7e6e1e55397c9bbe4":{"goldsterne":0,"schule":"Mittelschule Kufstein I","at":1796200170809},"/profil/800e9f5eb3c2647a86db":{"goldsterne":0,"schule":"ÖKO MS Mäder","at":1796246062363},"/profil/76e62283c1d2b04ef245":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796285846703},"/profil/fe08f884f0e0025ff4db":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796285905704},"/profil/7b4c8aa15afe1d670912":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796293293089},"/profil/c61f0f2cb35d6a1c5600":{"goldsterne":0,"schule":"BAfEP Liezen","at":1796300787036}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-03T19:49:26.344Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Forschen, um Leben zu retten: Wie wird aus Neugier ein Beruf?","author":"Anwari Jahed","role":"Redakteur","version":1,"typ":"Honorar","id":"t:28d8c0032e6d75f4#v1"},
   {"foundAt":"2026-12-03T17:42:24.375Z","claimed":true,"reason":"geclaimt","title":"Ein treuer Begleiter mit blauer Tinte – meine LAMY-Füllfeder","author":"Michlmayr David","role":"Volontär","version":3,"typ":"Honorar","id":"t:7ff97432a4be80a0#v3"},
   {"foundAt":"2026-12-03T17:15:18.527Z","claimed":true,"reason":"geclaimt","title":"Ein kleines Stück Barcelona – mein Glücksbringer aus dem Meer","author":"Michlmayr Hanna","role":"Volontärin","version":5,"typ":"Honorar","id":"t:bfbe23e95a46f0a3#v5"},
   {"foundAt":"2026-12-03T14:22:18.205Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 0 Min.)","title":"Ein rote Herz","author":"Al Dahi Sara","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:851c70f85f391b7a#v5"},
@@ -226,8 +227,7 @@
   {"foundAt":"2026-11-22T15:15:31.718Z","claimed":true,"reason":"geclaimt für Diego69","title":"Bleiben unsere Erinnerungen für immer?","author":"Jammernegg Paula","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:8086d9bf770ad13e#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-22T14:00:23.192Z","claimed":true,"reason":"geclaimt für Diego69","title":"Wenn die Kindheit Spuren hinterlässt: Wie man als Erwachsener Frieden finden kann","author":"Melchior Judith","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:2ff3be6cad76d014#v5","ownerName":"Diego69"},
   {"foundAt":"2026-11-22T13:50:22.137Z","claimed":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"Innsbrucks Strom der Zukunft: Reicht die Kraft des Wassers?","author":"Suppan Elena","role":"Volontärin","version":1,"typ":"Honorar","id":"t:e0904e3d16f0eaa9#v1"},
-  {"foundAt":"2026-11-22T12:20:17.925Z","claimed":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"Strom auf Vorrat: Wie Innsbruck die Energiewende zwischenspeichert","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Honorar","id":"t:fbafcc27258436f9#v1"},
-  {"foundAt":"2026-11-22T12:15:16.766Z","claimed":false,"reason":"Goldstern-Autor*in (1 Goldstern)","title":"Kein Smartphone beim Lernen: Warum immer mehr Wiener Oberstufen auf „Dumbphones“ setzen","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:9928cec5ca5ecd79#v1"}
+  {"foundAt":"2026-11-22T12:20:17.925Z","claimed":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"Strom auf Vorrat: Wie Innsbruck die Energiewende zwischenspeichert","author":"Filipov Kristian","role":"Volontär","version":1,"typ":"Honorar","id":"t:fbafcc27258436f9#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1254,7 +1254,8 @@
   "t:6ea609ab4eadfcd4",
   "t:09977125a8f04417",
   "t:7cb8085ecb644db7",
-  "t:851c70f85f391b7a"
+  "t:851c70f85f391b7a",
+  "t:28d8c0032e6d75f4"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
