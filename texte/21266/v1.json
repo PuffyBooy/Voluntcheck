@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-12-03T10:21:34.238Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/krampuslaeufe-brauchtum-oder-gefahr-4931",
+ "liste": {
+  "author": "Greiner Selina",
+  "listRole": "Volontärin",
+  "profile": "https://www.campus-a-college.at/profil/7b4c8aa15afe1d670912",
+  "submitted": "03.12.2026 10:20",
+  "school": "Business-, Agrar- und Industrie-HAK-Althofen"
+ },
+ "artikel": {
+  "newsId": "21266",
+  "url": "https://www.campus-a-college.at/artikel/edit/krampuslaeufe-brauchtum-oder-gefahr-4931",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend",
+  "titel": "Krampusläufe: Brauchtum oder Gefahr?",
+  "vorspann": "Es geht um die Vorfälle die bei Krampus- und Perchtenläufe passieren.",
+  "fliesstext": "Jedes Jahr ab November geht es wieder los mit den Krampus- und Perchtenläufen. Und jedes Jahr passiert.",
+  "fliesstextHtml": "<p>Jedes Jahr ab November geht es wieder los mit den Krampus- und Perchtenläufen. Und jedes Jahr passiert.</p><p><br></p>",
+  "zeichen": 103,
+  "kategorie": "Meinung",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "normal",
+  "kampagne": "",
+  "medUni": false,
+  "ikb": false,
+  "honorar": false,
+  "ressort": "Politik",
+  "region": "Kärnten",
+  "tags": [
+   "Emotionen"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/4931/Krampuslauf-4.jpg",
+    "breite": 1620,
+    "hoehe": 1080,
+    "bildtitel": "Einen Krampuslauf",
+    "bildtext": "Krampuslauf ",
+    "copyright": "www.salzi.at"
+   }
+  ],
+  "coAutorenVorschlag": "Selina Greiner",
+  "coAutoren": [],
+  "autorUid": "4931",
+  "schule": {
+   "name": "Business-, Agrar- und Industrie-HAK-Althofen",
+   "adresse": "9330 Althofen, Friesacher Straße 4",
+   "plz": "9330",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}
