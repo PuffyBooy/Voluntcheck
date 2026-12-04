@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "gelesenAm": "2026-12-04T19:56:22.785Z",
+ "editLink": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-bleiben-oder-weggehen-4926",
+ "liste": {
+  "author": "Tschetschonig Christopher",
+  "listRole": "Volontär",
+  "profile": "https://www.campus-a-college.at/profil/facfbc38b452d2873af9",
+  "submitted": "04.12.2026 19:55",
+  "school": "Business-, Agrar- und Industrie-HAK-Althofen"
+ },
+ "artikel": {
+  "newsId": "21260",
+  "url": "https://www.campus-a-college.at/artikel/edit/trage-hier-einen-titel-ein-bleiben-oder-weggehen-4926",
+  "status": "Ausstehend",
+  "kopfzeile": "Ausstehend Honorar-Artikel \"Bleiben oder weggehen?\"",
+  "titel": "Steigt die Auswanderungsrate aus Österreich aufgrund besserer Karrierechancen im Ausland?",
+  "vorspann": "Statistiken belegen, dass immer mehr Österreicherinnen und Österreicher dazu neigen aus der eigenen Heimat auszuwandern. Seit 2015 ist die Auswanderungsrate um 29,5 Prozent gestiegen, laut „Statistik Austria“, aber warum ist das so und was bringt die Menschen dazu alles hinter sich zu lassen und wegzuziehen?",
+  "fliesstext": "Einerseits sind es die Karrierechancen die, die Menschen dazu bewegen ein komplett neues Leben im Ausland anzufangen, da die Jobs in denjenigen Ländern ausgeprägter und vermehrter sind. Andererseits ist es das Gefühl ein neues Leben anzufangen und den eigenen Traum bzw. Frieden nachzugehen. Romana Jussel Schülerin der HAK Althofen äußerte sich folgend: „In den nächsten 10 Jahren sehe ich mich noch immer in Österreich jedoch nicht in Kärnten. Mein Traumberuf trägt es mit sich, dass ich viel um die Welt reisen müsste, solche Art der Abwechslung würde mir gefallen aber ganz sicher bin ich mir dabei noch nicht“.\n\nAber nicht alle Österreicherinnen und Österreicher neigen dazu eine neue Sprache zu lernen und alles hinter sich zu lassen. Dean Klammer Schüler der HAK Althofen meinte, „Ich möchte meine Familie und Freunde schon noch bei mir haben außerdem will ich meine Fußballkarriere weiterverfolgen. Ich glaube nicht, dass ich in 10 Jahren dazu bereit wäre alles einfach so hinter mir zu lassen“.\n\nOb die Menschen bleiben oder gehen hängt von vielen verschiedenen Faktoren ab. Dennoch entscheiden sich immer mehr junge Erwachsene ihr Glück im Ausland zu versuchen und das meistens mit Erfolg. Trotzdem wird es Menschen geben, die bleiben werden oder wieder zurückkommen werden, weil sie ihre Freunde und Familie nicht zurücklassen wollen.",
+  "fliesstextHtml": "<p class=\"ql-align-justify\">Einerseits sind es die Karrierechancen die, die Menschen dazu bewegen ein komplett neues Leben im Ausland anzufangen, da die Jobs in denjenigen Ländern ausgeprägter und vermehrter sind. Andererseits ist es das Gefühl ein neues Leben anzufangen und den eigenen Traum bzw. Frieden nachzugehen. Romana Jussel Schülerin der HAK Althofen äußerte sich folgend: „In den nächsten 10 Jahren sehe ich mich noch immer in Österreich jedoch nicht in Kärnten. Mein Traumberuf trägt es mit sich, dass ich viel um die Welt reisen müsste, solche Art der Abwechslung würde mir gefallen aber ganz sicher bin ich mir dabei noch nicht“.</p><p class=\"ql-align-justify\">Aber nicht alle Österreicherinnen und Österreicher neigen dazu eine neue Sprache zu lernen und alles hinter sich zu lassen. Dean Klammer Schüler der HAK Althofen meinte, „Ich möchte meine Familie und Freunde schon noch bei mir haben außerdem will ich meine Fußballkarriere weiterverfolgen. Ich glaube nicht, dass ich in 10 Jahren dazu bereit wäre alles einfach so hinter mir zu lassen“.</p><p class=\"ql-align-justify\">Ob die Menschen bleiben oder gehen hängt von vielen verschiedenen Faktoren ab. Dennoch entscheiden sich immer mehr junge Erwachsene ihr Glück im Ausland zu versuchen und das meistens mit Erfolg. Trotzdem wird es Menschen geben, die bleiben werden oder wieder zurückkommen werden, weil sie ihre Freunde und Familie nicht zurücklassen wollen.</p><p><br></p>",
+  "zeichen": 1343,
+  "kategorie": "Fakten",
+  "kategorien": [
+   "Fakten",
+   "Meinung",
+   "Kurzgeschichte",
+   "Gedicht"
+  ],
+  "typ": "Honorar",
+  "kampagne": "Bleiben oder weggehen?",
+  "medUni": false,
+  "ikb": false,
+  "honorar": true,
+  "ressort": "Kultur",
+  "region": "Kärnten",
+  "tags": [
+   "Heimat"
+  ],
+  "bilder": [
+   {
+    "art": "Artikelfoto",
+    "src": "/fileadmin/user_upload/news/4926/jeshoots-com-airport-2373727_1920.jpg",
+    "breite": 1920,
+    "hoehe": 1280,
+    "bildtitel": "Das Bild beschreibt die Entscheidung ob man bleibt oder geht.",
+    "bildtext": "Immer mehr junge Erwachsene neigen dazu Auszuwandern, aber warum?",
+    "copyright": "JESHOOTS-com von Pixabay"
+   }
+  ],
+  "coAutorenVorschlag": "Christopher Tschetschonig, HAK-Althofen",
+  "coAutoren": [],
+  "autorUid": "4926",
+  "schule": {
+   "name": "Business-, Agrar- und Industrie-HAK-Althofen",
+   "adresse": "9330 Althofen, Friesacher Straße 4",
+   "plz": "9330",
+   "bundesland": "anderes Bundesland"
+  },
+  "fruehereRueckmeldungen": [],
+  "kommentarfelder": {
+   "zurueckweisen": "",
+   "veroeffentlichen": ""
+  },
+  "oTonPlatzhalter": false
+ }
+}
