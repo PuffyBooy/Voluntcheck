@@ -28,6 +28,7 @@
 "profile": {"/profil/09062f2ca56af52e73d2":{"goldsterne":0,"schule":"Höhere Bundeslehranstalt für wirtschaftliche Berufe","at":1796135902425},"/profil/939f8052dcb6f3cc023a":{"goldsterne":1,"schule":"Business Campus Oberwart","at":1796148618937},"/profil/5227b069a356ab2c54a6":{"goldsterne":0,"schule":"Camillo Sitte Bautechnikum","at":1796159724368},"/profil/1c47b3f75bf813757166":{"goldsterne":0,"schule":"Sportgymnasium Dornbirn","at":1796191240458},"/profil/c21857880a883e667d40":{"goldsterne":0,"schule":"BRG Kufstein","at":1796199147261},"/profil/19a7e6e1e55397c9bbe4":{"goldsterne":0,"schule":"Mittelschule Kufstein I","at":1796200170809},"/profil/800e9f5eb3c2647a86db":{"goldsterne":0,"schule":"ÖKO MS Mäder","at":1796246062363},"/profil/76e62283c1d2b04ef245":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796285846703},"/profil/fe08f884f0e0025ff4db":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796285905704},"/profil/7b4c8aa15afe1d670912":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796293293089},"/profil/c61f0f2cb35d6a1c5600":{"goldsterne":0,"schule":"BAfEP Liezen","at":1796300787036},"/profil/d296bfff4bb4e7b0935d":{"goldsterne":1,"schule":"Bundesgymnasium Gwiku 18 Haizingergasse","at":1796331379893},"/profil/f1681a603638de71f45e":{"goldsterne":0,"schule":"International School Kufstein Tirol","at":1796364023558},"/profil/f9a78db15a036b08355c":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796377044385},"/profil/948c37aa1cd3b50e5e56":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796377225018}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-04T14:22:29.949Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 0 Min.)","title":"Aus den Nachrichten, aus dem Sinn? – Der Epstein-Skandal","author":"Rothmayer Martin Ferdinand","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:b65e650a8a78a22a#v1"},
   {"foundAt":"2026-12-04T10:00:18.126Z","claimed":false,"reason":"Goldstern-Autor*in (1 Goldstern)","title":"Warum uns der Maturastress kaputtmacht, bevor es überhaupt losgeht","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:0106e6081bf06e2b#v1"},
   {"foundAt":"2026-12-04T09:57:15.451Z","claimed":false,"reason":"Version 7 (> 5)","title":"Shein und Temu: Wer zahlt wirklich für die Billigmode?","author":"Slekovec Nikola","role":"Volontär","version":7,"typ":"Thema/kein Typ","id":"t:f749f4ed99a8531d#v7"},
   {"foundAt":"2026-12-04T09:40:29.646Z","claimed":true,"reason":"geclaimt für Diego69","title":"Spotify Wrapped - Ein Jahr voller Musik","author":"Mayerdorfer Marie-Christin","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:eac659b088219143#v1","ownerName":"Diego69"},
@@ -226,8 +227,7 @@
   {"foundAt":"2026-11-23T07:07:22.597Z","claimed":true,"reason":"geclaimt für Diego69","title":"The good doctor: Zwischen Fernsehmedizin und echtem Krankenhausalltag","author":"Stubenvoll Elisa","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:cb9c4cde68955362#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-23T06:35:39.774Z","claimed":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"Solaranlagen","author":"Harnisch-Steiner Tobias","role":"Volontär","version":1,"typ":"Honorar","id":"t:779ff2de0af59dc1#v1"},
   {"foundAt":"2026-11-23T06:29:44.247Z","claimed":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"Solarstrom für Innsbruck: Auf welchen Flächen noch viel Potenzial steckt","author":"Wiltschnig Julian","role":"Volontär","version":1,"typ":"Honorar","id":"t:84ea36ce388c3fc9#v1"},
-  {"foundAt":"2026-11-23T06:07:04.877Z","claimed":true,"reason":"geclaimt für Diego69","title":"GTA 6: Zeitverschwendung?","author":"Deutsch Arina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9fce0ec45b3671e3#v1","ownerName":"Diego69"},
-  {"foundAt":"2026-11-23T06:07:02.864Z","claimed":true,"reason":"geclaimt für Diego69","title":"Schule ab 9 Uhr – Brauchen Jugendliche morgens mehr Schlaf?","author":"Sahin Sahset Güney","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:21554fa125e20e86#v1","ownerName":"Diego69"}
+  {"foundAt":"2026-11-23T06:07:04.877Z","claimed":true,"reason":"geclaimt für Diego69","title":"GTA 6: Zeitverschwendung?","author":"Deutsch Arina","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9fce0ec45b3671e3#v1","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1264,7 +1264,8 @@
   "t:1158794bc28e52ab",
   "t:eac659b088219143",
   "t:f749f4ed99a8531d",
-  "t:0106e6081bf06e2b"
+  "t:0106e6081bf06e2b",
+  "t:b65e650a8a78a22a"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
