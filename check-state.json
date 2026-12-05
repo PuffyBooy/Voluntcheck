@@ -30,6 +30,7 @@
 "profile": {"/profil/800e9f5eb3c2647a86db":{"goldsterne":0,"schule":"ÖKO MS Mäder","at":1796246062363},"/profil/76e62283c1d2b04ef245":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796285846703},"/profil/fe08f884f0e0025ff4db":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796285905704},"/profil/7b4c8aa15afe1d670912":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796293293089},"/profil/c61f0f2cb35d6a1c5600":{"goldsterne":0,"schule":"BAfEP Liezen","at":1796300787036},"/profil/d296bfff4bb4e7b0935d":{"goldsterne":1,"schule":"Bundesgymnasium Gwiku 18 Haizingergasse","at":1796331379893},"/profil/f1681a603638de71f45e":{"goldsterne":0,"schule":"International School Kufstein Tirol","at":1796364023558},"/profil/f9a78db15a036b08355c":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796377044385},"/profil/948c37aa1cd3b50e5e56":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796377225018},"/profil/430d6b1bb3eddafc8ca4":{"goldsterne":0,"schule":"Sir Karl Popper Gymnasium","at":1796409926365},"/profil/facfbc38b452d2873af9":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796414181566},"/profil/323a15f325bf502a3340":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796469704289}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-05T19:13:29.734Z","claimed":false,"reason":"schon in Bearbeitung von Maximilian Vamberger (seit 0 Min.)","title":"„Was sich liebt, ja, das neckt sich“: Alles über den viralen 365-Aufzug-Trend auf TikTok","author":"Schuh Michelle","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:dd7a9f83e40835ae#v1"},
   {"foundAt":"2026-12-05T11:21:45.588Z","claimed":true,"reason":"geclaimt","title":"Femizide in Österreich","author":"Grangl Elena","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:9d055ceb6116ed0b#v1"},
   {"foundAt":"2026-12-05T07:19:22.020Z","claimed":true,"reason":"geclaimt","title":"Aus den Nachrichten, aus dem Sinn? – Der Epstein-Skandal","author":"Rothmayer Martin Ferdinand","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:b65e650a8a78a22a#v5"},
   {"foundAt":"2026-12-04T19:56:22.785Z","claimed":true,"reason":"geclaimt","title":"Steigt die Auswanderungsrate aus Österreich aufgrund besserer Karrierechancen im Ausland?","author":"Tschetschonig Christopher","role":"Volontär","version":1,"typ":"Honorar","id":"t:47dc349d3ea4288d#v1"},
@@ -228,8 +229,7 @@
   {"foundAt":"2026-11-23T17:27:22.966Z","claimed":true,"reason":"geclaimt für Diego69","title":"Meine AirPods – mehr als nur Kopfhörer","author":"Slekovec Nikola","role":"Volontär","version":1,"typ":"Honorar","id":"t:536b6a6a8399e7c4#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-23T16:22:40.476Z","claimed":true,"reason":"geclaimt für Diego69","title":"Warum jeder einen sicheren Ort braucht","author":"Berghold Theresa","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:bd5c344247944baf#v3","ownerName":"Diego69"},
   {"foundAt":"2026-11-23T16:07:27.256Z","claimed":true,"reason":"geclaimt für Diego69","title":"Wenn Lasagne auf Wraps trifft – mein Küchenexperiment","author":"Bartl Sahra","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:da5e08e6f5071815#v1","ownerName":"Diego69"},
-  {"foundAt":"2026-11-23T11:40:31.883Z","claimed":true,"reason":"geclaimt für Diego69","title":"Shopping: Muss man etwas kaufen, damit sich ein Einkaufsbummel lohnt?","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Sachpreis","id":"t:b1bd55cc3e445cfb#v3","ownerName":"Diego69"},
-  {"foundAt":"2026-11-23T08:13:21.975Z","claimed":true,"reason":"geclaimt für Diego69","title":"Shopping: Muss man etwas kaufen, damit sich ein Einkaufsbummel lohnt?","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Sachpreis","id":"t:b1bd55cc3e445cfb#v1","ownerName":"Diego69"}
+  {"foundAt":"2026-11-23T11:40:31.883Z","claimed":true,"reason":"geclaimt für Diego69","title":"Shopping: Muss man etwas kaufen, damit sich ein Einkaufsbummel lohnt?","author":"Nalbandian Arsen","role":"Volontär","version":3,"typ":"Sachpreis","id":"t:b1bd55cc3e445cfb#v3","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1269,7 +1269,8 @@
   "t:0106e6081bf06e2b",
   "t:b65e650a8a78a22a",
   "t:47dc349d3ea4288d",
-  "t:9d055ceb6116ed0b"
+  "t:9d055ceb6116ed0b",
+  "t:dd7a9f83e40835ae"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
