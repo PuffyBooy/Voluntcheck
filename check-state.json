@@ -30,6 +30,7 @@
 "profile": {"/profil/d296bfff4bb4e7b0935d":{"goldsterne":1,"schule":"Bundesgymnasium Gwiku 18 Haizingergasse","at":1796331379893},"/profil/f1681a603638de71f45e":{"goldsterne":0,"schule":"International School Kufstein Tirol","at":1796364023558},"/profil/f9a78db15a036b08355c":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796377044385},"/profil/948c37aa1cd3b50e5e56":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796377225018},"/profil/430d6b1bb3eddafc8ca4":{"goldsterne":0,"schule":"Sir Karl Popper Gymnasium","at":1796409926365},"/profil/facfbc38b452d2873af9":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796414181566},"/profil/323a15f325bf502a3340":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796469704289},"/profil/5570a3714387871ca32f":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1796551760010}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-06T15:32:27.008Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 0 Min.)","title":"Ungefragt im KI-Fahrstuhl: Was hinter dem viralen „365-Aufzug-Trend“ auf TikTok steckt","author":"Schuh Michelle","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:6fe00de6da0e0db4#v5"},
   {"foundAt":"2026-12-06T14:48:20.091Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 0 Min.)","title":"Wie unsere Vorurteile Sinti und Roma gegenüber, unsere Sicht behindern.","author":"Divjak Juna","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:70ca26a2b8809b4d#v1"},
   {"foundAt":"2026-12-06T14:36:29.165Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 0 Min.)","title":"Warum die politische Brandmauer in der heutigen Zeit überholt ist.","author":"Aichinger Theo","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:0532ce080a8e6063#v3"},
   {"foundAt":"2026-12-06T13:34:23.013Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 0 Min.)","title":"Alles auf Knopfdruck - außer Menschlichkeit","author":"Senfter Emma","role":"Volontärin","version":1,"typ":"Honorar","id":"t:9f2b4a0d0134a0e6#v1"},
@@ -228,8 +229,7 @@
   {"foundAt":"2026-11-24T07:22:28.281Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Zukunftsdepot: 500 Euro vom Staat gibt es nur für Babys – das haben wir Schüler*innen davon","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:1e01ba204016661a#v1"},
   {"foundAt":"2026-11-24T07:09:23.419Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Zahnpasta schlägt KI-Chips: Die Firma hinter Oral-B und Gillette knackt an der Börse ein Jahreshoch und streicht Fabrikjobs","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:f0420905ea61529b#v1"},
   {"foundAt":"2026-11-24T06:07:14.740Z","claimed":true,"reason":"geclaimt für Diego69","title":"Meine Fußballschuhe: Warun sie mir wichtig sind","author":"Zekovic Sanel","role":"Volontär","version":3,"typ":"Honorar","id":"t:7427a70590ba0cf0#v3","ownerName":"Diego69"},
-  {"foundAt":"2026-11-23T20:53:31.494Z","claimed":true,"reason":"geclaimt für Diego69","title":"Meine Fußballschuhe: Warun sie mir wichtig sind","author":"Zekovic Sanel","role":"Volontär","version":1,"typ":"Honorar","id":"t:7427a70590ba0cf0#v1","ownerName":"Diego69"},
-  {"foundAt":"2026-11-23T20:52:28.016Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"\"Die große Pause ist eine echte Nervenprobe\" Zu Besuch im Schulbuffet","author":"Urban Tobias","role":"Redakteur","version":3,"typ":"Thema/kein Typ","id":"t:a8fb24131cfdc7e7#v3"}
+  {"foundAt":"2026-11-23T20:53:31.494Z","claimed":true,"reason":"geclaimt für Diego69","title":"Meine Fußballschuhe: Warun sie mir wichtig sind","author":"Zekovic Sanel","role":"Volontär","version":1,"typ":"Honorar","id":"t:7427a70590ba0cf0#v1","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1280,7 +1280,8 @@
   "t:094613543ab5a4b1",
   "t:9f2b4a0d0134a0e6",
   "t:0532ce080a8e6063",
-  "t:70ca26a2b8809b4d"
+  "t:70ca26a2b8809b4d",
+  "t:6fe00de6da0e0db4"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
