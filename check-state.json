@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:5f232f485e303989#v1","rowId":"t:5f232f485e303989","at":1796551761364,"href":"/artikel/edit/leben-wir-fuer-den-moment-oder-fuer-das-perfekte-foto-1400","title":"Leben wir für den Moment oder für das perfekte Foto?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -27,9 +27,10 @@
   "t:1e5b7cb506570761#v1",
   "t:b65e650a8a78a22a#v3"
 ],
-"profile": {"/profil/7b4c8aa15afe1d670912":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796293293089},"/profil/c61f0f2cb35d6a1c5600":{"goldsterne":0,"schule":"BAfEP Liezen","at":1796300787036},"/profil/d296bfff4bb4e7b0935d":{"goldsterne":1,"schule":"Bundesgymnasium Gwiku 18 Haizingergasse","at":1796331379893},"/profil/f1681a603638de71f45e":{"goldsterne":0,"schule":"International School Kufstein Tirol","at":1796364023558},"/profil/f9a78db15a036b08355c":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796377044385},"/profil/948c37aa1cd3b50e5e56":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796377225018},"/profil/430d6b1bb3eddafc8ca4":{"goldsterne":0,"schule":"Sir Karl Popper Gymnasium","at":1796409926365},"/profil/facfbc38b452d2873af9":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796414181566},"/profil/323a15f325bf502a3340":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796469704289}},
+"profile": {"/profil/7b4c8aa15afe1d670912":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796293293089},"/profil/c61f0f2cb35d6a1c5600":{"goldsterne":0,"schule":"BAfEP Liezen","at":1796300787036},"/profil/d296bfff4bb4e7b0935d":{"goldsterne":1,"schule":"Bundesgymnasium Gwiku 18 Haizingergasse","at":1796331379893},"/profil/f1681a603638de71f45e":{"goldsterne":0,"schule":"International School Kufstein Tirol","at":1796364023558},"/profil/f9a78db15a036b08355c":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796377044385},"/profil/948c37aa1cd3b50e5e56":{"goldsterne":0,"schule":"Landwirtschaftliche Fachschule und Agrar-HAK Althofen","at":1796377225018},"/profil/430d6b1bb3eddafc8ca4":{"goldsterne":0,"schule":"Sir Karl Popper Gymnasium","at":1796409926365},"/profil/facfbc38b452d2873af9":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796414181566},"/profil/323a15f325bf502a3340":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796469704289},"/profil/5570a3714387871ca32f":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1796551760010}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-06T10:09:21.437Z","claimed":true,"reason":"geclaimt","title":"Leben wir für den Moment oder für das perfekte Foto?","author":"Leuthner Yvonne","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:5f232f485e303989#v1"},
   {"foundAt":"2026-12-05T21:21:25.115Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Ich bin Trainerin, keine Quote","author":"Berezovskaya Polina","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:559c0be60ce2c63a#v3"},
   {"foundAt":"2026-12-05T21:16:27.001Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Ein Abend mit den Teufeln: Mein Krampustag in Graz","author":"Berezovskaya Polina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:1dbb0103e697094a#v1"},
   {"foundAt":"2026-12-05T21:03:19.470Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Der schwierigste Gegner steht manchmal nicht auf dem Platz","author":"Berezovskaya Polina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:375e626539a37f27#v1"},
@@ -228,8 +229,7 @@
   {"foundAt":"2026-11-23T19:19:30.578Z","claimed":true,"reason":"geclaimt für Diego69","title":"Schubladendenken - Wie kann ich es aus einer Schublade herausschaffen?","author":"Melchior Antonia","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:6820f08c45eda64d#v3","ownerName":"Diego69"},
   {"foundAt":"2026-11-23T19:00:23.591Z","claimed":true,"reason":"geclaimt für Diego69","title":",,Gewalt in der Erziehung: Warum Mütter ihre Kinder schlagen\"","author":"Wastl Milena","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:70eac79988995a8c#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-23T18:57:19.726Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Lisa spart für die erste Wohnung. Dann sieht sie „3+3 gratis“","author":"Rubenser Diego","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:eda8979f38c53a35#v1"},
-  {"foundAt":"2026-11-23T18:32:23.711Z","claimed":true,"reason":"geclaimt für Diego69","title":"Macht Schmerz empathischer?","author":"Janser-Castorina Sofia","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:3c76864d858d03d0#v3","ownerName":"Diego69"},
-  {"foundAt":"2026-11-23T17:56:17.023Z","claimed":true,"reason":"geclaimt für Diego69","title":"Meine AirPods – mehr als nur Kopfhörer","author":"Slekovec Nikola","role":"Volontär","version":3,"typ":"Honorar","id":"t:536b6a6a8399e7c4#v3","ownerName":"Diego69"}
+  {"foundAt":"2026-11-23T18:32:23.711Z","claimed":true,"reason":"geclaimt für Diego69","title":"Macht Schmerz empathischer?","author":"Janser-Castorina Sofia","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:3c76864d858d03d0#v3","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1274,7 +1274,8 @@
   "t:87f0f594d193980f",
   "t:375e626539a37f27",
   "t:1dbb0103e697094a",
-  "t:559c0be60ce2c63a"
+  "t:559c0be60ce2c63a",
+  "t:5f232f485e303989"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1707,6 +1708,7 @@
   "t:b65e650a8a78a22a#v3",
   "t:47dc349d3ea4288d#v1",
   "t:b65e650a8a78a22a#v5",
-  "t:9d055ceb6116ed0b#v1"
+  "t:9d055ceb6116ed0b#v1",
+  "t:5f232f485e303989#v1"
 ]
 }
