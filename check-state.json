@@ -30,6 +30,7 @@
 "profile": {"/profil/430d6b1bb3eddafc8ca4":{"goldsterne":0,"schule":"Sir Karl Popper Gymnasium","at":1796409926365},"/profil/facfbc38b452d2873af9":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796414181566},"/profil/323a15f325bf502a3340":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796469704289},"/profil/5570a3714387871ca32f":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1796551760010},"/profil/9f1f956d1d2364e117db":{"goldsterne":0,"schule":"BRG Oeverseegasse","at":1796575278099},"/profil/d39ee2e98e28205e140d":{"goldsterne":0,"schule":"Bischöfliches Gymnasium Petrinum Linz","at":1796585595846}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-07T16:35:21.663Z","claimed":false,"reason":"schon in Bearbeitung von Maximilian Vamberger (seit 0 Min.)","title":"Gelbe Straßenbahnen und Atlantikwind","author":"Schwarz Jonas","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:3ca04b1de3235b68#v1"},
   {"foundAt":"2026-12-07T15:01:25.710Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Brauchen wir mehr Regeln gegen Schummeln? Contra: Nein","author":"Lu Leon","role":"Volontär","version":1,"typ":"Honorar","id":"t:4ab0f3f96a267c36#v1"},
   {"foundAt":"2026-12-07T13:41:22.426Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Tesla-Aktie stürzt ab: Die Mega-Fusion mit SpaceX ist geplatzt","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:0249e2852516d14e#v1"},
   {"foundAt":"2026-12-07T13:38:26.730Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Klarna gibt es erst ab 18 – in meiner Umfrage zahlen schon 14-Jährige damit","author":"Hoebe Alexander","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:c5547979256f3251#v1"},
@@ -228,8 +229,7 @@
   {"foundAt":"2026-11-24T16:25:24.982Z","claimed":true,"reason":"geclaimt für Diego69","title":"Lernen fürs Leben - aber wann leben?","author":"Schicker Teresa","role":"Volontärin","version":1,"typ":"Honorar","id":"t:041241cfc450e7cd#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-24T16:12:27.575Z","claimed":true,"reason":"geclaimt für Diego69","title":"Wenn die Welt kurz still wird","author":"varcar adin","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:d050aa0a02e39ae0#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-24T14:53:29.301Z","claimed":false,"reason":"schon in Bearbeitung von Maximilian Vamberger (seit 0 Min.)","title":"Black Friday: Schnäppchenjagd oder Kaufrausch?","author":"El-Sedoudi Mohamed","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:e6a590061b61412e#v1"},
-  {"foundAt":"2026-11-24T13:51:29.136Z","claimed":true,"reason":"geclaimt","title":"Menschliche Maschine – Wer denkt für wen?","author":"Schicker Teresa","role":"Volontärin","version":1,"typ":"Honorar","id":"t:a13c775b3f698b61#v1"},
-  {"foundAt":"2026-11-24T12:57:23.005Z","claimed":true,"reason":"geclaimt","title":"Winter-Bucketlist für dich und deine Freunde","author":"Handle Matilda","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:c5baf7ac020e5189#v1"}
+  {"foundAt":"2026-11-24T13:51:29.136Z","claimed":true,"reason":"geclaimt","title":"Menschliche Maschine – Wer denkt für wen?","author":"Schicker Teresa","role":"Volontärin","version":1,"typ":"Honorar","id":"t:a13c775b3f698b61#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1287,7 +1287,8 @@
   "t:503b922ee22a60be",
   "t:c5547979256f3251",
   "t:0249e2852516d14e",
-  "t:4ab0f3f96a267c36"
+  "t:4ab0f3f96a267c36",
+  "t:3ca04b1de3235b68"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
