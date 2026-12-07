@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:e7d7b57638546161#v3","rowId":"t:e7d7b57638546161","at":1796648427755,"href":"/artikel/edit/warum-kann-die-beste-frau-der-welt-in-schach-nicht-mit-dem-besten-mann-mithalten-4942","title":"Warum kann die beste Frau der Welt in Schach nicht mit dem besten Mann mithalten?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -30,6 +30,7 @@
 "profile": {"/profil/430d6b1bb3eddafc8ca4":{"goldsterne":0,"schule":"Sir Karl Popper Gymnasium","at":1796409926365},"/profil/facfbc38b452d2873af9":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796414181566},"/profil/323a15f325bf502a3340":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796469704289},"/profil/5570a3714387871ca32f":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1796551760010},"/profil/9f1f956d1d2364e117db":{"goldsterne":0,"schule":"BRG Oeverseegasse","at":1796575278099},"/profil/d39ee2e98e28205e140d":{"goldsterne":0,"schule":"Bischöfliches Gymnasium Petrinum Linz","at":1796585595846}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-07T13:00:27.821Z","claimed":true,"reason":"geclaimt","title":"Warum kann die beste Frau der Welt in Schach nicht mit dem besten Mann mithalten?","author":"Aichinger Theo","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:e7d7b57638546161#v3"},
   {"foundAt":"2026-12-07T11:08:25.702Z","claimed":true,"reason":"geclaimt","title":"Aus den Nachrichten, aus dem Sinn? – Der Epstein-Skandal","author":"Rothmayer Martin Ferdinand","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:b65e650a8a78a22a#v1"},
   {"foundAt":"2026-12-07T06:00:27.205Z","claimed":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"Sonnenstrom für Innsbruck: Warum nicht auch Wattens?","author":"Demir Ekin","role":"Volontär","version":1,"typ":"Honorar","id":"t:503b922ee22a60be#v1"},
   {"foundAt":"2026-12-07T06:00:27.205Z","claimed":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"Wer macht eigentlich unseren Strom?","author":"Güclü Burak","role":"Volontär","version":1,"typ":"Honorar","id":"t:ea715ba7aaae153f#v1"},
@@ -228,8 +229,7 @@
   {"foundAt":"2026-11-24T12:57:23.005Z","claimed":true,"reason":"geclaimt","title":"Winter-Bucketlist für dich und deine Freunde","author":"Handle Matilda","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:c5baf7ac020e5189#v1"},
   {"foundAt":"2026-11-24T12:40:19.211Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Hinter den Kulissen unserer Schule: Ein Alltag, den kaum jemand sieht","author":"Berezovskaya Polina","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:29323b2b2ac076db#v1"},
   {"foundAt":"2026-11-24T12:08:30.671Z","claimed":true,"reason":"geclaimt","title":"Koch oder Konstrukteur – mit 14 die Entscheidung fürs Leben treffen","author":"Kröll Hannah","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:c5a96b8b805d4d92#v1"},
-  {"foundAt":"2026-11-24T09:47:26.575Z","claimed":true,"reason":"geclaimt für Diego69","title":"Unsere Zukunft braucht Hoffnung: Warum Krebs uns alle betrifft","author":"Schodl Linda","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:b6ff3bb589523f40#v5","ownerName":"Diego69"},
-  {"foundAt":"2026-11-24T09:38:29.550Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Warum ich verstehe, dass die Börse einem Skandal-Chef zujubelt","author":"Prinz Simon","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:5c9eac52cbcad061#v1"}
+  {"foundAt":"2026-11-24T09:47:26.575Z","claimed":true,"reason":"geclaimt für Diego69","title":"Unsere Zukunft braucht Hoffnung: Warum Krebs uns alle betrifft","author":"Schodl Linda","role":"Volontärin","version":5,"typ":"Thema/kein Typ","id":"t:b6ff3bb589523f40#v5","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1722,6 +1722,7 @@
   "t:a4bb68e8874086c8#v3",
   "t:0532ce080a8e6063#v5",
   "t:e7d7b57638546161#v1",
-  "t:b65e650a8a78a22a#v1"
+  "t:b65e650a8a78a22a#v1",
+  "t:e7d7b57638546161#v3"
 ]
 }
