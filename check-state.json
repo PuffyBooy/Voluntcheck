@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:12adf0e1b865474a#v3","rowId":"t:12adf0e1b865474a","at":1796753435591,"href":"/artikel/edit/trage-hier-einen-titel-ein-antisemitismus-unter-jugendlichen-welche-alten-klischees-tauchen-in-filmen-und-serien-bis-heute-auf-890","title":"Nein, Antisemitismus ist nicht „normal“ … trotzdem aber überall versteckt"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -27,9 +27,10 @@
   "t:1e5b7cb506570761#v1",
   "t:b65e650a8a78a22a#v3"
 ],
-"profile": {"/profil/323a15f325bf502a3340":{"goldsterne":0,"schule":"Business-, Agrar- und Industrie-HAK-Althofen","at":1796469704289},"/profil/5570a3714387871ca32f":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1796551760010},"/profil/9f1f956d1d2364e117db":{"goldsterne":0,"schule":"BRG Oeverseegasse","at":1796575278099},"/profil/d39ee2e98e28205e140d":{"goldsterne":0,"schule":"Bischöfliches Gymnasium Petrinum Linz","at":1796585595846},"/profil/aa4b5b34512624327983":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Hall in Tirol","at":1796664207367}},
+"profile": {"/profil/5570a3714387871ca32f":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1796551760010},"/profil/9f1f956d1d2364e117db":{"goldsterne":0,"schule":"BRG Oeverseegasse","at":1796575278099},"/profil/d39ee2e98e28205e140d":{"goldsterne":0,"schule":"Bischöfliches Gymnasium Petrinum Linz","at":1796585595846},"/profil/aa4b5b34512624327983":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Hall in Tirol","at":1796664207367},"/profil/216667c6bc759caae140":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1796753434453}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-08T18:10:35.670Z","claimed":true,"reason":"geclaimt","title":"Nein, Antisemitismus ist nicht „normal“ … trotzdem aber überall versteckt","author":"Lebitsch Rosa","role":"Volontärin","version":3,"typ":"Honorar","id":"t:12adf0e1b865474a#v3"},
   {"foundAt":"2026-12-08T12:15:32.417Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Golddukaten zu Weihnachten: So viel ist die Münze von Oma wirklich wert","author":"Hoebe Alexander","role":"Chefredakteur","version":3,"typ":"Thema/kein Typ","id":"t:cf18c25538fbfa81#v3"},
   {"foundAt":"2026-12-08T12:15:32.417Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 28 Min.)","title":"Nein, Antisemitismus ist nicht „normal“ … trotzdem aber überall versteckt","author":"Lebitsch Rosa","role":"Volontärin","version":1,"typ":"Honorar","id":"t:12adf0e1b865474a#v1"},
   {"foundAt":"2026-12-08T09:31:40.138Z","claimed":true,"reason":"geclaimt","title":"Stark durch Krisen: Was Kinder resilient macht","author":"Güclü Burak","role":"Volontär","version":3,"typ":"Honorar","id":"t:919269af9a1a5886#v3"},
@@ -228,8 +229,7 @@
   {"foundAt":"2026-11-24T19:19:26.789Z","claimed":true,"reason":"geclaimt für Diego69","title":"Fitness und Nahrungsergänzungsmittel: Was brauchen Jugendliche wirklich?","author":"Slekovec Nikola","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:f5aca68781fa0c2c#v5","ownerName":"Diego69"},
   {"foundAt":"2026-11-24T19:07:32.255Z","claimed":true,"reason":"geclaimt für Diego69","title":"Zwischen Schule und Side-Hustle: Wie die permanente Selbstoptimierung uns auslaugt","author":"Bischof Nicolas","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:a95ce0e0737e6938#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-24T18:56:23.478Z","claimed":true,"reason":"geclaimt für Diego69","title":"Fitness und Nahrungsergänzungsmittel – Was brauchen Jugendliche wirklich? Vorspann:","author":"Slekovec Nikola","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:94698ef765551520#v3","ownerName":"Diego69"},
-  {"foundAt":"2026-11-24T18:48:33.254Z","claimed":true,"reason":"geclaimt für Diego69","title":"Macht ChatGPT unsere Hausübungen, während wir gerade das eigene Denken verlernen?","author":"Bischof Nicolas","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:b8c3702e1fd2dc81#v3","ownerName":"Diego69"},
-  {"foundAt":"2026-11-24T18:18:28.041Z","claimed":false,"reason":"schon in Bearbeitung von Maximilian Vamberger (seit 0 Min.)","title":"Fitness und Nahrungsergänzungsmittel – Was brauchen Jugendliche wirklich? Vorspann:","author":"Slekovec Nikola","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:94698ef765551520#v1"}
+  {"foundAt":"2026-11-24T18:48:33.254Z","claimed":true,"reason":"geclaimt für Diego69","title":"Macht ChatGPT unsere Hausübungen, während wir gerade das eigene Denken verlernen?","author":"Bischof Nicolas","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:b8c3702e1fd2dc81#v3","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1734,6 +1734,7 @@
   "t:e7d7b57638546161#v3",
   "t:919269af9a1a5886#v1",
   "t:b3a64e5a30f32b27#v5",
-  "t:919269af9a1a5886#v3"
+  "t:919269af9a1a5886#v3",
+  "t:12adf0e1b865474a#v3"
 ]
 }
