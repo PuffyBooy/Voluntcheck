@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [{"key":"t:7aeb367e80048c9f#v1","rowId":"t:7aeb367e80048c9f","at":1796827199797,"href":"/artikel/edit/bayern-nach-35-debakel-gegen-prag-in-absoluter-krise-4947","title":"Bayern nach 3:5 Debakel gegen Prag in absoluter Krise"},{"key":"t:d3f113d36fa76f58#v3","rowId":"t:d3f113d36fa76f58","at":1796827201939,"href":"/artikel/edit/trage-hier-einen-titel-ein-ki-auf-der-suche-nach-hirntumoren-4953","title":"Die Diagnose war schon vor der Hirn-OP da"}],
+"active": [{"key":"t:370c5b8d6bc4f53b#v1","rowId":"t:370c5b8d6bc4f53b","at":1796844937314,"href":"/artikel/edit/hat-der-journalismus-noch-zukunft-4746","title":"Journalismus - dystopische oder hoffnungsvolle Aussichten?"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -27,9 +27,12 @@
   "t:1e5b7cb506570761#v1",
   "t:b65e650a8a78a22a#v3"
 ],
-"profile": {"/profil/9f1f956d1d2364e117db":{"goldsterne":0,"schule":"BRG Oeverseegasse","at":1796575278099},"/profil/d39ee2e98e28205e140d":{"goldsterne":0,"schule":"Bischöfliches Gymnasium Petrinum Linz","at":1796585595846},"/profil/aa4b5b34512624327983":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Hall in Tirol","at":1796664207367},"/profil/216667c6bc759caae140":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1796753434453},"/profil/0357f8765edc29aed679":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827197511},"/profil/4297b40a10cd50e5d9c0":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827198125},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1796827198649}},
+"profile": {"/profil/aa4b5b34512624327983":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Hall in Tirol","at":1796664207367},"/profil/216667c6bc759caae140":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1796753434453},"/profil/0357f8765edc29aed679":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827197511},"/profil/4297b40a10cd50e5d9c0":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827198125},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1796827198649},"/profil/5a9a4e08545d91035b0e":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Wolfsberg","at":1796844936354}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-09T19:35:38.267Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Vom Pflegejob zu Millionen Aufrufen: So tickt TikTok-Creator „Robert Erobert“ wirklich","author":"Urban Tobias","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:b81dc82d17eb5090#v1"},
+  {"foundAt":"2026-12-09T19:35:38.267Z","claimed":false,"reason":"schon in Bearbeitung von Maximilian Vamberger (seit 7 Min.)","title":"Krampusparty – Nazigruß in Spittal an der Drau","author":"Haim Rosalie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:943bc12f4becc840#v1"},
+  {"foundAt":"2026-12-09T19:35:37.379Z","claimed":true,"reason":"geclaimt","title":"Journalismus - dystopische oder hoffnungsvolle Aussichten?","author":"Glatz Emely Rebecca","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:370c5b8d6bc4f53b#v1"},
   {"foundAt":"2026-12-09T14:40:02.667Z","claimed":false,"reason":"Goldstern-Autor*in (2 Goldsterne)","title":"Eine Wasserflasche aus Korea, die überall mitkommt","author":"Pavlov Mathilda","role":"Volontärin","version":1,"typ":"Honorar","id":"t:2f5f8cf2dce4b8c7#v1"},
   {"foundAt":"2026-12-09T14:40:02.667Z","claimed":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"Ein Team aus Wasser, Sonne und Wind: Wie viel Wasserkraft braucht die Energiewende? Ein Blick hinter die Steckdose in Innsbruck.","author":"Schmid Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:33520e211fef2093#v1"},
   {"foundAt":"2026-12-09T14:40:01.996Z","claimed":true,"reason":"geclaimt","title":"Die Diagnose war schon vor der Hirn-OP da","author":"Ameseder Julian","role":"Volontär","version":3,"typ":"Honorar","id":"t:d3f113d36fa76f58#v3"},
@@ -226,10 +229,7 @@
   {"foundAt":"2026-11-25T06:00:23.361Z","claimed":true,"reason":"geclaimt für Diego69","title":"Wenn der Wecker klingelt, bevor der Schlaf beginnt","author":"Grahl Enrico","role":"Volontär","version":3,"typ":"Honorar","id":"t:81f58dd4689635c3#v3","ownerName":"Diego69"},
   {"foundAt":"2026-11-25T06:00:21.241Z","claimed":true,"reason":"geclaimt für Diego69","title":"GTA 6 ist ab 18: Wer hält sich dran?","author":"Denoth Sarah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:e8c446785d402469#v1","ownerName":"Diego69"},
   {"foundAt":"2026-11-24T21:25:23.905Z","claimed":false,"reason":"Goldstern-Autor*in (1 Goldstern)","title":"KI als Seelentröster statt Mitschüler: Warum Jugendliche Chatbots immer öfter für private Sorgen nutzen","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:9bab79c5bdbbb45e#v1"},
-  {"foundAt":"2026-11-24T20:58:26.355Z","claimed":true,"reason":"geclaimt für Diego69","title":"Black Friday: Schnäppchenjagd oder Kaufrausch?","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:e6a590061b61412e#v5","ownerName":"Diego69"},
-  {"foundAt":"2026-11-24T20:32:25.344Z","claimed":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"Ohne Strom geht fast nichts!","author":"Anwari Hejna","role":"Volontärin","version":1,"typ":"Honorar","id":"t:98b306adadefd68f#v1"},
-  {"foundAt":"2026-11-24T20:05:50.595Z","claimed":true,"reason":"geclaimt für Diego69","title":"Meine Parfümsammlung – Mehr als nur ein guter Duft","author":"varcar adin","role":"Volontär","version":1,"typ":"Honorar","id":"t:27eb8c1b5bbdad75#v1","ownerName":"Diego69"},
-  {"foundAt":"2026-11-24T19:45:23.663Z","claimed":true,"reason":"geclaimt für Diego69","title":"Wenn die Welt kurz still wird","author":"varcar adin","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:d050aa0a02e39ae0#v3","ownerName":"Diego69"}
+  {"foundAt":"2026-11-24T20:58:26.355Z","claimed":true,"reason":"geclaimt für Diego69","title":"Black Friday: Schnäppchenjagd oder Kaufrausch?","author":"El-Sedoudi Mohamed","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:e6a590061b61412e#v5","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1296,7 +1296,10 @@
   "t:7aeb367e80048c9f",
   "t:33520e211fef2093",
   "t:d3f113d36fa76f58",
-  "t:2f5f8cf2dce4b8c7"
+  "t:2f5f8cf2dce4b8c7",
+  "t:943bc12f4becc840",
+  "t:b81dc82d17eb5090",
+  "t:370c5b8d6bc4f53b"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1741,6 +1744,7 @@
   "t:919269af9a1a5886#v3",
   "t:12adf0e1b865474a#v3",
   "t:7aeb367e80048c9f#v1",
-  "t:d3f113d36fa76f58#v3"
+  "t:d3f113d36fa76f58#v3",
+  "t:370c5b8d6bc4f53b#v1"
 ]
 }
