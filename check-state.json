@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:8ead47e386bcaf92#v1","rowId":"t:8ead47e386bcaf92","at":1796929837860,"href":"/artikel/edit/trage-hier-einen-titel-ein-hole-dir-eine-original-sacher-torte-im-wert-von-100-euro-mit-deinem-lieblingsweihnachtsgeschenk-2025-4311","title":"Das unerwarteste Weihnachtsgeschenk, dass ich jemals bekam"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -30,6 +30,7 @@
 "profile": {"/profil/216667c6bc759caae140":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1796753434453},"/profil/0357f8765edc29aed679":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827197511},"/profil/4297b40a10cd50e5d9c0":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827198125},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1796827198649},"/profil/5a9a4e08545d91035b0e":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Wolfsberg","at":1796844936354},"/profil/fe633a4a7c3dac871e64":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796910470711},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1796910471217},"/profil/f63dde7b60d84a4cd1a4":{"goldsterne":0,"schule":"HTL Spengergasse","at":1796911373362},"/profil/d296bfff4bb4e7b0935d":{"goldsterne":1,"schule":"Bundesgymnasium Gwiku 18 Haizingergasse","at":1796921226560},"/profil/a1ebb82dc396d911ab88":{"goldsterne":1,"schule":"Christian-Doppler-Gymnasium","at":1796924509023},"/profil/aa4b5b34512624327983":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Hall in Tirol","at":1796927628475}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-10T19:10:37.923Z","claimed":true,"reason":"geclaimt","title":"Das unerwarteste Weihnachtsgeschenk, dass ich jemals bekam","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Sachpreis","id":"t:8ead47e386bcaf92#v1"},
   {"foundAt":"2026-12-10T18:33:49.684Z","claimed":true,"reason":"geclaimt","title":"Spicken war nie so leicht, und die Schulen schauen zu","author":"Güclü Burak","role":"Volontär","version":3,"typ":"Honorar","id":"t:666d88dbe5658988#v3"},
   {"foundAt":"2026-12-10T17:41:50.202Z","claimed":true,"reason":"geclaimt","title":"Erste Hilfe: Warum sie für Jugendliche so wichtig ist","author":"Kreuzhuber Felix","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:355fbda1984cf392#v5"},
   {"foundAt":"2026-12-10T16:58:56.503Z","claimed":true,"reason":"geclaimt","title":"Warum wir an den Weinbergen im 19. spüren, was in der Schuldebatte zu kurz kommt","author":"Peter Philipp","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:4d1ad9421ff087b3#v3"},
@@ -228,8 +229,7 @@
   {"foundAt":"2026-11-25T15:04:17.217Z","claimed":true,"reason":"geclaimt","title":"Ein Traum wird Realität: Teamgym EM 2026","author":"Scheyer Ella","role":"Volontärin","version":3,"typ":"Honorar","id":"t:c3fd828a80615ec8#v3"},
   {"foundAt":"2026-11-25T14:29:31.440Z","claimed":true,"reason":"geclaimt","title":"Jugendwörter oder doch schon eine Fremdsprache?","author":"Keck Milla Louisa","role":"Volontärin","version":3,"typ":"Honorar","id":"t:a9f207c9ce3ec731#v3"},
   {"foundAt":"2026-11-25T14:25:31.228Z","claimed":false,"reason":"Goldstern-Autor*in (2 Goldsterne)","title":"Neun Jahre, unzählige Wörter und meine geliebte lila Füllfeder — auf ein letztes Jahr","author":"Pavlov Mathilda","role":"Volontärin","version":1,"typ":"Honorar","id":"t:70f0ffd6c163fe49#v1"},
-  {"foundAt":"2026-11-25T13:02:28.907Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Ein kleines Schmuckstück mit großer Bedeutung","author":"Suppan Elena","role":"Volontärin","version":3,"typ":"Honorar","id":"t:3ef778fda1f18c12#v3"},
-  {"foundAt":"2026-11-25T12:39:27.787Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Tokenisierte Fonds: Ich will einen einfacheren Finanzmarkt","author":"Pell Elias","role":"Chefredakteur","version":1,"typ":"Thema/kein Typ","id":"t:8d861824b7602cc0#v1"}
+  {"foundAt":"2026-11-25T13:02:28.907Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Ein kleines Schmuckstück mit großer Bedeutung","author":"Suppan Elena","role":"Volontärin","version":3,"typ":"Honorar","id":"t:3ef778fda1f18c12#v3"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1306,7 +1306,8 @@
   "t:69cfb022d1934ffa",
   "t:92565e3f27abb19e",
   "t:015a2c3c557d4a04",
-  "t:666d88dbe5658988"
+  "t:666d88dbe5658988",
+  "t:8ead47e386bcaf92"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1760,6 +1761,7 @@
   "t:01c243f9b59c53fc#v3",
   "t:4d1ad9421ff087b3#v3",
   "t:355fbda1984cf392#v5",
-  "t:666d88dbe5658988#v3"
+  "t:666d88dbe5658988#v3",
+  "t:8ead47e386bcaf92#v1"
 ]
 }
