@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:bc5738fb04a3c31b#v3","rowId":"t:bc5738fb04a3c31b","at":1796910472326,"href":"/artikel/edit/kreativ-durch-die-weihnachtszeit-geschenke-mit-persoenlichkeit-1396","title":"Kreativ durch die Weihnachtszeit – Geschenke mit Persönlichkeit"},{"key":"t:6ea609ab4eadfcd4#v3","rowId":"t:6ea609ab4eadfcd4","at":1796910474394,"href":"/artikel/edit/dreamreality-wenn-traeume-ploetzlich-sichtbar-werden-4856","title":"DreamReality – Wenn Träume plötzlich sichtbar werden"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -27,9 +27,14 @@
   "t:1e5b7cb506570761#v1",
   "t:b65e650a8a78a22a#v3"
 ],
-"profile": {"/profil/aa4b5b34512624327983":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Hall in Tirol","at":1796664207367},"/profil/216667c6bc759caae140":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1796753434453},"/profil/0357f8765edc29aed679":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827197511},"/profil/4297b40a10cd50e5d9c0":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827198125},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1796827198649},"/profil/5a9a4e08545d91035b0e":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Wolfsberg","at":1796844936354}},
+"profile": {"/profil/aa4b5b34512624327983":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Hall in Tirol","at":1796664207367},"/profil/216667c6bc759caae140":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1796753434453},"/profil/0357f8765edc29aed679":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827197511},"/profil/4297b40a10cd50e5d9c0":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827198125},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1796827198649},"/profil/5a9a4e08545d91035b0e":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Wolfsberg","at":1796844936354},"/profil/fe633a4a7c3dac871e64":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796910470711},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1796910471217}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-10T13:47:55.066Z","claimed":false,"reason":"schon in Bearbeitung von Maximilian Vamberger (seit 45 Min.)","title":"Wer ehrlich lernt, braucht klare Schummelregeln","author":"Hossain Nihad","role":"Volontär","version":3,"typ":"Honorar","id":"t:69cfb022d1934ffa#v3"},
+  {"foundAt":"2026-12-10T13:47:55.066Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 2 Min.)","title":"Durchatmen statt Durchlernen","author":"Bartl Sahra","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:86624c5c6f18e88e#v1"},
+  {"foundAt":"2026-12-10T13:47:55.066Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 2 Min.)","title":"James Rodríguez – Die Geschichte eines Fußballkünstlers, der die Welt verzauberte","author":"Böjtös David","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:c0ca1ded0ae4beb1#v3"},
+  {"foundAt":"2026-12-10T13:47:54.450Z","claimed":true,"reason":"geclaimt","title":"DreamReality – Wenn Träume plötzlich sichtbar werden","author":"Ifkovits Noel","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:6ea609ab4eadfcd4#v3"},
+  {"foundAt":"2026-12-10T13:47:52.392Z","claimed":true,"reason":"geclaimt","title":"Kreativ durch die Weihnachtszeit – Geschenke mit Persönlichkeit","author":"Bartl Sahra","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:bc5738fb04a3c31b#v3"},
   {"foundAt":"2026-12-10T07:39:33.612Z","claimed":false,"reason":"Kooperation IKB – redigiert nur Max Langer","title":"Die Menschen hinter dem Lichtschalter – Innsbrucks Jobs der Zukunft","author":"Lerchbaumer Lorenz","role":"Volontär","version":1,"typ":"Honorar","id":"t:1f08f85b104ac961#v1"},
   {"foundAt":"2026-12-09T19:35:38.267Z","claimed":false,"reason":"Redakteur, kein*e Volontär*in","title":"Vom Pflegejob zu Millionen Aufrufen: So tickt TikTok-Creator „Robert Erobert“ wirklich","author":"Urban Tobias","role":"Redakteur","version":1,"typ":"Thema/kein Typ","id":"t:b81dc82d17eb5090#v1"},
   {"foundAt":"2026-12-09T19:35:38.267Z","claimed":false,"reason":"schon in Bearbeitung von Maximilian Vamberger (seit 7 Min.)","title":"Krampusparty – Nazigruß in Spittal an der Drau","author":"Haim Rosalie","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:943bc12f4becc840#v1"},
@@ -224,12 +229,7 @@
   {"foundAt":"2026-11-25T10:39:25.669Z","claimed":true,"reason":"geclaimt","title":"Jugendwörter oder doch schon eine Fremdsprache?","author":"Keck Milla Louisa","role":"Volontärin","version":1,"typ":"Honorar","id":"t:a9f207c9ce3ec731#v1"},
   {"foundAt":"2026-11-25T10:37:27.174Z","claimed":true,"reason":"geclaimt","title":"Gestern In – heute schon wieder Out","author":"Waltersdorfer Carla","role":"Volontärin","version":1,"typ":"Honorar","id":"t:b814a1579c969806#v1"},
   {"foundAt":"2026-11-25T10:34:17.202Z","claimed":true,"reason":"geclaimt","title":"Mein größter Moment als Turnerin","author":"Röthlin Emma","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:1f53c4c65b065a36#v1"},
-  {"foundAt":"2026-11-25T09:50:28.654Z","claimed":true,"reason":"geclaimt für Diego69","title":"Ein Traum wird Realität: Teamgym EM 2026","author":"Scheyer Ella","role":"Volontärin","version":1,"typ":"Honorar","id":"t:c3fd828a80615ec8#v1","ownerName":"Diego69"},
-  {"foundAt":"2026-11-25T09:32:30.825Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Veraltete Wörter: Was sagen wir, was die Erwachsenen nicht verstehen?","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:c0bd9c24a0f30c34#v1"},
-  {"foundAt":"2026-11-25T08:07:34.208Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Zukunftsdepot: 500 Euro Startgeld für Babys, für uns Schüler*innen bleibt nur der Steuervorteil","author":"Hoebe Alexander","role":"Chefredakteur","version":3,"typ":"Thema/kein Typ","id":"t:8ce9fab7a83ecdeb#v3"},
-  {"foundAt":"2026-11-25T06:00:23.361Z","claimed":true,"reason":"geclaimt für Diego69","title":"Wenn der Wecker klingelt, bevor der Schlaf beginnt","author":"Grahl Enrico","role":"Volontär","version":3,"typ":"Honorar","id":"t:81f58dd4689635c3#v3","ownerName":"Diego69"},
-  {"foundAt":"2026-11-25T06:00:21.241Z","claimed":true,"reason":"geclaimt für Diego69","title":"GTA 6 ist ab 18: Wer hält sich dran?","author":"Denoth Sarah","role":"Volontärin","version":1,"typ":"Honorar","id":"t:e8c446785d402469#v1","ownerName":"Diego69"},
-  {"foundAt":"2026-11-24T21:25:23.905Z","claimed":false,"reason":"Goldstern-Autor*in (1 Goldstern)","title":"KI als Seelentröster statt Mitschüler: Warum Jugendliche Chatbots immer öfter für private Sorgen nutzen","author":"Peter Philipp","role":"Volontär","version":1,"typ":"Thema/kein Typ","id":"t:9bab79c5bdbbb45e#v1"}
+  {"foundAt":"2026-11-25T09:50:28.654Z","claimed":true,"reason":"geclaimt für Diego69","title":"Ein Traum wird Realität: Teamgym EM 2026","author":"Scheyer Ella","role":"Volontärin","version":1,"typ":"Honorar","id":"t:c3fd828a80615ec8#v1","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1300,7 +1300,10 @@
   "t:943bc12f4becc840",
   "t:b81dc82d17eb5090",
   "t:370c5b8d6bc4f53b",
-  "t:1f08f85b104ac961"
+  "t:1f08f85b104ac961",
+  "t:c0ca1ded0ae4beb1",
+  "t:86624c5c6f18e88e",
+  "t:69cfb022d1934ffa"
 ],
 "claimed": [
   "t:1050237f1d0fbf02#v1",
@@ -1746,6 +1749,8 @@
   "t:12adf0e1b865474a#v3",
   "t:7aeb367e80048c9f#v1",
   "t:d3f113d36fa76f58#v3",
-  "t:370c5b8d6bc4f53b#v1"
+  "t:370c5b8d6bc4f53b#v1",
+  "t:bc5738fb04a3c31b#v3",
+  "t:6ea609ab4eadfcd4#v3"
 ]
 }
