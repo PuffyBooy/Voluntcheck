@@ -27,9 +27,10 @@
   "t:1e5b7cb506570761#v1",
   "t:b65e650a8a78a22a#v3"
 ],
-"profile": {"/profil/aa4b5b34512624327983":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Hall in Tirol","at":1796664207367},"/profil/216667c6bc759caae140":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1796753434453},"/profil/0357f8765edc29aed679":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827197511},"/profil/4297b40a10cd50e5d9c0":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827198125},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1796827198649},"/profil/5a9a4e08545d91035b0e":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Wolfsberg","at":1796844936354},"/profil/fe633a4a7c3dac871e64":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796910470711},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1796910471217}},
+"profile": {"/profil/aa4b5b34512624327983":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Hall in Tirol","at":1796664207367},"/profil/216667c6bc759caae140":{"goldsterne":0,"schule":"BG / Borg Liebenau","at":1796753434453},"/profil/0357f8765edc29aed679":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827197511},"/profil/4297b40a10cd50e5d9c0":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827198125},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1796827198649},"/profil/5a9a4e08545d91035b0e":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Wolfsberg","at":1796844936354},"/profil/fe633a4a7c3dac871e64":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796910470711},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1796910471217},"/profil/f63dde7b60d84a4cd1a4":{"goldsterne":0,"schule":"HTL Spengergasse","at":1796911373362}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-10T14:02:54.453Z","claimed":true,"reason":"geclaimt","title":"Wer ehrlich lernt, braucht klare Schummelregeln","author":"Hossain Nihad","role":"Volontär","version":3,"typ":"Honorar","id":"t:69cfb022d1934ffa#v3"},
   {"foundAt":"2026-12-10T13:47:55.066Z","claimed":false,"reason":"schon in Bearbeitung von Maximilian Vamberger (seit 45 Min.)","title":"Wer ehrlich lernt, braucht klare Schummelregeln","author":"Hossain Nihad","role":"Volontär","version":3,"typ":"Honorar","id":"t:69cfb022d1934ffa#v3"},
   {"foundAt":"2026-12-10T13:47:55.066Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 2 Min.)","title":"Durchatmen statt Durchlernen","author":"Bartl Sahra","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:86624c5c6f18e88e#v1"},
   {"foundAt":"2026-12-10T13:47:55.066Z","claimed":false,"reason":"schon in Bearbeitung von Simon Prinz (seit 2 Min.)","title":"James Rodríguez – Die Geschichte eines Fußballkünstlers, der die Welt verzauberte","author":"Böjtös David","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:c0ca1ded0ae4beb1#v3"},
@@ -228,8 +229,7 @@
   {"foundAt":"2026-11-25T11:11:23.340Z","claimed":true,"reason":"geclaimt","title":"Ein Ball, den ich nicht missen möchte","author":"Nalbandian Arsen","role":"Volontär","version":1,"typ":"Honorar","id":"t:e36b7ae58d3550bd#v1"},
   {"foundAt":"2026-11-25T10:39:25.669Z","claimed":true,"reason":"geclaimt","title":"Jugendwörter oder doch schon eine Fremdsprache?","author":"Keck Milla Louisa","role":"Volontärin","version":1,"typ":"Honorar","id":"t:a9f207c9ce3ec731#v1"},
   {"foundAt":"2026-11-25T10:37:27.174Z","claimed":true,"reason":"geclaimt","title":"Gestern In – heute schon wieder Out","author":"Waltersdorfer Carla","role":"Volontärin","version":1,"typ":"Honorar","id":"t:b814a1579c969806#v1"},
-  {"foundAt":"2026-11-25T10:34:17.202Z","claimed":true,"reason":"geclaimt","title":"Mein größter Moment als Turnerin","author":"Röthlin Emma","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:1f53c4c65b065a36#v1"},
-  {"foundAt":"2026-11-25T09:50:28.654Z","claimed":true,"reason":"geclaimt für Diego69","title":"Ein Traum wird Realität: Teamgym EM 2026","author":"Scheyer Ella","role":"Volontärin","version":1,"typ":"Honorar","id":"t:c3fd828a80615ec8#v1","ownerName":"Diego69"}
+  {"foundAt":"2026-11-25T10:34:17.202Z","claimed":true,"reason":"geclaimt","title":"Mein größter Moment als Turnerin","author":"Röthlin Emma","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:1f53c4c65b065a36#v1"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1751,6 +1751,7 @@
   "t:d3f113d36fa76f58#v3",
   "t:370c5b8d6bc4f53b#v1",
   "t:bc5738fb04a3c31b#v3",
-  "t:6ea609ab4eadfcd4#v3"
+  "t:6ea609ab4eadfcd4#v3",
+  "t:69cfb022d1934ffa#v3"
 ]
 }
