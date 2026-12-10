@@ -108,13 +108,14 @@ URL="$API/repos/PuffyBooy/Voluntcheck/actions/workflows/check.yml/dispatches"
 antwort="$(mktemp)"
 trap 'rm -f "$antwort"' EXIT
 # Wartet schon ein Lauf (Server weg oder ein langer Lauf mit Textkontrolle)? Dann keinen weiteren anstellen – die
-# Runner-Wache kümmert sich um den Server. API gestört → lieber starten.
+# Runner-Wache kümmert sich um den Server. Nur Läufe der letzten 20 Min. zählen: ein „Geister-Lauf“, der bei GitHub
+# ewig auf „queued“ hängt (ohne Job), darf den Takt nicht für immer anhalten. API gestört → lieber starten.
 wartend=0
 for st in queued pending; do
   n="$(printf 'Authorization: Bearer %s\n' "$GITHUB_TOKEN" |
     curl -fsS --connect-timeout 10 --max-time 20 -H @- -H "Accept: application/vnd.github+json" \
-      "$API/repos/PuffyBooy/Voluntcheck/actions/workflows/check.yml/runs?status=$st&per_page=1" |
-    jq -r '.total_count // 0')" || n=0
+      "$API/repos/PuffyBooy/Voluntcheck/actions/workflows/check.yml/runs?status=$st&per_page=20" |
+    jq -r --argjson jetzt "$(date +%s)" '[.workflow_runs[]? | select($jetzt - (.created_at | fromdateiso8601) < 1200)] | length')" || n=0
   [[ "$n" =~ ^[0-9]+$ ]] || n=0
   wartend=$(( wartend + n ))
 done
@@ -209,8 +210,25 @@ if [ "${frei:-99999}" -lt 1024 ]; then echo "Warnung: nur noch ${frei} MB frei �
 json="$(printf 'Authorization: Bearer %s\n' "$GITHUB_TOKEN" |
   curl -fsS --connect-timeout 10 --max-time 30 -H @- -H "Accept: application/vnd.github+json" \
     "$API/repos/PuffyBooy/Voluntcheck/actions/runs?status=queued&per_page=20")" || { echo "GitHub nicht erreichbar – nichts zu tun"; exit 0; }
-alt="$(jq -r --argjson jetzt "$(date +%s)" '[.workflow_runs[]? | $jetzt - (.created_at | fromdateiso8601)] | max // 0 | floor' <<< "$json")"
-[ "${alt:-0}" -gt 240 ] || exit 0
+# Wartet ein Lauf mit Job auf den Server, ist der Runner weg. Ein Lauf ganz ohne Job ist ein „Geister-Lauf“ bei GitHub
+# (z. B. nach einem startup_failure) – den kann kein Neustart lösen: ignorieren und nur melden.
+alt=0
+geister=0
+while read -r id a; do
+  [ -n "${id:-}" ] || continue
+  nj="$(printf 'Authorization: Bearer %s\n' "$GITHUB_TOKEN" |
+    curl -fsS --connect-timeout 10 --max-time 20 -H @- -H "Accept: application/vnd.github+json" \
+      "$API/repos/PuffyBooy/Voluntcheck/actions/runs/$id/jobs?per_page=1" | jq -r '.total_count // 0')" || nj=1
+  if [ "${nj:-1}" != 0 ]; then
+    if [ "$a" -gt "$alt" ]; then alt=$a; fi
+  else
+    geister=$(( geister + 1 ))
+  fi
+done < <(jq -r --argjson jetzt "$(date +%s)" '.workflow_runs[]? | ($jetzt - (.created_at | fromdateiso8601) | floor) as $a | select($a > 240) | "\(.id) \($a)"' <<< "$json")
+if [ "$geister" -gt 0 ]; then
+  echo "$geister Lauf/Läufe hängen bei GitHub ohne Job auf „queued“ – ignoriert (wegräumen: Steuerzentrale → Wartende Läufe abbrechen)"
+fi
+[ "$alt" -gt 240 ] || exit 0
 # Läuft gerade etwas (z. B. ein langer Lauf mit Textkontrolle, dahinter wartet eine Freigabe), ist der Runner verbunden –
 # dann nicht neu starten, das würde den laufenden Lauf abbrechen.
 laeuft="$(printf 'Authorization: Bearer %s\n' "$GITHUB_TOKEN" |
