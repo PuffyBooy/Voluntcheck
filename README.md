@@ -29,9 +29,9 @@ Jede Version eines Texts wird höchstens einmal geclaimt.
 - **Zufällige Reihenfolge**, wenn mehrere Texte gleichzeitig dran sind.
 - **Wer claimt?** Claimen für dich und fürs Team lässt sich getrennt ausschalten (siehe „🙋 Wer claimt?“ unten).
 
-### ⚡ Schnell-Modus (alle 10–30 Sekunden)
+### ⚡ Schnell-Modus (alle 5–30 Sekunden)
 
-Statt Turbo (entfernt am 10.12.2026): In der Steuerzentrale unter **Prüf-Takt** „alle 10 s“, „15 s“, „20 s“ oder „30 s“
+Statt Turbo (entfernt am 10.12.2026): In der Steuerzentrale unter **Prüf-Takt** „alle 5 s“, „10 s“, „15 s“, „20 s“ oder „30 s“
 wählen (bzw. Actions → Bot-Einstellung → `sekunden`). Dann bleibt **ein Lauf bis zu 10 Min. angemeldet** und prüft in
 diesem Abstand – mit den normalen Regeln (Gleichzeitig-Limit, Team, Ausschlüsse). Das ist viel leichter als ein eigener
 GitHub-Lauf pro Prüfung (jeder kostet ~15 s Vorlauf: Checkout, Node, Zustand holen und speichern). Wartet ein anderer
@@ -490,7 +490,7 @@ kürzer ist.
 **Kosten:** Auf dem **eigenen Server** kosten übersprungene Läufe nichts (ein paar Sekunden). Bei **GitHub-Rechnern**
 zählt jeder Lauf – auch ein übersprungener – als ca. 1 Actions-Minute: alle 5 Min. rund um die Uhr wären 288 Läufe am
 Tag (≈ 8.600 Min. im Monat, fast das Dreifache des Kontingents). Dort cron-job.org gröber lassen (z. B. alle 10 Min. von
-8 bis 22 Uhr, ggf. nur Mo–Fr) und im Prüf-Takt höchstens seltener prüfen lassen. Für schnelleres Prüfen gibt es den **⚡ Schnell-Modus** (alle 10–30 s).
+8 bis 22 Uhr, ggf. nur Mo–Fr) und im Prüf-Takt höchstens seltener prüfen lassen. Für schnelleres Prüfen gibt es den **⚡ Schnell-Modus** (alle 5–30 s).
 
 ### Bot-Modus (Bot-Schalter)
 

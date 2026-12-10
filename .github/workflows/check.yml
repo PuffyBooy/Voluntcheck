@@ -86,8 +86,8 @@ jobs:
             # dieselben Regeln wie in check.js (TAKT): ungültig → Standardwert
             read -r intervall von bis tage <<< "$(jq -r '
               def stunde($min; $max; $std): if type == "number" and . == floor and . >= $min and . <= $max then floor else $std end;
-              # Schnell-Modus (sekunden 10/15/20/30) zählt wie „alle 1 Min.“ – der Lauf selbst prüft dann alle paar Sekunden
-              [ (if (.sekunden | type == "number" and IN(10, 15, 20, 30)) then 1
+              # Schnell-Modus (sekunden 5/10/15/20/30) zählt wie „alle 1 Min.“ – der Lauf selbst prüft dann alle paar Sekunden
+              [ (if (.sekunden | type == "number" and IN(5, 10, 15, 20, 30)) then 1
                  else (.intervallMin | if type == "number" and IN(1, 2, 3, 5, 10, 15, 20, 30, 45, 60) then floor else 10 end) end),
                 (.vonStunde | stunde(0; 23; 8)), (.bisStunde | stunde(1; 24; 22)),
                 (.tage | if type == "array" and length > 0 and all(.[]; type == "number" and . == floor and . >= 1 and . <= 7)

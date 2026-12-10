@@ -10,7 +10,7 @@ name: Bot-Einstellung
 #   intervall    – Prüf-Takt: alle so viele Minuten prüfen (Standard 10). Gestartet wird der Bot weiter vom Start-Takt
 #                  (Server-Timer oder cron-job.org) – am besten jede Minute rund um die Uhr, dann gilt genau, was hier steht.
 #                  Ein Intervall in Minuten schaltet den Schnell-Modus aus.
-#   sekunden     – Schnell-Modus: alle 10/15/20/30 Sekunden prüfen (ein Lauf bleibt bis zu 10 Min. angemeldet und prüft
+#   sekunden     – Schnell-Modus: alle 5/10/15/20/30 Sekunden prüfen (ein Lauf bleibt bis zu 10 Min. angemeldet und prüft
 #                  in diesem Abstand; wartet eine Freigabe o. Ä., macht er Platz). aus = wieder das Intervall in Minuten.
 #   von / bis    – nur in dieser Zeit prüfen (Uhr in Wien, „bis“ zählt nicht mehr dazu; Standard 8 bis 22, 0 bis 24 = rund
 #                  um die Uhr). „von“ muss vor „bis“ liegen – sonst wird nichts gespeichert.
@@ -43,7 +43,7 @@ on:
       sekunden:
         description: 'Schnell-Modus: alle so viele Sekunden prüfen (aus = Intervall in Minuten)'
         type: choice
-        options: ['unverändert', 'aus', '10', '15', '20', '30']
+        options: ['unverändert', 'aus', '5', '10', '15', '20', '30']
         default: 'unverändert'
       von:
         description: 'Prüfen ab … Uhr (Wien)'
@@ -95,7 +95,7 @@ jobs:
           case "$ICH" in unverändert|an|aus) ;; *) echo "Ungültig für ich_claimen: $ICH (erlaubt: unverändert, an, aus)"; exit 1 ;; esac
           case "$TEAM" in unverändert|an|aus) ;; *) echo "Ungültig für team_claimen: $TEAM (erlaubt: unverändert, an, aus)"; exit 1 ;; esac
           case "$INTERVALL" in unverändert|1|2|3|5|10|15|20|30|45|60) ;; *) echo "Ungültig für intervall: $INTERVALL (erlaubt: unverändert, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60)"; exit 1 ;; esac
-          case "$SEKUNDEN" in unverändert|aus|10|15|20|30) ;; *) echo "Ungültig für sekunden: $SEKUNDEN (erlaubt: unverändert, aus, 10, 15, 20, 30)"; exit 1 ;; esac
+          case "$SEKUNDEN" in unverändert|aus|5|10|15|20|30) ;; *) echo "Ungültig für sekunden: $SEKUNDEN (erlaubt: unverändert, aus, 5, 10, 15, 20, 30)"; exit 1 ;; esac
           case "$VON" in unverändert|[0-9]|1[0-9]|2[0-3]) ;; *) echo "Ungültig für von: $VON (erlaubt: unverändert, 0–23)"; exit 1 ;; esac
           case "$BIS" in unverändert|[1-9]|1[0-9]|2[0-4]) ;; *) echo "Ungültig für bis: $BIS (erlaubt: unverändert, 1–24)"; exit 1 ;; esac
           if [ "$TAGE" != unverändert ] && ! [[ "$TAGE" =~ ^[1-7]{1,14}$ ]]; then
@@ -143,7 +143,7 @@ jobs:
           ich_alt=$(jq -r 'if .ichClaimen == false then "aus" else "an" end' einstellungen.json)
           team_alt=$(jq -r 'if .teamClaimen == false then "aus" else "an" end' einstellungen.json)
           n_alt=$(jq -r '.maxGleichzeitig | if type == "number" then tostring else "" end' einstellungen.json)
-          sek_alt=$(jq -r '.sekunden | if type == "number" and IN(10, 15, 20, 30) then tostring else "aus" end' einstellungen.json)
+          sek_alt=$(jq -r '.sekunden | if type == "number" and IN(5, 10, 15, 20, 30) then tostring else "aus" end' einstellungen.json)
           # Prüf-Takt wie check.js (TAKT) ihn liest: fehlt ein Wert oder passt er nicht, gilt der Standard (10 Min., 8–22 Uhr,
           # täglich)
           read -r intervall_alt von_alt bis_alt tage_alt <<< "$(jq -r '

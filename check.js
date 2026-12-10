@@ -73,11 +73,11 @@ const TAKT = (() => {
       : [1, 2, 3, 4, 5, 6, 7];
   return vonStunde < bisStunde ? { intervallMin, vonStunde, bisStunde, tage } : { intervallMin, vonStunde: 8, bisStunde: 22, tage };
 })();
-// Schnell-Modus (Steuerzentrale → Prüf-Takt „alle 10/15/20/30 s“): ein Lauf bleibt angemeldet und prüft alle SEKUNDEN s –
+// Schnell-Modus (Steuerzentrale → Prüf-Takt „alle 5/10/15/20/30 s“): ein Lauf bleibt angemeldet und prüft alle SEKUNDEN s –
 // bis LAUF_MAX_MIN um sind oder ein anderer Workflow wartet (Freigabe, Einstellung, Schalter …), dann macht er Platz und
 // der Start-Takt startet gleich den nächsten. Spart pro Prüfung den Vorlauf eines eigenen GitHub-Laufs (~15 s). Der
 // Workflow behandelt das wie „alle 1 Min.“ (Schritt „Zeitfenster und Takt“), Puls und Status gehen etwa jede Minute ans Geldfass.
-const SEKUNDEN = [10, 15, 20, 30].includes(SETTINGS.sekunden) ? SETTINGS.sekunden : 0;
+const SEKUNDEN = [5, 10, 15, 20, 30].includes(SETTINGS.sekunden) ? SETTINGS.sekunden : 0;
 if (SEKUNDEN) TAKT.intervallMin = 1;
 const LAUF_MAX_MIN = Math.min(10, Math.max(0.1, +(process.env.LAUF_MAX_MIN || 10))); // nur für Tests kürzer
 const RUNDE_MAX_FEHLER = 10; // so viele Runden in Folge fehlgeschlagen → Lauf beenden (der nächste beginnt mit neuem Login)
