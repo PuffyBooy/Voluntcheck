@@ -209,13 +209,13 @@ async function profilOf(r, state) {
   if (!p) return null;
   return (state.profile[r.profile] = { goldsterne: p.goldsterne, schule: p.schule, at: Date.now() });
 }
-/** Auslassen laut Kontrollregeln (gilt für alle): Goldstern-Autor*innen (nur Silvia und Bernhard), Profil nicht lesbar und Schulen aus ignored-schools.txt (auch laut Profil). */
+/**
+ * Auslassen laut Profil: Schulen aus ignored-schools.txt (auch laut Profil). Goldsterne spielen beim Claimen keine Rolle
+ * (Alex, 10.12.2026: „beim Claimen alle Volontär*innen, Goldstern ist egal“) – die Textkontrolle prüft
+ * Goldstern-Texte weiterhin nicht (die bearbeiten Silvia und Bernhard).
+ */
 async function profilAusschluss(r, state) {
   const p = await profilOf(r, state);
-  // Goldstern-Autor*innen bearbeiten nur Silvia und Bernhard – Profil nicht lesbar heißt Goldsterne unbekannt: lieber
-  // auslassen, der nächste Lauf versucht es wieder (das Profil wird nur bei Erfolg gemerkt).
-  if (r.profile && !p) return 'Profil nicht lesbar – Goldsterne unbekannt, lieber ausgelassen';
-  if (p && p.goldsterne > 0) return `Goldstern-Autor*in (${p.goldsterne} Goldstern${p.goldsterne === 1 ? '' : 'e'})`;
   if (p && p.schule && schuleAusgeschlossen({ school: p.schule })) return 'Schule ausgeschlossen (ignored-schools.txt, laut Profil)';
   return '';
 }
