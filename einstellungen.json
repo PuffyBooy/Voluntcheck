@@ -1,9 +1,10 @@
 {
   "ichClaimen": true,
-  "at": "2026-12-10T13:52:02Z",
+  "at": "2026-12-10T14:47:54Z",
   "maxGleichzeitig": 5,
   "intervallMin": 1,
   "vonStunde": 7,
   "bisStunde": 23,
-  "teamClaimen": true
+  "teamClaimen": true,
+  "sekunden": 10
 }
