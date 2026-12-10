@@ -473,7 +473,7 @@ async function main() {
       console.log(`Monatslimit von ${member.name} erreicht (${ml}) – ${item.titel} bleibt in der Warteschlange.`);
       continue;
     }
-    // Zeitrahmen: nach 10 Min. keine neue Prüfung mehr anfangen (je Prüfung max. 12 Min.) – passt mit 20 Min. Turbo
+    // Zeitrahmen: nach 10 Min. keine neue Prüfung mehr anfangen (je Prüfung max. 12 Min.)
     // ins Job-Zeitlimit von 45 Min. Der Rest kommt im nächsten Lauf dran.
     if (Date.now() - start > 10 * 60000) {
       console.log('Zeitrahmen dieses Laufs erreicht – Rest bleibt in der Warteschlange.');
