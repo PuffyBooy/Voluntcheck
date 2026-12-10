@@ -16,7 +16,7 @@ Nicht geclaimt werden: Redakteur*innen, Version 3+, Personen in `ignored-authors
 **Goldstern-Autor*innen** (Redaktionsansage 30.10.2026 – Goldsterne aus dem öffentlichen Profil, 3 Tage gemerkt; ist das
 Profil nicht lesbar, claimt der Bot trotzdem und die Textkontrolle weist darauf hin).
 Texte von Schulen in `ignored-schools.txt` (Schulkolleg*innen, derzeit Sacré Cœur) claimt der Bot für niemanden – auch nicht
-im Turbo und nicht fürs Team – und meldet sie auch nicht.
+fürs Team – und meldet sie auch nicht.
 Jede Version eines Texts wird höchstens einmal geclaimt.
 
 - **Höchstens 3 gleichzeitig reserviert** (einstellbar 1–5 in der Steuerzentrale im Geldfass bzw. Actions →
@@ -29,24 +29,17 @@ Jede Version eines Texts wird höchstens einmal geclaimt.
 - **Zufällige Reihenfolge**, wenn mehrere Texte gleichzeitig dran sind.
 - **Wer claimt?** Claimen für dich und fürs Team lässt sich getrennt ausschalten (siehe „🙋 Wer claimt?“ unten).
 
-### ⚡ Turbo (auf Knopfdruck)
+### ⚡ Schnell-Modus (alle 5–30 Sekunden)
 
-Für eine Weile (Standard 10 Min., wählbar 5 bis 120 Min.) prüft der Bot **alle 30 Sekunden** und claimt **sofort jeden** passenden
-Text – **ohne Gleichzeitig-Limit** (höchstens 10 pro Turbo). Regeln sonst wie immer (Volontär*in, bis Version 2, Ausschlüsse).
-Du bekommst „⚡ Turbo an“ und am Ende „⚡ Turbo aus – N geclaimt“. Läuft auch außerhalb des Zeitfensters und unabhängig
-vom Prüf-Takt (siehe „⏱️ Prüf-Takt“).
-Kostet so viele GitHub-Minuten, wie er läuft (60 Min. Turbo ≈ 60 Minuten vom Kontingent – die normalen Prüfungen alle
-10 Min. von 8 bis 22 Uhr brauchen schon gut 2.500 der 3.000 Minuten im Monat). **Während Turbo läuft, warten andere
-Läufe** (Freigabe, Bot-Schalter, Einstellung, normale Prüfung) – sie starten, wenn er fertig ist. In der Steuerzentrale gibt es dafür **⏹ Turbo stoppen**. Schlagen 10
-Runden in Folge fehl (≈ 5 Min., z. B. Login abgelaufen), bricht er von selbst ab und meldet es.
-
-Starten – eine der drei Möglichkeiten:
-- **GitHub-App am Handy:** Repo → Actions → Volontärs-Check → Run workflow → **Turbo** anhaken (Test egal) → Run.
-- **cron-job.org:** zweiten Cronjob anlegen, gleich wie der normale (URL, Headers, POST), aber Zeitplan deaktiviert und
-  Body `{"ref":"main","inputs":{"test":"false","turbo":"true","turbo_minuten":"10"}}`. Turbo starten = bei diesem Job
-  **Test run** drücken.
-- **Kurzbefehl am iPhone/Mac** („Inhalt von URL abrufen“, Methode POST, dieselbe URL, Headers und derselbe Body wie oben) –
-  dann reicht ein Tipp auf dem Home-Bildschirm.
+Statt Turbo (entfernt am 10.12.2026): In der Steuerzentrale unter **Prüf-Takt** „alle 5 s“, „10 s“, „15 s“, „20 s“ oder „30 s“
+wählen (bzw. Actions → Bot-Einstellung → `sekunden`). Dann bleibt **ein Lauf bis zu 10 Min. angemeldet** und prüft in
+diesem Abstand – mit den normalen Regeln (Gleichzeitig-Limit, Team, Ausschlüsse). Das ist viel leichter als ein eigener
+GitHub-Lauf pro Prüfung (jeder kostet ~15 s Vorlauf: Checkout, Node, Zustand holen und speichern). Wartet ein anderer
+Workflow (Freigabe, Einstellung, Bot-Schalter …), macht der Lauf **sofort Platz** (geschaut wird alle 20 s); der
+Start-Takt startet gleich den nächsten. Die Team-Liste wird höchstens alle 5 Min. neu geladen, Logins bleiben den ganzen
+Lauf bestehen, der Status geht etwa jede Minute ans Geldfass. Zeitfenster und Wochentage gelten weiter. Ein Intervall in
+Minuten wählen schaltet den Schnell-Modus wieder aus. Braucht den Server-Timer (jede Minute) – mit GitHub-Rechnern würde
+das jede Minute Actions-Minuten kosten.
 
 **Beim Einschalten** werden die gerade wartenden Texte **nicht** geclaimt (die könnte schon jemand bearbeiten) – du
 bekommst nur eine Liste. Ab dann wird jeder neue passende Text geclaimt.
@@ -103,8 +96,7 @@ des Geldfass (`BOT_GITHUB_TOKEN`), nicht mehr im Browser. Vier Reiter:
 
 - **Übersicht** – Bot-Modus umschalten (korrigieren / claimen / benachrichtigen / aus), **Prüf-Takt** (wie oft und
   wann geprüft wird – siehe „⏱️ Prüf-Takt“), **Wer claimt?** (du, alle anderen, jede Person einzeln, dazu
-  **Gleichzeitig claimen** 1–5 Texte – siehe „🙋 Wer claimt?“), **Wo läuft der Bot?** (GitHub/Server), **⚡ Turbo**
-  (5 Min. bis 2 Std.), **▶️ Jetzt prüfen** (sofort, ohne Rücksicht auf Zeitfenster und Takt), **🧪 Test-Lauf**,
+  **Gleichzeitig claimen** 1–5 Texte – siehe „🙋 Wer claimt?“), **Wo läuft der Bot?** (GitHub/Server), **▶️ Jetzt prüfen** (sofort, ohne Rücksicht auf Zeitfenster und Takt), **🧪 Test-Lauf**,
   **📝 Wartende prüfen**, **📄 Seite erfassen**; dazu Status: reservierte Texte mit Restzeit (auch „– für <Name>“),
   Warteschlange, Kosten und Actions-Minuten im Monat, was gerade läuft, letzte Läufe mit Log-Link und die zuletzt gefundenen Texte.
 - **Freigabe** – alle Prüfungen, offene zuerst (siehe unten).
@@ -215,7 +207,7 @@ Vergeben wird im **Geldfass** unter **Admin → Bot → Team**:
 
 Der **Bot-Modus gilt für alle**: `benachrichtigen` = nur Benachrichtigungen (auch fürs Team); `claimen`/`korrigieren` =
 Claimen (wer Benachrichtigungen hat, bekommt die Texte gemeldet, die dabei übrig bleiben); `aus` = auch fürs Team
-nichts. **Turbo** claimt nur für dich. Texte, die für andere geclaimt werden, werden weder ausgelesen noch geprüft –
+nichts. Texte, die für andere geclaimt werden, werden weder ausgelesen noch geprüft –
 außer die Person hat **Kontrollieren** (siehe unten).
 
 **Einmal einrichten:**
@@ -254,7 +246,7 @@ Steuerzentrale. In deiner Steuerzentrale stehen ihre Reservierungen unter „Res
 „Wer claimt?“ bei der Person, samt den eigenen Einstellungen, die das Claimen bremsen („Pause bis …“, „claimt 8–18 Uhr“,
 „eigenes Limit 1“, „nur Erstversionen“); sie zählen nicht zu deinem Limit.
 
-Nach jedem normalen Lauf (nicht Test, nicht Turbo) meldet der Bot dem Geldfass (`POST /api/bot/status`) neben dem
+Nach jedem normalen Lauf (nicht Test; im Schnell-Modus etwa jede Minute) meldet der Bot dem Geldfass (`POST /api/bot/status`) neben dem
 Login-Status je Person ihre Reservierungen (Titel, Bearbeiten-Link, frei um – nur solange reserviert) und wie viele
 Texte er in diesem Lauf für sie geclaimt hat, dazu den **Bot-Puls** (Start der Prüfung, Prüf-Takt, Zeitfenster, Modus).
 Ein älteres Geldfass nimmt davon einfach nur den Login-Status.
@@ -319,7 +311,7 @@ In der Steuerzentrale (Übersicht → **Wer claimt?**) stellst du ein, für wen 
 
 | Schalter | an (Standard) | aus |
 |---|---|---|
-| **Ich** | Der Bot claimt zuerst für dich, bis dein Gleichzeitig-Limit voll ist | Für dich wird nichts geclaimt. Die Texte gehen reihum an das Team (wenn „Alle anderen“ an ist); für jeden passenden Text, den dabei niemand bekommt, kommt bei dir einmal der normale „Volontärs-Alarm“. Ohne eigene Claims gibt es auch keine Textkontrolle. **Turbo claimt trotzdem für dich.** |
+| **Ich** | Der Bot claimt zuerst für dich, bis dein Gleichzeitig-Limit voll ist | Für dich wird nichts geclaimt. Die Texte gehen reihum an das Team (wenn „Alle anderen“ an ist); für jeden passenden Text, den dabei niemand bekommt, kommt bei dir einmal der normale „Volontärs-Alarm“. Ohne eigene Claims gibt es auch keine Textkontrolle. |
 | **Alle anderen** | Was du nicht bekommst, geht reihum an die Personen mit Claimen | Für niemanden aus dem Team wird geclaimt („nur du“); Benachrichtigungen ans Team laufen weiter |
 | **jede Person** | wie unter Team erlaubt | Die Person ist pausiert: kein Claimen, Benachrichtigungen bleiben. Zugangsdaten, Zustimmung und Limit bleiben gespeichert – „an“ stellt alles wieder her |
 
@@ -413,7 +405,7 @@ systemd-Timer – ohne fremden Dienst, ohne E-Mail-Konto, ohne Zeitzonen-Einstel
    `{"ref":"main","inputs":{"test":"false"}}`, läuft als eigener, rechteloser Benutzer) und `voluntbot-takt.timer`
    (jede Minute, `OnCalendar=*:*:00`) an, schaltet den Timer ein und startet einmal sofort zum Test – „Volontärs-Check
    gestartet (HTTP 204)“ = alles gut.
-3. **Bei cron-job.org den Cronjob für den Volontärs-Check deaktivieren** (der Turbo-Cronjob ohne Zeitplan kann bleiben).
+3. **Bei cron-job.org den Cronjob für den Volontärs-Check deaktivieren**.
 
 **Runner-Wache** (richtet dasselbe Skript mit ein): `voluntbot-wache.timer` schaut alle 2 Min. nach, ob ein Lauf seit über
 4 Min. auf den Server wartet („queued“) und gerade nichts läuft – dann ist der GitHub-Runner nicht verbunden (z. B. nach
@@ -485,7 +477,7 @@ Checkout – ein übersprungener Lauf dauert nur Sekunden) und überspringt den 
 - wenn die letzte echte Prüfung (`lauf.json`, schreibt `check.js` mit der Startzeit) weniger als Intervall − 30 s her ist
   („Takt: letzte Prüfung vor 4 Min., Intervall 10 Min. – übersprungen“). Die 30 s fangen kleine Verspätungen ab.
 
-Test-Läufe, **Turbo** und **▶️ Jetzt prüfen** (Eingabe `sofort`) laufen immer. Fehlen die Dateien oder sind sie kaputt,
+Test-Läufe und **▶️ Jetzt prüfen** (Eingabe `sofort`) laufen immer. Fehlen die Dateien oder sind sie kaputt,
 gilt der Standard; ist die GitHub-API gestört, wird lieber einmal zu viel geprüft. Test-Läufe und der Modus `aus`
 zählen nicht als Prüfung.
 
@@ -498,7 +490,7 @@ kürzer ist.
 **Kosten:** Auf dem **eigenen Server** kosten übersprungene Läufe nichts (ein paar Sekunden). Bei **GitHub-Rechnern**
 zählt jeder Lauf – auch ein übersprungener – als ca. 1 Actions-Minute: alle 5 Min. rund um die Uhr wären 288 Läufe am
 Tag (≈ 8.600 Min. im Monat, fast das Dreifache des Kontingents). Dort cron-job.org gröber lassen (z. B. alle 10 Min. von
-8 bis 22 Uhr, ggf. nur Mo–Fr) und im Prüf-Takt höchstens seltener prüfen lassen. Für schnelleres Prüfen auf Zeit bleibt **⚡ Turbo**.
+8 bis 22 Uhr, ggf. nur Mo–Fr) und im Prüf-Takt höchstens seltener prüfen lassen. Für schnelleres Prüfen gibt es den **⚡ Schnell-Modus** (alle 5–30 s).
 
 ### Bot-Modus (Bot-Schalter)
 
@@ -509,7 +501,7 @@ den Modus wählen:
   nichts wird eingetragen oder geklickt). Braucht das Secret `ANTHROPIC_API_KEY` – fehlt es, wird nur geclaimt.
 - **claimen** – passende Texte werden geclaimt und gemeldet, ohne Textkontrolle (kostet keine API-Gebühren).
 - **benachrichtigen** – nichts wird geclaimt, du bekommst nur Benachrichtigungen über passende Texte.
-- **aus** – der Bot macht gar nichts mehr (Test-Läufe, Turbo und Textkontrolle von Hand funktionieren trotzdem).
+- **aus** – der Bot macht gar nichts mehr (Test-Läufe und Textkontrolle von Hand funktionieren trotzdem).
 
 Der Modus wird als `mode.json` im Branch `state` gespeichert und gilt ab dem nächsten Lauf; du bekommst
 eine Bestätigung aufs Handy. Hinweis: Auch bei „aus“ startet der Start-Takt weiter Läufe (bei GitHub-Rechnern je ca.

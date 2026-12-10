@@ -53,7 +53,7 @@ const MAX_ACTIVE = (() => {
   return Math.min(10, Math.max(1, n));
 })();
 // Wer claimt? (Steuerzentrale → „Wer claimt?“; fehlt ein Wert, ist er an wie bisher)
-//   ichClaimen aus  – für Alex nichts claimen (Turbo schon), passende Texte gehen reihum ans Team, Alex bekommt Alarme
+//   ichClaimen aus  – für Alex nichts claimen, passende Texte gehen reihum ans Team, Alex bekommt Alarme
 //   teamClaimen aus – für niemanden aus dem Team claimen; Benachrichtigungen ans Team laufen weiter
 const ICH_CLAIMEN = SETTINGS.ichClaimen !== false;
 const TEAM_CLAIMEN = SETTINGS.teamClaimen !== false;
@@ -73,13 +73,15 @@ const TAKT = (() => {
       : [1, 2, 3, 4, 5, 6, 7];
   return vonStunde < bisStunde ? { intervallMin, vonStunde, bisStunde, tage } : { intervallMin, vonStunde: 8, bisStunde: 22, tage };
 })();
-// Turbo: auf Knopfdruck X Minuten lang alle 30 s prüfen und sofort claimen, ohne Gleichzeitig-Limit (max. TURBO_MAX_CLAIMS).
-const TURBO_MIN = Math.min(120, Math.max(0, +(process.env.TURBO_MINUTES || 0)));
-const TURBO_MAX_FEHLER = 10; // so viele Runden in Folge fehlgeschlagen (≈ 5 Min.) → Turbo abbrechen statt Minuten zu verbrauchen
-const TURBO_EVERY_S = 30;
-const TURBO_MAX_CLAIMS = 10;
-let turboActive = false;
-let turboLeft = TURBO_MAX_CLAIMS; // verbleibende Claims in diesem Turbo-Durchgang
+// Schnell-Modus (Steuerzentrale → Prüf-Takt „alle 5/10/15/20/30 s“): ein Lauf bleibt angemeldet und prüft alle SEKUNDEN s –
+// bis LAUF_MAX_MIN um sind oder ein anderer Workflow wartet (Freigabe, Einstellung, Schalter …), dann macht er Platz und
+// der Start-Takt startet gleich den nächsten. Spart pro Prüfung den Vorlauf eines eigenen GitHub-Laufs (~15 s). Der
+// Workflow behandelt das wie „alle 1 Min.“ (Schritt „Zeitfenster und Takt“), Puls und Status gehen etwa jede Minute ans Geldfass.
+const SEKUNDEN = [5, 10, 15, 20, 30].includes(SETTINGS.sekunden) ? SETTINGS.sekunden : 0;
+if (SEKUNDEN) TAKT.intervallMin = 1;
+const LAUF_MAX_MIN = Math.min(10, Math.max(0.1, +(process.env.LAUF_MAX_MIN || 10))); // nur für Tests kürzer
+const RUNDE_MAX_FEHLER = 10; // so viele Runden in Folge fehlgeschlagen → Lauf beenden (der nächste beginnt mit neuem Login)
+const STATUS_ALLE_MS = 60000; // Status/Puls ans Geldfass im Schnell-Modus höchstens so oft (außer nach einem Claim)
 // Zufällige Wartezeit vor dem Claim (Minuten). Derzeit AUS (0). Einschalten: Repo-Variable CLAIM_DELAY_MAX, z. B. 20.
 const DELAY_MAX_MIN = Math.max(0, +(process.env.CLAIM_DELAY_MAX || 0));
 const CLAIM_MINUTES = 60;
@@ -332,9 +334,9 @@ async function signalReview() {
   if (removed) console.log(`${removed} alte Textversion(en) gelöscht (älter als 180 Tage)`);
   if (!KORRIGIEREN || !process.env.GITHUB_OUTPUT) return;
   // Alex' Texte brauchen seinen Claude-Key (Secret ANTHROPIC_API_KEY oder im Geldfass gespeichert), die von Mitgliedern
-  // mit Kontrollieren deren eigenen (aus dem Geldfass). Team-Liste noch nicht geladen (Turbo) → jetzt lesen (nur lesen).
+  // mit Kontrollieren deren eigenen (aus dem Geldfass). Team-Liste noch nicht geladen → jetzt lesen (nur lesen).
   const offen = history.queue(STATE_DIR);
-  if (turboActive && team.enabled() && !team.loaded() && offen.length) await team.load();
+  if (team.enabled() && !team.loaded() && offen.length) await team.load();
   const alexKey = process.env.HAS_REVIEW_KEY === 'true' || team.hasOwnerAnthropicKey();
   const fuerAlex = alexKey && offen.some((x) => !x.owner);
   const TK = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8')).textkontrolle;
@@ -580,14 +582,22 @@ const reserviertFuer = (id, state, now = Date.now()) =>
 
 /**
  * Ende des Laufs: Mitglieder ohne Claim abmelden (mit Claim nicht – wie bei Alex), Login-Status ans Geldfass melden.
- * Bei einem normalen Lauf (nicht Test, nicht Turbo, Team-Liste geladen) dazu für jedes Mitglied seine Reservierungen und
+ * Bei einem normalen Lauf (nicht Test, Team-Liste geladen) dazu für jedes Mitglied seine Reservierungen und
  * die Claims dieses Laufs, bei einer echten Prüfung auch den Lauf selbst (Bot-Puls: Start, Takt, Zeitfenster, Modus).
  * Die bisherigen Status-Einträge (Login) bleiben, wie sie sind, und stehen vorne.
  */
-async function finishTeam(lauf, state) {
+async function finishTeam(lauf, state, ctx = null) {
+  // Schnell-Modus: zwischen den Runden angemeldet bleiben und den Status nur etwa jede Minute (oder nach einem Claim)
+  // melden; abgemeldet wird erst am Ende des Laufs (ctx.final).
+  const claimsJetzt = [...lauf.login.values()].reduce((n, l) => n + (l.claims || 0), 0);
+  if (ctx && !ctx.final) {
+    if (Date.now() - ctx.reportedAt < STATUS_ALLE_MS && claimsJetzt === ctx.claimsReported) return;
+    ctx.reportedAt = Date.now();
+    ctx.claimsReported = claimsJetzt;
+  }
   const status = [];
   for (const [id, l] of lauf.login) {
-    if (l.session && !l.claims) await l.session.logout();
+    if (l.session && !l.claims && (!ctx || ctx.final)) await l.session.logout();
     status.push(
       l.session
         ? { id, status: 'ok', message: 'Login ok' + (l.claims ? ` · ${l.claims} Text(e) geclaimt` : '') }
@@ -596,14 +606,14 @@ async function finishTeam(lauf, state) {
           : { id, status: 'login_fehler', message: l.error }
     );
   }
-  if (isTestRun || turboActive || !team.loaded()) return team.reportStatus(status);
+  if (isTestRun || !team.loaded()) return team.reportStatus(status);
   const now = Date.now();
   const eintrag = (s) => ({ ...s, reserviert: reserviertFuer(s.id, state, now), geclaimt: (lauf.login.get(s.id) || {}).claims || 0 });
   const ohneLogin = lauf.members.filter((m) => !lauf.login.has(m.id)).map((m) => ({ id: m.id }));
-  await team.reportStatus([...status, ...ohneLogin].map(eintrag), echtePruefung ? { at: START, ...TAKT, modus: MODE } : null);
+  await team.reportStatus([...status, ...ohneLogin].map(eintrag), echtePruefung ? { at: ctx ? new Date().toISOString() : START, ...TAKT, modus: MODE } : null);
 }
 
-async function main(session = admin.createSession(), { keepSession = false } = {}) {
+async function main(session = admin.createSession(), { keepSession = false, ctx = null } = {}) {
   const state = load();
   if (!session.enabled) throw new Error('CAC_USER / CAC_PASSWORD fehlen – ohne Login sind ausstehende Texte nicht sichtbar');
   if (!ntfy.enabled()) console.log('Hinweis: NTFY_TOPIC fehlt – es wird nur protokolliert, nichts verschickt.');
@@ -614,17 +624,27 @@ async function main(session = admin.createSession(), { keepSession = false } = {
   try {
     rows = await session.listPending();
   } catch (e) {
-    // Im Turbo angemeldet bleiben – Abmelden könnte frühere Claims dieser Sitzung freigeben.
+    // Im Schnell-Modus angemeldet bleiben – Abmelden könnte frühere Claims dieser Sitzung freigeben.
     if (!keepSession) await session.logout();
     await warn(state, [e.message]);
     save(state);
     throw e;
   }
-  console.log(`Ausstehend: ${rows.length} Text(e)`);
+  // Schnell-Modus: die Liste nur ausführlich protokollieren, wenn sie sich seit der letzten Runde geändert hat
+  const sig = rows.map((r) => `${rowId(r)}:${r.version}`).join(',');
+  const leise = !!ctx && ctx.sig === sig;
+  if (ctx) ctx.sig = sig;
+  console.log(`${ctx ? `[${new Date().toISOString().slice(11, 19)}] ` : ''}Ausstehend: ${rows.length} Text(e)${leise ? ' – unverändert' : ''}`);
   if (rows.some((r) => !r.reliable)) problems.push('Spalten der Artikelliste nicht eindeutig erkannt – Typ wird nicht geprüft');
-  // Team aus dem Geldfass (nicht im Turbo – Turbo bleibt nur für Alex). Ohne Einrichtung leer → alles wie bisher.
-  const lauf = { members: turboActive ? [] : await team.load(problems), login: new Map() };
-  for (const m of lauf.members) {
+  // Team aus dem Geldfass. Ohne Einrichtung leer → alles wie bisher. Im Schnell-Modus höchstens alle 5 Min. neu laden;
+  // die Logins der Mitglieder bleiben den ganzen Lauf über bestehen (höchstens ein Login-Versuch pro Person und Lauf).
+  const teamFrisch = !!ctx && ctx.lauf && Date.now() - ctx.teamAt < 5 * 60000;
+  const lauf = teamFrisch ? ctx.lauf : { members: await team.load(problems), login: (ctx && ctx.lauf && ctx.lauf.login) || new Map() };
+  if (ctx && !teamFrisch) {
+    ctx.lauf = lauf;
+    ctx.teamAt = Date.now();
+  }
+  if (!teamFrisch) for (const m of lauf.members) {
     // Dein ntfy-Thema bei einem Mitglied: keine Team-Nachrichten dorthin (du bekämest sonst alles doppelt)
     if (m.ntfyTopic && ntfy.isOwnTopic(m.ntfyTopic)) {
       m.notify = false;
@@ -637,7 +657,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
       console.log(`Team: ${m.name} hat dasselbe campus-Konto wie der Bot – fürs Claimen übersprungen`);
     }
   }
-  if (lauf.members.length)
+  if (lauf.members.length && !teamFrisch)
     console.log(`Team: ${lauf.members.length} Person(en) – ${lauf.members.filter((m) => m.notify).length} mit Benachrichtigung, ${lauf.members.filter((m) => m.claim && !m.own).length} mit Claimen`);
   for (const [id, p] of Object.entries(state.teamPause)) if (!(Date.now() < p.bis)) delete state.teamPause[id];
 
@@ -654,9 +674,9 @@ async function main(session = admin.createSession(), { keepSession = false } = {
       r.role = d.role || r.listRole || '';
       const key = claimKey(r);
       const done = claimed.has(key);
-      console.log(`${d.claim ? (done ? '✔' : '→') : ' '} ${r.title} – ${r.author} (${r.role || '?'}) – v${r.version} – ${typLabel(r)} – ${d.reason}${done ? ' – schon erledigt' : ''}`);
+      if (!leise) console.log(`${d.claim ? (done ? '✔' : '→') : ' '} ${r.title} – ${r.author} (${r.role || '?'}) – v${r.version} – ${typLabel(r)} – ${d.reason}${done ? ' – schon erledigt' : ''}`);
       // Zur Kontrolle: welche Links hat eine Zeile ohne Bearbeiten-Knopf (gesperrt von jemand anderem?)
-      if (d.reason === 'kein Bearbeiten-Link') console.log('    Links:', JSON.stringify(r.hrefs), '· Aktionen:', JSON.stringify(r.cells[r.cells.length - 1] || ''));
+      if (!leise && d.reason === 'kein Bearbeiten-Link') console.log('    Links:', JSON.stringify(r.hrefs), '· Aktionen:', JSON.stringify(r.cells[r.cells.length - 1] || ''));
       if (d.claim && !done) due.push(r);
       else if (!d.claim && !isSeen(seen, r)) skipped.push({ r, reason: d.reason });
       seen.add(rowId(r));
@@ -711,10 +731,10 @@ async function main(session = admin.createSession(), { keepSession = false } = {
       }
       ready.sort((a, b) => (a.version || 0) - (b.version || 0));
       // Alex zuerst: für sein Limit zählen nur seine eigenen Reservierungen (Einträge mit owner gehören Team-Mitgliedern).
-      // Claimen für Alex aus (Steuerzentrale): kein Platz für ihn, alles geht ans Team – Turbo claimt trotzdem für ihn.
+      // Claimen für Alex aus (Steuerzentrale): kein Platz für ihn, alles geht ans Team.
       const own = state.active.filter((a) => !a.owner);
-      const ichAus = !ICH_CLAIMEN && !turboActive;
-      const slots = turboActive ? turboLeft : ichAus ? 0 : Math.max(0, MAX_ACTIVE - own.length);
+      const ichAus = !ICH_CLAIMEN;
+      const slots = ichAus ? 0 : Math.max(0, MAX_ACTIVE - own.length);
       const batch = ready.slice(0, slots);
       console.log(`Aktive Reservierungen: ${own.length}/${MAX_ACTIVE} · bereit: ${ready.length} · jetzt: ${batch.length}${ichAus ? ' · Claimen für dich aus (Steuerzentrale)' : ''}`);
       // Was darüber hinausgeht, reihum ans Team (Alex' Texte stehen mit batch schon fest).
@@ -743,7 +763,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
           const q = state.queue[claimKey(r)];
           if (q.waitNotified) continue;
           q.waitNotified = true;
-          const full = turboActive ? `Turbo-Obergrenze (${TURBO_MAX_CLAIMS}) erreicht` : `Schon ${MAX_ACTIVE} Texte reserviert`;
+          const full = `Schon ${MAX_ACTIVE} Texte reserviert`;
           await notify(
             {
               title: `⏳ Wartet: ${r.title}`.slice(0, 200),
@@ -857,7 +877,7 @@ async function main(session = admin.createSession(), { keepSession = false } = {
 
   // Nach einem Claim nicht abmelden – sonst gibt die Seite die Reservierung womöglich wieder frei.
   if (!claimedNow && !keepSession) await session.logout();
-  await finishTeam(lauf, state);
+  await finishTeam(lauf, state, ctx);
   if (problems.length) await warn(state, problems);
   state.pendingSeen = [...seen];
   save(state);
@@ -865,51 +885,73 @@ async function main(session = admin.createSession(), { keepSession = false } = {
   return claimedNow;
 }
 
-/** Turbo: eine Sitzung, alle 30 s prüfen, sofort claimen – bis die Zeit um ist oder TURBO_MAX_CLAIMS erreicht sind. */
-async function turbo() {
-  turboActive = true;
-  const session = admin.createSession();
-  const end = Date.now() + TURBO_MIN * 60000;
-  let total = 0;
-  let rounds = 0;
-  let fehlerInFolge = 0;
-  let abbruch = '';
-  if (ntfy.enabled())
-    await ntfy.send({
-      title: `⚡ Turbo an – ${TURBO_MIN} Min.`,
-      message: `Prüft alle ${TURBO_EVERY_S} Sekunden und claimt sofort, ohne Gleichzeitig-Limit (höchstens ${TURBO_MAX_CLAIMS}).`,
-      tags: ['zap'],
-      priority: 3,
-    });
-  while (Date.now() < end && total < TURBO_MAX_CLAIMS) {
-    rounds++;
+/**
+ * Wartet ein anderer Workflow (Freigabe, Einstellung, Schalter, Seite erfassen …) auf den Server? Dann macht der
+ * Schnell-Modus Platz. Höchstens alle 20 s nachgesehen; Läufe älter als 1 Std. (hängende „Geister“) zählen nicht.
+ * Ohne GITHUB_TOKEN (lokal) nie.
+ */
+let zuletztGeschaut = 0;
+async function andererLaufWartet() {
+  const token = process.env.GITHUB_TOKEN;
+  const repo = process.env.GITHUB_REPOSITORY;
+  if (!token || !repo || Date.now() - zuletztGeschaut < 20000) return false;
+  zuletztGeschaut = Date.now();
+  const api = process.env.GITHUB_API_URL || 'https://api.github.com';
+  for (const st of ['queued', 'pending', 'waiting']) {
     try {
-      const n = await main(session, { keepSession: true });
-      total += n;
-      turboLeft -= n;
+      const r = await fetch(`${api}/repos/${repo}/actions/runs?status=${st}&per_page=20`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!r.ok) continue;
+      const j = await r.json();
+      const w = (j.workflow_runs || []).find((x) => !/(^|\/)check\.ya?ml$/.test(x.path || '') && Date.now() - Date.parse(x.created_at) < 3600000);
+      if (w) return w.name || 'ein anderer Workflow';
+    } catch {
+      // API gestört → weiterprüfen
+    }
+  }
+  return false;
+}
+
+/**
+ * Schnell-Modus: eine Sitzung, alle SEKUNDEN s prüfen (normale Regeln und Gleichzeitig-Limit, Team inklusive) – bis
+ * LAUF_MAX_MIN um sind oder ein anderer Workflow wartet. Der Start-Takt startet gleich den nächsten Lauf.
+ */
+async function schnell() {
+  const session = admin.createSession();
+  const ctx = { lauf: null, teamAt: 0, reportedAt: 0, claimsReported: 0, sig: '' };
+  const ende = Date.now() + LAUF_MAX_MIN * 60000;
+  let runden = 0;
+  let total = 0;
+  let fehlerInFolge = 0;
+  let grund = `${LAUF_MAX_MIN} Min. um`;
+  console.log(`Schnell-Modus: prüft alle ${SEKUNDEN} s, höchstens ${LAUF_MAX_MIN} Min. in diesem Lauf`);
+  while (Date.now() < ende) {
+    const t0 = Date.now();
+    runden++;
+    try {
+      total += await main(session, { keepSession: true, ctx });
       fehlerInFolge = 0;
     } catch (e) {
-      console.error(`Turbo-Runde ${rounds} fehlgeschlagen:`, e.message);
-      if (++fehlerInFolge >= TURBO_MAX_FEHLER) {
-        abbruch = `${fehlerInFolge} Runden in Folge fehlgeschlagen (${e.message.slice(0, 120)})`;
+      console.error(`Runde ${runden} fehlgeschlagen:`, e.message);
+      if (++fehlerInFolge >= RUNDE_MAX_FEHLER) {
+        grund = `${fehlerInFolge} Runden in Folge fehlgeschlagen (${e.message.slice(0, 120)})`;
         break;
       }
     }
-    const wait = Math.min(TURBO_EVERY_S * 1000, end - Date.now());
-    if (wait > 0 && total < TURBO_MAX_CLAIMS) await new Promise((r) => setTimeout(r, wait));
+    const wartet = await andererLaufWartet();
+    if (wartet) {
+      grund = `„${wartet}“ wartet – mache Platz`;
+      break;
+    }
+    const pause = Math.min(SEKUNDEN * 1000 - (Date.now() - t0), ende - Date.now());
+    if (pause > 0) await new Promise((r) => setTimeout(r, pause));
   }
+  if (ctx.lauf) await finishTeam(ctx.lauf, load(), { ...ctx, final: true });
   if (!total) await session.logout();
-  console.log(`Turbo beendet: ${rounds} Runden, ${total} geclaimt.${abbruch ? ' Abgebrochen: ' + abbruch : ''}`);
-  if (ntfy.enabled())
-    await ntfy.send({
-      title: `⚡ Turbo ${abbruch ? 'abgebrochen' : 'aus'} – ${total} geclaimt`,
-      message:
-        `${rounds} Prüfungen in ${Math.max(1, Math.round((Date.now() - (end - TURBO_MIN * 60000)) / 60000))} von ${TURBO_MIN} Min.` +
-        (total >= TURBO_MAX_CLAIMS ? ` Obergrenze von ${TURBO_MAX_CLAIMS} erreicht.` : '') +
-        (abbruch ? `\n⚠️ ${abbruch}` : ''),
-      tags: [abbruch ? 'warning' : 'zap'],
-      priority: abbruch ? 4 : 3,
-    });
+  console.log(`Schnell-Modus beendet: ${runden} Runden, ${total} geclaimt – ${grund}`);
+  if (fehlerInFolge >= RUNDE_MAX_FEHLER) throw new Error(grund);
 }
 
 /** Probleme höchstens einmal pro Tag aufs Handy melden. */
@@ -929,23 +971,23 @@ async function warn(state, problems) {
 }
 
 const isTestRun = process.env.TEST_MODE === 'true';
-// Echte Prüfung (zählt für den Takt): alles außer Test-Läufen und dem Modus „aus“ (dort läuft nur Turbo/Test von Hand).
+// Echte Prüfung (zählt für den Takt): alles außer Test-Läufen und dem Modus „aus“ (dort läuft nur ein Test von Hand).
 const echtePruefung = !isTestRun && MODE !== 'aus';
-if (MODE === 'aus' && !isTestRun && !TURBO_MIN) {
-  // Ausgeschaltet: nichts prüfen, nichts claimen. Test und Turbo laufen trotzdem (bewusst von Hand gestartet).
+if (MODE === 'aus' && !isTestRun) {
+  // Ausgeschaltet: nichts prüfen, nichts claimen. Ein Test läuft trotzdem (bewusst von Hand gestartet).
   console.log('Bot ist AUS (Bot-Schalter) – nichts zu tun.');
   process.exit(0);
 }
 console.log(`Bot-Schalter: ${MODE}`);
 if (AUTO_CLAIM) console.log(`Claimen: ich ${ICH_CLAIMEN ? 'an' : 'aus'} · Team ${TEAM_CLAIMEN ? 'an' : 'aus'}`);
-/** Nach einer echten Prüfung (auch am Ende eines Turbos): Start und Takt in lauf.json im Branch state. */
+/** Nach einer echten Prüfung (auch am Ende des Schnell-Modus): Start und Takt in lauf.json im Branch state. */
 function saveLauf() {
   if (!echtePruefung) return;
   fs.mkdirSync(STATE_DIR, { recursive: true });
-  fs.writeFileSync(path.join(STATE_DIR, 'lauf.json'), JSON.stringify({ at: START, ...TAKT }) + '\n');
+  fs.writeFileSync(path.join(STATE_DIR, 'lauf.json'), JSON.stringify({ at: START, ...TAKT, ...(SEKUNDEN ? { sekunden: SEKUNDEN } : {}) }) + '\n');
 }
 
-(TURBO_MIN && AUTO_CLAIM && !isTestRun ? turbo() : main()).then(
+(SEKUNDEN && echtePruefung ? schnell() : main()).then(
   () => {
     saveLauf();
     return signalReview();

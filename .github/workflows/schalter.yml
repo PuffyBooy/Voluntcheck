@@ -4,7 +4,7 @@ name: Bot-Schalter
 #   korrigieren     – claimen und die Texte von Claude prüfen lassen (Textkontrolle, derzeit Dry-Run)
 #   claimen         – nur claimen und melden, keine Textkontrolle
 #   benachrichtigen – nur Benachrichtigungen, nichts claimen
-#   aus             – nichts tun (Test, Turbo und Textkontrolle von Hand laufen trotzdem)
+#   aus             – nichts tun (Test und Textkontrolle von Hand laufen trotzdem)
 # Der Modus wird als mode.json im Branch "state" gespeichert und gilt ab dem nächsten Lauf.
 on:
   workflow_dispatch:
@@ -72,7 +72,7 @@ jobs:
                          [ "$HAS_KEY" = "true" ] || text="$text Hinweis: Secret ANTHROPIC_API_KEY fehlt – ohne Claude-Key im Geldfass (Einstellungen → Textkontrolle) wird nur geclaimt." ;;
             claimen) text="Bot claimt und meldet, aber ohne Textkontrolle." ;;
             benachrichtigen) text="Bot meldet nur noch, claimt nichts." ;;
-            aus) text="Bot ist AUS – prüft nichts mehr (Test/Turbo gehen trotzdem)." ;;
+            aus) text="Bot ist AUS – prüft nichts mehr (ein Test geht trotzdem)." ;;
           esac
           topic=$(printf '%s' "$NTFY_TOPIC" | sed -E 's#^ *https?://[^/]+/##; s#/+$##; s# ##g')
           auth=(); [ -n "$NTFY_TOKEN" ] && auth=(-H "Authorization: Bearer $NTFY_TOKEN")
