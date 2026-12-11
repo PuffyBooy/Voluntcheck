@@ -2,7 +2,7 @@
 "pendingInitialized": true,
 "adminWarnedAt": 1793109688268,
 "claimInitialized": true,
-"active": [],
+"active": [{"key":"t:8ead47e386bcaf92#v3","rowId":"t:8ead47e386bcaf92","at":1797021245128,"href":"/artikel/edit/trage-hier-einen-titel-ein-hole-dir-eine-original-sacher-torte-im-wert-von-100-euro-mit-deinem-lieblingsweihnachtsgeschenk-2025-4311","title":"Das unerwarteste Weihnachtsgeschenk, dass ich jemals bekam"}],
 "queue": {},
 "teamRR": "cmvqre7nl0003lgb1vu6rdcaj",
 "teamPause": {},
@@ -30,6 +30,7 @@
 "profile": {"/profil/0357f8765edc29aed679":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827197511},"/profil/4297b40a10cd50e5d9c0":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796827198125},"/profil/790286a9293117958ec9":{"goldsterne":2,"schule":"BRG Kufstein","at":1796827198649},"/profil/5a9a4e08545d91035b0e":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Wolfsberg","at":1796844936354},"/profil/fe633a4a7c3dac871e64":{"goldsterne":0,"schule":"Campus Bhak / Bhas Stegersbach","at":1796910470711},"/profil/5455b74007ac192c064b":{"goldsterne":0,"schule":"Höhere Lehranstalt Sozialmanagement und Fachschule für Sozialberufe","at":1796910471217},"/profil/f63dde7b60d84a4cd1a4":{"goldsterne":0,"schule":"HTL Spengergasse","at":1796911373362},"/profil/d296bfff4bb4e7b0935d":{"goldsterne":1,"schule":"Bundesgymnasium Gwiku 18 Haizingergasse","at":1796921226560},"/profil/a1ebb82dc396d911ab88":{"goldsterne":1,"schule":"Christian-Doppler-Gymnasium","at":1796924509023},"/profil/aa4b5b34512624327983":{"goldsterne":0,"schule":"Bundeshandelsakademie und Bundeshandelsschule Hall in Tirol","at":1796927628475},"/profil/54d6851fb021c10fe987":{"goldsterne":1,"schule":"BHAK Lienz","at":1796936697460},"/profil/d39ee2e98e28205e140d":{"goldsterne":0,"schule":"Bischöfliches Gymnasium Petrinum Linz","at":1796978329304},"/profil/15e3565485a8747ca2b3":{"goldsterne":1,"schule":"Bundesgymnasium Gwiku 18 Haizingergasse","at":1796982644328},"/profil/a5386751fd2a9edb4067":{"goldsterne":0,"schule":"Private Höhere Technische Lehranstalt Lienz","at":1796996748116},"/profil/430d6b1bb3eddafc8ca4":{"goldsterne":0,"schule":"Sir Karl Popper Gymnasium","at":1797005713843},"/profil/f78fc768f02a18bba4b4":{"goldsterne":0,"schule":"BAfEP Liezen","at":1797007449794},"/profil/b93264f2a66bc784ece2":{"goldsterne":1,"schule":"Deutsche Schule Sofia","at":1797020169702}},
 "roles": {"/profil/28a1ba25e9464aa94912":{"role":"Volontär*in","at":1791120678923},"/profil/609e20c9567acaa0b0f3":{"role":"Volontär*in","at":1791120679500}},
 "articles": [
+  {"foundAt":"2026-12-11T20:34:05.192Z","claimed":true,"reason":"geclaimt","title":"Das unerwarteste Weihnachtsgeschenk, dass ich jemals bekam","author":"Peter Philipp","role":"Volontär","version":3,"typ":"Sachpreis","id":"t:8ead47e386bcaf92#v3"},
   {"foundAt":"2026-12-11T20:16:10.892Z","claimed":true,"reason":"geclaimt","title":"Gefüllter Karpfen und Fischschuppen als Glücksbringer - das sind unsere bulgarischen Bräuche zum Nikolaustag","author":"Atanassova Kristin","role":"Volontärin","version":1,"typ":"Thema/kein Typ","id":"t:29119afe8168b17b#v1"},
   {"foundAt":"2026-12-11T19:59:05.512Z","claimed":false,"reason":"schon in Bearbeitung von Maximilian Vamberger (seit 0 Min.)","title":"Wofür ich mein TAschengeld ausgebe","author":"Wilhelm Lara","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:4f3ba50e0adcb3f0#v1"},
   {"foundAt":"2026-12-11T17:58:18.222Z","claimed":true,"reason":"geclaimt","title":"Ich liebe „Eisenbahner“ und Zugfahren","author":"Ortner Anna Valentina","role":"Volontärin","version":1,"typ":"Sachpreis","id":"t:bc5964bbd66cd500#v1"},
@@ -228,8 +229,7 @@
   {"foundAt":"2026-11-26T10:00:22.441Z","claimed":true,"reason":"geclaimt für Diego69","title":"Wie geht es Menschen, die mit ihrer Geschichte sexueller Gewalt an die Öffentlichkeit gegangen sind?","author":"rollett lieselotte","role":"Volontärin","version":3,"typ":"Thema/kein Typ","id":"t:ba737c377a8f11ec#v3","ownerName":"Diego69"},
   {"foundAt":"2026-11-26T09:59:20.728Z","claimed":true,"reason":"geclaimt für Diego69","title":"Kindheitstrauma verarbeiten: Welche Wege helfen wirklich?","author":"Schwach Emil","role":"Volontär","version":5,"typ":"Thema/kein Typ","id":"t:7181fa1b47ec5ba6#v5","ownerName":"Diego69"},
   {"foundAt":"2026-11-26T09:54:19.915Z","claimed":true,"reason":"geclaimt für Diego69","title":"Sport und mentale Gesundheit – warum Bewegung auch unserer Psyche guttut","author":"barth xaver","role":"Volontär","version":3,"typ":"Thema/kein Typ","id":"t:7b9a5c90bf0a6541#v3","ownerName":"Diego69"},
-  {"foundAt":"2026-11-26T08:12:22.802Z","claimed":true,"reason":"geclaimt für Diego69","title":"Ein Blick auf Baustellen im unteren Rheintal (Vorarlberg)","author":"Erdemir Medet","role":"Volontär","version":1,"typ":"Sachpreis","id":"t:ddf6f84851a84566#v1","ownerName":"Diego69"},
-  {"foundAt":"2026-11-26T07:02:18.822Z","claimed":false,"reason":"Schule ausgeschlossen (ignored-schools.txt)","title":"Mein erstes Fan-Plakat – eine unvergessliche Erinnerung","author":"Suppan Amelie","role":"Volontärin","version":1,"typ":"Honorar","id":"t:a6edefb8d46ffb94#v1"}
+  {"foundAt":"2026-11-26T08:12:22.802Z","claimed":true,"reason":"geclaimt für Diego69","title":"Ein Blick auf Baustellen im unteren Rheintal (Vorarlberg)","author":"Erdemir Medet","role":"Volontär","version":1,"typ":"Sachpreis","id":"t:ddf6f84851a84566#v1","ownerName":"Diego69"}
 ],
 "pendingSeen": [
   "t:b8ead03311fa22cb",
@@ -1787,6 +1787,7 @@
   "t:38c50f042ec41b33#v1",
   "t:943bc12f4becc840#v3",
   "t:bc5964bbd66cd500#v1",
-  "t:29119afe8168b17b#v1"
+  "t:29119afe8168b17b#v1",
+  "t:8ead47e386bcaf92#v3"
 ]
 }
